@@ -116,7 +116,11 @@ pruefe('hoechste Fassung im Gedaechtnis = sw.js', hoechsteImVault, inSw);
 
 const stat = fs.readFileSync(REPO + '/js/statistik.js', 'utf8');
 pruefe('r4: tagesQuote existiert', true, /function tagesQuote\(/.test(stat));
-pruefe('r4: gesamtQuote existiert', true, /function gesamtQuote\(/.test(stat));
+/* gesamtQuote() ist seit d2fc8b3 (24.11.2026) bewusst weg: der Übungskalender wurde durch die
+   Wochen-Balken aus Talib ersetzt (Elias: „startbildschirm, hören, hot bar, statistik und übung sollst
+   du übernehmen“). Die Trefferquote bleibt sichtbar über renderWochenquote() (Quote je Woche).
+   Nachgezogen am 27.11.2026, als der Sammellauf hier rot wurde. */
+pruefe('r4: renderWochenquote existiert', true, /function renderWochenquote\(/.test(stat));
 
 const lern = fs.readFileSync(REPO + '/js/lernen.js', 'utf8');
 pruefe('r6: p.rueckfall wird gesetzt', true, /p\.rueckfall = boxVorher/.test(lern));

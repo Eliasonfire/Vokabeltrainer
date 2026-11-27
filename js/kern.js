@@ -779,6 +779,16 @@ function merkeQuote(richtig, art, wortId, info){
   } else {
     e.gestellt++;
     if (richtig) e.richtig++;
+    /* ⭐ 12.11.2026, Elias: „am besten trefferquote pro woche für sätze,
+       karteikarten, und hören" — „für beide apps". Bis dahin zählten Satzmodus
+       und Hörmodus zusammen in `gestellt`. Der Hörmodus zählt jetzt ZUSÄTZLICH
+       in `hGestellt`/`hRichtig`; `gestellt` bleibt die Summe, damit ältere
+       Werkzeuge und der Abgleich (Maximum je Feld, js/sync.js) unverändert
+       stimmen. Sätze = gestellt − hGestellt, ab QUOTE_GETEILT_AB. */
+    if (art === 'hoeren'){
+      e.hGestellt = (e.hGestellt || 0) + 1;
+      if (richtig) e.hRichtig = (e.hRichtig || 0) + 1;
+    }
   }
   QUOTE_TAGE[t] = e;
   try { LS.set('vt_quoteTage', QUOTE_TAGE); } catch (err) { /* privates Fenster */ }
@@ -789,6 +799,10 @@ function merkeQuote(richtig, art, wortId, info){
  *  @returns {Array<{von:string, bis:string, gestellt:number, richtig:number, quote:number|null}>}
  */
 function quoteJeWoche(wochen){
+  /* Ab diesem Tag zählt der Hörmodus getrennt (merkeQuote()). Morgen, nicht
+     heute: die Einträge von heute enthalten schon gemischte Zahlen. Steht IN
+     der Funktion, weil test-quote*.mjs einzelne Funktionen herauslöst. */
+  const QUOTE_GETEILT_AB = '2026-11-13';
   const n = Number.isFinite(wochen) && wochen > 0 ? Math.round(wochen) : 8;
   const heute = todayStr(0);
   /* Montag als Wochenanfang — dieselbe Rechnung wie im Uebungskalender
@@ -804,14 +818,24 @@ function quoteJeWoche(wochen){
        Summe. Wer nur die Quote will, nimmt `quote`; wer den Rauschversuch
        auswertet, kann die Karten herausrechnen. */
     let abfrage = 0, abfrageR = 0, karten = 0, kartenR = 0;
+    /* ⭐ 12.11.2026: Sätze und Hören getrennt (Begründung in merkeQuote()).
+       Tage VOR QUOTE_GETEILT_AB kennen nur die Summe beider — sie landen in
+       `gemischt`, nicht geraten in einer der beiden Reihen. */
+    let saetze = 0, saetzeR = 0, hoeren = 0, hoerenR = 0, gemischt = 0, gemischtR = 0;
     for (const [tag, e] of Object.entries(QUOTE_TAGE || {})){
       if (tag >= von && tag <= bis && e){
         abfrage  += e.gestellt  || 0;  abfrageR += e.richtig  || 0;
         karten   += e.kGestellt || 0;  kartenR  += e.kRichtig || 0;
+        if (tag >= QUOTE_GETEILT_AB){
+          const h = e.hGestellt || 0, hr = e.hRichtig || 0;
+          hoeren += h; hoerenR += hr;
+          saetze += Math.max(0, (e.gestellt || 0) - h); saetzeR += Math.max(0, (e.richtig || 0) - hr);
+        } else { gemischt += e.gestellt || 0; gemischtR += e.richtig || 0; }
       }
     }
     const gestellt = abfrage + karten, richtig = abfrageR + kartenR;
     reihe.push({ von, bis, gestellt, richtig, abfrage, abfrageR, karten, kartenR,
+      saetze, saetzeR, hoeren, hoerenR, gemischt, gemischtR,
       quote: gestellt ? Math.round(richtig / gestellt * 100) : null });
   }
   return reihe;
@@ -1545,30 +1569,6 @@ function verschiebeInBox(id, ziel){
   return true;
 }
 
-function addPersonalVocab({ar, de, sentAr, sentDe, root, pl}){
-  const w = { id:'p_'+Date.now(), ar, de, chapter:'personal', book:'personal', type:'noun' };
-  if (sentAr) w.sentAr = sentAr;
-  if (sentDe) w.sentDe = sentDe;
-  if (root) w.root = root;
-  if (pl)   w.pl   = pl;
-  /* ⭐ Nur wenn er selbst keinen geschrieben hat — seiner geht immer vor. */
-  if (!w.sentAr){
-    const satz = schablonenSatz(ar, de);
-    if (satz){ w.sentAr = satz.ar; w.sentDe = satz.de; w.satzAusSchablone = true; }
-  }
-  PERSONAL_VOCAB.push(w);
-  savePersonalVocab();
-  VOCAB_DATA.push(w);
-  PROGRESS[w.id] = { box:1, nextReview: todayStr(0), correct:0, wrong:0 };
-  saveProgress();
-  return w;
-}
-
-/* ---------- Eigene Vokabel wieder loswerden (Elias, 18.08.2026) ----------
-
-   „vorallem will ich auch die möglichkeit haben meine eigenen vokabeln auch
-   wieder zu löschen. das kann ich aktuell nicht."
-
 /* ⭐ NACH HINTEN LEGEN (26.11.2026). Elias, mit dem Bild der Wortkarte von سِتَارَةٌ (Box 3): „ich möchte
    vokabeln frei nach hinten packen so das ich sie ertsmal lange nicht sehen muss“. Auf die Frage, ob ein
    Knopf das Wort immer 60 Tage nach hinten legt oder ob er die Länge jedes Mal wählt (Beispiel 30, 60 oder
@@ -1593,6 +1593,30 @@ function legeNachHinten(id, tage){
   saveProgress();
   return true;
 }
+
+function addPersonalVocab({ar, de, sentAr, sentDe, root, pl}){
+  const w = { id:'p_'+Date.now(), ar, de, chapter:'personal', book:'personal', type:'noun' };
+  if (sentAr) w.sentAr = sentAr;
+  if (sentDe) w.sentDe = sentDe;
+  if (root) w.root = root;
+  if (pl)   w.pl   = pl;
+  /* ⭐ Nur wenn er selbst keinen geschrieben hat — seiner geht immer vor. */
+  if (!w.sentAr){
+    const satz = schablonenSatz(ar, de);
+    if (satz){ w.sentAr = satz.ar; w.sentDe = satz.de; w.satzAusSchablone = true; }
+  }
+  PERSONAL_VOCAB.push(w);
+  savePersonalVocab();
+  VOCAB_DATA.push(w);
+  PROGRESS[w.id] = { box:1, nextReview: todayStr(0), correct:0, wrong:0 };
+  saveProgress();
+  return w;
+}
+
+/* ---------- Eigene Vokabel wieder loswerden (Elias, 18.08.2026) ----------
+
+   „vorallem will ich auch die möglichkeit haben meine eigenen vokabeln auch
+   wieder zu löschen. das kann ich aktuell nicht."
 
    Er hatte recht: es gab `addPersonalVocab`, aber kein Gegenstueck. Wer sich
    vertippte, hatte das Wort fuer immer im Stapel.
@@ -4657,9 +4681,23 @@ function tagesAuswahl(pool, deckel, vorrat, gruppe){
   const n23 = Math.min(frei, frueh23.length); frei -= n23;
   const nExtra = Math.min(frei, box1Extra.length); frei -= nExtra;
   const nAndere = Math.min(frei, fruehGruppe.length); frei -= nAndere;
-  const n47 = Math.min(frei, frueh47.length);
+  const n47 = Math.min(frei, frueh47.length); frei -= n47;
+  /* ⭐ BIS ZUM PENSUM AUFFÜLLEN (12.11.2026). Gemessen an seinem Russisch-Stand:
+     Pensum 10, Runde 7 — alle sieben Wörter der Lerngruppe, keine
+     Wiederholungen, kein Vorrat, und die Gruppe nahm niemanden mehr auf. Gefragt:
+     „Soll die Runde in beiden Apps mit neuen Wörtern bis 10 aufgefüllt werden?"
+     — Elias: „Ja, bis 10 auffüllen". Also bekommen übrige Plätze die nächsten
+     Box-1-Wörter außerhalb der Gruppe (neue zuerst, neueZuerst()); sie treten
+     beim Bau der Runde der Gruppe bei (lerngruppeAufnehmen()). Nur in der Runde
+     fürs Tagesziel (mit Vorrat) — tagesPool() zählt weiter nur Fälliges. */
+  const schonDrin = new Set(box1.slice(0, platzNeu).concat(box1Extra.slice(0, nExtra)));
+  const auffuellen = (mitVorrat && frei > 0)
+    ? neu.filter(w => !schonDrin.has(w) && !istGruppenwort(w)
+        /* ⛔ Keine Mehrzahl-Karten: die kommen nur über ihren eigenen Platz, eine am
+           Tag (lerngruppeHeute(), test-plural-platz.mjs P9). */
+        && !(typeof istPluralKarte === 'function' && (istPluralKarte(String(w.id)) || String(w.id).endsWith('#du')))).slice(0, frei) : [];
 
-  const gewaehlt = new Set(box1.slice(0, platzNeu).concat(box1Extra.slice(0, nExtra), wdh.slice(0, platzWdh)));
+  const gewaehlt = new Set(box1.slice(0, platzNeu).concat(box1Extra.slice(0, nExtra), wdh.slice(0, platzWdh), auffuellen));
   /* ⛔ Die Reihenfolge des Pools wiederherstellen. Ohne das kämen erst alle
      Box-1-Karten und dann alle Wiederholungen — und der Fachbegriff-Takt in
      `fachbegriffTakt()` würde auf eine sortierte statt gemischte Liste

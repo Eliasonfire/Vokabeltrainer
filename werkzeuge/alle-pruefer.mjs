@@ -992,6 +992,16 @@ const PRUEFER = [
      zusammenpassen und dass data/ nach einem Wechsel auf dem Stand von
      data-ersatz/ ist. */
   ['werkzeuge/test-ersatz-wechsel.mjs', []],
+  /* 12.11.2026 — die App im unsichtbaren Edge (werkzeuge/browser.mjs, nichts installiert):
+     jeder Bildschirm, Lernen, Satz-Modus, Hören, Suche, Service-Worker-Vorrat, Konsole, bei
+     375 und 1024 px, dazu EINMAL pruefe-oberflaeche.js (siehe NUR_IM_BROWSER unten: läuft
+     damit doch, nur nicht unter node). Elias, in der Sitzung zur Russisch-App: „mach den 5ten
+     prüfer auch für arabisch". Rund eine Minute. */
+  ['werkzeuge/pruefe-durchklicken.mjs', []],
+  /* 12.11.2026 — jede Satz-Modus-Aufgabe aller 21 Übungen in sich stimmig (Lösung ist ein Knopf,
+     keine zwei gleich aussehenden Knöpfe, Stelle im Satz vorhanden), auch mit „alle Karten
+     bekannt" (nur im Probe-Browser). Elias: „mach prüfer 1 für arabisch". Rund 3 Sekunden. */
+  ['werkzeuge/pruefe-aufgaben.mjs', []],
   /* 13.11.2026 — das Übungs-Nachschlagewerk (uebungLexikon) führt jede Mehrzahl zur Einzahlkarte, nie
      zu einer Mehrzahlkarte. Vorher hatte Übung 18 dadurch 0 Aufgaben. Elias: „ja prüfe, vielleicht
      einen prüfer dafür mcahen aber idk". Rund 10 Sekunden. */
@@ -1015,6 +1025,7 @@ const PRUEFER = [
      Störtest (gebaut von der Sitzung „Russisch Vokabeltrainer App"). Elias (Eingang 16.11.): „Den
      Arabisch-Trainer auf dieselbe Schwachstelle prüfen und denselben Test dort einsetzen." */
   ['werkzeuge/pruefe-boxen.mjs', []],
+  ['werkzeuge/pruefe-loeschen-buchkarte.mjs', []],
   /* 17.11.2026 — jede der 114 Suren hat ihre deutsche Bedeutung (Feld `de`, Quelle deutsche Wikipedia,
      Elias: „Ja, Wikipedia") und js/quran.js zeigt sie in Liste, Zeile unter dem Kopf und Suche. */
   ['werkzeuge/pruefe-surenbedeutung.mjs', []]
@@ -1025,7 +1036,6 @@ const PRUEFER = [
    aufgerufen", nicht „Fehler gefunden". Es hier mitlaufen zu lassen hieße,
    jeden Lauf mit einem falschen Rot zu beginnen.
    ⭐ Seit 12.11.2026 läuft er trotzdem in jedem Sammellauf mit: werkzeuge/pruefe-durchklicken.mjs
-  ['werkzeuge/pruefe-loeschen-buchkarte.mjs', []],
    öffnet die App in einem unsichtbaren Edge mit leerem Profil und führt ihn dort aus. */
 const NUR_IM_BROWSER = ['pruefe-oberflaeche.js'];
 

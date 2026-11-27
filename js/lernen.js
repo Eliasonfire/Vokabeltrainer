@@ -2069,6 +2069,27 @@ document.getElementById('btnExitLearn').addEventListener('click', ()=>{
     }
     dx=0;
   }
+  /* Den Browser am senkrechten Rollen hindern, sobald die Geste waagerecht ist.
+     27.11.2026, aus Talib übernommen (Elias' Freund auf dem iPhone: „ich wische nach rechts oder links
+     dann bewegt es sich manchmal hoch oder runter statt direkt nach links oder rechts“; Elias: „Ja
+     einbauen und hochladen überall“). Ursache: touch-action:pan-y erlaubt Safari, den senkrechten
+     Anteil einer schraegen Wischbewegung selbst als Rollen zu nehmen; dann rollt die Seite, und er
+     schickt pointercancel, die Karte springt zurueck. preventDefault im pointermove haelt das Rollen
+     NICHT auf, nur ein touchmove mit passive:false. Solange die Richtung noch offen ist, wird schon
+     gesperrt, wenn der Finger eher waagerecht laeuft: auf dem iPhone ist ein Rollen, das einmal
+     begonnen hat, nicht mehr aufzuhalten. pointermove kommt vor touchmove, `achse` ist hier also
+     schon gesetzt. Senkrecht (achse 'y') rollt alles wie bisher. */
+  let tStartX=0, tStartY=0;
+  card.addEventListener('touchstart', (e)=>{
+    const t = e.touches[0];
+    if (t){ tStartX = t.clientX; tStartY = t.clientY; }
+  }, { passive: true });
+  card.addEventListener('touchmove', (e)=>{
+    if (!dragging || e.touches.length !== 1 || !e.cancelable) return;
+    const t = e.touches[0];
+    const waagerecht = Math.abs(t.clientX - tStartX) >= Math.abs(t.clientY - tStartY);
+    if (achse === 'x' || (!achse && waagerecht)) e.preventDefault();
+  }, { passive: false });
   card.addEventListener('pointerup', endDrag);
   card.addEventListener('pointercancel', endDrag);
   /* Zusaetzlich am Fenster, nicht nur an der Karte. setPointerCapture kann

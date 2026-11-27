@@ -199,7 +199,7 @@ const BUCH_ESELSBRUECKEN = {
 
   /* ---------- Kapitel 15 ---------- */
 
-  "45934": "⭐ Wurzel س ب ع — dieselbe wie in سَبْعَةٌ (sieben) aus Kapitel 24. Eine Woche ist sieben Tage. Wenn du das einmal siehst, musst du das Wort nie wieder einzeln lernen. Plural أَسَابِيعُ.",
+  "45934": "Ein Satz aus deinem Buch, Madina 1, Kapitel 15, Seite 87. Die Frage: مَتَى ذَهَبَتْ؟ — „Wann ist sie gefahren?“ Die Antwort: ذَهَبَتْ قَبْلَ أُسْبُوعٍ. — „Sie ist vor einer Woche gefahren.“ Lern قَبْلَ أُسْبُوعٍ als festen Baustein. Stell dir vor, du fragst nach jemandem, der verreist ist, und bekommst genau diese zwei Wörter zur Antwort.",
 
   /* ---------- Kapitel 16 ---------- */
 

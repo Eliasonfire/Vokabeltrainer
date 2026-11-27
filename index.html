@@ -3236,7 +3236,7 @@ html.neuladen-wartet #screen-home{visibility:hidden;}
    Spezifität gewinnt die spätere Regel. */
 .eselsbild .eb-tr{fill:var(--red);}
 .ne-vorschlag{
-  margin-bottom:var(--sp-3);padding:var(--sp-3);
+  margin-bottom:calc(var(--sp-2) - var(--sp-3));padding:var(--sp-3); /* 27.11.2026, Elias: „verringere in allen apps diesen abstand“, dann „mach es noch minimal kleiner“: Lücke Vorschlag – Eingabefeld 8 px */
   background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-2);
   color:var(--text-dim);font-size:var(--fs-sm);line-height:1.75; /* wie .note-box, siehe dort */
 }
