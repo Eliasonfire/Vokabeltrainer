@@ -1351,6 +1351,46 @@
     "f34-3145": {
       "urteil": "weg",
       "grund": "Hausaufgabe (Uebung 3: mit der Zahl in Klammern antworten) und Ausblick: Kapitel 20 ist dasselbe Kapitel umgedreht (weibliches Ma'dud). Der Inhalt von Kapitel 20 steht schon in adad-3-10-genus-01 (Schluessel 1, Lektion 20); hier kein neuer Lehrsatz."
+    },
+    "f35-115": {
+      "urteil": "schon-regel",
+      "quelle": "li-vs-inda-01 · adad-3-10-genus-01",
+      "grund": "Hausaufgabe aus Kapitel 19 (Uebung 3): mit li antworten, weil nicht mit indi gefragt wurde; li khamsatu ikhwatin — achawat sind die Schwestern, 'das Wort ist maennlich, es geht um Brueder'. Anwendung von zwei bestehenden Regeln."
+    },
+    "f35-645": {
+      "urteil": "schon-regel",
+      "quelle": "adad-3-10-genus-01",
+      "grund": "Schluss von Kapitel 19: Schuelerfrage, ob statt 'thamanuhu asharatu riyalat' auch der Satz mit hadha l-kitab geht — ja, 'aber so spricht niemand' (Gebrauchshinweis, keine Regel). Dann Einstieg in Kapitel 20: 'wir machen genau dasselbe jetzt nur umgekehrt'. Das Gegengeschlecht steht in der Regel."
+    },
+    "f35-815": {
+      "urteil": "schon-regel",
+      "quelle": "adad-3-10-genus-01",
+      "grund": "Kapitel 20: 'wir zaehlen weiblich, deswegen die Zahl maennlich', khamsu talibatin, arba'u talibatin; zur Acht: 'eigentlich thamaniyatu', das ta marbuta wird abgebaut, 'deswegen nur thamani talibat' (8:46, am 29.11.2026 aus dem Ton neu transkribiert, weil beide Spuren die Stelle verstuemmelt hatten). Beides steht in der Regel samt dem Hinweis, dass thamani auf Ya endet."
+    },
+    "f35-1045": {
+      "urteil": "schon-regel",
+      "quelle": "adad-3-10-genus-01",
+      "grund": "Uebung mit beiden Geschlechtern in einem Satz: arba'atu ikhwatin wa arba'u akhawat, thamaniyatu ikhwatin wa thamani akhawat; 'die Brueder sind maennlich, deswegen ist die Zahl weiblich'. Anwendung, kein neuer Lehrsatz."
+    },
+    "f35-1215": {
+      "urteil": "weg",
+      "grund": "Verweis auf das Zahlenmuster im Buch ('genau dasselbe im vorigen Kapitel') und Vokabeln von Kapitel 20: majalla, harf, Indunisiya, kalima. Wortschatz, kein Lehrsatz."
+    },
+    "f35-1415": {
+      "urteil": "weg",
+      "grund": "Aufgabe 2 gelesen und uebersetzt: drei Zimmer (ghuraf als Plural von ghurfa), zehn Busse (hafilat als Plural von hafila). Anwendung und Wortschatz."
+    },
+    "f35-1945": {
+      "urteil": "weg",
+      "grund": "Aufgabe 2: zehn Lektionen in diesem Buch, vier Onkel und vier Tanten vaeterlicherseits, fuenf Universitaeten in meinem Land. Anwendung, kein neuer Lehrsatz."
+    },
+    "f35-2145": {
+      "urteil": "weg",
+      "grund": "Ende von Aufgabe 2 (acht neue Woerter, drei Zeitschriften) und Hausaufgaben: bei Aufgabe 3 und 4 selbst entscheiden, welche Form die Zahl braucht (arba'atu ikhwatin, bei Schwestern thalathu). Anwendung von adad-3-10-genus-01."
+    },
+    "f35-2315": {
+      "urteil": "weg",
+      "grund": "Stundenende: Hinweis, die beiden Aufgaben zu machen, dann sitzen die Zahlen von 3 bis 10. Organisatorisches."
     }
   }
 }
