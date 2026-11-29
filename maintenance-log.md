@@ -10370,3 +10370,11 @@ Gemessen am 25.11.2026 und weiter offen:
 - madina-2 Kapitel 1–24 nur in `FREIGESCHALTET`.
 - 8× `pl`, 2× `femSg` · 61 Satzkarten ohne Satz · Scheinlücke Übung 19 · 12 Entscheidungen auf seiner Warteseite · 6 Regelkandidaten für ihn · Tagesziel-Frage (jetzt 31 Tage).
 - Box-1-Schlange 1218 (Herkunft des Sprungs vom 22.11. weiter ungeklärt) · Dual أَخَوَانِ nicht nachgemessen · Balance 7,6 %.
+
+## 2026-11-29 17:00 – Wöchentliche Wartung (So/Mi-Check), gekürzter Lauf
+- Pull: aktuell. Arbeitsmarke gesetzt. `pruefe-volles-programm`: grün.
+- Läufe (30 Tage): Exit 2, 22 Lücken (u. a. 01.–06.11. „OAuth session expired", Nachholer am 05.11.). gedaechtnis-review seit 05.11. ohne Erfolg; vokabeltrainer-wartung: 3 ok, 4 abgebrochen.
+- Samsung: Sicherungslauf lief bereits anderswo; `export-index --sicherung` Exit 0, alle 10 Notizen unverändert → nichts Neues.
+- Rückstand (`rueckstand.mjs --knapp`, Exit 2): Folgen 21, 27, 32, 35 haben Transkript, aber keine Regel; Folge 35: 9 Fundstellen ohne Urteil. In diesem Lauf NICHT ausgewertet (Zeit), `abgleich.mjs 21 27 32 35` ist nötig.
+- `alle-pruefer`: rot nur `pruefe-taschkil.js` (Ḥarakāt-Lücken, nicht selbst vokalisiert); Exit 2: `pruefe-themen` (2 Punkte für Elias), `pruefe-satzmodus-aktuell` (1 Lücke).
+- Keine Daten geändert, nichts veröffentlicht.
