@@ -963,6 +963,30 @@ let lexikonSchwer = 0;
           n => { try { return EICH_KAL.find(e => e[0] === n)[1](); } catch (e) { return false; } },
           'Kalendersaetze: al-yawmu, Monatsname, Monatszusatz, dhu mit Fall aus dem Buchstaben, Genitiv auf Fatha (Fall 2, 7, 8 mit Mini-Lexikon)');
   }
+  /* ⭐ لَا النَّافِيَة لِلْجِنْس (30.11.2026). Elias, nachdem die Šahāda falsch zerlegt wurde:
+     „behebe es in talib und vokabeltrainer arabisch". Fall 2 mit Mini-Lexikon, in dem إِلَّا ein
+     Verb ist — so stand es mit bayna-yadayk-4 im LEXIKON-VERGLEICH. Die Gegenproben halten fest,
+     dass لَا vor einem Verb und vor Tanwīn NICHT zur Gattungsverneinung wird. */
+  {
+    const SHAHADA = 'لَا إِلَهَ إِلَّا اللَّهُ.';
+    const LA_J = 'لَا النَّافِيَة لِلْجِنْس (مَبْنِيّ)';
+    const EICH_LA = [
+      ['Shahada', () => { const r = analysiereSatz(SHAHADA);
+          return r[0].rolle === LA_J && r[1].rolle.startsWith('اِسْمُ لَا') && r[1].stimmt === true
+            && /أَدَاة اسْتِثْنَاء/.test(r[2].rolle) && r[3].erwartet === 'raf' && r[3].stimmt === true; },
+        'la ilaha illa llah: la der Gattung, ilaha ihr Nomen auf Fatha, illa Partikel, Allahu badal im Nominativ'],
+      ['Shahada mit illa als Verb im Lexikon', () => mitLexikon([{ ar: 'إِلَّا', type: 'verb' }], () => {
+          const r = analysiereSatz(SHAHADA); return /أَدَاة اسْتِثْنَاء/.test(r[2].rolle) && r[3].stimmt === true; }),
+        'auch wenn ein Buch ein Verb mit dem Geruest von illa hat, bleibt illa eine Partikel'],
+      ['Gegenprobe la vor Verb', () => { const r = analysiereSatz('لَا أَشْرَبُ.'); return r[0].rolle !== LA_J; },
+        'la vor einem Verb (la ashrabu) verneint keine Gattung'],
+      ['Gegenprobe la vor Tanwin', () => { const r = analysiereSatz('لَا رَجُلًا.'); return r[0].rolle !== LA_J; },
+        'la vor einem Nomen mit Tanwin ist keine Gattungsverneinung']
+    ];
+    eiche(EICH_LA.map(([n, , warum]) => [n, true, warum]),
+          n => { try { return EICH_LA.find(e => e[0] === n)[1](); } catch (e) { return false; } },
+          'la der Gattungsverneinung: Shahada, illa als Partikel, Gegenproben Verb und Tanwin');
+  }
   setzeLexikon(wortschatz);
 
   /* ⭐ rolleAnzeige (17.09.2026): die Rollen im Iʿrāb-Erklärer mit belegter

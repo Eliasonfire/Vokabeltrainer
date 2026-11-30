@@ -446,8 +446,17 @@ console.log('=== 3. Ids, Anzahl und Doppelungen ===');
      ohne `pl` entsteht die Karte naemlich nicht, und der Vorschlag waere
      unerreichbar. [[daten_ohne_zugang]] */
   const PL_MARKE = '#pl';
+  /* ⭐ DUALKARTEN (30.11.2026). Elias zur Dualkarte „zwei Moscheen“: „hier fehlen eselsbrücken
+     und beispielsatz“, dann „eigene ist denke ich besser“ — jede Dualkarte bekommt eine EIGENE
+     Brücke unter `<id>#du`. Diese Karten baut baueDualKarte() in js/kern.js zur Laufzeit; ohne
+     diese Zeilen hieß jede davon hier „gehoert zu keiner Vokabel“ (200 Fehlmeldungen).
+     ⚠️ MEINE Grenze (Claude): hier wird nur geprüft, dass es die Grundvokabel gibt. Ob die
+     Dualkarte wirklich entsteht (dualPruefen in js/kern.js), misst werkzeuge/pruefe-karten-programm.mjs
+     an der laufenden App — eine Brücke ohne Karte fiele dort nicht auf, hier aber auch nicht. */
+  const DU_MARKE = '#du';
   Object.keys(ALT).forEach(id => {
-    const basis = id.endsWith(PL_MARKE) ? id.slice(0, -PL_MARKE.length) : id;
+    const basis = id.endsWith(PL_MARKE) ? id.slice(0, -PL_MARKE.length)
+                : id.endsWith(DU_MARKE) ? id.slice(0, -DU_MARKE.length) : id;
     const grund = VOCAB_DATA.find(x => String(x.id) === basis)
                || BUCH_WOERTER.find(x => String(x.id) === basis);
     if (grund && id.endsWith(PL_MARKE) && !grund.pl){
@@ -456,7 +465,7 @@ console.log('=== 3. Ids, Anzahl und Doppelungen ===');
     }
     const w = id.endsWith(PL_MARKE) && grund
       ? { ...grund, id, ar: String(grund.pl).split('/')[0].trim(), mnemo: null }
-      : grund;
+      : (id.endsWith(DU_MARKE) && grund ? { ...grund, id, mnemo: null } : grund);
     if (!w){ melde(`Id ${id} gehoert zu keiner Vokabel`); return; }
     const liste = ALT[id] || [];
     if (!liste.length) melde(`${w.ar}: leere Liste`);

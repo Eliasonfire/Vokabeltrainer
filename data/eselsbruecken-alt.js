@@ -4440,4 +4440,869 @@ const ESELSBRUECKEN_ALT = {
     'In deiner Sure an-Naṣr (110:1): idhā jāʾa naṣru llāhi wa-l-fatḥ — al-fatḥ ist dieselbe Wurzel ف ت ح: die „Öffnung“ von Mekka. Was geöffnet wurde, ist مَفْتُوحٌ.',
     'Muster maf-ʿūl bildet das, womit etwas gemacht WURDE: fataḥa „er öffnete“ → maftūḥ „geöffnet, offen“, so wie kataba „er schrieb“ → maktūb „geschrieben“.'
   ],
+
+  '45751#du': [
+    'Wie bei بَيْتٌ: denk an بَيْتُ اللهِ, die Kaaba — und daneben dein eigenes Haus: zwei Häuser, بَيْتَانِ. -āni hinten heißt zwei; nach fī oder ʿinda wird daraus -ayni.'
+  ],
+
+  '45752#du': [
+    'Zwei Moscheen — denk an die zwei heiligen Moscheen in Mekka und Medina: مَسْجِدَانِ. -āni hinten heißt zwei; nach fī oder ʿinda wird daraus -ayni.'
+  ],
+
+  '45753#du': [
+    'Wie bei بَابٌ und بَابُ التَّوْبَةِ: eine Tür vorne, eine hinten — بَابَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45754#du': [
+    'Wurzel ك ت ب wie bei der Einzahl: ein Buch für den Unterricht, eins für zu Hause — كِتَابَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45755#du': [
+    'Wie bei قَلَمٌ: ein Stift zum Schreiben, einer zum Korrigieren — قَلَمَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45756#du': [
+    'Werkzeug-مِـ wie bei der Einzahl: ein Schlüssel für die Haustür, einer für das Zimmer — مِفْتَاحَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45757#du': [
+    'Wie bei مَكْتَبٌ, dem Ort des Schreibens: zwei Schreibtische nebeneinander — مَكْتَبَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45758#du': [
+    'Wie bei سَرِيرٌ mit dem doppelten ر: zwei Betten im Zimmer — سَرِيرَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45759#du': [
+    'Wie bei كُرْسِيٌّ aus dem Thronvers: die Schadda bleibt, dahinter kommt -āni — كُرْسِيَّانِ, zwei Stühle.'
+  ],
+
+  '45760#du': [
+    'Wie beim Nachthimmel aus al-Mulk: zwei helle Sterne nebeneinander — نَجْمَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45761#du': [
+    'Wie bei الطَّبِيبُ فِي الْمُسْتَشْفَى: im Krankenhaus arbeiten zwei Ärzte — طَبِيبَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45762#du': [
+    'Wurzel و ل د wie bei der Einzahl. Zwei Jungen: وَلَدَانِ. Achtung, das وَ am Anfang gehört zum Wort, es ist kein „und“. -āni hinten heißt zwei.'
+  ],
+
+  '45763#du': [
+    'Wie bei طَالِبٌ, dem Suchenden: zwei, die Wissen suchen — طَالِبَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45764#du': [
+    'Wie bei رَجُلٌ: zwei Männer, رَجُلَانِ. ⚠️ Gleiche Buchstaben wie رِجْلَانِ (zwei Beine) — nur das u in der Mitte macht die Männer. -āni hinten heißt zwei.'
+  ],
+
+  '45765#du': [
+    'Muster فَاعِل wie bei der Einzahl: zwei Händler auf dem Markt — تَاجِرَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45766#du': [
+    'Wie bei كَلْبٌ, das wie „Kalb“ klingt und doch ein Hund ist: zwei Hunde, كَلْبَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45767#du': [
+    'Wie bei قِطٌّ: die Schadda am Ende bleibt, -āni kommt dran — قِطَّانِ, zwei Katzen.'
+  ],
+
+  '45768#du': [
+    'Wie bei حِمَارٌ: zwei Esel, حِمَارَانِ. Der Plural bricht um (حُمُرٌ), der Dual nicht: -āni wird einfach angehängt.'
+  ],
+
+  '45769#du': [
+    'Wie bei حِصَانٌ, dem Schutz-Tier: zwei Pferde vor dem Wagen — حِصَانَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45770#du': [
+    'Wie bei جَمَلٌ und جَمِيلٌ: zwei schöne Kamele, جَمَلَانِ جَمِيلَانِ — beide bekommen -āni.'
+  ],
+
+  '45771#du': [
+    'Wie bei دِيكٌ, kurz und laut wie ein Hahnenschrei: zwei Hähne krähen um die Wette — دِيكَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45772#du': [
+    'Muster مُفَعِّل wie bei der Einzahl: zwei Lehrer im Klassenzimmer — مُدَرِّسَانِ. Die Schadda bleibt, -āni kommt dran.'
+  ],
+
+  '45773#du': [
+    'Werkzeug-مِـ wie bei der Einzahl: zwei Tücher, مِنْدِيلَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45779#du': [
+    'Wie bei إِمَامٌ, der vorangeht: eine Moschee mit zwei Imamen — إِمَامَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45780#du': [
+    'Wie bei الْحَجَرُ الْأَسْوَد: stell dir zwei Steine vor — حَجَرَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45783#du': [
+    'Gegenpaar zu فَقِيرَانِ, wie bei der Einzahl: zwei reiche Männer — غَنِيَّانِ. Die Schadda bleibt, -āni kommt dran.'
+  ],
+
+  '45784#du': [
+    'Gegenpaar zu غَنِيَّانِ, wie bei der Einzahl: zwei arme Männer — فَقِيرَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45785#du': [
+    'Gegenpaar zu قَصِيرَانِ: zwei große Jungen, الْوَلَدَانِ طَوِيلَانِ. Das Adjektiv bekommt dasselbe -āni wie das Nomen.'
+  ],
+
+  '45786#du': [
+    'Gegenpaar zu طَوِيلَانِ: zwei kurze Stifte, الْقَلَمَانِ قَصِيرَانِ. Das Adjektiv bekommt dasselbe -āni wie das Nomen.'
+  ],
+
+  '45787#du': [
+    'Wie bei بَارِدٌ: zwei kalte Meere, الْبَحْرَانِ بَارِدَانِ. Beim Dual bekommt auch das Adjektiv für Dinge -āni, anders als im Plural.'
+  ],
+
+  '45788#du': [
+    'Gegenpaar zu بَارِدَانِ: Tee UND Kaffee sind heiß — zwei Dinge, also حَارَّانِ. Die Schadda bleibt, -āni kommt dran.'
+  ],
+
+  '45789#du': [
+    'Wie bei جَالِسٌ und dem مَجْلِس: zwei sitzen in der Lernrunde — جَالِسَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45790#du': [
+    'Gegenpaar zu جَالِسَانِ: zwei stehen, zwei sitzen — وَاقِفَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45791#du': [
+    'Wie bei كِتَابٌ جَدِيدٌ: zwei neue Bücher, الْكِتَابَانِ جَدِيدَانِ. Das Adjektiv bekommt dasselbe -āni.'
+  ],
+
+  '45792#du': [
+    'Gegenpaar zu جَدِيدَانِ: zwei alte Häuser, الْبَيْتَانِ قَدِيمَانِ. Das Adjektiv bekommt dasselbe -āni.'
+  ],
+
+  '45793#du': [
+    'Gegenpaar zu بَعِيدَانِ: zwei Moscheen ganz nah — الْمَسْجِدَانِ قَرِيبَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45794#du': [
+    'Gegenpaar zu قَرِيبَانِ: zwei Flughäfen weit weg — الْمَطَارَانِ بَعِيدَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45795#du': [
+    'Gegenpaar zu وَسِخَانِ: zwei saubere Badezimmer — نَظِيفَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45796#du': [
+    'Wie beim Bild von der Moscheetür: zwei schmutzige Schuhe bleiben draußen — وَسِخَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45797#du': [
+    'Gegenpaar zu كَبِيرَانِ: zwei kleine Katzen — الْقِطَّانِ صَغِيرَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45798#du': [
+    'Gegenpaar zu صَغِيرَانِ, und wie bei اللهُ أَكْبَر: zwei große Kamele — كَبِيرَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45799#du': [
+    '⭐ Du kennst den Ḥadīth: كَلِمَتَانِ خَفِيفَتَانِ عَلَى اللِّسَانِ — zwei Worte, leicht auf der Zunge. Für männliche Dinge heißt „zwei leichte“ خَفِيفَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45800#du': [
+    'Gegenpaar zu خَفِيفَانِ, und der Ḥadīth geht weiter: ثَقِيلَتَانِ فِي الْمِيزَانِ — schwer auf der Waage. Männlich: ثَقِيلَانِ, zwei schwere Steine.'
+  ],
+
+  '45804#du': [
+    'Wie bei دُكَّانٌ, dem EINEN Laden im سُوق: zwei Läden nebeneinander — دُكَّانَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45805#du': [
+    'Wie bei جَمِيلٌ und جَمَلٌ: zwei schöne Pferde — جَمِيلَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45806#du': [
+    'Wie bei حُلْوٌ, das der Prophet ﷺ mochte: Tee und Kaffee, beide süß — حُلْوَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45807#du': [
+    'Wurzel م ر ض wie bei der Einzahl: zwei kranke Kinder — مَرِيضَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45817#du': [
+    'Wie bei مَدْرَسَةٌ, dem Ort des Lernens: aus ة wird ت, dann -āni — مَدْرَسَتَانِ, zwei Schulen.'
+  ],
+
+  '45818#du': [
+    'Wie bei سُوقٌ: zwei Märkte, سُوقَانِ. ⚠️ سُوق ist weiblich, also heißt es هَاتَانِ سُوقَانِ, nicht هَذَانِ.'
+  ],
+
+  '45819#du': [
+    'Wurzel ج م ع wie bei der Einzahl und bei al-Ǧumuʿa: aus ة wird ت, dann -āni — جَامِعَتَانِ, zwei Universitäten.'
+  ],
+
+  '45820#du': [
+    'Wie bei مُدِيرٌ, der dirigiert: zwei Direktoren — مُدِيرَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45821#du': [
+    'Wie bei غُرْفَةٌ نَظِيفَةٌ: aus ة wird ت, dann -āni — غُرْفَتَانِ, zwei Zimmer.'
+  ],
+
+  '45822#du': [
+    'Wie beim Hammam: zwei Badezimmer im Haus — حَمَّامَانِ. Die Schadda bleibt, -āni kommt dran.'
+  ],
+
+  '45823#du': [
+    'Wie bei مَطْبَخٌ, dem Ort des Kochens: zwei Küchen im Restaurant — مَطْبَخَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45825#du': [
+    'Wie bei فَصْلٌ, dem Abschnitt: zwei Klassenzimmer oder zwei Kapitel — فَصْلَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45826#du': [
+    'Wie bei مِرْحَاضٌ, Ort-مِـ und Wurzel „waschen“: zwei Toiletten — مِرْحَاضَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45827#du': [
+    'Wie bei رَسُولٌ aus der Šahāda: zwei, die mit einer Botschaft geschickt werden — رَسُولَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45829#du': [
+    'Wie bei عَمٌّ, dem Onkel von Vaters Seite: die Schadda bleibt, -āni kommt dran — عَمَّانِ, zwei Onkel.'
+  ],
+
+  '45830#du': [
+    'Wie bei اِبْنٌ: zwei Söhne, ابْنَانِ. Das i am Anfang fällt im Satz weg, das -āni hinten heißt zwei.'
+  ],
+
+  '45831#du': [
+    'Wie bei شَارِعٌ, dem Weg: zwei Straßen kreuzen sich — شَارِعَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45832#du': [
+    'Muster فَعَّالَة wie bei der Einzahl: aus ة wird ت, dann -āni — سَيَّارَتَانِ, zwei Autos.'
+  ],
+
+  '45835#du': [
+    'Wie bei خَالٌ, dem Bruder der Mutter: zwei Onkel mütterlicherseits — خَالَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45837#du': [
+    'Wie bei مُغْلَقٌ, das geschlossen WURDE: zwei geschlossene Restaurants — مُغْلَقَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45838#du': [
+    'Wie bei بِنْتٌ mit dem ت am Ende: das ت bleibt, -āni kommt dran — بِنْتَانِ, zwei Töchter.'
+  ],
+
+  '45839#du': [
+    'Wie bei اِسْمٌ aus بِسْمِ اللهِ: zwei schöne Namen — اسْمَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45840#du': [
+    'Wie bei حَقِيبَةُ الطَّالِبِ: aus ة wird ت, dann -āni — حَقِيبَتَانِ, zwei Taschen.'
+  ],
+
+  '45841#du': [
+    'Werkzeug-مِـ wie bei der Einzahl: aus ة wird ت, dann -āni — مِكْوَاتَانِ, zwei Bügeleisen.'
+  ],
+
+  '45842#du': [
+    'Wie bei بَقَرَةٌ und der Sure al-Baqara: aus ة wird ت, dann -āni — بَقَرَتَانِ, zwei Kühe.'
+  ],
+
+  '45843#du': [
+    'Wie bei دَرَّاجَةٌ (nicht دَجَاجَة!): aus ة wird ت, dann -āni — دَرَّاجَتَانِ, zwei Fahrräder.'
+  ],
+
+  '45844#du': [
+    'Werkzeug-مِـ wie bei der Einzahl: aus ة wird ت, dann -āni — مِلْعَقَتَانِ, zwei Löffel.'
+  ],
+
+  '45845#du': [
+    'Wie bei فَلَّاحٌ und حَيَّ عَلَى الْفَلَاحِ: zwei Bauern auf dem Feld — فَلَّاحَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45846#du': [
+    'Wie bei أُمٌّ: die Schadda bleibt, -āni kommt dran — أُمَّانِ, zwei Mütter.'
+  ],
+
+  '45848#du': [
+    'Wie bei ثَلَّاجَةٌ, dem Gerät auf فَعَّالَة: aus ة wird ت, dann -āni — ثَلَّاجَتَانِ, zwei Kühlschränke.'
+  ],
+
+  '45851#du': [
+    'Wie bei قَهْوَةٌ, die wie Kaffee klingt: zwei Tassen bestellt — قَهْوَتَانِ. Aus ة wird ت, dann -āni.'
+  ],
+
+  '45852#du': [
+    'Wie bei أَنْفٌ: zwei Kinder, zwei kleine Nasen — أَنْفَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45853#du': [
+    'Wie bei فَمٌ: der Dual bleibt kurz, فَمَانِ — zwei Münder. -āni hinten heißt zwei.'
+  ],
+
+  '45854#du': [
+    'Wie bei قِدْرٌ und Wurzel ق د ر: zwei Töpfe auf dem Herd — قِدْرَانِ. ⚠️ قِدْر ist weiblich: قِدْرَانِ كَبِيرَتَانِ.'
+  ],
+
+  '45855#du': [
+    '⭐ Wie bei أُذُنٌ und مُؤَذِّنٌ: der Gebetsruf geht in BEIDE Ohren — أُذُنَانِ. -āni hinten heißt zwei; أُذُن ist weiblich.'
+  ],
+
+  '45856#du': [
+    'Wie bei عَيْنٌ, Auge und Quelle: der Mensch hat zwei Augen — عَيْنَانِ. -āni hinten heißt zwei; عَيْن ist weiblich.'
+  ],
+
+  '45857#du': [
+    'Wie bei بَيْنَ يَدَيْ: dort steckt schon der Dual, „zwischen den zwei Händen“. Im Nominativ heißt es يَدَانِ.'
+  ],
+
+  '45858#du': [
+    'Wie bei رِجْلٌ: zwei Beine, رِجْلَانِ. ⚠️ Gleiche Buchstaben wie رَجُلَانِ (zwei Männer) — das i und das Sukūn machen die Beine.'
+  ],
+
+  '45859#du': [
+    'Wie bei سَرِيعٌ und أَسْرِعُوا: zwei schnelle Hunde — سَرِيعَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45860#du': [
+    'Wie bei نَافِذَةٌ: aus ة wird ت, dann -āni — نَافِذَتَانِ, zwei Fenster.'
+  ],
+
+  '45862#du': [
+    'Wie bei نَاقَةٌ und al-Qaṣwāʾ, der Kamelstute des Propheten ﷺ: aus ة wird ت, dann -āni — نَاقَتَانِ.'
+  ],
+
+  '45863#du': [
+    'Wie bei بَطَّةٌ aus der Tiergruppe auf ة: zwei Enten im Fluss — بَطَّتَانِ. Aus ة wird ت, dann -āni.'
+  ],
+
+  '45864#du': [
+    'Wurzel م ر ض wie bei der Einzahl: aus ة wird ت, dann -āni — مُمَرِّضَتَانِ, zwei Krankenschwestern.'
+  ],
+
+  '45865#du': [
+    'Wie bei بَيْضَةٌ, „das Weiße“: zwei Eier im Kühlschrank — بَيْضَتَانِ. Aus ة wird ت, dann -āni.'
+  ],
+
+  '45866#du': [
+    '⭐ Wie bei مُؤَذِّنٌ und أُذُنٌ: in Medina riefen zwei Muezzine, Bilāl und Ibn Umm Maktūm — مُؤَذِّنَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45867#du': [
+    'Wie bei دَجَاجَةٌ (nicht دَرَّاجَة!): aus ة wird ت, dann -āni — دَجَاجَتَانِ, zwei Hennen.'
+  ],
+
+  '45869#du': [
+    'Wie bei سِكِّينٌ und Wurzel س ك ن: zwei Messer in der Küche — سِكِّينَانِ. Die Schadda bleibt, -āni kommt dran.'
+  ],
+
+  '45875#du': [
+    'Wie bei فَاكِهَةٌ, dem Oberbegriff zu تُفَّاحٌ: ein Apfel und eine andere Frucht sind zwei Obstsorten — فَاكِهَتَانِ. Aus ة wird ت, dann -āni.'
+  ],
+
+  '45876#du': [
+    'Wie beim Spatz auf der نَافِذَة: zwei Spatzen auf dem Baum — عُصْفُورَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45877#du': [
+    'Wie bei طَائِرٌ, Wurzel „fliegen“: zwei Vögel am Himmel — طَائِرَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45879#du': [
+    'Wie bei اللُّغَةُ الْعَرَبِيَّةُ: Arabisch und Englisch, zwei Sprachen — لُغَتَانِ. Aus ة wird ت, dann -āni.'
+  ],
+
+  '45880#du': [
+    'Gegenpaar zu صَعْبَانِ: zwei leichte Lektionen — الدَّرْسَانِ سَهْلَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45881#du': [
+    'Wurzel ج ه د wie bei der Einzahl: zwei Studenten, die sich bemühen — مُجْتَهِدَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45882#du': [
+    'Wie bei مَشْهُورٌ und شَهْر: zwei berühmte Ärzte — مَشْهُورَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45884#du': [
+    'Gegenpaar zu سَهْلَانِ, mit dem harten ص: zwei schwierige Fragen — صَعْبَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45885#du': [
+    '⭐ Wie bei الْمَدِينَة: Mekka und Medina, die zwei heiligen Städte — مَدِينَتَانِ. Aus ة wird ت, dann -āni.'
+  ],
+
+  '45887#du': [
+    '⭐ Wie bei يَوْمٌ: Donnerstag und Freitag, zwei Tage — يَوْمَانِ. Nach fī heißt es فِي يَوْمَيْنِ.'
+  ],
+
+  '45889#du': [
+    'Wie bei كُوبٌ, das an „cup“ erinnert: zwei Becher — كُوبَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45890#du': [
+    'Wurzel ك ت ب wie bei der Einzahl: aus ة wird ت, dann -āni — مَكْتَبَتَانِ, zwei Bibliotheken.'
+  ],
+
+  '45892#du': [
+    'Muster مُسْتَفْعَل wie bei der Einzahl: zwei Kliniken — مُسْتَوْصَفَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45893#du': [
+    'Werkzeug-مِـ wie bei der Einzahl: aus ة wird ت, dann -āni — مِرْوَحَتَانِ, zwei Ventilatoren.'
+  ],
+
+  '45895#du': [
+    'Wurzel ث ن ي wie bei der Einzahl und wie in إِثْنَانِ — da steckt die Zwei schon drin: ثَانَوِيَّتَانِ, zwei weiterführende Schulen.'
+  ],
+
+  '45896#du': [
+    'Wie bei وَزِيرٌ und وِزْرَكَ aus Sure 94: zwei Minister, zwei Lastenträger — وَزِيرَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45897#du': [
+    'Wie bei حَادٌّ und حَدِيد: zwei scharfe Messer — حَادَّانِ. Die Schadda bleibt, -āni kommt dran.'
+  ],
+
+  '36e01b96-9367-4f09-acaf-31a82bdcf061#du': [
+    'Wie bei مُهَنْدِسٌ, Beruf mit مُ wie مُدَرِّسٌ: Bruder und Schwester, zwei Ingenieure — مُهَنْدِسَانِ. Bei Mann und Frau zusammen steht der männliche Dual.'
+  ],
+
+  'madina1-l6-ucht#du': [
+    'Wie bei أُخْتٌ mit dem ت am Ende: das ت bleibt, -āni kommt dran — أُخْتَانِ, zwei Schwestern.'
+  ],
+
+  'madina1-l3-maftuh#du': [
+    'Wie bei مَفْتُوحٌ und al-Fātiḥa, der Eröffnenden: zwei offene Türen — الْبَابَانِ مَفْتُوحَانِ. -āni hinten heißt zwei.'
+  ],
+
+  'isl-muslima#du': [
+    'Wie bei مُسْلِمَةٌ, Muslim plus ة: aus ة wird ت, dann -āni — مُسْلِمَتَانِ, zwei Musliminnen.'
+  ],
+
+  'isl-salah#du': [
+    '⭐ Wie bei صَلَاةٌ: am Abend kommen zwei Gebete kurz hintereinander, Maghrib und ʿIšāʾ — صَلَاتَانِ. Aus ة wird ت, dann -āni.'
+  ],
+
+  'isl-adhan#du': [
+    '⭐ Wie bei أَذَانٌ und مُؤَذِّنٌ: zum Freitagsgebet wird zweimal gerufen — أَذَانَانِ. -āni hinten heißt zwei.'
+  ],
+
+  'isl-mumin#du': [
+    'Wurzel أ م ن wie bei der Einzahl: zwei Gläubige — مُؤْمِنَانِ. -āni hinten heißt zwei.'
+  ],
+
+  'isl-subha#du': [
+    'Wie bei سُبْحَةٌ und سُبْحَانَ اللهِ: eine Kette für zu Hause, eine für die Tasche — سُبْحَتَانِ. Aus ة wird ت, dann -āni.'
+  ],
+
+  'isl-khutba#du': [
+    '⭐ Wie bei خُطْبَةُ الْجُمُعَةِ: der Imam hält zwei Predigten und setzt sich dazwischen kurz hin — خُطْبَتَانِ. Aus ة wird ت, dann -āni.'
+  ],
+
+  '45899#du': [
+    'Wie bei زَمِيلٌ, Muster فَعِيلٌ: zwei Mitschüler neben dir — زَمِيلَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45900#du': [
+    'Wie bei زَوْجَةٌ, der einen Hälfte des Paares: aus ة wird ت, dann -āni — زَوْجَتَانِ, zwei Ehefrauen.'
+  ],
+
+  '45901#du': [
+    'Wie bei طِفْلٌ, dem Kind zwischen Junge und Mädchen: zwei Kinder — طِفْلَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45904#du': [
+    'Wie bei عَمَّةٌ, عَمٌّ plus ة: aus ة wird ت, dann -āni — عَمَّتَانِ, zwei Tanten väterlicherseits.'
+  ],
+
+  '45905#du': [
+    'Spiegelbild zu عَمَّتَانِ, wie bei der Einzahl: zwei Tanten von Mutters Seite — خَالَتَانِ. Aus ة wird ت, dann -āni.'
+  ],
+
+  '45906#du': [
+    'Wie bei شَجَرَةٌ, EIN Baum: zwei Bäume im Garten — شَجَرَتَانِ. Aus ة wird ت, dann -āni.'
+  ],
+
+  '45909#du': [
+    'Muster مُفَعِّلٌ wie bei der Einzahl: zwei Inspektoren in der Schule — مُفَتِّشَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45910#du': [
+    'Wie bei فَتَاةٌ, der jungen Frau zu فَتًى: aus ة wird ت, dann -āni — فَتَاتَانِ, zwei junge Frauen.'
+  ],
+
+  '45912#du': [
+    'Wie bei مَمْلَكَةٌ, gebaut wie مَدْرَسَةٌ: aus ة wird ت, dann -āni — مَمْلَكَتَانِ, zwei Königreiche.'
+  ],
+
+  '45913#du': [
+    'Wie bei ضَيْفٌ und مُضَاف: zwei Gäste kommen zum Essen — ضَيْفَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45914#du': [
+    'Wie bei حَقْلٌ, kurz gebaut wie نَجْمٌ: zwei Felder des Bauern — حَقْلَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45916#du': [
+    'Wie bei مَطْعَمٌ, dem Ort des Essens: zwei Restaurants in einer Straße — مَطْعَمَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45917#du': [
+    'Wie bei شَيْخٌ: zwei Gelehrte in der Moschee — شَيْخَانِ. Im Ḥadīth-Fach heißen al-Buḫārī und Muslim zusammen „aš-Šayḫān“, die zwei Šaiḫs.'
+  ],
+
+  '45918#du': [
+    'Wie bei أُسْتَاذَةٌ: aus ة wird ت, dann -āni — أُسْتَاذَتَانِ, zwei Professorinnen.'
+  ],
+
+  '45919#du': [
+    'Wie bei امْرَأَةٌ: der Plural ist ein anderes Wort (نِسَاءٌ), der Dual nicht — امْرَأَتَانِ, aus ة wird ت, dann -āni.'
+  ],
+
+  '45921#du': [
+    'Wie bei دُسْتُورٌ, dem Fremdwort ohne Muster: zwei Verfassungen — دُسْتُورَانِ. -āni wird trotzdem einfach angehängt.'
+  ],
+
+  '45922#du': [
+    '⭐ Wie bei قِبْلَةٌ: in Medina steht مَسْجِدُ الْقِبْلَتَيْنِ, die Moschee der zwei Gebetsrichtungen — dort wechselte die Qibla von Jerusalem nach Mekka. Im Nominativ heißt es قِبْلَتَانِ.'
+  ],
+
+  '45923#du': [
+    'Wie bei مَحْكَمَةٌ, dem Ort des Urteilens: aus ة wird ت, dann -āni — مَحْكَمَتَانِ, zwei Gerichte.'
+  ],
+
+  '45924#du': [
+    'Wie bei حَفِيدٌ, Muster فَعِيلٌ: zwei Enkel, حَفِيدَانِ — wie al-Ḥasan und al-Ḥusain, die zwei Enkel des Propheten ﷺ. -āni hinten heißt zwei.'
+  ],
+
+  '45925#du': [
+    'Wie bei حَدِيقَةٌ, der Ecke hinter dem Haus: zwei Gärten, einer vorne, einer hinten — حَدِيقَتَانِ. Aus ة wird ت, dann -āni.'
+  ],
+
+  '45928#du': [
+    'Wurzel ط ي ر wie bei der Einzahl: zwei Orte, von denen die Flugzeuge fliegen — مَطَارَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45933#du': [
+    'Wie bei نَبِيٌّ: die Schadda bleibt, -āni kommt dran — نَبِيَّانِ, zwei Propheten, wie Mūsā und Hārūn.'
+  ],
+
+  '45934#du': [
+    'Wie bei أُسْبُوعٌ und Wurzel سبع (sieben): zwei Wochen, vierzehn Tage — أُسْبُوعَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45935#du': [
+    'Wie bei نَهْرٌ, kurz wie نَجْمٌ: Euphrat und Tigris, zwei Flüsse im Irak — نَهْرَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45936#du': [
+    'Paar mit نَهْرَانِ, wie bei der Einzahl: das Rote Meer und der Golf, zwei Meere — بَحْرَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45937#du': [
+    'Wie bei فُنْدُقٌ, dem Wort ohne Muster: zwei Hotels am Flughafen — فُنْدُقَانِ. -āni wird einfach angehängt.'
+  ],
+
+  '45938#du': [
+    'Wie bei رَخِيصٌ, Muster فَعِيلٌ: zwei billige Hotels — رَخِيصَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45939#du': [
+    'Wie bei عَجَلَةٌ und der دَرَّاجَة: ein Fahrrad hat genau zwei Räder — عَجَلَتَانِ. Aus ة wird ت, dann -āni.'
+  ],
+
+  '45940#du': [
+    'Wie bei سَنَةٌ mit seinen zwei Pluralen: der Dual ist einfach — سَنَتَانِ, zwei Jahre. Aus ة wird ت, dann -āni.'
+  ],
+
+  '45941#du': [
+    'Werkzeug-مِـ wie bei der Einzahl: aus ة wird ت, dann -āni — مِسْطَرَتَانِ, zwei Lineale.'
+  ],
+
+  '45942#du': [
+    'Wie bei سَبُّورَةٌ im فَصْل: vorne zwei Tafeln — سَبُّورَتَانِ. Aus ة wird ت, dann -āni.'
+  ],
+
+  '45943#du': [
+    '⭐ Wie bei رَكْعَةٌ: das Freitagsgebet und das Morgengebet haben je zwei Rakʿa — رَكْعَتَانِ. Aus ة wird ت, dann -āni.'
+  ],
+
+  '45945#du': [
+    'Wie bei مُخْتَلِفٌ, Muster مُفْتَعِلٌ: zwei verschiedene Bücher — مُخْتَلِفَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45949#du': [
+    'Wie bei نِصْفٌ, der Hälfte von عَشَرَةٌ: zwei Hälften ergeben ein Ganzes — نِصْفَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45950#du': [
+    'Wie bei قِرْشٌ, dem Cent: der Stift kostet zwei Qirsch — قِرْشَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45951#du': [
+    'Muster فَاعِلٌ wie bei der Einzahl: zwei Passagiere im Auto — رَاكِبَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45952#du': [
+    'Wie bei سُؤَالٌ mit dem Hamza auf و: ich habe zwei Fragen — سُؤَالَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45953#du': [
+    '⭐ Du kennst den Ḥadīth: كَلِمَتَانِ خَفِيفَتَانِ عَلَى اللِّسَانِ — „zwei Worte, leicht auf der Zunge“. Genau dieses كَلِمَتَانِ ist der Dual von كَلِمَةٌ.'
+  ],
+
+  '45954#du': [
+    'Wie bei حَرْفٌ aus حَرْفُ الْجَرِّ: das Wort لَا hat zwei Buchstaben — حَرْفَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45955#du': [
+    'Wurzel د ر س wie bei der Einzahl: heute zwei Lektionen — دَرْسَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45956#du': [
+    'Wie bei وَاسِعٌ, Muster فَاعِلٌ: zwei geräumige Klassenzimmer — وَاسِعَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45966#du': [
+    'Wie bei فِنْجَانٌ, der kleinen Teetasse: zwei Tassen für zwei Gäste — فِنْجَانَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '45967#du': [
+    'Wie bei دَقِيقَةٌ auf deiner Zeitleiter: noch zwei Minuten — دَقِيقَتَانِ; nach بَعْدَ heißt es بَعْدَ دَقِيقَتَيْنِ.'
+  ],
+
+  '50312#du': [
+    'Wie bei مُسْلِمٌ: zwei Muslime — مُسْلِمَانِ. Mit ة dazu wird es مُسْلِمَتَانِ, zwei Musliminnen.'
+  ],
+
+  '50338#du': [
+    'Wie bei مَتْجَرٌ, Ort des تَاجِر: zwei Läden in der Straße — مَتْجَرَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '50358#du': [
+    'Muster فَاعِلٌ wie bei der Einzahl: zwei vernünftige Jungen — عَاقِلَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '50387#du': [
+    'Wie bei حَاجٌّ und dem Hadsch: zwei Pilger aus Indien — حَاجَّانِ. Die Schadda bleibt, -āni kommt dran.'
+  ],
+
+  '50469#du': [
+    'Wie bei فَاعِلٌ, dem Handelnden: zwei Sätze, zwei Handelnde — فَاعِلَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '50470#du': [
+    'Wie bei مَرْفُوعٌ: ⭐ der Dual zeigt es dir selbst — -āni IST der Nominativ. Zwei Nomen im Nominativ: الِاسْمَانِ مَرْفُوعَانِ.'
+  ],
+
+  '50471#du': [
+    'Wie bei مَنْصُوبٌ: zwei Nomen im Akkusativ — مَنْصُوبَانِ. ⭐ Das Wort selbst steht im Nominativ, aber ein Dual im Akkusativ endet auf -ayni.'
+  ],
+
+  '50472#du': [
+    'Wie bei مَجْرُورٌ: zwei Nomen im Genitiv — مَجْرُورَانِ. ⭐ Ein Dual im Genitiv endet auf -ayni, wie فِي الْبَيْتَيْنِ.'
+  ],
+
+  '50473#du': [
+    'Wie bei مُضَافٌ: ⭐ ein Dual als Muḍāf verliert sein ن — aus بَيْتَانِ wird بَيْتَا الرَّجُلِ. Zwei Muḍāf: مُضَافَانِ.'
+  ],
+
+  '50474#du': [
+    'Wie bei إِضَافَةٌ: zwei Genitivverbindungen in einer Lektion — إِضَافَتَانِ. Aus ة wird ت, dann -āni.'
+  ],
+
+  '50428#du': [
+    'Wie bei نَعْتٌ: ein Nomen mit zwei Attributen — نَعْتَانِ. ⭐ Ein Attribut zu einem Dual steht selbst im Dual: بَيْتَانِ كَبِيرَانِ.'
+  ],
+
+  '50498#du': [
+    'Wie bei يَابَانِيٌّ aus الْيَابَانُ: die Schadda bleibt, -āni kommt dran — يَابَانِيَّانِ, zwei Japaner.'
+  ],
+
+  '50503#du': [
+    'Wurzel ب د أ wie bei der Einzahl: zwei Lektionen für den Anfang — ابْتِدَائِيَّانِ. Die Schadda bleibt, -āni kommt dran.'
+  ],
+
+  '50173#du': [
+    'Wie bei حِوَارٌ, dem Gespräch zwischen zweien: zwei Dialoge in der Lektion — حِوَارَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '50174#du': [
+    'Muster مُفْعِلٌ wie bei der Einzahl: zwei Studienberater — مُرْشِدَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '50175#du': [
+    'Wie bei عِمَادَةٌ, der Einrichtung auf ة: aus ة wird ت, dann -āni — عِمَادَتَانِ, zwei Dekanate.'
+  ],
+
+  '50176#du': [
+    'Wie bei اِسْتِمَارَةٌ mit اِسْتِـ: zwei Formulare zum Ausfüllen — اسْتِمَارَتَانِ. Aus ة wird ت, dann -āni.'
+  ],
+
+  '50179#du': [
+    'Wurzel ش ع ب wie bei der Einzahl: zwei Abteilungen in der Fakultät — شُعْبَتَانِ. Aus ة wird ت, dann -āni.'
+  ],
+
+  '50182#du': [
+    'Muster مُفَعِّلٌ wie bei der Einzahl: zwei Studenten, heute früh da — مُبَكِّرَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '50185#du': [
+    'Wie bei طَاهِرٌ und der Waschung: zwei reine Tücher — طَاهِرَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '50187#du': [
+    'Wie bei خَاصِرَةٌ, der schmalen Stelle an der Seite: der Mensch hat zwei Flanken, links und rechts — خَاصِرَتَانِ. Aus ة wird ت, dann -āni.'
+  ],
+
+  '50189#du': [
+    'Wie bei هِوَايَةٌ: Lesen und Sport, zwei Hobbys — هِوَايَتَانِ. Aus ة wird ت, dann -āni.'
+  ],
+
+  '50190#du': [
+    'Wie bei فَرْعٌ, Zweig am Baum und Filiale: ein Restaurant mit zwei Filialen — فَرْعَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '50191#du': [
+    '⭐ Wie bei لُقْمَةٌ: ein Ḥadīth sagt, dem Menschen genügen ein paar Bissen (لُقَيْمَات) — zwei Bissen in der Hand, لُقْمَتَانِ. Aus ة wird ت, dann -āni.'
+  ],
+
+  '50193#du': [
+    '⭐ Wie bei أُضْحِيَةٌ und ʿĪd al-Aḍḥā: der Prophet ﷺ opferte zwei Widder — zwei Opfertiere, أُضْحِيَتَانِ. Aus ة wird ت, dann -āni.'
+  ],
+
+  '50194#du': [
+    'Wie bei قَارُورَةٌ mit dem rollenden ر: zwei Fläschchen im Kühlschrank — قَارُورَتَانِ. Aus ة wird ت, dann -āni.'
+  ],
+
+  '50195#du': [
+    'Muster فَاعِلٌ wie bei der Einzahl: zwei Fläschchen, zwei Flüssigkeiten — سَائِلَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '46070#du': [
+    '⭐ Wie bei شَهْرٌ: Šaʿbān und Ramaḍān, zwei gesegnete Monate hintereinander — شَهْرَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '46126#du': [
+    'Wie bei حَدِيثٌ: zwei Hadithe in der Lektion — حَدِيثَانِ. Der Plural bricht um (أَحَادِيثُ), der Dual nicht: -āni wird angehängt.'
+  ],
+
+  '46549#du': [
+    'Wie bei ضَعِيفٌ, gebaut wie كَبِيرٌ: zwei schwache alte Männer — ضَعِيفَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '46913#du': [
+    'Wie bei نَصْرَانِيٌّ: die Schadda bleibt, -āni kommt dran — نَصْرَانِيَّانِ, zwei Christen.'
+  ],
+
+  '47016#du': [
+    'Wie bei أَسْتَغْفِرُ اللَّهَ, das du für jeden ذَنْب sagst: zwei Sünden — ذَنْبَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '47991#du': [
+    'Wie bei سُورَةٌ: deine zwei Suren aus dem Auswendigen, aḍ-Ḍuḥā und aš-Šarḥ — سُورَتَانِ. Aus ة wird ت, dann -āni.'
+  ],
+
+  '48038#du': [
+    'Wie bei حِجَابٌ, der Bedeckung: die Schwester hat zwei Hijabs — حِجَابَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '46235#du': [
+    'Wie bei مِئْذَنَةٌ, dem Ort des أَذَان: viele Moscheen haben zwei Minarette — مِئْذَنَتَانِ. Aus ة wird ت, dann -āni.'
+  ],
+
+  '50339#du': [
+    'Wie bei مَلْعَبٌ, dem Ort des Spielens: zwei Sportplätze an der Schule — مَلْعَبَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '47215#du': [
+    '⭐ Wie bei جَنَّةٌ, Garten und Paradies: stell dir einen reichen Mann mit zwei Gärten vor, rechts und links vom Haus — جَنَّتَانِ. Aus ة wird ت, dann -āni.'
+  ],
+
+  '47216#du': [
+    'Wie bei مُقَدَّسٌ und بَيْتُ الْمَقْدِسِ: zwei heilige Moscheen — مُقَدَّسَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '47858#du': [
+    'Wie bei صَدَقَةٌ und Wurzel ص د ق (wahrhaftig): zwei Almosen für den Armen — صَدَقَتَانِ. Aus ة wird ت, dann -āni.'
+  ],
+
+  '47944#du': [
+    'Wie bei حَسَنَةٌ, der guten Tat: zwei gute Taten — حَسَنَتَانِ. Aus ة wird ت, dann -āni.'
+  ],
+
+  '50385#du': [
+    '⭐ Wie bei مَلَكٌ: rechts und links von jedem Menschen schreiben zwei Engel — مَلَكَانِ. -āni hinten heißt zwei.'
+  ],
+
+  '46155': [
+    '⭐ Ḥadīth: مَنْ صَامَ رَمَضَانَ — wer den Ramadan im Glauben fastet, dem wird vergeben. Das erste Verb darin ist genau صَامَ.',
+    'Ein hohles Verb: in der Mitte steht ein langes ā, im Präsens wird daraus ein ū — صَامَ, er fastete, und يَصُومُ, er fastet.'
+  ],
+
+  '46235': [
+    'Dieselbe Wurzel wie أُذُنٌ (Ohr): vom Minarett geht der Ruf in die Ohren der ganzen Stadt.',
+    'مِـ am Anfang wie bei مِفْتَاحٌ (Schlüssel) und مِلْعَقَةٌ (Löffel): ein Werkzeug — hier das Werkzeug für den Gebetsruf.'
+  ],
+
+  '46283': [
+    '⭐ Wer اَلْحَمْدُ لِلَّهِ sagt, dankt Allah. Ein dankbarer Diener heißt عَبْدٌ شَكُورٌ — wieder die Wurzel ش ك ر.',
+    'Drei Buchstaben, alle mit a: شَكَرَ, er hat gedankt. Das Gegenteil hängt an denselben Lauten: šukr ist der Dank, kufr der Undank.'
+  ],
+
+  '46552': [
+    '⚠️ نَفْسٌ ist weiblich, obwohl kein ة dran ist — wie bei Auge und Ohr, die du auch hast. Darum heißt es النَّفْسُ ضَعِيفَةٌ.',
+    'Wurzel ن ف س — dieselbe wie in nafas, dem Atem. Die Seele ist das, was atmet: Atem und Seele hängen an denselben drei Buchstaben.'
+  ],
+
+  '47016': [
+    'Du sagst أَسْتَغْفِرُ اللَّهَ, du bittest um Vergebung — und zwar für den ذَنْب. Merke die beiden als Paar: zur Sünde gehört die مَغْفِرَة.',
+    'Kurz gebaut wie كَلْبٌ (Hund) und نَجْمٌ (Stern): ein Konsonant, Sukūn, zwei Konsonanten. Der Plural geht wie bei نَجْمٌ → نُجُومٌ: ذَنْبٌ → ذُنُوبٌ.'
+  ],
+
+  '47215': [
+    'Wurzel ج ن ن = verbergen: ein Garten ist so dicht bewachsen, dass man den Boden nicht sieht. Dieselbe Wurzel steckt in جِنّ, den Verborgenen.',
+    'Endet auf ة wie حَدِيقَةٌ (Garten), das du hast: حَدِيقَة ist der Garten am Haus, جَنَّة der große, dichte Garten — und das Paradies.'
+  ],
+
+  '47216': [
+    '⭐ رُوحُ الْقُدُسِ — der heilige Geist, so wird Jibrīl genannt. Wieder ق د س: alles, was heilig ist.',
+    'Muster mufaʿʿal mit Schadda — wie مُدَرِّسٌ (Lehrer), aber mit a statt i: مُقَدَّسٌ ist, was geheiligt WURDE.'
+  ],
+
+  '47223': [
+    'In der Šahāda steht der Gedanke zweimal: zuerst verneint, لَا إِلَهَ, dann bejaht, إِلَّا اللَّهُ. Das Wort إِلَه steht im verneinten Teil.',
+    'Muster fiʿāl wie كِتَابٌ (Buch) und حِمَارٌ (Esel): i vorne, langes ā in der Mitte — إِلَهٌ.'
+  ],
+
+  '47858': [
+    'Wurzel ص د ق = wahr, aufrichtig. Die صَدَقَة zeigt, dass dein Glaube wahr ist.',
+    'Endet auf ة wie زَكَاةٌ und صَلَاةٌ: Gebet, Pflichtabgabe, Spende — drei Taten, drei Wörter auf ة.'
+  ],
+
+  '47944': [
+    'Du kennst إِحْسَان: Gutes tun, als ob du Allah siehst. Wer إِحْسَان hat, sammelt حَسَنَات, gute Taten.',
+    'Endet auf ة wie صَدَقَةٌ: jede صَدَقَة ist eine حَسَنَة — jede Spende wird als gute Tat aufgeschrieben.'
+  ],
+
+  '48038': [
+    'Wurzel ح ج ب = verhüllen, abschirmen. Ein حِجَاب ist alles, was etwas verdeckt — auch der Vorhang zwischen zwei Räumen.',
+    'Muster fiʿāl wie كِتَابٌ (Buch) und حِمَارٌ (Esel), die du hast: i vorne, langes ā in der Mitte — حِجَابٌ.'
+  ],
+
+  '50317': [
+    'Gegenstück zu مَسَاءٌ (Abend), das du auch hast: صَبَاحٌ und مَسَاءٌ, beide mit langem ā vor dem letzten Buchstaben.',
+    '⭐ أَذْكَارُ الصَّبَاحِ — die Gedenkworte am Morgen nach dem Fajr. Wer sie spricht, beginnt den صَبَاح mit Allah.'
+  ],
+
+  '50385': [
+    '⚠️ Falle: مَلَكٌ (Engel) und malik (König) unterscheiden sich nur im zweiten Vokal — a ist der Engel, i der König. Der Plural مَلَائِكَةٌ gehört nur zum Engel.',
+    'Am Ende des Gebets grüßt du nach rechts und nach links — auch die beiden Engel, die bei dir sind und aufschreiben.'
+  ],
 };

@@ -1104,6 +1104,32 @@ const BUCH_ESELSBRUECKEN = {
   "na-92": "⭐ qabaḍa = greifen, festhalten; qabḍa ist die Faust. al-Qābiḍ hält zurück.",
 
   "na-93": "⭐ basaṭa = ausbreiten; bisāṭ ist der Teppich, der ausgebreitet wird. al-Bāsiṭ gibt reichlich.",
+
+  "46155": "Du sagst es selbst: أَنَا صَائِمٌ, ich faste. صَامَ ist das Verb dazu: er fastete. Dieselbe Wurzel ص و م wie im صِيَام, dem Fasten im Ramadan.",
+
+  "46235": "⭐ Wurzel أ ذ ن wie أَذَانٌ (Gebetsruf) und مُؤَذِّنٌ (Gebetsrufer): die مِئْذَنَة ist der Turm, von dem der أَذَان gerufen wird.",
+
+  "46283": "Du sagst es jeden Tag: شُكْرًا, danke. شَكَرَ ist das Verb dazu: er dankte.",
+
+  "46552": "⭐ Ein bekannter Begriff: جِهَادُ النَّفْسِ, der Kampf mit dem eigenen Ich. نَفْسٌ ist das Ich, die Seele, das Selbst.",
+
+  "47016": "⭐ In al-Mulk, die du auswendig kannst (67:11): فَاعْتَرَفُوا بِذَنْبِهِمْ — sie bekennen ihre Sünde. Darin steckt genau ذَنْبٌ.",
+
+  "47215": "⭐ الْجَنَّةُ ist das Paradies — der Begriff, den du aus jeder Predigt kennst. Wörtlich heißt es Garten.",
+
+  "47216": "⭐ بَيْتُ الْمَقْدِسِ — Jerusalem, das Haus der Heiligkeit. Dieselbe Wurzel ق د س wie مُقَدَّسٌ, heilig.",
+
+  "47223": "⭐ لَا إِلَهَ إِلَّا اللَّهُ — die Šahāda. Darin steht das Wort: es gibt keine Gottheit außer Allah.",
+
+  "47858": "⭐ الصَّدَقَةُ ist die freiwillige Spende, neben der زَكَاةٌ (Zakat (Pflichtabgabe)), die du hast. Ḥadīth: Auch ein Lächeln ist صَدَقَةٌ.",
+
+  "47944": "⭐ In al-Mulk, die du auswendig kannst (67:2): أَيُّكُمْ أَحْسَنُ عَمَلًا — wer von euch die besten Taten tut. أَحْسَن und حَسَنَة: dieselbe Wurzel ح س ن.",
+
+  "48038": "Den Begriff Hijab kennst du auch aus dem Deutschen: حِجَابٌ ist die Bedeckung, das Kopftuch der Muslimin.",
+
+  "50317": "Du kennst den Gruß صَبَاحُ الْخَيْرِ, guten Morgen — mit خَيْرٌ (besser; das Gute), das du schon hast.",
+
+  "50385": "⭐ جِبْرِيلُ ist der bekannteste مَلَك: er brachte den Koran zum Propheten ﷺ."
 };
 
 /* ---------- Korrigierte Schreibweisen ----------

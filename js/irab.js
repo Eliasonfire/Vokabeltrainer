@@ -1589,6 +1589,9 @@ function analysiereSatz(satz){
      weiter unten. Eichung und Störtest: pruefe-saetze.js (EICH_TEIL). */
   let khabarDa = false, shibhVorher = false, nachRelativ = false;
   let nachLaysa = null;   /* 'ism' | 'khabar' — siehe istLaysa() */
+  /* لَا النَّافِيَةُ لِلْجِنْسِ (30.11.2026) — siehe den Zweig unten. laJinsImSatz merkt sich,
+     dass im laufenden Satz eine stand: dann ist das Nomen hinter إِلَّا ein بَدَل im Nominativ. */
+  let nachLaJins = false, laJinsImSatz = false, nachIlla = false;
   const shibhFertig = () => {
     if (nachRelativ){ nachRelativ = false; return; }
     if (ersteRolleVergeben) khabarDa = true; else shibhVorher = true;
@@ -1604,6 +1607,7 @@ function analysiereSatz(satz){
     taeterOffen = false; imVerbalsatz = false;
     khabarDa = false; shibhVorher = false; nachRelativ = false;
     nachLaysa = null;
+    nachLaJins = false; laJinsImSatz = false; nachIlla = false;
   };
 
   woerter.forEach((wort, i)=>{
@@ -1677,6 +1681,52 @@ function analysiereSatz(satz){
       /* Das خَبَر von لَيْسَ mit بِـ ist das مَجْرُور dahinter (siehe istLaysa). */
       if (nachLaysa === 'khabar') nachLaysa = null;
       out.push({ wort, rein, rolle, erwartet:null, gelesen, stimmt:null });
+      return;
+    } else if (ohneVokale(rein) === 'لا' && i + 1 < woerter.length && (() => {
+      const n = woerter[i + 1], g = endung(n);
+      return !istBestimmt(n) && !istIndeklinabel(n) && !!g && g.kasus === 'nasb' && !g.tanwin;
+    })()){
+      /* ⭐ لَا النَّافِيَةُ لِلْجِنْسِ — „es gibt überhaupt kein …" (30.11.2026).
+         Befund: «لَا إِلَهَ إِلَّا اللَّهُ» wurde als مُبْتَدَأ (مُضَاف) mit falscher Endung
+         zerlegt, und je nach Buchauswahl galt إِلَّا als Verb (LEXIKON-VERGLEICH in
+         pruefe-saetze.js). Elias darauf: „behebe es in talib und vokabeltrainer arabisch".
+         Die Regel (Grammatik-Allgemeingut, MEINE Fassung, nicht aus seinen Unterlagen
+         belegt): لَا vor einem unbestimmten Nomen OHNE Tanwīn mit Fatḥa verneint die ganze
+         Gattung; das Nomen ist اِسْمُ لَا, مَبْنِيّ auf Fatḥa (an der Stelle eines Akkusativs),
+         das خَبَر steht im Nominativ. Erkannt wird sie nur an genau dieser Form — لَا vor
+         einem Verb (لَا أَشْرَبُ) oder vor Tanwīn bleibt, wie es war. */
+      rolle = 'لَا النَّافِيَة لِلْجِنْس (مَبْنِيّ)';
+      nachLaJins = true; laJinsImSatz = true;
+      ersteRolleVergeben = true; imVerbalsatz = false; nachVerb = false;
+      vorherJarr = false; vorherMudaf = false;
+      letzterKasus = null; letzteBestimmtheit = null;
+      out.push({ wort, rein, rolle, erwartet:null, gelesen, stimmt:null });
+      return;
+    } else if (nachLaJins){
+      rolle = 'اِسْمُ لَا (مَبْنِيّ عَلَى الْفَتْح)'; erwartet = 'nasb';
+      nachLaJins = false;
+      letzterKasus = 'nasb'; letzteBestimmtheit = false;
+      out.push({ wort, rein, rolle, erwartet, gelesen,
+                 stimmt: gelesen && gelesen.kasus ? gelesen.kasus === erwartet : null });
+      if (satzende){ neuerSatz(); }
+      return;
+    } else if (['إلا', 'الا'].includes(ohneVokale(rein))){
+      /* إِلَّا „außer" ist eine Partikel (مَبْنِيّ), nie ein Verb und nie ein مُضَاف إِلَيْه —
+         beides kam je nach Buchauswahl heraus. Nach لَا der Gattung ist das Nomen dahinter
+         ein بَدَل im Nominativ (vom weggelassenen خَبَر „vorhanden"): «لَا إِلَهَ إِلَّا اللَّهُ». */
+      rolle = 'إِلَّا — أَدَاة اسْتِثْنَاء (مَبْنِيّ)';
+      nachIlla = laJinsImSatz;
+      vorherJarr = false; vorherMudaf = false;
+      out.push({ wort, rein, rolle, erwartet:null, gelesen, stimmt:null });
+      return;
+    } else if (nachIlla){
+      rolle = 'بَدَل (مَرْفُوع)'; erwartet = 'raf';
+      nachIlla = false; khabarDa = true;
+      if (gelesen && gelesen.kasus){ letzterKasus = gelesen.kasus; }
+      letzteBestimmtheit = istBestimmt(wort);
+      out.push({ wort, rein, rolle, erwartet, gelesen,
+                 stimmt: gelesen && gelesen.kasus ? gelesen.kasus === erwartet : null });
+      if (satzende){ neuerSatz(); }
       return;
     } else if (istLaysa(rein)){
       /* ⭐ لَيْسَ „IST NICHT" (09.11.2026). Elias' Regel jumla-laysa-01, Quelle

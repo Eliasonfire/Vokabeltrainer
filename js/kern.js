@@ -1287,8 +1287,18 @@ function kartenSatz(id){
   return (s && s.sentAr) ? { sentAr: s.sentAr, ...(s.sentDe ? { sentDe: s.sentDe } : {}) } : {};
 }
 
+/* Kennungen der Grundkarten, deren Mehrzahlkarte abgeschaltet ist — Begründung in bauePluralKarte(). */
+const PLURAL_ABGESCHALTET = new Set([
+  '45787', '45788', 'madina1-l3-maftuh', '45837', '45897',   /* kalt, heiß, offen, geschlossen, scharf: -ūna nur für Männer */
+  '45880', '45956'   /* leicht (suhūl = Ebenen), geräumig (wusaʿāʾ, selten) */
+]);
 function bauePluralKarte(w){
   if (!w || !w.pl || istPluralKarte(w.id) || istZahlwort(w)) return null;
+  /* ⛔ MEHRZAHLKARTE ABGESCHALTET (30.11.2026). Meine Frage: diese Mehrzahlformen sagt man kaum
+     (bāridūna = „kalte Männer“; suhūl heißt eigentlich „Ebenen“) — abschalten? Elias: „Ja, abschalten“.
+     Die Auswahl der 7 ist MEINE (Claude); Flanken und Gottheiten bleiben, wie vorgeschlagen.
+     Mit typeof: Prüfstände schneiden diese Funktion allein aus dem Quelltext. */
+  if (typeof PLURAL_ABGESCHALTET !== 'undefined' && PLURAL_ABGESCHALTET.has(String(w.id))) return null;
   /* Mit Abfrage: Prüfstände schneiden diese Funktion allein aus dem Quelltext. */
   const mehrzahl = typeof deMehrzahl === 'function' ? deMehrzahl(w) : null;
   return {
@@ -1350,6 +1360,16 @@ const DUAL_Z = c => String.fromCodePoint(c);
 const DUAL_ZEICHEN = new RegExp('[' + DUAL_Z(0x64B) + '-' + DUAL_Z(0x652) + DUAL_Z(0x670) + ']');
 /* Gerüst ohne Zeichen: ab und akh mit jeder Hamza-Schreibung. */
 const DUAL_UNSICHER = [[0x623, 0x628], [0x623, 0x62E], [0x627, 0x628], [0x627, 0x62E]].map(t => t.map(DUAL_Z).join(''));
+/* Kennungen der Grundkarten, deren Dualkarte abgeschaltet ist — Begründung in dualPruefen(). */
+const DUAL_ABGESCHALTET = new Set([
+  '45781', '45782', '45849', '59e30a8a-e400-4380-8adf-89e811852a1d', '45801', '45803',   /* Zucker, Milch, Tee, Fleisch, Papier, Apfel */
+  '45833', '45850', '45861', '50181', '45878', '45883', 'a540cdfa-cbaf-4d63-8250-b0b664d3b2b9',   /* Kaaba, Westen, Osten, Süden, Arabisch, Englisch, Null */
+  'kal-muharram', 'kal-safar', 'kal-shawwal', '45926',   /* Monatsnamen */
+  'isl-iman', 'isl-siyam', 'isl-hajj', 'isl-iftar', 'isl-suhur', 'isl-zakat', 'isl-halal', 'isl-haram',
+  'isl-sabr', 'isl-maghfira', 'isl-niyya', 'isl-tawba', 'isl-sunna',
+  '45920', '45944', '45948', '50285', '50172', '50177', '50178', '50183', '50184', '50186', '50188', '50192',   /* zawǧ (= Ehepaar), kull, ṯaman, baʿḍ, … */
+  '46552', '50317', '47223'   /* nafs, ṣabāḥ, ilāh */
+]);
 function istDualKarte(id){
   return typeof id === 'string' && id.endsWith(DUAL_MARKE);
 }
@@ -1384,6 +1404,12 @@ function dualPruefen(w){
   /* MEINE Entscheidung: die Fachbegriffe seines Lehrers (gram-…) sind Namen für Grammatik, keine
      zählbaren Dinge — gemessen am 20.10.2026 stand sonst „zwei Genitivverbindungen" in der Liste. */
   if (/^gram-/.test(id)) return { grund: 'Fachbegriff' };
+  /* ⛔ DUAL ABGESCHALTET (30.11.2026). Meine Frage: diese Wörter haben im Arabischen keinen natürlichen
+     Dual („zwei Milch“, „zwei Muharram“, „zwei Glauben“) — abschalten statt erfundener Sätze? Elias:
+     „ja machen wir so, für beide arabisch apps“, und zu Sätzen dafür: „nein keine“. Gilt auch in Talib.
+     Die Auswahl der 45 ist MEINE (Claude), ihm als Liste vorgelegt. Bewacht von
+     werkzeuge/pruefe-karten-programm.mjs (Dualkarten ohne Satz müssen 0 sein). */
+  if (typeof DUAL_ABGESCHALTET !== 'undefined' && DUAL_ABGESCHALTET.has(id)) return { grund: 'Dual im Arabischen unnatürlich (Elias, 30.11.2026)' };
   if (!['noun', 'adjective'].includes(w.type)) return { grund: 'kein Nomen oder Adjektiv' };
   if (typeof istZahlwort === 'function' && istZahlwort(w)) return { grund: 'Zahlwort' };
   const sg = String(w.sg || w.ar || '').normalize('NFC').trim();
