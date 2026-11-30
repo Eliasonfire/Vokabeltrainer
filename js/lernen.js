@@ -556,21 +556,21 @@ function renderCard(){
      erst danach die Uebergaenge wieder freigeben. */
   card.style.transition = 'none';
   inner.style.transition = 'none';
+  card.classList.add('ohne-drehung');   // auch die Sichtbarkeit der Seiten schaltet sofort (index.html, .flashcard-face)
   card.style.transform = '';
   card.classList.remove('flipped');
-  card.classList.add('ohne-drehung');   // auch die Sichtbarkeit der Seiten schaltet sofort (index.html, .flashcard-face)
-  void card.offsetWidth;
-  card.style.transition = '';
   /* ⭐ Eine Karte „Neues Wort“ steht SOFORT auf der Rückseite, solange die Übergänge aus sind (30.11.2026, aus Talib).
      Elias dort über einen Freund mit iPhone: „wenn ein neues Wort gezeigt wird, dann erscheint dieses Wort für
      ungefähr 1 Sekunde, also ganz kurz, auf der Vorderseite und dreht dann zur Rückseite um. Bei neuen Wörtern soll
      das aber direkt nur auf der Rückseite sein, sodass man erst gar nicht die Vorderseite sieht.“ Vorher drehte sie
      erst weiter unten (rolle === 'info'), mit Übergang. */
   if (typeof rundenRolle === 'function' && rundenRolle(SESSION.idx) === 'info') card.classList.add('flipped');
+  void card.offsetWidth;
+  card.style.transition = '';
   inner.style.transition = '';
+  card.classList.remove('ohne-drehung');
 
   /* ⛔ Den Rollstand der Rueckseite zuruecksetzen. Ohne das kommt die naechste
-  card.classList.remove('ohne-drehung');
      Karte in der Stellung der vorigen hoch — nachgemessen am 21.08.2026: nach
      einem Rollen um 200 px stand die deutsche Antwort der NAECHSTEN Karte
      129 px oberhalb der Kartenkante, also ausser Sicht.
@@ -606,9 +606,9 @@ function renderCard(){
     : kapitelBeschriftung(w);
   /* Dualkarte (seit 20.11.2026): oben nur „Dual", die Einzahl erst unten im Kästchen „Singular". */
   if (w.istDual) document.getElementById('cardChapter').textContent = 'Dual';
+  if (w.istGegenwart) document.getElementById('cardChapter').textContent = 'Gegenwart';   // seit 30.11.2026, aus Talib
 
   /* ⭐ „Laut sagen" — auf etwa der Hälfte der Karten, reihum wechselnd.
-  if (w.istGegenwart) document.getElementById('cardChapter').textContent = 'Gegenwart';   // seit 30.11.2026, aus Talib
      Die Auswahl trifft `waehleLautKarten()` beim Rundenaufbau; hier wird sie
      nur angezeigt. ⚠️ `hidden` per Klasse, wie bei `cardNoteDot`: ein
      `style.display` verliert gegen die Klassenregel, und dann steht das
@@ -656,14 +656,14 @@ function renderCard(){
     `<span class="vs-echo ist-${sprache}" lang="${sprache==='ar'?'ar':'de'}"` +
     `${sprache==='ar'?' dir="rtl"':''}>(${escapeHtml(roh)})</span>`;
 
-  if (dir === 'de-ar'){
-    frontEl.textContent = w.de;
   /* Nichts steht doppelt (aus Talib, 30.11.2026, Elias: „ich will aber nicht das es doppelt steht“): auf der
      Rückseite sagt das Abzeichen (cardZeit unten) „Plural“ oder „Dual“, darum fällt dort der Zusatz in Klammern weg.
      ⚠️ Anders als in Talib bleibt er in den DATEN und auf der Vorderseite bei Deutsch→Arabisch: dort gibt es kein
      Abzeichen, und ohne ihn hieße die Frage „Lehrer“ statt „Lehrer (Plural)“ (Grund am Kopf von bauePluralKarte()
      in js/kern.js; auch Wortlisten, Suche und Hörmodus lesen denselben Text). Meine Abgrenzung (Claude). */
   const deHinten = (w.istPlural || w.istDual) ? String(w.de || '').replace(/\s*\((Plural|Dual)\)\s*$/, '') : w.de;
+  if (dir === 'de-ar'){
+    frontEl.textContent = w.de;
     frontEl.classList.add('front-as-german');
     frontEl.setAttribute('dir','ltr'); frontEl.setAttribute('lang','de');
     /* rtl: erstes Element = ganz rechts, also Echo zuerst. */
@@ -704,8 +704,6 @@ function renderCard(){
     genusEl.classList.add('hidden');
   }
 
-  // Die Formen-Zeile hat keinen Schalter (seit 14.10.2026, Elias: „plural soll nciht hinter
-  // schaltern versteckt sein"). WAS darin steht, regelt seit dem 20.10.2026 sein Satz unten.
   /* ⭐ Abzeichen „Vergangenheit“ und Kartenart, übernommen aus Talib (30.11.2026). Elias: „von talib die änderungen
      brauche ich auch für vokabeltrainer arabisch also vorallem das kleine plural zeichen usw. gucke was da anders ist
      und übernehme“. In Talib dazu (über einen Freund mit iPhone): „bei den Verben noch mal irgendwie hinzuschreiben
@@ -731,6 +729,8 @@ function renderCard(){
     }
   }
 
+  // Die Formen-Zeile hat keinen Schalter (seit 14.10.2026, Elias: „plural soll nciht hinter
+  // schaltern versteckt sein"). WAS darin steht, regelt seit dem 20.10.2026 sein Satz unten.
   // Label und arabische Form getrennt ausgeben: das Label bleibt klein und
   // lateinisch, die Form selbst wird gross und arabisch gesetzt.
   let forms = [];
@@ -1717,8 +1717,6 @@ function vorschlagsListe(w){
       });
     }
   }
-  return liste;
-}
   /* Gegenwartskarte (30.11.2026, aus Talib): erbt die Eselsbrücken ihres Verbs, wie die Mehrzahlkarte die der
      Einzahl. Die Brücke handelt vom Wort selbst und gilt für beide Zeiten. Eine eigene unter '<Verb>#pr' in
      data/eselsbruecken-alt.js steht oben schon vorn (ESELSBRUECKEN_ALT[w.id]). */
@@ -1733,6 +1731,8 @@ function vorschlagsListe(w){
       });
     }
   }
+  return liste;
+}
 
 let VORSCHLAEGE = [];
 let VORSCHLAG_NR = 0;

@@ -1500,22 +1500,6 @@ function baueGegenwartKarte(w){
   if (w.einzelnGeladen === true) karte.einzelnGeladen = true;
   return karte;
 }
-
-/* Schaltet die Pluralkarten an oder aus. Wird beim Start EINMAL aufgerufen und
-   danach bei jedem Umlegen des Schalters.
-
-   ⚠️ Beim Start liest der Aufrufer den Wert aus dem Speicher, NICHT aus
-   SETTINGS: SETTINGS ist ein `let` und entsteht erst rund 270 Zeilen weiter
-   unten. Derselbe Fallstrick hat am 18.08. schon die Fachbegriffe erwischt -
-   ein Zugriff waere in der zeitlichen Totzone und stuerzte ab.
-
-   Der Fortschritt der Pluralkarten bleibt beim Ausschalten stehen. initProgress
-   loescht nichts, es traegt nur Fehlendes nach; wer die Karten wieder
-   einschaltet, findet seine Kaesten so vor, wie er sie verlassen hat. */
-function wendePluralKartenAn(an){
-  const vorher = VOCAB_DATA.length;
-  for (let i = VOCAB_DATA.length - 1; i >= 0; i--){
-    if (istPluralKarte(VOCAB_DATA[i].id)) VOCAB_DATA.splice(i, 1);
 /* Beispielsatz der Gegenwartskarte (wie in Talib, Elias dort: „vergiss auch nicht bei den gegenwart formen ein
    beispielsatz zu machen und eselsbrücken“): zuerst der eigene Satz '<Verb>#pr' in data/beispielsaetze.js (wie
    '<id>#pl'/'<id>#du', kartenSatz oben); sonst der Satz des Verbs, wenn darin genau die Gegenwartsform steht (auch
@@ -1542,6 +1526,22 @@ function wendeGegenwartKartenAn(an){
   VOCAB_DATA.push(...neu);
   return neu.length;
 }
+
+/* Schaltet die Pluralkarten an oder aus. Wird beim Start EINMAL aufgerufen und
+   danach bei jedem Umlegen des Schalters.
+
+   ⚠️ Beim Start liest der Aufrufer den Wert aus dem Speicher, NICHT aus
+   SETTINGS: SETTINGS ist ein `let` und entsteht erst rund 270 Zeilen weiter
+   unten. Derselbe Fallstrick hat am 18.08. schon die Fachbegriffe erwischt -
+   ein Zugriff waere in der zeitlichen Totzone und stuerzte ab.
+
+   Der Fortschritt der Pluralkarten bleibt beim Ausschalten stehen. initProgress
+   loescht nichts, es traegt nur Fehlendes nach; wer die Karten wieder
+   einschaltet, findet seine Kaesten so vor, wie er sie verlassen hat. */
+function wendePluralKartenAn(an){
+  const vorher = VOCAB_DATA.length;
+  for (let i = VOCAB_DATA.length - 1; i >= 0; i--){
+    if (istPluralKarte(VOCAB_DATA[i].id)) VOCAB_DATA.splice(i, 1);
   }
   if (an){
     /* 'fern' = nur die Karten aus PLURAL_FERN (siehe unten); true = alle. */
@@ -1593,6 +1593,7 @@ function pluralKartenStufe(){
 
 wendePluralKartenAn(pluralKartenStufe(LS.get('vt_settings', {}) || {}));
 wendeDualKartenAn(dualKartenStufe());
+wendeGegenwartKartenAn(true);
 
 /* ---------- Was sich beim Anlegen SICHER ableiten lässt (20.08.2026) ----------
 
@@ -1609,7 +1610,6 @@ wendeDualKartenAn(dualKartenStufe());
 
    Der Satz folgt Madina 1, Kapitel 1–2 — also genau dem, was er kann:
      هَذَا كِتَابٌ.     (maskulin)
-wendeGegenwartKartenAn(true);
      هَذِهِ مَدْرَسَةٌ.   (feminin, erkennbar an der Tāʾ marbūṭa)
 
    ⚠️ ER GREIFT ABSICHTLICH NICHT IMMER. Kein Satz entsteht, wenn
