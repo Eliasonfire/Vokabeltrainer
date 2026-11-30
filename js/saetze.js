@@ -12,7 +12,8 @@ function alleSaetze(){
      Madina 1, Kapitel 1-9 (aus vocab-data.js) und im Lehrwerk - ein Buchfilter
      wuerde den Satz-Modus leerraeumen, sobald Elias ein anderes Buch lernt,
      ohne dass dafuer irgendwo Ersatz stuende. */
-  const ausVokabeln = VOCAB_DATA.filter(w=>w.sentAr);
+  /* Ohne Gegenwartskarten (30.11.2026, wie in Talib): ihr Satz ist oft der Satz des Verbs und stünde sonst zweimal da. */
+  const ausVokabeln = VOCAB_DATA.filter(w=>w.sentAr && !w.istGegenwart);
   const ausLehrbuch = (typeof LEHRBUCH_SAETZE!=='undefined') ? LEHRBUCH_SAETZE : [];
   return ausVokabeln.concat(ausLehrbuch, laengereSaetze()).filter(nichtVorausgeschrieben);
 }

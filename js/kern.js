@@ -99,6 +99,7 @@ function kapitelBeschriftung(w){
     return (art ? art + ' · ' : '') + `Plural von ${w.sgAr}`;
   }
   if (w.istDual && w.sgAr) return `Dual von ${w.sgAr}`;   // seit 20.11.2026
+  if (w.istGegenwart && w.vgAr) return `Gegenwart von ${w.vgAr}`;   // seit 30.11.2026, aus Talib
   if (w.chapter === 'personal') return 'Eigene Vokabel';
   /* „Koran häufigste" (11.10.2026): der Platz nach Häufigkeit statt der Nummer des
      Stücks — „Kap. 2" hieße hier nur „irgendwo zwischen Platz 31 und 60". */
@@ -1059,7 +1060,7 @@ function pluralBereit(w){
      werkzeuge/pruefe-hinweise.mjs bauten 0 Aufgaben). Dieselbe Marke wie PLURAL_MARKE;
      test-plural-platz.mjs (C4) hält beide gleich. */
   /* Die Dualkarte (…#du, seit 20.11.2026) wartet genauso auf ihre Einzahl. */
-  const marke = (w && typeof w.id === 'string') ? (w.id.endsWith('#pl') ? '#pl' : (w.id.endsWith('#du') ? '#du' : null)) : null;
+  const marke = (w && typeof w.id === 'string') ? (w.id.endsWith('#pl') ? '#pl' : (w.id.endsWith('#du') ? '#du' : (w.id.endsWith('#pr') ? '#pr' : null))) : null;
   if (!marke) return true;
   /* ⛔ try statt typeof: PROGRESS und BEKANNT sind `let` weiter unten. Vor ihrer Zeile
      wirft schon `typeof PROGRESS` (zeitliche Totzone, derselbe Fallstrick wie bei
@@ -1067,7 +1068,7 @@ function pluralBereit(w){
   try {
     const eigen = PROGRESS[w.id];
     if (eigen && (eigen.gruppe || (eigen.box || 1) > 1 || (eigen.correct || 0) + (eigen.wrong || 0) > 0)) return true;
-    const sgId = String(w.plVon || w.dualVon || w.id.slice(0, -marke.length));
+    const sgId = String(w.plVon || w.dualVon || w.gwVon || w.id.slice(0, -marke.length));
     if (typeof kennErSchon === 'function' && kennErSchon({ id: sgId })) return true;
     const sg = PROGRESS[sgId];
     return !!sg && (sg.box || 1) >= 2;
@@ -1274,6 +1275,18 @@ function deMehrzahl(w){
   return aus.join('/');
 }
 
+/* ⭐ SATZ FÜR DIE MEHRZAHL- UND DUALKARTE (30.11.2026). Elias, mit Bild der Dualkarte „zwei Moscheen“:
+   „hier fehlen eselsbrücken und beispielsatz. … alle dual und plural formen und generell alle vokabeln
+   sollen volles programm bekommen.“ Gemessen an dem Abend: 114 Mehrzahl- und 117 Dualkarten in seiner
+   Reichweite ohne Satz. Die Sätze stehen in data/beispielsaetze.js unter `<id>#pl` und `<id>#du` (die
+   Eselsbrücken in data/eselsbruecken-alt.js unter derselben Kennung — vorschlagsListe() liest sie dort
+   schon). Die Karten entstehen erst hier zur Laufzeit, darum holt sie ihren Satz selbst.
+   Bewacht von werkzeuge/pruefe-karten-programm.mjs. */
+function kartenSatz(id){
+  const s = (typeof BEISPIELSAETZE !== 'undefined') && BEISPIELSAETZE[id];
+  return (s && s.sentAr) ? { sentAr: s.sentAr, ...(s.sentDe ? { sentDe: s.sentDe } : {}) } : {};
+}
+
 function bauePluralKarte(w){
   if (!w || !w.pl || istPluralKarte(w.id) || istZahlwort(w)) return null;
   /* Mit Abfrage: Prüfstände schneiden diese Funktion allein aus dem Quelltext. */
@@ -1307,7 +1320,8 @@ function bauePluralKarte(w){
        genauso einzeln geladen (einzelneAusAnderenBuechern() in js/buecher.js, 20.10.2026):
        sonst zeigte die Kapitelvorschau jenes Buchs nur ihr Kapitel, und buchVokabeln()
        ließe die Mehrzahl draußen, obwohl die Einzahl drin ist. */
-    ...(w.einzelnGeladen === true ? { einzelnGeladen: true } : {})
+    ...(w.einzelnGeladen === true ? { einzelnGeladen: true } : {}),
+    ...(typeof kartenSatz === "function" ? kartenSatz(w.id + PLURAL_MARKE) : {})
   };
 }
 
@@ -1416,7 +1430,46 @@ function baueDualKarte(w){
     root: w.root,
     istDual: true,
     dualVon: w.id,
-    sgAr: w.ar
+    sgAr: w.ar,
+    ...(typeof kartenSatz === "function" ? kartenSatz(w.id + DUAL_MARKE) : {})
+  };
+  if (w.einzelnGeladen === true) karte.einzelnGeladen = true;
+  return karte;
+}
+
+/* ⭐ GEGENWARTSKARTEN (30.11.2026), übernommen aus Talib. Elias hier: „von talib die änderungen brauche ich auch
+   für vokabeltrainer arabisch also vorallem das kleine plural zeichen usw.“, und auf die Liste der übrigen
+   Unterschiede (darunter „Gegenwartskarten als eigene Karten“): „ausliefern und diese übernehmen“.
+   In Talib entschieden: „wir sollten sie als eigene vokabeln anbieten“, „Wie Mehrzahl“ (immer an, ohne Schalter;
+   die Karte kommt erst, wenn die Vergangenheit in Box 2 ist: pluralBereit), und „ich will aber nicht das es doppelt
+   steht“ — die Bedeutung bleibt „besuchen“, die Zeit sagt das Abzeichen „Gegenwart“ (renderCard, js/lernen.js).
+   Kennung = Kennung des Verbs + '#pr'. Gebaut nur, wo die Karte selbst die Vergangenheit zeigt (dieselbe Bedingung
+   wie das Abzeichen „Vergangenheit“). Teilt sich den Tagesplatz der Mehrzahl- und Dualkarten (lerngruppeHeute) und
+   fehlt überall, wo diese fehlen (Übungen, Wurzeln, Dubletten). */
+const GEGENWART_MARKE = '#pr';
+function istGegenwartKarte(id){
+  return typeof id === 'string' && id.endsWith(GEGENWART_MARKE);
+}
+function baueGegenwartKarte(w){
+  if (!w || w.type !== 'verb' || !w.past || !w.present) return null;
+  const id = String(w.id || '');
+  if (!id || id.includes('#') || w.istPlural || w.istDual) return null;
+  const ar = String(w.ar || '');
+  if (ar !== w.past && !ar.startsWith(w.past + ' ')) return null;
+  const karte = {
+    id: id + GEGENWART_MARKE,
+    ar: String(w.present) + ar.slice(String(w.past).length),
+    de: String(w.de || '').trim(),
+    book: w.book,
+    chapter: w.chapter,
+    type: 'verb',
+    gender: null,
+    root: w.root,
+    present: w.present,
+    istGegenwart: true,
+    gwVon: w.id,
+    vgAr: ar,
+    ...(typeof gegenwartSatz === 'function' ? gegenwartSatz(w) : {})
   };
   if (w.einzelnGeladen === true) karte.einzelnGeladen = true;
   return karte;
@@ -1437,6 +1490,32 @@ function wendePluralKartenAn(an){
   const vorher = VOCAB_DATA.length;
   for (let i = VOCAB_DATA.length - 1; i >= 0; i--){
     if (istPluralKarte(VOCAB_DATA[i].id)) VOCAB_DATA.splice(i, 1);
+/* Beispielsatz der Gegenwartskarte (wie in Talib, Elias dort: „vergiss auch nicht bei den gegenwart formen ein
+   beispielsatz zu machen und eselsbrücken“): zuerst der eigene Satz '<Verb>#pr' in data/beispielsaetze.js (wie
+   '<id>#pl'/'<id>#du', kartenSatz oben); sonst der Satz des Verbs, wenn darin genau die Gegenwartsform steht (auch
+   mit wa-/fa-, Vokalzeichen zählen nicht); sonst keiner — ein Satz mit der Vergangenheit erklärt die Gegenwart nicht. */
+function gegenwartSatz(w){
+  if (!w || !w.present) return {};
+  const eigen = (typeof kartenSatz === 'function') ? kartenSatz(String(w.id) + GEGENWART_MARKE) : {};
+  if (eigen.sentAr) return eigen;
+  if (!w.sentAr) return {};
+  const nackt = t => String(t || '').normalize('NFC').replace(/[ً-ْٰـ]/g, '');
+  const p = nackt(w.present);
+  if (!p || /\s/.test(p)) return {};
+  const drin = nackt(w.sentAr).split(/[\s.,،؟!?:]+/).some(t => t === p || t === 'و' + p || t === 'ف' + p);
+  return drin ? { sentAr: w.sentAr, ...(w.sentDe ? { sentDe: w.sentDe } : {}) } : {};
+}
+/* Wie wendeDualKartenAn(): räumt ab und baut frisch aus den Verben. */
+function wendeGegenwartKartenAn(an){
+  for (let i = VOCAB_DATA.length - 1; i >= 0; i--){
+    if (istGegenwartKarte(VOCAB_DATA[i].id)) VOCAB_DATA.splice(i, 1);
+  }
+  if (!an) return 0;
+  const neu = [];
+  VOCAB_DATA.forEach(w => { const k = baueGegenwartKarte(w); if (k) neu.push(k); });
+  VOCAB_DATA.push(...neu);
+  return neu.length;
+}
   }
   if (an){
     /* 'fern' = nur die Karten aus PLURAL_FERN (siehe unten); true = alle. */
@@ -1504,6 +1583,7 @@ wendeDualKartenAn(dualKartenStufe());
 
    Der Satz folgt Madina 1, Kapitel 1–2 — also genau dem, was er kann:
      هَذَا كِتَابٌ.     (maskulin)
+wendeGegenwartKartenAn(true);
      هَذِهِ مَدْرَسَةٌ.   (feminin, erkennbar an der Tāʾ marbūṭa)
 
    ⚠️ ER GREIFT ABSICHTLICH NICHT IMMER. Kein Satz entsteht, wenn
@@ -1655,7 +1735,7 @@ function istGeloescht(id){ const e = GELOESCHT[id]; return !!(e && e.an); }
    Partikeln (لِ, يَا) haben keine, mehrteilige Fachausdrücke auch nicht, und
    ein Mangel, der keiner ist, wäre nur Rauschen. */
 function wasFehlt(w){
-  if (!w || w.istPlural || w.istDual) return [];
+  if (!w || w.istPlural || w.istDual || w.istGegenwart) return [];
   /* ⛔ DIE FÜNFZEHN FACHBEGRIFFE MELDEN NICHTS — bei ihnen ist das Fehlende
      eine ENTSCHEIDUNG, kein Mangel. Gemessen am 20.08.2026: ohne diese Zeile
      meldeten ALLE Fünfzehn „Noch offen“, die meisten dreifach.
@@ -2055,7 +2135,7 @@ function blendeKapitelDublettenAus(){
   const gruppen = new Map();
   for (const w of VOCAB_DATA){
     if (!w || !w.ar || w.chapter === 'personal') continue;
-    if (typeof istPluralKarte === 'function' && (istPluralKarte(w.id) || String(w.id).endsWith('#du'))) continue;
+    if (typeof istPluralKarte === 'function' && (istPluralKarte(w.id) || String(w.id).endsWith('#du') || String(w.id).endsWith('#pr'))) continue;
     const k = dubForm(dubOhneArtikel(w.ar), false);
     if (!k) continue;
     if (!gruppen.has(k)) gruppen.set(k, []);
@@ -2091,7 +2171,7 @@ function loeschePersonalVocab(id){
      knopf hinzu" und „Ja, Arabisch auch". Buchkarten bleiben über vt_geloescht draußen
      (einhaengen() und einzelneAusAnderenBuechern() in js/buecher.js). Hier stand
      `w.chapter !== 'personal'`. */
-  if (!w || w.istPlural || w.istDual) return false;
+  if (!w || w.istPlural || w.istDual || w.istGegenwart) return false;
 
   /* ⚠️ Seit C8 (18.08.2026) stehen unter 'personal' ZWEI Herkuenfte: was Elias
      hier im Trainer angelegt hat (PERSONAL_VOCAB im Geraetespeicher) und was er
@@ -2237,7 +2317,7 @@ function wendeWortAenderungenAn(){
   Object.keys(WORT_AENDERUNGEN).forEach(id => {
     /* Eine Mehrzahlkarte bekommt ihre Änderungen erst unten, NACH allen Einzahlen: ihre
        abgeleiteten Felder hängen an der schon geänderten Einzahl (20.10.2026). */
-    if (istPluralKarte(id)) return;
+    if (istPluralKarte(id) || String(id).endsWith('#pr')) return;
     const w = VOCAB_DATA.find(x => x.id === id);
     if (!w) return;
     const a = WORT_AENDERUNGEN[id];
@@ -2266,7 +2346,7 @@ function speichereWortAenderung(id, felder){
   /* Eine Mehrzahlkarte speichert anders: ihre arabische Form gehört der Einzahl (20.10.2026). */
   if (istPluralKarte(id)) return speicherePluralKartenAenderung(id, felder);
   /* Eine Dualkarte wird aus der Einzahl gebaut und nicht selbst gespeichert (20.11.2026). */
-  if (String(id).endsWith('#du')) return false;
+  if (String(id).endsWith('#du') || String(id).endsWith('#pr')) return false;
   const w = VOCAB_DATA.find(x => x.id === id);
   if (!w) return false;
   const sauber = {};
@@ -3191,7 +3271,7 @@ let SETTINGS = Object.assign(
      hat keinen Vorrat, der leer werden könnte — ohne Zahl gäbe es wieder kein
      sichtbares Ende, und genau das hatte Elias am 17.08.2026 beanstandet
      („aktuell sieht es aus als gäbe es da kein ende"). */
-  { pluralKarten:false, showVerbFormen:false, showQuran:false, tagesDeckel:10, hoerZiel:5, voiceURI:null, direction:'ar-de', selectedChapters:[], grammarHighlight:true },
+  { pluralKarten:false, showVerbFormen:false, gegenwartMitVergangenheit:false, showQuran:false, tagesDeckel:10, hoerZiel:5, voiceURI:null, direction:'ar-de', selectedChapters:[], grammarHighlight:true },
   LS.get('vt_settings', {})
 );
 /* ---------- Zeitstempel JE EINSTELLUNG (17.08.2026) ----------
@@ -4570,7 +4650,7 @@ function lerngruppeHeute(pool, neu, gruppe, platz1, beitritt){
   const KORAN_PLAETZE = 2;
   const koranwort = w => !!w && w.book === 'koran-haeufig';
   const PLURAL_PLAETZE = 2;
-  const pluralwort = w => !!w && typeof istPluralKarte === 'function' && (istPluralKarte(String(w.id)) || String(w.id).endsWith('#du'));   // Dual teilt den Platz (20.11.2026)
+  const pluralwort = w => !!w && typeof istPluralKarte === 'function' && (istPluralKarte(String(w.id)) || String(w.id).endsWith('#du') || String(w.id).endsWith('#pr'));   // Dual und Gegenwart teilen den Platz (20.11.2026)
   const G = 2 * platz1;
   const p = w => PROGRESS[w.id] || {};
   const nachTermin = (a, b) => String(p(a).nextReview || '').localeCompare(String(p(b).nextReview || ''));
@@ -4584,7 +4664,7 @@ function lerngruppeHeute(pool, neu, gruppe, platz1, beitritt){
     const zurueckW = kand.filter(w => p(w).zurueck).sort((a, b) => String(p(a).zurueck).localeCompare(String(p(b).zurueck)));
     /* Der Mehrzahl-Platz (Begründung über der Funktion): Mehrzahlen nur hier, die
        sicherste Einzahl zuerst, eine am Tag. */
-    const sgBox = w => (PROGRESS[String(w.plVon || w.dualVon || '')] || {}).box || 1;
+    const sgBox = w => (PROGRESS[String(w.plVon || w.dualVon || w.gwVon || '')] || {}).box || 1;
     const plW = kand.filter(w => pluralwort(w) && !p(w).zurueck).sort((a, b) => (sgBox(b) - sgBox(a))
       || ((Number(a.chapter) || 0) - (Number(b.chapter) || 0))
       || String(a.id).localeCompare(String(b.id), 'de', { numeric: true }));
@@ -4695,7 +4775,7 @@ function tagesAuswahl(pool, deckel, vorrat, gruppe){
     ? neu.filter(w => !schonDrin.has(w) && !istGruppenwort(w)
         /* ⛔ Keine Mehrzahl-Karten: die kommen nur über ihren eigenen Platz, eine am
            Tag (lerngruppeHeute(), test-plural-platz.mjs P9). */
-        && !(typeof istPluralKarte === 'function' && (istPluralKarte(String(w.id)) || String(w.id).endsWith('#du')))).slice(0, frei) : [];
+        && !(typeof istPluralKarte === 'function' && (istPluralKarte(String(w.id)) || String(w.id).endsWith('#du') || String(w.id).endsWith('#pr')))).slice(0, frei) : [];
 
   const gewaehlt = new Set(box1.slice(0, platzNeu).concat(box1Extra.slice(0, nExtra), wdh.slice(0, platzWdh), auffuellen));
   /* ⛔ Die Reihenfolge des Pools wiederherstellen. Ohne das kämen erst alle

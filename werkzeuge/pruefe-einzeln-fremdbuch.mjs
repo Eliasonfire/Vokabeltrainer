@@ -191,7 +191,7 @@ const STOER = [
   { name: 'S6 die Kapitelvorschau zählt das einzelne Wort mit', muss: ['E5'],
     buecher: q => ersetze(q, " && !w.einzelnGeladen)\n", ")\n", 'S6') },
   { name: 'S7 die Mehrzahlkarte verliert die Marke', muss: ['E6'],
-    kern: q => ersetze(q, '    ...(w.einzelnGeladen === true ? { einzelnGeladen: true } : {})\n', '', 'S7') },
+    kern: q => ersetze(q, '    ...(w.einzelnGeladen === true ? { einzelnGeladen: true } : {}),\n', '', 'S7') },   // Komma seit 30.11.2026: kartenSatz() folgt
   { name: 'S8 der Aufruf beim Start fehlt', muss: ['E7'],
     buecher: q => ersetze(q, '  await einzelneAusAnderenBuechern();\n', '', 'S8') },
 ];

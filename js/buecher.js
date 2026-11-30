@@ -1232,6 +1232,8 @@ document.addEventListener('DOMContentLoaded', async ()=>{
   if (typeof wendeDualKartenAn === 'function' && typeof dualKartenStufe === 'function'){
     wendeDualKartenAn(dualKartenStufe());
   }
+  /* Die Gegenwartskarten genauso frisch (seit 30.11.2026, aus Talib; baueGegenwartKarte in js/kern.js). */
+  if (typeof wendeGegenwartKartenAn === 'function') wendeGegenwartKartenAn(true);
 
   /* ---------- Seine Änderungen an den Mehrzahlkarten (20.10.2026) ----------
      wendePluralKartenAn() baut die Mehrzahlkarten eben frisch, aus der Einzahl und OHNE das,

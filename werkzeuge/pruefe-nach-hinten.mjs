@@ -83,7 +83,8 @@ function laufe(kern, kat, still){
   pruefe(/data-wkhinten="\$\{n\}"/.test(kat) && /NACH_HINTEN_TAGE\.map/.test(kat), 'die Wortkarte zeigt je Länge einen Knopf');
   // Elias beim Ansehen: „mach das am besten ganz nach unten“ — als letztes Stück vor beiden Ausgängen der Karte.
   const unten = (kat.match(/t\.push\(wkHinten\);\s*return t\.join\(''\);/g) || []).length;
-  pruefe(unten === 2, 'der Kasten steht ganz unten auf der Karte (auch auf der Mehrzahlkarte)', unten);
+  /* 3 seit 30.11.2026: die Gegenwartskarte hat einen eigenen Ausgang (js/kategorien.js, istGegenwart). */
+  pruefe(unten === 3, 'der Kasten steht ganz unten auf der Karte (auch auf der Mehrzahl- und Gegenwartskarte)', unten);
   pruefe(/closest\('\[data-wkhinten\]'\)[\s\S]{0,300}legeNachHinten\(WK_WORT\.id/.test(kat), 'der Klick ruft legeNachHinten() für das Wort der Karte');
   return fehler;
 }

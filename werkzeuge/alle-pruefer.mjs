@@ -299,6 +299,10 @@ const PRUEFER = [
   /* 26.11.2026 — „Nach hinten“ auf der Wortkarte: 30, 60 oder 90 Tage. Elias: „ich möchte vokabeln frei nach
      hinten packen so das ich sie ertsmal lange nicht sehen muss“, zur Länge: „Länge selbst wählen“. Sieben Störtests. */
   ['werkzeuge/pruefe-nach-hinten.mjs', []],
+  /* 30.11.2026 — jede Karte mit Satz und Eselsbrücke, auch Mehrzahl- und Dualkarten (die entstehen erst in der App,
+     darum öffnet der Prüfer sie im Browser). Elias: „alle dual und plural formen und generell alle vokabeln sollen
+     volles programm bekommen“ und „dann richte prüfer für beide ein“. Ausgang 2 = Lücken offen (Liste mit --liste). */
+  ['werkzeuge/pruefe-karten-programm.mjs', []],
   ['werkzeuge/pruefe-schreibanlass.mjs', []],
   /* ⭐⭐ Neu am 09.09.2026, aus dem Konfetti-Fall heraus: der Fehler sass in
      einem leeren `catch {}` und war auf Elias' Geraet deshalb nicht
@@ -1182,7 +1186,7 @@ const HAENGT_AM_STAND  = ['werkzeuge/pruefe-ausgeliefert.mjs', 'pruefe-erreichba
      das Werkzeug hier nicht, sperrte eine frisch beurteilte Fundstelle jede
      Auslieferung der anderen Routinen (so geschehen am 10.10.2026 mit elf
      unbeurteilten Fundstellen — DAS bleibt Exit 1 und NEU ROT). */
-const LUECKE_FUER_WARTUNG = ['werkzeuge/pruefe-satzmodus-aktuell.mjs', 'werkzeuge/kandidaten-bewerten.mjs'];
+const LUECKE_FUER_WARTUNG = ['werkzeuge/pruefe-satzmodus-aktuell.mjs', 'werkzeuge/kandidaten-bewerten.mjs', 'werkzeuge/pruefe-karten-programm.mjs'];
 const gelaufenRot = rot.filter(e => e.code !== null && e.code !== -1);
 const neuRot = gelaufenRot.filter(e => !WARTET_AUF_ELIAS.includes(e.rel) && !HAENGT_AM_STAND.includes(e.rel)
   && !(LUECKE_FUER_WARTUNG.includes(e.rel) && e.code === 2));

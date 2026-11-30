@@ -8,6 +8,8 @@ function renderSettings(){
      20.10.2026 wieder da, mit neuem Schlüssel und AUS (der Klick weiter unten). */
   /* „Plural als eigene Karten" ist seit 19.10.2026 ebenfalls weg — alle Mehrzahlen sind eigene Karten. */
   document.getElementById('toggleVerbFormen').classList.toggle('on', !!SETTINGS.showVerbFormen);
+  const gvKnopf = document.getElementById('toggleGegenwartVergangenheit');
+  if (gvKnopf) gvKnopf.classList.toggle('on', SETTINGS.gegenwartMitVergangenheit === true);
   document.getElementById('toggleQuran').classList.toggle('on', !!SETTINGS.showQuran);
   if (typeof zeigeTagesDeckel === 'function') zeigeTagesDeckel();
   if (typeof zeigeHoerZiel === 'function') zeigeHoerZiel();
@@ -588,6 +590,12 @@ document.getElementById('btnSettings').addEventListener('click', ()=>showScreen(
    den Pluralformen: eine Umschaltung, kein eigener Bildschirm. */
 document.getElementById('toggleVerbFormen').addEventListener('click', ()=>{
   SETTINGS.showVerbFormen = !SETTINGS.showVerbFormen;
+  saveSettings();
+  renderSettings();
+});
+/* Vergangenheit auf der Gegenwartskarte (30.11.2026, aus Talib, Vorgabe aus; Begründung am Markup in index.html). */
+document.getElementById('toggleGegenwartVergangenheit').addEventListener('click', ()=>{
+  SETTINGS.gegenwartMitVergangenheit = SETTINGS.gegenwartMitVergangenheit !== true;
   saveSettings();
   renderSettings();
 });

@@ -417,7 +417,10 @@ let lexikonSchwer = 0;
   quellen.forEach((q, qi) => q.saetze.forEach(s => {
     const id = String(s.id);
     /* hs: = Hoersatz (hoersaetze-data.js) — haengt an keiner Karte, sondern an seinem Hoervorrat. */
-    const heimat = (qi < 2 || immerIds.has(id) || id.startsWith('satz-lang-') || id.startsWith('hs:')) ? null : (buchVon.get(id) || 'verwaist');
+    /* <id>#pl / <id>#du (30.11.2026): Sätze der Mehrzahl- und Dualkarten. Die Karte entsteht zur Laufzeit aus der
+       Grundkarte (kartenSatz() in js/kern.js) und gehört deshalb in deren Buch. */
+    const grundId = id.replace(/#(pl|du|pr)$/, '');   /* #pr = Gegenwartskarte (30.11.2026), gehört wie #pl/#du ins Buch des Verbs */
+    const heimat = (qi < 2 || immerIds.has(id) || immerIds.has(grundId) || id.startsWith('satz-lang-') || id.startsWith('hs:')) ? null : (buchVon.get(id) || buchVon.get(grundId) || 'verwaist');
     alleSaetze.push(Object.assign({}, s, { heimat }));
   }));
   const lexikonFuer = buecher => {

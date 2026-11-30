@@ -556,11 +556,19 @@ function renderCard(){
   inner.style.transition = 'none';
   card.style.transform = '';
   card.classList.remove('flipped');
+  card.classList.add('ohne-drehung');   // auch die Sichtbarkeit der Seiten schaltet sofort (index.html, .flashcard-face)
   void card.offsetWidth;
   card.style.transition = '';
+  /* ⭐ Eine Karte „Neues Wort“ steht SOFORT auf der Rückseite, solange die Übergänge aus sind (30.11.2026, aus Talib).
+     Elias dort über einen Freund mit iPhone: „wenn ein neues Wort gezeigt wird, dann erscheint dieses Wort für
+     ungefähr 1 Sekunde, also ganz kurz, auf der Vorderseite und dreht dann zur Rückseite um. Bei neuen Wörtern soll
+     das aber direkt nur auf der Rückseite sein, sodass man erst gar nicht die Vorderseite sieht.“ Vorher drehte sie
+     erst weiter unten (rolle === 'info'), mit Übergang. */
+  if (typeof rundenRolle === 'function' && rundenRolle(SESSION.idx) === 'info') card.classList.add('flipped');
   inner.style.transition = '';
 
   /* ⛔ Den Rollstand der Rueckseite zuruecksetzen. Ohne das kommt die naechste
+  card.classList.remove('ohne-drehung');
      Karte in der Stellung der vorigen hoch — nachgemessen am 21.08.2026: nach
      einem Rollen um 200 px stand die deutsche Antwort der NAECHSTEN Karte
      129 px oberhalb der Kartenkante, also ausser Sicht.
@@ -598,6 +606,7 @@ function renderCard(){
   if (w.istDual) document.getElementById('cardChapter').textContent = 'Dual';
 
   /* ⭐ „Laut sagen" — auf etwa der Hälfte der Karten, reihum wechselnd.
+  if (w.istGegenwart) document.getElementById('cardChapter').textContent = 'Gegenwart';   // seit 30.11.2026, aus Talib
      Die Auswahl trifft `waehleLautKarten()` beim Rundenaufbau; hier wird sie
      nur angezeigt. ⚠️ `hidden` per Klasse, wie bei `cardNoteDot`: ein
      `style.display` verliert gegen die Klassenregel, und dann steht das
@@ -647,10 +656,16 @@ function renderCard(){
 
   if (dir === 'de-ar'){
     frontEl.textContent = w.de;
+  /* Nichts steht doppelt (aus Talib, 30.11.2026, Elias: „ich will aber nicht das es doppelt steht“): auf der
+     Rückseite sagt das Abzeichen (cardZeit unten) „Plural“ oder „Dual“, darum fällt dort der Zusatz in Klammern weg.
+     ⚠️ Anders als in Talib bleibt er in den DATEN und auf der Vorderseite bei Deutsch→Arabisch: dort gibt es kein
+     Abzeichen, und ohne ihn hieße die Frage „Lehrer“ statt „Lehrer (Plural)“ (Grund am Kopf von bauePluralKarte()
+     in js/kern.js; auch Wortlisten, Suche und Hörmodus lesen denselben Text). Meine Abgrenzung (Claude). */
+  const deHinten = (w.istPlural || w.istDual) ? String(w.de || '').replace(/\s*\((Plural|Dual)\)\s*$/, '') : w.de;
     frontEl.classList.add('front-as-german');
     frontEl.setAttribute('dir','ltr'); frontEl.setAttribute('lang','de');
     /* rtl: erstes Element = ganz rechts, also Echo zuerst. */
-    backEl.innerHTML = echo(w.de, 'de') + ' ' + escapeHtml(w.ar);
+    backEl.innerHTML = echo(deHinten, 'de') + ' ' + escapeHtml(w.ar);
     backEl.classList.add('back-as-arabic');
     backEl.setAttribute('dir','rtl'); backEl.setAttribute('lang','ar');
   } else {
@@ -658,7 +673,7 @@ function renderCard(){
     frontEl.classList.remove('front-as-german');
     frontEl.setAttribute('dir','rtl'); frontEl.setAttribute('lang','ar');
     /* ltr: letztes Element = ganz rechts, also Antwort zuerst. */
-    backEl.innerHTML = escapeHtml(w.de) + ' ' + echo(w.ar, 'ar');
+    backEl.innerHTML = escapeHtml(deHinten) + ' ' + echo(w.ar, 'ar');
     backEl.classList.remove('back-as-arabic');
     backEl.setAttribute('dir','ltr'); backEl.setAttribute('lang','de');
   }
@@ -689,6 +704,31 @@ function renderCard(){
 
   // Die Formen-Zeile hat keinen Schalter (seit 14.10.2026, Elias: „plural soll nciht hinter
   // schaltern versteckt sein"). WAS darin steht, regelt seit dem 20.10.2026 sein Satz unten.
+  /* ⭐ Abzeichen „Vergangenheit“ und Kartenart, übernommen aus Talib (30.11.2026). Elias: „von talib die änderungen
+     brauche ich auch für vokabeltrainer arabisch also vorallem das kleine plural zeichen usw. gucke was da anders ist
+     und übernehme“. In Talib dazu (über einen Freund mit iPhone): „bei den Verben noch mal irgendwie hinzuschreiben
+     oder hinzufügen, dass das die Vergangenheit ist. Also, einfach auch vielleicht so 'n kleines Kästchen wie bei
+     männlich und weiblich“, und zur Kartenart: „ich will aber nicht das es doppelt steht … das man so ein kasten hat
+     der einem das dann sagt“. Arabisch (in Talib belegt, en.wiktionary): مَاضٍ „past tense“, جَمْع „(grammar) plural“,
+     مُثَنًّى „dual“. Das Arabische bleibt im Markup, angezeigt wird es nicht (.karten-marken in index.html). */
+  const zeitEl = document.getElementById('cardZeit');
+  if (zeitEl){
+    const vergangen = !w.istGegenwart && w.type === 'verb' && w.past && w.present && (w.ar === w.past || String(w.ar).startsWith(w.past + ' '));
+    /* مُضَارِع — in Talib belegt: en.wiktionary „مضارع“ (noun) „non-past, imperfect tense“. */
+    const ART = vergangen ? ['مَاضٍ', 'Vergangenheit', '--gram-nasab']
+              : w.istGegenwart ? ['مُضَارِع', 'Gegenwart', '--karte-gegenwart']
+              : w.istPlural ? ['جَمْع', 'Plural', '--karte-plural']
+              : w.istDual ? ['مُثَنًّى', 'Dual', '--karte-dual']
+              : null;
+    if (ART){
+      zeitEl.innerHTML = `<span class="ar" lang="ar" dir="rtl">${ART[0]}</span><span class="de">${ART[1]}</span>`;
+      zeitEl.style.setProperty('--gender-role', `var(${ART[2]})`);
+      zeitEl.classList.remove('hidden');
+    } else {
+      zeitEl.classList.add('hidden');
+    }
+  }
+
   // Label und arabische Form getrennt ausgeben: das Label bleibt klein und
   // lateinisch, die Form selbst wird gross und arabisch gesetzt.
   let forms = [];
@@ -712,8 +752,14 @@ function renderCard(){
        sie hier in der Zeile „Plural · …" der Einzahlkarte; die Zeile „Klingt wie" ist seit dem
        15.10.2026 weg („dieses klingt wie ist quatsch, das soll raus").
        Bewacht von test-plural-karte.mjs (L1 bis L8). */
-    if (w.istPlural && w.sgAr) forms.push({label:'Singular', value:formenAnzeige(w.sgAr)});
-    if (w.istDual && w.sgAr) forms.push({label:'Singular', value:formenAnzeige(w.sgAr)});   // Dualkarte, 20.11.2026
+    /* Klein neben den Abzeichen (aus Talib, 30.11.2026: „das wir in der vertikalen den platz sparen“). */
+    if (w.istPlural && w.sgAr) forms.push({label:'Singular', value:formenAnzeige(w.sgAr), klein:true});
+    if (w.istDual && w.sgAr) forms.push({label:'Singular', value:formenAnzeige(w.sgAr), klein:true});   // Dualkarte, 20.11.2026
+    /* Nur mit dem Schalter (Vorgabe aus) und klein, aus Talib (30.11.2026, Elias dort: „das die vergangenheit
+       angezeigt wird soll man in den einstellunge an und aus machen können, standart soll aus sein. und das muss viel
+       kleiner sein“). */
+    if (w.istGegenwart && w.vgAr && SETTINGS.gegenwartMitVergangenheit === true)
+      forms.push({label:'Vergangenheit', value:formenAnzeige(w.vgAr), klein:true});
     if (w.pl && typeof istZahlwort === 'function' && istZahlwort(w))
       forms.push({label:(typeof plBeschriftung === 'function' ? plBeschriftung(w) : 'Plural'), value:formenAnzeige(w.pl)});
     if (w.femSg) forms.push({label:'Fem.', value:formenAnzeige(w.femSg)});
@@ -728,7 +774,7 @@ function renderCard(){
      (gemessen +23 % Breite). Innerhalb von .wf-ar gilt wieder der normale
      Textfluss, dort ist das Einfaerben gefahrlos. */
   document.getElementById('cardForms').innerHTML = forms.map(f=>
-    `<span><i class="lbl">${escapeHtml(f.label)}</i><span class="wf-ar">${escapeHtml(f.value)}</span></span>`
+    `<span${f.klein ? ' class="wf-klein"' : ''}><i class="lbl">${escapeHtml(f.label)}</i><span class="wf-ar">${escapeHtml(f.value)}</span></span>`
   ).join('');
 
   renderVerbFormen(w);
@@ -1671,6 +1717,20 @@ function vorschlagsListe(w){
   }
   return liste;
 }
+  /* Gegenwartskarte (30.11.2026, aus Talib): erbt die Eselsbrücken ihres Verbs, wie die Mehrzahlkarte die der
+     Einzahl. Die Brücke handelt vom Wort selbst und gilt für beide Zeiten. Eine eigene unter '<Verb>#pr' in
+     data/eselsbruecken-alt.js steht oben schon vorn (ESELSBRUECKEN_ALT[w.id]). */
+  if (w && w.istGegenwart && w.gwVon && typeof VOCAB_DATA !== 'undefined'){
+    const vg = VOCAB_DATA.find(x => String(x.id) === String(w.gwVon));
+    if (vg && !vg.istGegenwart){
+      const vorn = '⭐ Von der Vergangenheit ' + (vg.ar || w.gwVon) + ' — die Karte hier fragt die Gegenwart: ';
+      vorschlagsListe(vg).forEach((t, i) => {
+        if (typeof istVorschlagVerworfen === 'function' && istVorschlagVerworfen(vg.id, i, t)) return;
+        const s = vorn + t;
+        if (liste.indexOf(s) < 0) liste.push(s);
+      });
+    }
+  }
 
 let VORSCHLAEGE = [];
 let VORSCHLAG_NR = 0;

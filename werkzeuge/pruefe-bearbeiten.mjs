@@ -352,7 +352,7 @@ function missMehrzahl(kernQuelle){
   speichere(c1, pl(w4), { ar: pk4.ar, de: 'PRUEF-WEG (Plural)', pl: null, root: null, sentAr: 'PRUEF-WEG-SATZ', sentDe: '' });
   ruf(c1, `verwirfWortAenderung(${JSON.stringify(pl(w4))})`);
   const k4 = holeWort(c1, pl(w4));
-  if (!k4 || k4.de !== pk4.de || k4.sentAr !== undefined) f.push('M5 nach „Auf Original zurück" zeigt die Mehrzahlkarte nicht sofort wieder, was sich aus der Einzahl ergibt: ' + zeig(k4));
+  if (!k4 || k4.de !== pk4.de || k4.sentAr !== pk4.sentAr) f.push('M5 nach „Auf Original zurück" zeigt die Mehrzahlkarte nicht sofort wieder, was sich aus der Einzahl ergibt: ' + zeig(k4));
   const gespeichert = (() => { try { return JSON.parse(A.vt_wortAenderungen || '{}'); } catch (e) { return {}; } })();
   const eintrag2 = gespeichert[pl(w2)];
   if (eintrag2 && !eintrag2.verworfen) f.push('M2 die Mehrzahlkarte speichert eigene Felder, obwohl nur ihre arabische Form geändert wurde: ' + JSON.stringify(eintrag2));
@@ -370,7 +370,7 @@ function missMehrzahl(kernQuelle){
   if (!n3 || n3.de !== 'PRUEF-VERZEICHNIS (Plural)' || n3.sentAr !== 'PRUEF-SATZ-3')
     f.push('M4 nach einer bloßen Satzänderung hängt die Bedeutung fest, die Korrektur im Verzeichnis kommt nicht an: ' + zeig(n3));
   const n4 = holeWort(c2, pl(w4));
-  if (!n4 || n4.de !== pk4.de || n4.sentAr !== undefined) f.push('M5 nach dem Neustart ist die zurückgesetzte Mehrzahlkarte nicht wieder abgeleitet: ' + zeig(n4));
+  if (!n4 || n4.de !== pk4.de || n4.sentAr !== pk4.sentAr) f.push('M5 nach dem Neustart ist die zurückgesetzte Mehrzahlkarte nicht wieder abgeleitet: ' + zeig(n4));
 
   /* Die Bedeutung der Einzahl ändern, so wie das Formular der Einzahl es schickt. */
   const s1 = holeWort(c2, w1);

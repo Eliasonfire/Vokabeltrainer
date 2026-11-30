@@ -337,6 +337,14 @@
      Richtung Magenta waere naeher am Violett als am Rot. */
   --gram-fem:#ff9ad0;
   --gram-other:#8a8fa3;
+  /* Abzeichen der Kartenart, übernommen aus Talib (30.11.2026). Elias: „von talib die änderungen brauche ich auch
+     für vokabeltrainer arabisch also vorallem das kleine plural zeichen usw. gucke was da anders ist und übernehme“.
+     Die Farben hat er in Talib gewählt: nie Blau (männlich) oder Rosa (weiblich) — „männlich und weiblich die farben
+     sollen nur dafür bleiben damit man nichts verwechselt“; Plural Weiß, Dual „3 Indigo“. Vergangenheit nimmt
+     --gram-nasab (Orange), Gegenwart Grün. */
+  --karte-gegenwart:#6cd98a;
+  --karte-plural:#e8ebf2;
+  --karte-dual:#8b93ff;
 
   /* --- Schrift --- */
   --font-ar:'Noto Naskh Arabic','Amiri',serif;
@@ -1297,6 +1305,24 @@ html.neuladen-wartet #screen-home{visibility:hidden;}
 .flashcard-back{pointer-events:none;}
 .flashcard.flipped .flashcard-front{pointer-events:none;}
 .flashcard.flipped .flashcard-back{pointer-events:auto;}
+/* Die abgewandte Seite ist UNSICHTBAR, nicht nur weggedreht (30.11.2026, aus Talib). Elias dort über einen Freund mit
+   iPhone, mit einem Bild der Rückseite: „… dass man das, sehen kann auf der Rückseite der Karte und natürlich dann
+   auch falsch herum ist. Aber eigentlich soll man das ja gar nicht sehen“. Safari blendet mit backface-visibility nur
+   die Fläche selbst aus; absolut gesetzte Schilder darauf scheinen gespiegelt durch. Darum zusätzlich visibility: sie
+   schaltet in der Mitte der Drehung um (halbe --dur-4), wenn keine Seite zu sehen ist. Beim stillen Zurücksetzen in
+   renderCard() ist der Übergang aus (.ohne-drehung). */
+.flashcard-face{
+  -webkit-backface-visibility:hidden;
+  transition:border-color var(--dur-2) ease, box-shadow var(--dur-2) ease,
+             visibility 0s linear calc(var(--dur-4) / 2);
+}
+.flashcard-back{visibility:hidden;}
+.flashcard.flipped .flashcard-back{visibility:visible;}
+.flashcard.flipped .flashcard-front{visibility:hidden;}
+.flashcard.ohne-drehung .flashcard-face{transition:none;}
+@media (prefers-reduced-motion:reduce){
+  .flashcard-face{transition-delay:0s !important;}
+}
 
 /* Kurzes Farb-Feedback beim Beantworten, bevor die nächste Karte kommt */
 .flashcard.answer-right .flashcard-face{border-color:var(--green);box-shadow:var(--sh-3), 0 0 0 1px var(--green), 0 0 34px -6px var(--green-wash);}
@@ -1471,6 +1497,20 @@ html.neuladen-wartet #screen-home{visibility:hidden;}
   color:var(--text-dim);font-size:var(--fs-xs);font-weight:700;
   letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;
 }
+/* ⭐ Abzeichen und kleine Formfelder in EINER Reihe, übernommen aus Talib (30.11.2026, Begründung an der Variablen
+   --karte-plural). Elias dort: „das die farbigen boxen zb nebeneinander sind weil so kann man dann besser die
+   eselsbrücke und beispielsatz sehen, das ist wichtig das wir in der vertikalen den platz sparen“ und „bei den ganzen
+   begriffen also männlich und weiblich und plural und so kann man das arabische weg machen damit wir platz sparen“. */
+.karten-marken{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--sp-2);margin-bottom:var(--sp-3);}
+.karten-marken:not(:has(> :not(.hidden):not(:empty))){display:none;}
+.karten-marken > .gender-chip, .karten-marken > .word-forms{margin:0;}
+.karten-marken > .word-forms:empty{display:none;}
+.karten-marken > .gender-chip{font-size:var(--fs-xs);padding:2px var(--sp-2);gap:6px;}
+.karten-marken > .gender-chip .ar{display:none;}
+.karten-marken > .gender-chip .de{opacity:1;}
+/* Klein: die Einzahl auf der Mehrzahl- und Dualkarte ist nur ein Hinweis, nicht die Form, die gelernt wird. */
+.word-forms > span.wf-klein{font-size:1rem;line-height:1.5;padding:2px var(--sp-2);border-radius:var(--r-1);gap:6px;}
+.karten-marken .wf-klein .lbl{letter-spacing:0;}
 /* Hier stand bis zum 15.10.2026 das Aussehen der Zeile „Klingt wie" (wf-klang, wf-paar, wf-bed).
    Die Zeile ist weg — Elias: „dieses klingt wie ist quatsch, das soll raus" (js/lernen.js). */
 
@@ -6436,8 +6476,13 @@ body[data-wurzelfarbe="aus"]    .wz-ar .fm{color:var(--text);text-shadow:none;}
                    unter der Antwort und nicht in ihr — siehe Begründung an
                    „deNeben" in vocab-data.js. -->
               <div class="neben-bedeutung hidden" id="cardNebenbedeutung"></div>
+              <!-- Eine Reihe statt drei Zeilen: Geschlecht, Kartenart/Zeit und kleine Formen (aus Talib, 30.11.2026,
+                   Begründung an .karten-marken). -->
+              <div class="karten-marken">
               <div class="gender-chip hidden" id="cardGender"></div>
+              <div class="gender-chip hidden" id="cardZeit"></div>
               <div class="word-forms" id="cardForms"></div>
+              </div>
               <div class="verb-forms hidden" id="cardVerbForms"></div>
               <!-- ⭐ Das Bild zur Eselsbrücke (v573, 23.09.2026). Elias:
                    „Eselsbrücken-Bild: C · Mischung · die 72 + die 14
@@ -6814,10 +6859,18 @@ body[data-wurzelfarbe="aus"]    .wz-ar .fm{color:var(--text);text-shadow:none;}
         <div class="qa-zeile">
           <span class="qa-titel">Darstellung</span>
           <div class="qa-modi" id="quranDarstellung">
-            <button class="qa-modus" data-qurandarstellung="kaesten">Kästchen</button>
-            <button class="qa-modus" data-qurandarstellung="liste">Liste</button>
+            <!-- Namen seit 30.11.2026, aus Talib (vorher „Kästchen“ und „Liste“). Elias dort: „Darstellung, Kästchen
+                 und Liste es nicht erkenntlich ist für jemand Neuen, was jetzt genau dieses Kästchen und vor allem, was
+                 genau diese Liste bedeutet […] Überleg dir da was Gutes.“ Hier: „ausliefern und diese übernehmen“.
+                 Namen und Satz darunter von Claude; die Werte (kaesten, liste) bleiben, weil sie gespeichert sind. -->
+            <button class="qa-modus" data-qurandarstellung="kaesten">Vers für Vers</button>
+            <button class="qa-modus" data-qurandarstellung="liste">Fließtext</button>
           </div>
         </div>
+        <p class="qa-hinweis" id="qaDarstellungHinweis">
+          <span id="qaDarstellungKaesten">Jeder Vers einzeln, mit Übersetzung.</span>
+          <span id="qaDarstellungListe" class="hidden">Nur der arabische Text am Stück, wie im gedruckten Quran.</span>
+        </p>
         <!-- Sichtbar NUR im Listenmodus. Kein stiller Sonderfall: dort läuft
              der arabische Text durch, die Übersetzung würde den Fluss genau
              zerschneiden, um den es geht. Statt Elias' Einstellung heimlich zu
@@ -7548,6 +7601,16 @@ body[data-wurzelfarbe="aus"]    .wz-ar .fm{color:var(--text);text-shadow:none;}
           <div class="setting-sub">Vergangenheit, Gegenwart, Befehlsform &amp; Verbalsubstantiv auf der Karte</div>
         </div>
         <button class="switch" id="toggleVerbFormen" aria-label="Verbformen umschalten"><span class="knob"></span></button>
+      </div>
+      <!-- Aus Talib (30.11.2026), Elias dort: „das die vergangenheit angezeigt wird soll man in den einstellunge an
+           und aus machen können, standart soll aus sein. und das muss viel kleiner sein“.
+           SETTINGS.gegenwartMitVergangenheit, Vorgabe aus (js/kern.js). -->
+      <div class="setting-row">
+        <div>
+          <div class="setting-title">Vergangenheit auf der Gegenwartskarte</div>
+          <div class="setting-sub">Zeigt auf der Karte der Gegenwart auch die Form der Vergangenheit</div>
+        </div>
+        <button class="switch" id="toggleGegenwartVergangenheit" aria-label="Vergangenheit auf der Gegenwartskarte umschalten"><span class="knob"></span></button>
       </div>
       <!-- Elias am 31.07.2026: "blende die quran bezüge in der app aus."
            Standard AUS. Gemeint ist der Beleg-Vers zu einer Vokabel — der

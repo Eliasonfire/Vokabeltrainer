@@ -653,6 +653,7 @@ function baueWortKarte(w){
      auf der Lernkarte wäre die Form ein Ratehinweis. */
   const wkForm = (name, wert) => `<div class="wk-feldkarte"><span class="wk-feldname">${escapeHtml(name)}</span><span class="wk-feld-ar" lang="ar" dir="rtl">${wkFormenHtml(wert)}</span></div>`;
   if (w.istPlural && w.sgAr) wkFelder.push(wkForm('Singular', w.sgAr));
+  if (w.istGegenwart && w.vgAr) wkFelder.push(wkForm('Vergangenheit', w.vgAr));   // Gegenwartskarte, 30.11.2026
   if (w.pl) wkFelder.push(wkForm(typeof plBeschriftung === 'function' ? plBeschriftung(w) : 'Plural', w.pl));
   if (w.femSg) wkFelder.push(wkForm('Weiblich', w.femSg));
   if (w.femPl) wkFelder.push(wkForm('Weiblich Plural', w.femPl));
@@ -887,6 +888,15 @@ function baueWortKarte(w){
       ${geaendert ? `<button class="btn btn-secondary btn-klein" data-wkzuruecksetzen>Auf Original zurück</button>` : ''}
     </div>
     <div class="wk-hinweis">Diese Karte hängt am Singular: Änderst du dort die Bedeutung, ändert sie sich hier mit.</div>`);
+    t.push(wkHinten);
+    return t.join('');
+  }
+  /* Gegenwartskarte (30.11.2026, aus Talib): wird beim Start aus ihrem Verb gebaut, eine Änderung hätte keinen Ort
+     (speichereWortAenderung lehnt '#pr' ab) — darum nur der Weg zum Verb. */
+  if (w.istGegenwart){
+    t.push(`<div class="wk-aktionen">
+      <button class="btn btn-secondary btn-klein" data-wkgrundwort="${escapeHtml(w.gwVon)}">Zur Grundvokabel</button>
+    </div>`);
     t.push(wkHinten);
     return t.join('');
   }

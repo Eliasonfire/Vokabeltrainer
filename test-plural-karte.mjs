@@ -687,7 +687,7 @@ const STOER = [
   { name: 'S39 die Mehrzahl steht wieder auf der Einzahlkarte (wie vom 14. bis 20.10.2026)', muss: ['L1'],
     lernen: q => ersetze(q, "    if (w.pl && typeof istZahlwort === 'function' && istZahlwort(w))\n", '    if (w.pl)\n', 'S39') },
   { name: 'S40 die Mehrzahlkarte zeigt die Einzahl nicht', muss: ['L1', 'L7'],
-    lernen: q => ersetze(q, "    if (w.istPlural && w.sgAr) forms.push({label:'Singular', value:formenAnzeige(w.sgAr)});\n", '', 'S40') },
+    lernen: q => ersetze(q, "    if (w.istPlural && w.sgAr) forms.push({label:'Singular', value:formenAnzeige(w.sgAr), klein:true});\n", '', 'S40') },
   { name: 'S41 „Fem. Pl." kommt zurück', muss: ['L1', 'L8'],
     lernen: q => ersetze(q, "    if (w.femSg) forms.push({label:'Fem.', value:formenAnzeige(w.femSg)});\n",
       "    if (w.femSg) forms.push({label:'Fem.', value:formenAnzeige(w.femSg)});\n    if (w.femPl) forms.push({label:'Fem. Pl.', value:formenAnzeige(w.femPl)});\n", 'S41') },

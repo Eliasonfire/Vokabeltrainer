@@ -271,7 +271,7 @@ function wzBaueFamilien(){
        Einzahl — und die steht schon darin. Seit 19.10.2026 gibt es ALLE Pluralkarten
        (pluralKartenStufe() in js/kern.js); ohne diese Zeile stünde jede Familie mit ihren
        Mehrzahlen doppelt da. MEINE Entscheidung, wie in der Wortliste weiter unten. */
-    if (w.istPlural) return;
+    if (w.istPlural || w.istGegenwart) return;   // Gegenwartskarte wie Mehrzahl (30.11.2026)
     var r = w.root && String(w.root).trim();
     if (!r) return;
     if (WZ_LEHNWORT.indexOf(wzVergleichsform(w.ar)) >= 0) return;
@@ -549,7 +549,7 @@ function wzBaueDuelle(){
   (typeof LERNBESTAND_IDS !== 'undefined' ? LERNBESTAND_IDS : []).forEach(function(id){ lern[String(id)] = true; });
 
   VOCAB_DATA.forEach(function(w){
-    if (!w || !w.ar || !w.de || w.istPlural) return;
+    if (!w || !w.ar || !w.de || w.istPlural || w.istGegenwart) return;
     var k = wzSkelett(w.sg || w.ar);
     if (k.length < 2) return;
     (nach[k] = nach[k] || []).push(w);

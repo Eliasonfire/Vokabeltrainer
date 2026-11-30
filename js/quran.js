@@ -1939,6 +1939,11 @@ function wendeQuranAnsichtAn(){
     b.classList.toggle('active', b.dataset.quranmodus === a.modus));
   document.querySelectorAll('[data-qurandarstellung]').forEach(b =>
     b.classList.toggle('active', b.dataset.qurandarstellung === a.darstellung));
+  /* Der Satz unter „Vers für Vers / Fließtext“ (30.11.2026, aus Talib, Begründung am Markup in index.html). */
+  const hinweisK = document.getElementById('qaDarstellungKaesten');
+  const hinweisL = document.getElementById('qaDarstellungListe');
+  if (hinweisK) hinweisK.classList.toggle('hidden', a.darstellung === 'liste');
+  if (hinweisL) hinweisL.classList.toggle('hidden', a.darstellung !== 'liste');
   document.querySelectorAll('[data-quranueb]').forEach(b =>
     b.classList.toggle('active', b.dataset.quranueb === a.uebersetzung));
   /* ⭐ Der dritte Knopf unter „Anzeigen" heisst nicht mehr fest „Deutsch".
