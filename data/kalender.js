@@ -188,6 +188,10 @@ const KALENDER_VOKABELN = [
   { id: 'isl-s56', ar: 'حَانَ وَقْتُ الْإِفْطَارِ', sg: 'حَانَ وَقْتُ الْإِفْطَارِ', de: 'Zeit, das Fasten zu brechen!', type: 'expression', chapter: 'personal', book: 'personal' },
   { id: 'isl-s57', ar: 'أَنَا صَائِمٌ الْيَوْمَ، شُكْرًا', sg: 'أَنَا صَائِمٌ الْيَوْمَ، شُكْرًا', de: 'Heute faste ich, danke.', type: 'expression', chapter: 'personal', book: 'personal' },
   { id: 'isl-s58', ar: 'أَدْعُو لَكَ', sg: 'أَدْعُو لَكَ', de: 'Ich bete für dich.', type: 'expression', chapter: 'personal', book: 'personal' },
+  /* 30.11.2026, 21:00. Elias, mit einem Bild der Google-Antwort zu li (li- + -ī = „mir / für mich“): „das brauche
+     ich als eigene vokabel … bei mir mach sie einfach so rein als eigene vokabel“. Wortart particle wie li- selbst
+     (Präposition mit Endung); keine Wurzel, kein Geschlecht. Die Bedeutung „mir / für mich“ steht so in seinem Bild. */
+  { id: 'eig-li', ar: 'لِي', sg: 'لِي', de: 'mir / für mich', type: 'particle', chapter: 'personal', book: 'personal' },
 ];
 
 /* Buchkarten, die nur ein anderes Deutsch bekommen (angewandt in js/buecher.js, vor seinen

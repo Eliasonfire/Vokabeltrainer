@@ -5305,4 +5305,10 @@ const ESELSBRUECKEN_ALT = {
     '⚠️ Falle: مَلَكٌ (Engel) und malik (König) unterscheiden sich nur im zweiten Vokal — a ist der Engel, i der König. Der Plural مَلَائِكَةٌ gehört nur zum Engel.',
     'Am Ende des Gebets grüßt du nach rechts und nach links — auch die beiden Engel, die bei dir sind und aufschreiben.'
   ],
+
+  'eig-li': [
+    '⭐ Aus deiner Dua „Dua Confidence & Erleichterung“: رَبِّ ٱشْرَحْ لِي صَدْرِي — „Mein Herr, weite MIR meine Brust“. Das لِي darin ist genau diese Vokabel: „mir“.',
+    '⭐ Aus deiner „Abend Dua 1“: فَاغْفِرْ لِي — „so vergib MIR“. Wer die Dua spricht, sagt jeden Abend لِي.',
+    'Gebaut aus zwei Teilen, die du hast: لِ (für, gehört) + ـِي (mein) = لِي „mir, für mich“. Gegenstück aus Sure 93, Vers 4: خَيْرٌ لَكَ — „besser für DICH“; mit ـِي statt ـكَ wird daraus „für mich“.'
+  ],
 };

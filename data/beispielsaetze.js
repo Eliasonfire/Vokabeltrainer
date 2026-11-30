@@ -2689,4 +2689,2180 @@ const BEISPIELSAETZE = {
      wäre gestellt. Die Eselsbrücken zeigen es an einem Begriff, den er kennt. */
 
   /* <<< KORAN-HAEUFIGSTE-ENDE */
+
+  /* <<< MEHRZAHL-DUAL-SAETZE (30.11.2026): Sätze für die Karten <id>#pl und <id>#du, kartenSatz() in js/kern.js */
+  /* عَصَافِيرُ — Spatzen (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45876#pl': {
+    sentAr: 'عَلَى الشَّجَرَةِ عَصَافِيرُ صَغِيرَةٌ.',
+    sentDe: 'Auf dem Baum sind kleine Spatzen.'
+  },
+  /* طُيُورٌ — Vögel (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45877#pl': {
+    sentAr: 'فِي السَّمَاءِ طُيُورٌ.',
+    sentDe: 'Am Himmel sind Vögel.'
+  },
+  /* لُغَاتٌ — Sprachen (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45879#pl': {
+    sentAr: 'هَذِهِ لُغَاتٌ صَعْبَةٌ.',
+    sentDe: 'Das sind schwere Sprachen.'
+  },
+  /* مُجْتَهِدُونَ — fleißig (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45881#pl': {
+    sentAr: 'الطُّلَّابُ مُجْتَهِدُونَ.',
+    sentDe: 'Die Studenten sind fleißig.'
+  },
+  /* مَشْهُورُونَ — berühmt (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45882#pl': {
+    sentAr: 'هَؤُلَاءِ أَطِبَّاءُ مَشْهُورُونَ.',
+    sentDe: 'Das sind berühmte Ärzte.'
+  },
+  /* صِعَابٌ — schwierig (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45884#pl': {
+    sentAr: 'هَذِهِ دُرُوسٌ صِعَابٌ.',
+    sentDe: 'Das sind schwierige Lektionen.'
+  },
+  /* مُدُنٌ — Städte (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45885#pl': {
+    sentAr: 'فِي الْيَابَانِ مُدُنٌ كَبِيرَةٌ.',
+    sentDe: 'In Japan gibt es große Städte.'
+  },
+  /* أَيَّامٌ — Tage (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45887#pl': {
+    sentAr: 'فِي الْأُسْبُوعِ سَبْعَةُ أَيَّامٍ.',
+    sentDe: 'Die Woche hat sieben Tage.'
+  },
+  /* أَكْوَابٌ — Tassen / Becher / Trinkgläser (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45889#pl': {
+    sentAr: 'الْأَكْوَابُ فِي الْمَطْبَخِ.',
+    sentDe: 'Die Becher sind in der Küche.'
+  },
+  /* مَكْتَبَاتٌ — Bibliotheken / Buchläden (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45890#pl': {
+    sentAr: 'فِي الْجَامِعَةِ مَكْتَبَاتٌ كَبِيرَةٌ.',
+    sentDe: 'An der Universität gibt es große Bibliotheken.'
+  },
+  /* مُسْتَوْصَفَاتٌ — Kliniken / kleine Krankenhäuser (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45892#pl': {
+    sentAr: 'الْمُسْتَوْصَفَاتُ قَرِيبَةٌ مِنَ الْبَيْتِ.',
+    sentDe: 'Die Kliniken sind nah am Haus.'
+  },
+  /* مَرَاوِحُ — Ventilatoren (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45893#pl': {
+    sentAr: 'فِي الْفَصْلِ مَرَاوِحُ.',
+    sentDe: 'Im Klassenzimmer gibt es Ventilatoren.'
+  },
+  /* ثَانَوِيَّاتٌ — weiterführende Schulen (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45895#pl': {
+    sentAr: 'فِي الْمَدِينَةِ ثَانَوِيَّاتٌ جَدِيدَةٌ.',
+    sentDe: 'In der Stadt gibt es neue weiterführende Schulen.'
+  },
+  /* وُزَرَاءُ — Minister (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45896#pl': {
+    sentAr: 'الْوُزَرَاءُ فِي الْمَطَارِ.',
+    sentDe: 'Die Minister sind am Flughafen.'
+  },
+  /* إِخْوَةٌ / إِخْوَانٌ — Brüder (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  'madina1-l6-ach#pl': {
+    sentAr: 'إِخْوَتِي فِي الْجَامِعَةِ.',
+    sentDe: 'Meine Brüder sind an der Universität.'
+  },
+  /* أَخَوَاتٌ — Schwestern (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  'madina1-l6-ucht#pl': {
+    sentAr: 'أَخَوَاتِي فِي الْبَيْتِ.',
+    sentDe: 'Meine Schwestern sind zu Hause.'
+  },
+  /* زُمَلَاءُ — Kollegen / Mitschüler (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45899#pl': {
+    sentAr: 'هَؤُلَاءِ زُمَلَائِي.',
+    sentDe: 'Das sind meine Mitschüler.'
+  },
+  /* زَوْجَاتٌ — Ehefrauen (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45900#pl': {
+    sentAr: 'زَوْجَاتُ الْمُدَرِّسِينَ مُدَرِّسَاتٌ.',
+    sentDe: 'Die Ehefrauen der Lehrer sind Lehrerinnen.'
+  },
+  /* أَطْفَالٌ — Kinder (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45901#pl': {
+    sentAr: 'الْأَطْفَالُ فِي الْحَدِيقَةِ.',
+    sentDe: 'Die Kinder sind im Garten.'
+  },
+  /* فِتْيَةٌ / فِتْيَانٌ — junge Männer (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45902#pl': {
+    sentAr: 'هَؤُلَاءِ فِتْيَةٌ مُجْتَهِدُونَ.',
+    sentDe: 'Das sind fleißige junge Männer.'
+  },
+  /* عَمَّاتٌ — Tanten väterlicherseits (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45904#pl': {
+    sentAr: 'عَمَّاتِي فِي الْمَطْبَخِ.',
+    sentDe: 'Meine Tanten (väterlicherseits) sind in der Küche.'
+  },
+  /* خَالَاتٌ — Tanten mütterlicherseits (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45905#pl': {
+    sentAr: 'خَالَاتِي مُدَرِّسَاتٌ.',
+    sentDe: 'Meine Tanten (mütterlicherseits) sind Lehrerinnen.'
+  },
+  /* أَشْجَارٌ — Bäume (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45906#pl': {
+    sentAr: 'فِي الْحَدِيقَةِ أَشْجَارٌ كَبِيرَةٌ.',
+    sentDe: 'Im Garten gibt es große Bäume.'
+  },
+  /* مَدَارِسُ مُتَوَسِّطَةٌ — Mittelschulen (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45908#pl': {
+    sentAr: 'فِي الْمَدِينَةِ مَدَارِسُ مُتَوَسِّطَةٌ.',
+    sentDe: 'In der Stadt gibt es Mittelschulen.'
+  },
+  /* مُفَتِّشُونَ — Inspektoren (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45909#pl': {
+    sentAr: 'الْمُفَتِّشُونَ فِي الْمَدْرَسَةِ.',
+    sentDe: 'Die Inspektoren sind in der Schule.'
+  },
+  /* فَتَيَاتٌ — junge Frauen (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45910#pl': {
+    sentAr: 'الْفَتَيَاتُ فِي الْجَامِعَةِ.',
+    sentDe: 'Die jungen Frauen sind an der Universität.'
+  },
+  /* مَمَالِكُ — Königreiche (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45912#pl': {
+    sentAr: 'هَذِهِ مَمَالِكُ قَدِيمَةٌ.',
+    sentDe: 'Das sind alte Königreiche.'
+  },
+  /* مَكَاوٍ — Bügeleisen (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45841#pl': {
+    sentAr: 'الْمَكَاوِي فِي الْغُرْفَةِ.',
+    sentDe: 'Die Bügeleisen sind im Zimmer.'
+  },
+  /* أَفْوَاهٌ — Münder (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45853#pl': {
+    sentAr: 'لِلْأَطْفَالِ أَفْوَاهٌ صَغِيرَةٌ.',
+    sentDe: 'Kinder haben kleine Münder.'
+  },
+  /* أَيْدٍ / أَيَادٍ — Hände (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45857#pl': {
+    sentAr: 'الْأَيْدِي وَسِخَةٌ.',
+    sentDe: 'Die Hände sind schmutzig.'
+  },
+  /* بُيُوتٌ / أَبْيَاتٌ — Häuser (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten)
+     Mehrzahl von Sachen: hādhihi und Adjektiv in der weiblichen Einzahl. */
+  '45751#pl': {
+    sentAr: 'هَذِهِ بُيُوتٌ جَدِيدَةٌ.',
+    sentDe: 'Das sind neue Häuser.'
+  },
+  /* مَسَاجِدُ — Moscheen (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten)
+     masājidu ohne Tanwīn (mamnūʿ min aṣ-ṣarf). */
+  '45752#pl': {
+    sentAr: 'فِي الْمَدِينَةِ مَسَاجِدُ كَبِيرَةٌ.',
+    sentDe: 'In der Stadt gibt es große Moscheen.'
+  },
+  /* أَبْوَابٌ — Türen (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten)
+     Genitivverbindung. */
+  '45753#pl': {
+    sentAr: 'أَبْوَابُ الْمَسْجِدِ مَفْتُوحَةٌ.',
+    sentDe: 'Die Türen der Moschee sind offen.'
+  },
+  /* كُتُبٌ — Bücher (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45754#pl': {
+    sentAr: 'الْكُتُبُ عَلَى الْمَكْتَبِ.',
+    sentDe: 'Die Bücher liegen auf dem Schreibtisch.'
+  },
+  /* أَقْلَامٌ — Stifte (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45755#pl': {
+    sentAr: 'فِي الْحَقِيبَةِ أَقْلَامٌ.',
+    sentDe: 'In der Tasche sind Stifte.'
+  },
+  /* مَفَاتِيحُ — Schlüssel (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45756#pl': {
+    sentAr: 'مَفَاتِيحُ الْبَيْتِ عَلَى الْمَكْتَبِ.',
+    sentDe: 'Die Hausschlüssel liegen auf dem Schreibtisch.'
+  },
+  /* مَكَاتِبُ — Schreibtische / Büros / Ämter (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45757#pl': {
+    sentAr: 'فِي الْفَصْلِ مَكَاتِبُ جَدِيدَةٌ.',
+    sentDe: 'Im Klassenzimmer gibt es neue Schreibtische.'
+  },
+  /* أَسِرَّةٌ — Betten (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45758#pl': {
+    sentAr: 'فِي الْغُرْفَةِ أَسِرَّةٌ صَغِيرَةٌ.',
+    sentDe: 'Im Zimmer gibt es kleine Betten.'
+  },
+  /* كَرَاسِيُّ — Stühle (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45759#pl': {
+    sentAr: 'الْكَرَاسِيُّ فِي الْفَصْلِ.',
+    sentDe: 'Die Stühle sind im Klassenzimmer.'
+  },
+  /* نُجُومٌ — Sterne (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45760#pl': {
+    sentAr: 'فِي السَّمَاءِ نُجُومٌ.',
+    sentDe: 'Am Himmel sind Sterne.'
+  },
+  /* أَطِبَّاءُ — Ärzte (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten)
+     Mehrzahl von Menschen: hāʾulāʾi; aṭibbāʾu ohne Tanwīn. */
+  '45761#pl': {
+    sentAr: 'هَؤُلَاءِ أَطِبَّاءُ جُدُدٌ.',
+    sentDe: 'Das sind neue Ärzte.'
+  },
+  /* أَوْلَادٌ — Jungen (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45762#pl': {
+    sentAr: 'الْأَوْلَادُ فِي الْبَيْتِ.',
+    sentDe: 'Die Jungen sind im Haus.'
+  },
+  /* طُلَّابٌ — Studenten (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45763#pl': {
+    sentAr: 'الطُّلَّابُ فِي الْفَصْلِ.',
+    sentDe: 'Die Studenten sind im Klassenzimmer.'
+  },
+  /* رِجَالٌ — Männer (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45764#pl': {
+    sentAr: 'الرِّجَالُ فِي الْمَسْجِدِ.',
+    sentDe: 'Die Männer sind in der Moschee.'
+  },
+  /* تُجَّارٌ — Händler (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45765#pl': {
+    sentAr: 'هَؤُلَاءِ تُجَّارٌ أَغْنِيَاءُ.',
+    sentDe: 'Das sind reiche Händler.'
+  },
+  /* كِلَابٌ — Hunde (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45766#pl': {
+    sentAr: 'هَذِهِ كِلَابٌ صَغِيرَةٌ.',
+    sentDe: 'Das sind kleine Hunde.'
+  },
+  /* قِطَطٌ — Katzen (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45767#pl': {
+    sentAr: 'الْقِطَطُ تَحْتَ السَّرِيرِ.',
+    sentDe: 'Die Katzen sind unter dem Bett.'
+  },
+  /* حُمُرٌ — Esel (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45768#pl': {
+    sentAr: 'الْحُمُرُ صَغِيرَةٌ.',
+    sentDe: 'Die Esel sind klein.'
+  },
+  /* أَحْصِنَةٌ — Pferde (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45769#pl': {
+    sentAr: 'الْأَحْصِنَةُ جَمِيلَةٌ.',
+    sentDe: 'Die Pferde sind schön.'
+  },
+  /* جِمَالٌ — Kamele (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45770#pl': {
+    sentAr: 'هَذِهِ جِمَالٌ كَبِيرَةٌ.',
+    sentDe: 'Das sind große Kamele.'
+  },
+  /* دُيُوكٌ — Hähne (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45771#pl': {
+    sentAr: 'هَذِهِ دُيُوكٌ جَمِيلَةٌ.',
+    sentDe: 'Das sind schöne Hähne.'
+  },
+  /* مُدَرِّسُونَ — Lehrer (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45772#pl': {
+    sentAr: 'الْمُدَرِّسُونَ فِي الْجَامِعَةِ.',
+    sentDe: 'Die Lehrer sind an der Universität.'
+  },
+  /* مَنَادِيلُ — Tücher (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten)
+     manādīlu ohne Tanwīn. */
+  '45773#pl': {
+    sentAr: 'هَذِهِ مَنَادِيلُ نَظِيفَةٌ.',
+    sentDe: 'Das sind saubere Tücher.'
+  },
+  /* أَئِمَّةٌ — Imame (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45779#pl': {
+    sentAr: 'الْأَئِمَّةُ فِي الْمَسْجِدِ.',
+    sentDe: 'Die Imame sind in der Moschee.'
+  },
+  /* حِجَارَةٌ — Steine (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45780#pl': {
+    sentAr: 'هَذِهِ حِجَارَةٌ ثَقِيلَةٌ.',
+    sentDe: 'Das sind schwere Steine.'
+  },
+  /* أَلْبَانٌ — Milch (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45782#pl': {
+    sentAr: 'هَذِهِ أَلْبَانٌ بَارِدَةٌ.',
+    sentDe: 'Das sind kalte Milchsorten.'
+  },
+  /* أَغْنِيَاءُ — reich (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45783#pl': {
+    sentAr: 'هَؤُلَاءِ التُّجَّارُ أَغْنِيَاءُ.',
+    sentDe: 'Diese Händler sind reich.'
+  },
+  /* فُقَرَاءُ — arm (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45784#pl': {
+    sentAr: 'هَؤُلَاءِ الرِّجَالُ فُقَرَاءُ.',
+    sentDe: 'Diese Männer sind arm.'
+  },
+  /* طِوَالٌ — groß (lang) (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45785#pl': {
+    sentAr: 'الطُّلَّابُ طِوَالٌ.',
+    sentDe: 'Die Studenten sind groß.'
+  },
+  /* قِصَارٌ — kurz (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45786#pl': {
+    sentAr: 'الْأَوْلَادُ قِصَارٌ.',
+    sentDe: 'Die Jungen sind klein.'
+  },
+  /* جَالِسُونَ — sitzend (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45789#pl': {
+    sentAr: 'الطُّلَّابُ جَالِسُونَ فِي الْفَصْلِ.',
+    sentDe: 'Die Studenten sitzen im Klassenzimmer.'
+  },
+  /* وَاقِفُونَ — stehend (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45790#pl': {
+    sentAr: 'الرِّجَالُ وَاقِفُونَ أَمَامَ الْمَسْجِدِ.',
+    sentDe: 'Die Männer stehen vor der Moschee.'
+  },
+  /* جُدُدٌ — neu (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45791#pl': {
+    sentAr: 'هَؤُلَاءِ طُلَّابٌ جُدُدٌ.',
+    sentDe: 'Das sind neue Studenten.'
+  },
+  /* قُدَمَاءُ — alt (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45792#pl': {
+    sentAr: 'هَؤُلَاءِ طُلَّابٌ قُدَمَاءُ.',
+    sentDe: 'Das sind alte Studenten.'
+  },
+  /* قَرِيبُونَ — nah (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45793#pl': {
+    sentAr: 'الْأَوْلَادُ قَرِيبُونَ مِنَ الْبَيْتِ.',
+    sentDe: 'Die Jungen sind nah am Haus.'
+  },
+  /* بَعِيدُونَ — fern (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45794#pl': {
+    sentAr: 'الرِّجَالُ بَعِيدُونَ.',
+    sentDe: 'Die Männer sind weit weg.'
+  },
+  /* نَظِيفُونَ — sauber (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45795#pl': {
+    sentAr: 'الْأَوْلَادُ نَظِيفُونَ.',
+    sentDe: 'Die Jungen sind sauber.'
+  },
+  /* وَسِخُونَ — schmutzig (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45796#pl': {
+    sentAr: 'هَؤُلَاءِ الْأَوْلَادُ وَسِخُونَ.',
+    sentDe: 'Diese Jungen sind schmutzig.'
+  },
+  /* صِغَارٌ — klein (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45797#pl': {
+    sentAr: 'هَؤُلَاءِ أَوْلَادٌ صِغَارٌ.',
+    sentDe: 'Das sind kleine Jungen.'
+  },
+  /* كِبَارٌ — groß (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45798#pl': {
+    sentAr: 'هَؤُلَاءِ رِجَالٌ كِبَارٌ.',
+    sentDe: 'Das sind große Männer.'
+  },
+  /* خِفَافٌ — leicht (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45799#pl': {
+    sentAr: 'الْأَوْلَادُ خِفَافٌ.',
+    sentDe: 'Die Jungen sind leicht.'
+  },
+  /* ثِقَالٌ — schwer (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45800#pl': {
+    sentAr: 'الرِّجَالُ ثِقَالٌ.',
+    sentDe: 'Die Männer sind schwer.'
+  },
+  /* أَوْرَاقٌ — Papiere (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45801#pl': {
+    sentAr: 'هَذِهِ أَوْرَاقٌ جَدِيدَةٌ.',
+    sentDe: 'Das sind neue Papiere.'
+  },
+  /* مِيَاه / أَمْوَاه / أَمْوَاء — Wasser (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45802#pl': {
+    sentAr: 'هَذِهِ مِيَاهٌ بَارِدَةٌ.',
+    sentDe: 'Das sind kalte Gewässer.'
+  },
+  /* تَفَافِيحُ — Äpfel (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten)
+     tafāfīḥu ohne Tanwīn. */
+  '45803#pl': {
+    sentAr: 'هَذِهِ تَفَافِيحُ حُلْوَةٌ.',
+    sentDe: 'Das sind süße Äpfel.'
+  },
+  /* دَكَاكِينُ — Geschäfte (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45804#pl': {
+    sentAr: 'فِي السُّوقِ دَكَاكِينُ صَغِيرَةٌ.',
+    sentDe: 'Auf dem Markt gibt es kleine Geschäfte.'
+  },
+  /* جَمِيلُونَ — schön (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45805#pl': {
+    sentAr: 'الْأَوْلَادُ جَمِيلُونَ.',
+    sentDe: 'Die Jungen sind schön.'
+  },
+  /* حُلْوُونَ — süß (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45806#pl': {
+    sentAr: 'الْأَوْلَادُ الصِّغَارُ حُلْوُونَ.',
+    sentDe: 'Die kleinen Jungen sind süß.'
+  },
+  /* مَرْضَى — krank (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45807#pl': {
+    sentAr: 'هَؤُلَاءِ الرِّجَالُ مَرْضَى.',
+    sentDe: 'Diese Männer sind krank.'
+  },
+  /* مَدَارِسُ — Schulen (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45817#pl': {
+    sentAr: 'فِي الْمَدِينَةِ مَدَارِسُ جَدِيدَةٌ.',
+    sentDe: 'In der Stadt gibt es neue Schulen.'
+  },
+  /* أَسْوَاقٌ — Märkte (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45818#pl': {
+    sentAr: 'الْأَسْوَاقُ قَرِيبَةٌ مِنَ الْبَيْتِ.',
+    sentDe: 'Die Märkte sind nah am Haus.'
+  },
+  /* جَامِعَاتٌ — Universitäten (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45819#pl': {
+    sentAr: 'هَذِهِ جَامِعَاتٌ قَدِيمَةٌ.',
+    sentDe: 'Das sind alte Universitäten.'
+  },
+  /* مُدِيرُونَ — Direktoren (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45820#pl': {
+    sentAr: 'الْمُدِيرُونَ فِي الْمَدْرَسَةِ.',
+    sentDe: 'Die Direktoren sind in der Schule.'
+  },
+  /* غُرَفٌ — Zimmer (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45821#pl': {
+    sentAr: 'فِي الْبَيْتِ غُرَفٌ كَبِيرَةٌ.',
+    sentDe: 'Im Haus gibt es große Zimmer.'
+  },
+  /* حَمَّامَاتٌ — Badezimmer (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45822#pl': {
+    sentAr: 'الْحَمَّامَاتُ نَظِيفَةٌ.',
+    sentDe: 'Die Badezimmer sind sauber.'
+  },
+  /* مَطَابِخُ — Küchen (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45823#pl': {
+    sentAr: 'مَطَابِخُ الْجَامِعَةِ وَسِخَةٌ.',
+    sentDe: 'Die Küchen der Universität sind schmutzig.'
+  },
+  /* سَمَاوَاتٌ — Himmel (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten)
+     Genitivverbindung. */
+  '45824#pl': {
+    sentAr: 'اللَّهُ رَبُّ السَّمَاوَاتِ.',
+    sentDe: 'Allah ist der Herr der Himmel.'
+  },
+  /* فُصُولٌ — Klassenzimmer / Kapitel (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45825#pl': {
+    sentAr: 'فُصُولُ الْمَدْرَسَةِ نَظِيفَةٌ.',
+    sentDe: 'Die Klassenzimmer der Schule sind sauber.'
+  },
+  /* مَرَاحِيضُ — Toiletten (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45826#pl': {
+    sentAr: 'الْمَرَاحِيضُ هُنَاكَ.',
+    sentDe: 'Die Toiletten sind dort.'
+  },
+  /* رُسُلٌ — Gesandte (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45827#pl': {
+    sentAr: 'هَؤُلَاءِ رُسُلُ اللَّهِ.',
+    sentDe: 'Das sind die Gesandten Allahs.'
+  },
+  /* أَعْمَامٌ — Onkel väterlicherseits (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45829#pl': {
+    sentAr: 'أَعْمَامِي فِي الْمَدِينَةِ.',
+    sentDe: 'Meine Onkel (väterlicherseits) sind in der Stadt.'
+  },
+  /* أَبْنَاءٌ — Söhne (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45830#pl': {
+    sentAr: 'أَبْنَاءُ الْمُدَرِّسِ فِي الْمَدْرَسَةِ.',
+    sentDe: 'Die Söhne des Lehrers sind in der Schule.'
+  },
+  /* شَوَارِعُ — Straßen (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45831#pl': {
+    sentAr: 'شَوَارِعُ الْمَدِينَةِ نَظِيفَةٌ.',
+    sentDe: 'Die Straßen der Stadt sind sauber.'
+  },
+  /* سَيَّارَاتٌ — Autos (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45832#pl': {
+    sentAr: 'السَّيَّارَاتُ أَمَامَ الْبَيْتِ.',
+    sentDe: 'Die Autos stehen vor dem Haus.'
+  },
+  /* أَخْوَالٌ — Onkel mütterlicherseits (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45835#pl': {
+    sentAr: 'أَخْوَالِي تُجَّارٌ.',
+    sentDe: 'Meine Onkel (mütterlicherseits) sind Händler.'
+  },
+  /* بَنَاتٌ — Töchter / Mädchen (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45838#pl': {
+    sentAr: 'بَنَاتُ الْمُدِيرِ فِي الْجَامِعَةِ.',
+    sentDe: 'Die Töchter des Direktors sind an der Universität.'
+  },
+  /* أَسْمَاءٌ — Namen (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45839#pl': {
+    sentAr: 'هَذِهِ أَسْمَاءُ الطُّلَّابِ.',
+    sentDe: 'Das sind die Namen der Studenten.'
+  },
+  /* حَقَائِبُ — Taschen / Rucksäcke (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45840#pl': {
+    sentAr: 'حَقَائِبُ الطُّلَّابِ فِي الْفَصْلِ.',
+    sentDe: 'Die Taschen der Studenten sind im Klassenzimmer.'
+  },
+  /* بَقَرٌ / بَقَرَاتٌ — Kühe (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45842#pl': {
+    sentAr: 'الْبَقَرُ فِي الْحَقْلِ.',
+    sentDe: 'Die Kühe sind auf dem Feld.'
+  },
+  /* دَرَّاجَاتٌ — Fahrräder (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45843#pl': {
+    sentAr: 'الدَّرَّاجَاتُ أَمَامَ الْمَدْرَسَةِ.',
+    sentDe: 'Die Fahrräder stehen vor der Schule.'
+  },
+  /* مَلَاعِقُ — Löffel (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45844#pl': {
+    sentAr: 'الْمَلَاعِقُ فِي الْمَطْبَخِ.',
+    sentDe: 'Die Löffel sind in der Küche.'
+  },
+  /* فَلَّاحُونَ — Bauern (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45845#pl': {
+    sentAr: 'الْفَلَّاحُونَ فِي الْحَقْلِ.',
+    sentDe: 'Die Bauern sind auf dem Feld.'
+  },
+  /* أُمَّهَاتٌ — Mütter (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45846#pl': {
+    sentAr: 'أُمَّهَاتُ الطُّلَّابِ فِي الْمَدْرَسَةِ.',
+    sentDe: 'Die Mütter der Schüler sind in der Schule.'
+  },
+  /* آبَاءٌ — Väter (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45847#pl': {
+    sentAr: 'آبَاءُ الْأَوْلَادِ فِي الْمَسْجِدِ.',
+    sentDe: 'Die Väter der Jungen sind in der Moschee.'
+  },
+  /* ثَلَّاجَاتٌ — Kühlschränke (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45848#pl': {
+    sentAr: 'هَذِهِ ثَلَّاجَاتٌ جَدِيدَةٌ.',
+    sentDe: 'Das sind neue Kühlschränke.'
+  },
+  /* قَهَوَات / قَهَاوٍ — Kaffees (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45851#pl': {
+    sentAr: 'هَذِهِ قَهَوَاتٌ حَارَّةٌ.',
+    sentDe: 'Das sind heiße Kaffees.'
+  },
+  /* أُنُوفٌ — Nasen (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45852#pl': {
+    sentAr: 'أُنُوفُ الْأَوْلَادِ صَغِيرَةٌ.',
+    sentDe: 'Die Nasen der Jungen sind klein.'
+  },
+  /* قُدُورٌ — Kochtöpfe (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45854#pl': {
+    sentAr: 'الْقُدُورُ فِي الْمَطْبَخِ.',
+    sentDe: 'Die Kochtöpfe sind in der Küche.'
+  },
+  /* آذَانٌ — Ohren (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45855#pl': {
+    sentAr: 'آذَانُ الْحُمُرِ طَوِيلَةٌ.',
+    sentDe: 'Die Ohren der Esel sind lang.'
+  },
+  /* عُيُونٌ / أَعْيُنٌ — Augen (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45856#pl': {
+    sentAr: 'عُيُونُ الْقِطَطِ جَمِيلَةٌ.',
+    sentDe: 'Die Augen der Katzen sind schön.'
+  },
+  /* أَرْجُلٌ — Beine / Füße (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45858#pl': {
+    sentAr: 'أَرْجُلُ الرِّجَالِ طَوِيلَةٌ.',
+    sentDe: 'Die Beine der Männer sind lang.'
+  },
+  /* سِرَاعٌ — schnell (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45859#pl': {
+    sentAr: 'هَؤُلَاءِ الْأَوْلَادُ سِرَاعٌ.',
+    sentDe: 'Diese Jungen sind schnell.'
+  },
+  /* نَوَافِذُ — Fenster (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45860#pl': {
+    sentAr: 'نَوَافِذُ الْفَصْلِ مَفْتُوحَةٌ.',
+    sentDe: 'Die Fenster des Klassenzimmers sind offen.'
+  },
+  /* نُوقٌ — Kamelstuten (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45862#pl': {
+    sentAr: 'هَذِهِ نُوقٌ كَبِيرَةٌ.',
+    sentDe: 'Das sind große Kamelstuten.'
+  },
+  /* بَطٌّ / بَطَّاتٌ — Enten (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45863#pl': {
+    sentAr: 'الْبَطُّ فِي النَّهْرِ.',
+    sentDe: 'Die Enten sind im Fluss.'
+  },
+  /* مُمَرِّضَاتٌ — Krankenschwestern (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45864#pl': {
+    sentAr: 'الْمُمَرِّضَاتُ فِي الْمُسْتَشْفَى.',
+    sentDe: 'Die Krankenschwestern sind im Krankenhaus.'
+  },
+  /* بَيْضٌ / بَيْضَاتٌ — Eier (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45865#pl': {
+    sentAr: 'الْبَيْضُ فِي الثَّلَّاجَةِ.',
+    sentDe: 'Die Eier sind im Kühlschrank.'
+  },
+  /* مُؤَذِّنُونَ — Gebetsrufer (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45866#pl': {
+    sentAr: 'الْمُؤَذِّنُونَ فِي الْمَسَاجِدِ.',
+    sentDe: 'Die Gebetsrufer sind in den Moscheen.'
+  },
+  /* دَجَاجٌ / دَجَاجَاتٌ — Hennen (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45867#pl': {
+    sentAr: 'الدَّجَاجُ تَحْتَ الشَّجَرَةِ.',
+    sentDe: 'Die Hennen sind unter dem Baum.'
+  },
+  /* سَكَاكِينُ — Messer (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45869#pl': {
+    sentAr: 'هَذِهِ سَكَاكِينُ حَادَّةٌ.',
+    sentDe: 'Das sind scharfe Messer.'
+  },
+  /* مُسْتَشْفَيَاتٌ — Krankenhäuser (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45874#pl': {
+    sentAr: 'فِي الْمَدِينَةِ مُسْتَشْفَيَاتٌ كَبِيرَةٌ.',
+    sentDe: 'In der Stadt gibt es große Krankenhäuser.'
+  },
+  /* ضُيُوفٌ — Gäste (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45913#pl': {
+    sentAr: 'فِي الْبَيْتِ ضُيُوفٌ.',
+    sentDe: 'Im Haus sind Gäste.'
+  },
+  /* حُقُولٌ — Felder (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45914#pl': {
+    sentAr: 'حُقُولُ الْفَلَّاحِينَ كَبِيرَةٌ.',
+    sentDe: 'Die Felder der Bauern sind groß.'
+  },
+  /* مَطَاعِمُ — Restaurants (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45916#pl': {
+    sentAr: 'مَطَاعِمُ الْمَدِينَةِ نَظِيفَةٌ.',
+    sentDe: 'Die Restaurants der Stadt sind sauber.'
+  },
+  /* شُيُوخٌ — alte Männer / Gelehrte (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45917#pl': {
+    sentAr: 'الشُّيُوخُ فِي الْمَسْجِدِ.',
+    sentDe: 'Die alten Männer sind in der Moschee.'
+  },
+  /* أُسْتَاذَاتٌ — Professorinnen (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45918#pl': {
+    sentAr: 'الْأُسْتَاذَاتُ فِي الْجَامِعَةِ.',
+    sentDe: 'Die Professorinnen sind an der Universität.'
+  },
+  /* نِسَاءٌ — Frauen (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45919#pl': {
+    sentAr: 'النِّسَاءُ فِي الْبَيْتِ.',
+    sentDe: 'Die Frauen sind im Haus.'
+  },
+  /* أَزْوَاجٌ — Ehemänner (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45920#pl': {
+    sentAr: 'أَزْوَاجُ الْمُمَرِّضَاتِ أَطِبَّاءُ.',
+    sentDe: 'Die Ehemänner der Krankenschwestern sind Ärzte.'
+  },
+  /* دَسَاتِيرُ — Verfassungen (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45921#pl': {
+    sentAr: 'هَذِهِ دَسَاتِيرُ قَدِيمَةٌ.',
+    sentDe: 'Das sind alte Verfassungen.'
+  },
+  /* مَحَاكِمُ — Gerichte (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45923#pl': {
+    sentAr: 'فِي الْمَدِينَةِ مَحَاكِمُ.',
+    sentDe: 'In der Stadt gibt es Gerichte.'
+  },
+  /* أَحْفَادٌ — Enkel (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45924#pl': {
+    sentAr: 'أَحْفَادُ الشَّيْخِ فِي الْبَيْتِ.',
+    sentDe: 'Die Enkel des alten Mannes sind im Haus.'
+  },
+  /* حَدَائِقُ — Gärten (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45925#pl': {
+    sentAr: 'حَدَائِقُ الْمَدِينَةِ جَمِيلَةٌ.',
+    sentDe: 'Die Gärten der Stadt sind schön.'
+  },
+  /* مَطَارَاتٌ — Flughäfen (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45928#pl': {
+    sentAr: 'فِي الْيَابَانِ مَطَارَاتٌ كَبِيرَةٌ.',
+    sentDe: 'In Japan gibt es große Flughäfen.'
+  },
+  /* أَنْبِيَاءُ — Propheten (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45933#pl': {
+    sentAr: 'هَؤُلَاءِ أَنْبِيَاءُ اللَّهِ.',
+    sentDe: 'Das sind die Propheten Allahs.'
+  },
+  /* أَسَابِيعُ — Wochen (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten)
+     asābīʿa: Genitiv mit Fatḥa (mamnūʿ min aṣ-ṣarf). */
+  '45934#pl': {
+    sentAr: 'فِي الشَّهْرِ أَرْبَعَةُ أَسَابِيعَ.',
+    sentDe: 'Der Monat hat vier Wochen.'
+  },
+  /* أَنْهَارٌ — Flüsse (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45935#pl': {
+    sentAr: 'فِي الْجَنَّةِ أَنْهَارٌ.',
+    sentDe: 'Im Paradies gibt es Flüsse.'
+  },
+  /* بِحَارٌ — Meere (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45936#pl': {
+    sentAr: 'الْبِحَارُ كَبِيرَةٌ.',
+    sentDe: 'Die Meere sind groß.'
+  },
+  /* فَنَادِقُ — Hotels (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45937#pl': {
+    sentAr: 'فَنَادِقُ الْمَدِينَةِ كَبِيرَةٌ.',
+    sentDe: 'Die Hotels der Stadt sind groß.'
+  },
+  /* رِخَاصٌ — billig (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45938#pl': {
+    sentAr: 'هَذِهِ أَقْلَامٌ رِخَاصٌ.',
+    sentDe: 'Das sind billige Stifte.'
+  },
+  /* عَجَلَاتٌ — Räder (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45939#pl': {
+    sentAr: 'عَجَلَاتُ السَّيَّارَةِ جَدِيدَةٌ.',
+    sentDe: 'Die Räder des Autos sind neu.'
+  },
+  /* سَنَوَاتٌ|سِنُونَ — Jahre (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45940#pl': {
+    sentAr: 'هَذِهِ سَنَوَاتٌ جَمِيلَةٌ.',
+    sentDe: 'Das sind schöne Jahre.'
+  },
+  /* مَسَاطِرُ — Lineale (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45941#pl': {
+    sentAr: 'الْمَسَاطِرُ فِي الْحَقِيبَةِ.',
+    sentDe: 'Die Lineale sind in der Tasche.'
+  },
+  /* سَبُّورَاتٌ — Tafeln (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45942#pl': {
+    sentAr: 'فِي الْفَصْلِ سَبُّورَاتٌ.',
+    sentDe: 'Im Klassenzimmer gibt es Tafeln.'
+  },
+  /* مُخْتَلِفُونَ — unterschiedlich (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45945#pl': {
+    sentAr: 'الطُّلَّابُ مُخْتَلِفُونَ.',
+    sentDe: 'Die Studenten sind unterschiedlich.'
+  },
+  /* أَثْمَانٌ — Preise (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45948#pl': {
+    sentAr: 'أَثْمَانُ الْكُتُبِ رَخِيصَةٌ.',
+    sentDe: 'Die Preise der Bücher sind niedrig.'
+  },
+  /* أَنْصَافٌ — Hälften (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45949#pl': {
+    sentAr: 'هَذِهِ أَنْصَافُ التُّفَّاحِ.',
+    sentDe: 'Das sind Apfelhälften.'
+  },
+  /* قُرُوشٌ — Geldeinheiten (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45950#pl': {
+    sentAr: 'عِنْدِي قُرُوشٌ.',
+    sentDe: 'Ich habe ein paar Piaster.'
+  },
+  /* رُكَّابٌ — Passagiere (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45951#pl': {
+    sentAr: 'الرُّكَّابُ فِي الْمَطَارِ.',
+    sentDe: 'Die Passagiere sind am Flughafen.'
+  },
+  /* أَسْئِلَةٌ — Fragen (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45952#pl': {
+    sentAr: 'هَذِهِ أَسْئِلَةٌ سَهْلَةٌ.',
+    sentDe: 'Das sind leichte Fragen.'
+  },
+  /* كَلِمَاتٌ — Wörter (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45953#pl': {
+    sentAr: 'هَذِهِ كَلِمَاتٌ جَدِيدَةٌ.',
+    sentDe: 'Das sind neue Wörter.'
+  },
+  /* حُرُوفٌ — Buchstaben (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45954#pl': {
+    sentAr: 'الْحُرُوفُ الْعَرَبِيَّةُ جَمِيلَةٌ.',
+    sentDe: 'Die arabischen Buchstaben sind schön.'
+  },
+  /* دُرُوس — Unterrichte; Lektionen (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45955#pl': {
+    sentAr: 'دُرُوسُ الْيَوْمِ سَهْلَةٌ.',
+    sentDe: 'Die Lektionen von heute sind leicht.'
+  },
+  /* حُمْرٌ — rot (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45958#pl': {
+    sentAr: 'هَذِهِ أَقْلَامٌ حُمْرٌ.',
+    sentDe: 'Das sind rote Stifte.'
+  },
+  /* زُرْقٌ — blau (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45959#pl': {
+    sentAr: 'هَذِهِ سَيَّارَاتٌ زُرْقٌ.',
+    sentDe: 'Das sind blaue Autos.'
+  },
+  /* خُضْرٌ — grün (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45960#pl': {
+    sentAr: 'هَذِهِ أَشْجَارٌ خُضْرٌ.',
+    sentDe: 'Das sind grüne Bäume.'
+  },
+  /* سُودٌ — schwarz (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45961#pl': {
+    sentAr: 'هَذِهِ قِطَطٌ سُودٌ.',
+    sentDe: 'Das sind schwarze Katzen.'
+  },
+  /* صُفْرٌ — gelb (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45962#pl': {
+    sentAr: 'هَذِهِ أَوْرَاقٌ صُفْرٌ.',
+    sentDe: 'Das sind gelbe Blätter.'
+  },
+  /* بِيضٌ — weiß (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45963#pl': {
+    sentAr: 'هَذِهِ بُيُوتٌ بِيضٌ.',
+    sentDe: 'Das sind weiße Häuser.'
+  },
+  /* فَنَاجِينُ — Teetassen (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45966#pl': {
+    sentAr: 'الْفَنَاجِينُ عَلَى الْمَكْتَبِ.',
+    sentDe: 'Die Teetassen stehen auf dem Schreibtisch.'
+  },
+  /* دَقَائِقُ — Minuten (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten)
+     daqāʾiqa: Genitiv mit Fatḥa (mamnūʿ min aṣ-ṣarf). */
+  '45967#pl': {
+    sentAr: 'الدَّرْسُ بَعْدَ دَقَائِقَ.',
+    sentDe: 'Die Lektion beginnt in ein paar Minuten.'
+  },
+  /* مُسْلِمُونَ — Muslime (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50312#pl': {
+    sentAr: 'نَحْنُ مُسْلِمُونَ.',
+    sentDe: 'Wir sind Muslime.'
+  },
+  /* مَتَاجِرُ — Läden / Geschäfte (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50338#pl': {
+    sentAr: 'فِي السُّوقِ مَتَاجِرُ.',
+    sentDe: 'Auf dem Markt gibt es Läden.'
+  },
+  /* حُجَّاجٌ — Pilger (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50387#pl': {
+    sentAr: 'الْحُجَّاجُ فِي الْمَسْجِدِ.',
+    sentDe: 'Die Pilger sind in der Moschee.'
+  },
+  /* حِوَارَاتٌ — Dialoge / Gespräche (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50173#pl': {
+    sentAr: 'فِي الْكِتَابِ حِوَارَاتٌ.',
+    sentDe: 'Im Buch gibt es Dialoge.'
+  },
+  /* مُرْشِدُونَ — Studienberater / Mentoren (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50174#pl': {
+    sentAr: 'الْمُرْشِدُونَ فِي الْجَامِعَةِ.',
+    sentDe: 'Die Studienberater sind an der Universität.'
+  },
+  /* اِسْتِمَارَاتٌ — Formulare (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50176#pl': {
+    sentAr: 'الِاسْتِمَارَاتُ عَلَى الْمَكْتَبِ.',
+    sentDe: 'Die Formulare liegen auf dem Schreibtisch.'
+  },
+  /* شُعَبٌ — Abteilungen / Sektionen (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50179#pl': {
+    sentAr: 'فِي الْجَامِعَةِ شُعَبٌ.',
+    sentDe: 'An der Universität gibt es Abteilungen.'
+  },
+  /* مُسْتَوَيَاتٌ — Niveaus / Stufen (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50180#pl': {
+    sentAr: 'فِي الْمَدْرَسَةِ مُسْتَوَيَاتٌ.',
+    sentDe: 'In der Schule gibt es Stufen.'
+  },
+  /* سَوَابِقُ — Präzedenzfälle / Vorgeschichten (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50184#pl': {
+    sentAr: 'لِلرَّجُلِ سَوَابِقُ.',
+    sentDe: 'Der Mann ist vorbestraft.'
+  },
+  /* أَطْهَارٌ — rein / sauber (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50185#pl': {
+    sentAr: 'هَؤُلَاءِ رِجَالٌ أَطْهَارٌ.',
+    sentDe: 'Das sind reine Männer.'
+  },
+  /* أَفْذَاذٌ — einzigartig / einzeln (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50186#pl': {
+    sentAr: 'هَؤُلَاءِ طُلَّابٌ أَفْذَاذٌ.',
+    sentDe: 'Das sind einzigartige Studenten.'
+  },
+  /* هِوَايَاتٌ — Hobbys (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50189#pl': {
+    sentAr: 'هَذِهِ هِوَايَاتِي.',
+    sentDe: 'Das sind meine Hobbys.'
+  },
+  /* فُرُوعٌ — Zweige / Filialen (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50190#pl': {
+    sentAr: 'لِلْمَطْعَمِ فُرُوعٌ فِي الْمَدِينَةِ.',
+    sentDe: 'Das Restaurant hat Filialen in der Stadt.'
+  },
+  /* لُقَمٌ — Bissen / Happen (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50191#pl': {
+    sentAr: 'هَذِهِ لُقَمٌ صَغِيرَةٌ.',
+    sentDe: 'Das sind kleine Bissen.'
+  },
+  /* أَضَاحِيُّ — Opfertiere (zum Opferfest) (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50193#pl': {
+    sentAr: 'الْأَضَاحِيُّ فِي الْحَقْلِ.',
+    sentDe: 'Die Opfertiere sind auf dem Feld.'
+  },
+  /* قَوَارِيرُ — Fläschchen / Kolben (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50194#pl': {
+    sentAr: 'الْقَوَارِيرُ فِي الْمَطْبَخِ.',
+    sentDe: 'Die Fläschchen sind in der Küche.'
+  },
+  /* سَوَائِلُ — Flüssigkeiten (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50195#pl': {
+    sentAr: 'السَّوَائِلُ فِي الثَّلَّاجَةِ.',
+    sentDe: 'Die Flüssigkeiten sind im Kühlschrank.'
+  },
+  /* أَحَادِيثُ — Hadithe (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '46126#pl': {
+    sentAr: 'هَذِهِ أَحَادِيثُ النَّبِيِّ.',
+    sentDe: 'Das sind Hadithe des Propheten.'
+  },
+  /* أَشْهُرٌ|شُهُورٌ — Monate (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '46070#pl': {
+    sentAr: 'هَذِهِ أَشْهُرٌ مُبَارَكَةٌ.',
+    sentDe: 'Das sind gesegnete Monate.'
+  },
+  /* ذُنُوب — Sünden (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '47016#pl': {
+    sentAr: 'لِلنَّاسِ ذُنُوبٌ.',
+    sentDe: 'Die Menschen haben Sünden.'
+  },
+  /* نَصَارَى — Christen (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '46913#pl': {
+    sentAr: 'هَؤُلَاءِ نَصَارَى.',
+    sentDe: 'Das sind Christen.'
+  },
+  /* نُفُوس — Selbst / Seelen (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '46552#pl': {
+    sentAr: 'النُّفُوسُ مُخْتَلِفَةٌ.',
+    sentDe: 'Die Seelen sind verschieden.'
+  },
+  /* ضُعَفَاء — schwach (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '46549#pl': {
+    sentAr: 'هَؤُلَاءِ الْأَطْفَالُ ضُعَفَاءُ.',
+    sentDe: 'Diese Kinder sind schwach.'
+  },
+  /* حُجُب — Bedeckungen / Schleier / Hijabs (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '48038#pl': {
+    sentAr: 'هَذِهِ حُجُبٌ جَمِيلَةٌ.',
+    sentDe: 'Das sind schöne Schleier.'
+  },
+  /* سُوَر — Suren / Kapitel im Quran (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '47991#pl': {
+    sentAr: 'هَذِهِ سُوَرٌ قَصِيرَةٌ.',
+    sentDe: 'Das sind kurze Suren.'
+  },
+  /* مَلَاعِبُ — Spielplätze / Sportplätze (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50339#pl': {
+    sentAr: 'فِي الْمَدِينَةِ مَلَاعِبُ.',
+    sentDe: 'In der Stadt gibt es Sportplätze.'
+  },
+  /* مَآذِنُ — Minarette (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '46235#pl': {
+    sentAr: 'لِلْمَسْجِدِ مَآذِنُ.',
+    sentDe: 'Die Moschee hat Minarette.'
+  },
+  /* مَلَائِكَةٌ — Engel (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50385#pl': {
+    sentAr: 'الْمَلَائِكَةُ فِي السَّمَاءِ.',
+    sentDe: 'Die Engel sind im Himmel.'
+  },
+  /* حَسَنَات — gute Taten / gute Dinge (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '47944#pl': {
+    sentAr: 'هَذِهِ حَسَنَاتٌ.',
+    sentDe: 'Das sind gute Taten.'
+  },
+  /* صَدَقَات — Almosen / Wohltätigkeiten (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '47858#pl': {
+    sentAr: 'الصَّدَقَاتُ لِلْفُقَرَاءِ.',
+    sentDe: 'Die Almosen sind für die Armen.'
+  },
+  /* جَنَّات — Gärten; Paradiese (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '47215#pl': {
+    sentAr: 'لِلْمُؤْمِنِينَ جَنَّاتٌ.',
+    sentDe: 'Für die Gläubigen gibt es Gärten im Paradies.'
+  },
+  /* خُطَبٌ — Predigt (Khutba) (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  'isl-khutba#pl': {
+    sentAr: 'خُطَبُ الْإِمَامِ جَمِيلَةٌ.',
+    sentDe: 'Die Predigten des Imams sind schön.'
+  },
+  /* أَمْسِيَةٌ — Abend (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  'isl-masa#pl': {
+    sentAr: 'هَذِهِ أَمْسِيَةٌ جَمِيلَةٌ.',
+    sentDe: 'Das sind schöne Abende.'
+  },
+  /* نِيَّاتٌ — Absicht (Niyya) (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  'isl-niyya#pl': {
+    sentAr: 'النِّيَّاتُ مُخْتَلِفَةٌ.',
+    sentDe: 'Die Absichten sind verschieden.'
+  },
+  /* سُبُحَاتٌ — Gebetskette (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  'isl-subha#pl': {
+    sentAr: 'السُّبُحَاتُ فِي الْمَسْجِدِ.',
+    sentDe: 'Die Gebetsketten sind in der Moschee.'
+  },
+  /* مُؤْمِنُونَ — Gläubiger (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  'isl-mumin#pl': {
+    sentAr: 'هَؤُلَاءِ مُؤْمِنُونَ.',
+    sentDe: 'Das sind Gläubige.'
+  },
+  /* صَلَوَاتٌ — Pflichtgebet (Salah) (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  'isl-salah#pl': {
+    sentAr: 'فِي الْيَوْمِ خَمْسُ صَلَوَاتٍ.',
+    sentDe: 'Am Tag gibt es fünf Gebete.'
+  },
+  /* مُسْلِمَاتٌ — Muslimin (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  'isl-muslima#pl': {
+    sentAr: 'هَؤُلَاءِ مُسْلِمَاتٌ.',
+    sentDe: 'Das sind Musliminnen.'
+  },
+  /* أَصْفَار — Nullen (0) (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  'a540cdfa-cbaf-4d63-8250-b0b664d3b2b9#pl': {
+    sentAr: 'هَذِهِ أَصْفَارٌ.',
+    sentDe: 'Das sind Nullen.'
+  },
+  /* مُهَنْدِسُونَ — Ingenieure (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '36e01b96-9367-4f09-acaf-31a82bdcf061#pl': {
+    sentAr: 'الْمُهَنْدِسُونَ فِي الْمَطَارِ.',
+    sentDe: 'Die Ingenieure sind am Flughafen.'
+  },
+  /* لُحُوم / لِحَام / لِحْمَان / لُحْمَان / أَلْحُم — Fleisch (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '59e30a8a-e400-4380-8adf-89e811852a1d#pl': {
+    sentAr: 'اللُّحُومُ فِي الثَّلَّاجَةِ.',
+    sentDe: 'Das Fleisch ist im Kühlschrank.'
+  },
+  /* بَيْتَانِ — zwei Häuser (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45751#du': {
+    sentAr: 'هَذَانِ بَيْتَانِ جَمِيلَانِ.',
+    sentDe: 'Das sind zwei schöne Häuser.'
+  },
+  /* مَسْجِدَانِ — zwei Moscheen (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45752#du': {
+    sentAr: 'فِي الْمَدِينَةِ مَسْجِدَانِ كَبِيرَانِ.',
+    sentDe: 'In der Stadt gibt es zwei große Moscheen.'
+  },
+  /* بَابَانِ — zwei Türen (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45753#du': {
+    sentAr: 'لِلْبَيْتِ بَابَانِ.',
+    sentDe: 'Das Haus hat zwei Türen.'
+  },
+  /* كِتَابَانِ — zwei Bücher (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45754#du': {
+    sentAr: 'عَلَى الْمَكْتَبِ كِتَابَانِ.',
+    sentDe: 'Auf dem Schreibtisch liegen zwei Bücher.'
+  },
+  /* قَلَمَانِ — zwei Stifte (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45755#du': {
+    sentAr: 'هَذَانِ قَلَمَانِ جَدِيدَانِ.',
+    sentDe: 'Das sind zwei neue Stifte.'
+  },
+  /* مِفْتَاحَانِ — zwei Schlüssel (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45756#du': {
+    sentAr: 'عِنْدِي مِفْتَاحَانِ.',
+    sentDe: 'Ich habe zwei Schlüssel.'
+  },
+  /* مَكْتَبَانِ — zwei Schreibtische / Büros / Ämter (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45757#du': {
+    sentAr: 'فِي الْغُرْفَةِ مَكْتَبَانِ.',
+    sentDe: 'Im Zimmer stehen zwei Schreibtische.'
+  },
+  /* سَرِيرَانِ — zwei Betten (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45758#du': {
+    sentAr: 'فِي الْغُرْفَةِ سَرِيرَانِ صَغِيرَانِ.',
+    sentDe: 'Im Zimmer stehen zwei kleine Betten.'
+  },
+  /* كُرْسِيَّانِ — zwei Stühle (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45759#du': {
+    sentAr: 'فِي الْفَصْلِ كُرْسِيَّانِ.',
+    sentDe: 'Im Klassenzimmer stehen zwei Stühle.'
+  },
+  /* نَجْمَانِ — zwei Sterne (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45760#du': {
+    sentAr: 'فِي السَّمَاءِ نَجْمَانِ.',
+    sentDe: 'Am Himmel sind zwei Sterne.'
+  },
+  /* طَبِيبَانِ — zwei Ärzte (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45761#du': {
+    sentAr: 'فِي الْمُسْتَشْفَى طَبِيبَانِ.',
+    sentDe: 'Im Krankenhaus sind zwei Ärzte.'
+  },
+  /* طَالِبَانِ — zwei Studenten (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45763#du': {
+    sentAr: 'هَذَانِ طَالِبَانِ مِنَ الْيَابَانِ.',
+    sentDe: 'Das sind zwei Studenten aus Japan.'
+  },
+  /* رَجُلَانِ — zwei Männer (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45764#du': {
+    sentAr: 'فِي الْمَسْجِدِ رَجُلَانِ.',
+    sentDe: 'In der Moschee sind zwei Männer.'
+  },
+  /* تَاجِرَانِ — zwei Händler (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45765#du': {
+    sentAr: 'فِي السُّوقِ تَاجِرَانِ غَنِيَّانِ.',
+    sentDe: 'Auf dem Markt sind zwei reiche Händler.'
+  },
+  /* كَلْبَانِ — zwei Hunde (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45766#du': {
+    sentAr: 'عِنْدَ الْبَابِ كَلْبَانِ.',
+    sentDe: 'An der Tür sind zwei Hunde.'
+  },
+  /* قِطَّانِ — zwei Katzen (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45767#du': {
+    sentAr: 'تَحْتَ السَّرِيرِ قِطَّانِ.',
+    sentDe: 'Unter dem Bett sind zwei Katzen.'
+  },
+  /* حِمَارَانِ — zwei Esel (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45768#du': {
+    sentAr: 'فِي الْحَقْلِ حِمَارَانِ.',
+    sentDe: 'Auf dem Feld sind zwei Esel.'
+  },
+  /* حِصَانَانِ — zwei Pferde (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45769#du': {
+    sentAr: 'لِلتَّاجِرِ حِصَانَانِ سَرِيعَانِ.',
+    sentDe: 'Der Händler hat zwei schnelle Pferde.'
+  },
+  /* جَمَلَانِ — zwei Kamele (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45770#du': {
+    sentAr: 'هَذَانِ جَمَلَانِ كَبِيرَانِ.',
+    sentDe: 'Das sind zwei große Kamele.'
+  },
+  /* دِيكَانِ — zwei Hähne (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45771#du': {
+    sentAr: 'عِنْدَ الْفَلَّاحِ دِيكَانِ.',
+    sentDe: 'Der Bauer hat zwei Hähne.'
+  },
+  /* مُدَرِّسَانِ — zwei Lehrer (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45772#du': {
+    sentAr: 'فِي الْفَصْلِ مُدَرِّسَانِ.',
+    sentDe: 'Im Klassenzimmer sind zwei Lehrer.'
+  },
+  /* مِنْدِيلَانِ — zwei Tücher (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45773#du': {
+    sentAr: 'عَلَى الْمَكْتَبِ مِنْدِيلَانِ نَظِيفَانِ.',
+    sentDe: 'Auf dem Schreibtisch liegen zwei saubere Tücher.'
+  },
+  /* إِمَامَانِ — zwei Imame (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45779#du': {
+    sentAr: 'لِلْمَسْجِدِ إِمَامَانِ.',
+    sentDe: 'Die Moschee hat zwei Imame.'
+  },
+  /* حَجَرَانِ — zwei Steine (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45780#du': {
+    sentAr: 'فِي الشَّارِعِ حَجَرَانِ كَبِيرَانِ.',
+    sentDe: 'Auf der Straße liegen zwei große Steine.'
+  },
+  /* غَنِيَّانِ — reich (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45783#du': {
+    sentAr: 'التَّاجِرَانِ غَنِيَّانِ.',
+    sentDe: 'Die zwei Händler sind reich.'
+  },
+  /* فَقِيرَانِ — arm (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45784#du': {
+    sentAr: 'الرَّجُلَانِ فَقِيرَانِ.',
+    sentDe: 'Die zwei Männer sind arm.'
+  },
+  /* طَوِيلَانِ — groß (lang) (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45785#du': {
+    sentAr: 'الْوَلَدَانِ طَوِيلَانِ.',
+    sentDe: 'Die zwei Jungen sind groß.'
+  },
+  /* قَصِيرَانِ — kurz (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45786#du': {
+    sentAr: 'الْقَلَمَانِ قَصِيرَانِ.',
+    sentDe: 'Die zwei Stifte sind kurz.'
+  },
+  /* بَارِدَانِ — kalt (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45787#du': {
+    sentAr: 'الْبَحْرَانِ بَارِدَانِ.',
+    sentDe: 'Die zwei Meere sind kalt.'
+  },
+  /* حَارَّانِ — heiß (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten)
+     Zwei Subjekte mit wa: das Prädikat steht im Dual. */
+  '45788#du': {
+    sentAr: 'الشَّايُ وَالْقَهْوَةُ حَارَّانِ.',
+    sentDe: 'Der Tee und der Kaffee sind heiß.'
+  },
+  /* جَالِسَانِ — sitzend (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45789#du': {
+    sentAr: 'الطَّالِبَانِ جَالِسَانِ.',
+    sentDe: 'Die zwei Studenten sitzen.'
+  },
+  /* وَاقِفَانِ — stehend (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45790#du': {
+    sentAr: 'الْمُدَرِّسَانِ وَاقِفَانِ.',
+    sentDe: 'Die zwei Lehrer stehen.'
+  },
+  /* جَدِيدَانِ — neu (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45791#du': {
+    sentAr: 'الْكِتَابَانِ جَدِيدَانِ.',
+    sentDe: 'Die zwei Bücher sind neu.'
+  },
+  /* قَدِيمَانِ — alt (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45792#du': {
+    sentAr: 'الْبَيْتَانِ قَدِيمَانِ.',
+    sentDe: 'Die zwei Häuser sind alt.'
+  },
+  /* قَرِيبَانِ — nah (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45793#du': {
+    sentAr: 'الْمَسْجِدَانِ قَرِيبَانِ.',
+    sentDe: 'Die zwei Moscheen sind nah.'
+  },
+  /* بَعِيدَانِ — fern (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45794#du': {
+    sentAr: 'الْمَطَارَانِ بَعِيدَانِ.',
+    sentDe: 'Die zwei Flughäfen sind weit weg.'
+  },
+  /* نَظِيفَانِ — sauber (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45795#du': {
+    sentAr: 'الْحَمَّامَانِ نَظِيفَانِ.',
+    sentDe: 'Die zwei Badezimmer sind sauber.'
+  },
+  /* وَسِخَانِ — schmutzig (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45796#du': {
+    sentAr: 'الْمِنْدِيلَانِ وَسِخَانِ.',
+    sentDe: 'Die zwei Tücher sind schmutzig.'
+  },
+  /* صَغِيرَانِ — klein (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45797#du': {
+    sentAr: 'الْقِطَّانِ صَغِيرَانِ.',
+    sentDe: 'Die zwei Katzen sind klein.'
+  },
+  /* كَبِيرَانِ — groß (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45798#du': {
+    sentAr: 'الْجَمَلَانِ كَبِيرَانِ.',
+    sentDe: 'Die zwei Kamele sind groß.'
+  },
+  /* خَفِيفَانِ — leicht (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45799#du': {
+    sentAr: 'الْكُرْسِيَّانِ خَفِيفَانِ.',
+    sentDe: 'Die zwei Stühle sind leicht.'
+  },
+  /* ثَقِيلَانِ — schwer (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45800#du': {
+    sentAr: 'الْحَجَرَانِ ثَقِيلَانِ.',
+    sentDe: 'Die zwei Steine sind schwer.'
+  },
+  /* دُكَّانَانِ — zwei Geschäfte (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45804#du': {
+    sentAr: 'فِي الشَّارِعِ دُكَّانَانِ.',
+    sentDe: 'In der Straße gibt es zwei Geschäfte.'
+  },
+  /* جَمِيلَانِ — schön (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45805#du': {
+    sentAr: 'الْحِصَانَانِ جَمِيلَانِ.',
+    sentDe: 'Die zwei Pferde sind schön.'
+  },
+  /* حُلْوَانِ — süß (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten)
+     Zwei Subjekte mit wa: das Prädikat steht im Dual. */
+  '45806#du': {
+    sentAr: 'الْقَهْوَةُ وَالشَّايُ حُلْوَانِ.',
+    sentDe: 'Der Kaffee und der Tee sind süß.'
+  },
+  /* مَرِيضَانِ — krank (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45807#du': {
+    sentAr: 'الطِّفْلَانِ مَرِيضَانِ.',
+    sentDe: 'Die zwei Kinder sind krank.'
+  },
+  /* مَدْرَسَتَانِ — zwei Schulen (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45817#du': {
+    sentAr: 'فِي الْمَدِينَةِ مَدْرَسَتَانِ كَبِيرَتَانِ.',
+    sentDe: 'In der Stadt gibt es zwei große Schulen.'
+  },
+  /* سُوقَانِ — zwei Märkte (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten)
+     sūq ist weiblich: hātāni und kabīratāni. */
+  '45818#du': {
+    sentAr: 'هَاتَانِ سُوقَانِ كَبِيرَتَانِ.',
+    sentDe: 'Das sind zwei große Märkte.'
+  },
+  /* جَامِعَتَانِ — zwei Universitäten (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45819#du': {
+    sentAr: 'فِي الْقَاهِرَةِ جَامِعَتَانِ.',
+    sentDe: 'In Kairo gibt es zwei Universitäten.'
+  },
+  /* مُدِيرَانِ — zwei Direktoren (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45820#du': {
+    sentAr: 'لِلْمَدْرَسَةِ مُدِيرَانِ.',
+    sentDe: 'Die Schule hat zwei Direktoren.'
+  },
+  /* غُرْفَتَانِ — zwei Zimmer (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45821#du': {
+    sentAr: 'فِي الْبَيْتِ غُرْفَتَانِ وَمَطْبَخٌ.',
+    sentDe: 'Im Haus gibt es zwei Zimmer und eine Küche.'
+  },
+  /* حَمَّامَانِ — zwei Badezimmer (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45822#du': {
+    sentAr: 'لِلْبَيْتِ حَمَّامَانِ.',
+    sentDe: 'Das Haus hat zwei Badezimmer.'
+  },
+  /* مَطْبَخَانِ — zwei Küchen (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45823#du': {
+    sentAr: 'فِي الْمَطْعَمِ مَطْبَخَانِ.',
+    sentDe: 'Im Restaurant gibt es zwei Küchen.'
+  },
+  /* فَصْلَانِ — zwei Klassenzimmer / Kapitel (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45825#du': {
+    sentAr: 'فِي الْمَدْرَسَةِ فَصْلَانِ.',
+    sentDe: 'In der Schule gibt es zwei Klassenzimmer.'
+  },
+  /* مِرْحَاضَانِ — zwei Toiletten (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45826#du': {
+    sentAr: 'فِي الْمَسْجِدِ مِرْحَاضَانِ.',
+    sentDe: 'In der Moschee gibt es zwei Toiletten.'
+  },
+  /* رَسُولَانِ — zwei Gesandte (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45827#du': {
+    sentAr: 'هُمَا رَسُولَانِ مِنَ اللَّهِ.',
+    sentDe: 'Die beiden sind zwei Gesandte von Allah.'
+  },
+  /* عَمَّانِ — zwei Onkel väterlicherseits (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45829#du': {
+    sentAr: 'لِي عَمَّانِ.',
+    sentDe: 'Ich habe zwei Onkel väterlicherseits.'
+  },
+  /* اِبْنَانِ — zwei Söhne (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45830#du': {
+    sentAr: 'لِلْمُدَرِّسِ ابْنَانِ.',
+    sentDe: 'Der Lehrer hat zwei Söhne.'
+  },
+  /* شَارِعَانِ — zwei Straßen (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45831#du': {
+    sentAr: 'فِي الْمَدِينَةِ شَارِعَانِ طَوِيلَانِ.',
+    sentDe: 'In der Stadt gibt es zwei lange Straßen.'
+  },
+  /* سَيَّارَتَانِ — zwei Autos (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45832#du': {
+    sentAr: 'عِنْدَ الْبَيْتِ سَيَّارَتَانِ جَدِيدَتَانِ.',
+    sentDe: 'Beim Haus stehen zwei neue Autos.'
+  },
+  /* خَالَانِ — zwei Onkel mütterlicherseits (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45835#du': {
+    sentAr: 'لِي خَالَانِ.',
+    sentDe: 'Ich habe zwei Onkel mütterlicherseits.'
+  },
+  /* مُغْلَقَانِ — geschlossen (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45837#du': {
+    sentAr: 'الْمَطْعَمَانِ مُغْلَقَانِ الْيَوْمَ.',
+    sentDe: 'Die zwei Restaurants sind heute geschlossen.'
+  },
+  /* بِنْتَانِ — zwei Töchter / Mädchen (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45838#du': {
+    sentAr: 'لِلطَّبِيبِ بِنْتَانِ.',
+    sentDe: 'Der Arzt hat zwei Töchter.'
+  },
+  /* اِسْمَانِ — zwei Namen (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45839#du': {
+    sentAr: 'هَذَانِ اسْمَانِ جَمِيلَانِ.',
+    sentDe: 'Das sind zwei schöne Namen.'
+  },
+  /* حَقِيبَتَانِ — zwei Taschen / Rucksäcke (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45840#du': {
+    sentAr: 'عِنْدِي حَقِيبَتَانِ.',
+    sentDe: 'Ich habe zwei Taschen.'
+  },
+  /* مِكْوَاتَانِ — zwei Bügeleisen (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45841#du': {
+    sentAr: 'فِي الْبَيْتِ مِكْوَاتَانِ.',
+    sentDe: 'Im Haus gibt es zwei Bügeleisen.'
+  },
+  /* بَقَرَتَانِ — zwei Kühe (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45842#du': {
+    sentAr: 'لِلْفَلَّاحِ بَقَرَتَانِ.',
+    sentDe: 'Der Bauer hat zwei Kühe.'
+  },
+  /* دَرَّاجَتَانِ — zwei Fahrräder (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45843#du': {
+    sentAr: 'عِنْدَ الْمَدْرَسَةِ دَرَّاجَتَانِ.',
+    sentDe: 'Bei der Schule stehen zwei Fahrräder.'
+  },
+  /* مِلْعَقَتَانِ — zwei Löffel (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45844#du': {
+    sentAr: 'فِي الْمَطْبَخِ مِلْعَقَتَانِ.',
+    sentDe: 'In der Küche liegen zwei Löffel.'
+  },
+  /* فَلَّاحَانِ — zwei Bauern (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45845#du': {
+    sentAr: 'فِي الْحَقْلِ فَلَّاحَانِ.',
+    sentDe: 'Auf dem Feld sind zwei Bauern.'
+  },
+  /* أُمَّانِ — zwei Mütter (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45846#du': {
+    sentAr: 'فِي الْبَيْتِ أُمَّانِ وَطِفْلَانِ.',
+    sentDe: 'Im Haus sind zwei Mütter und zwei Kinder.'
+  },
+  /* ثَلَّاجَتَانِ — zwei Kühlschränke (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45848#du': {
+    sentAr: 'فِي الْمَطْبَخِ ثَلَّاجَتَانِ.',
+    sentDe: 'In der Küche stehen zwei Kühlschränke.'
+  },
+  /* قَهْوَتَانِ — zwei Kaffees (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45851#du': {
+    sentAr: 'عَلَى الْمَكْتَبِ قَهْوَتَانِ.',
+    sentDe: 'Auf dem Schreibtisch stehen zwei Kaffees.'
+  },
+  /* أَنْفَانِ — zwei Nasen (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45852#du': {
+    sentAr: 'لِلطِّفْلَيْنِ أَنْفَانِ صَغِيرَانِ.',
+    sentDe: 'Die zwei Kinder haben kleine Nasen.'
+  },
+  /* فَمَانِ — zwei Münder (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45853#du': {
+    sentAr: 'لِلْقِطَّيْنِ فَمَانِ صَغِيرَانِ.',
+    sentDe: 'Die zwei Katzen haben kleine Mäuler.'
+  },
+  /* قِدْرَانِ — zwei Kochtöpfe (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten)
+     qidr ist weiblich: kabīratāni. */
+  '45854#du': {
+    sentAr: 'فِي الْمَطْبَخِ قِدْرَانِ كَبِيرَتَانِ.',
+    sentDe: 'In der Küche stehen zwei große Kochtöpfe.'
+  },
+  /* أُذُنَانِ — zwei Ohren (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45855#du': {
+    sentAr: 'لِلْحِمَارِ أُذُنَانِ طَوِيلَتَانِ.',
+    sentDe: 'Der Esel hat zwei lange Ohren.'
+  },
+  /* عَيْنَانِ — zwei Augen (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45856#du': {
+    sentAr: 'لِلْقِطِّ عَيْنَانِ جَمِيلَتَانِ.',
+    sentDe: 'Die Katze hat zwei schöne Augen.'
+  },
+  /* يَدَانِ — zwei Hände (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45857#du': {
+    sentAr: 'لِلطِّفْلِ يَدَانِ صَغِيرَتَانِ.',
+    sentDe: 'Das Kind hat zwei kleine Hände.'
+  },
+  /* رِجْلَانِ — zwei Beine / Füße (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45858#du': {
+    sentAr: 'لِلطَّائِرِ رِجْلَانِ.',
+    sentDe: 'Der Vogel hat zwei Beine.'
+  },
+  /* سَرِيعَانِ — schnell (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45859#du': {
+    sentAr: 'الْكَلْبَانِ سَرِيعَانِ.',
+    sentDe: 'Die zwei Hunde sind schnell.'
+  },
+  /* نَافِذَتَانِ — zwei Fenster (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45860#du': {
+    sentAr: 'فِي الْغُرْفَةِ نَافِذَتَانِ.',
+    sentDe: 'Im Zimmer gibt es zwei Fenster.'
+  },
+  /* نَاقَتَانِ — zwei Kamelstuten (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45862#du': {
+    sentAr: 'لِلتَّاجِرِ نَاقَتَانِ.',
+    sentDe: 'Der Händler hat zwei Kamelstuten.'
+  },
+  /* بَطَّتَانِ — zwei Enten (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45863#du': {
+    sentAr: 'فِي النَّهْرِ بَطَّتَانِ.',
+    sentDe: 'Im Fluss sind zwei Enten.'
+  },
+  /* مُمَرِّضَتَانِ — zwei Krankenschwestern (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45864#du': {
+    sentAr: 'فِي الْمُسْتَوْصَفِ مُمَرِّضَتَانِ.',
+    sentDe: 'In der Klinik sind zwei Krankenschwestern.'
+  },
+  /* بَيْضَتَانِ — zwei Eier (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45865#du': {
+    sentAr: 'فِي الثَّلَّاجَةِ بَيْضَتَانِ.',
+    sentDe: 'Im Kühlschrank sind zwei Eier.'
+  },
+  /* مُؤَذِّنَانِ — zwei Gebetsrufer (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45866#du': {
+    sentAr: 'لِلْمَسْجِدِ مُؤَذِّنَانِ.',
+    sentDe: 'Die Moschee hat zwei Gebetsrufer.'
+  },
+  /* دَجَاجَتَانِ — zwei Hennen (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45867#du': {
+    sentAr: 'عِنْدَ الْفَلَّاحِ دَجَاجَتَانِ.',
+    sentDe: 'Der Bauer hat zwei Hennen.'
+  },
+  /* سِكِّينَانِ — zwei Messer (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45869#du': {
+    sentAr: 'فِي الْمَطْبَخِ سِكِّينَانِ.',
+    sentDe: 'In der Küche liegen zwei Messer.'
+  },
+  /* فَاكِهَتَانِ — zwei Obst (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45875#du': {
+    sentAr: 'فِي الثَّلَّاجَةِ فَاكِهَتَانِ.',
+    sentDe: 'Im Kühlschrank sind zwei Obstsorten.'
+  },
+  /* عُصْفُورَانِ — zwei Spatzen (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45876#du': {
+    sentAr: 'عَلَى الشَّجَرَةِ عُصْفُورَانِ.',
+    sentDe: 'Auf dem Baum sitzen zwei Spatzen.'
+  },
+  /* طَائِرَانِ — zwei Vögel (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45877#du': {
+    sentAr: 'فِي السَّمَاءِ طَائِرَانِ.',
+    sentDe: 'Am Himmel sind zwei Vögel.'
+  },
+  /* لُغَتَانِ — zwei Sprachen (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45879#du': {
+    sentAr: 'لِلطَّالِبِ لُغَتَانِ: الْعَرَبِيَّةُ وَالْإِنْجِلِيزِيَّةُ.',
+    sentDe: 'Der Student spricht zwei Sprachen: Arabisch und Englisch.'
+  },
+  /* سَهْلَانِ — leicht (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45880#du': {
+    sentAr: 'الدَّرْسَانِ سَهْلَانِ.',
+    sentDe: 'Die zwei Lektionen sind leicht.'
+  },
+  /* مُجْتَهِدَانِ — fleißig (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45881#du': {
+    sentAr: 'الطَّالِبَانِ مُجْتَهِدَانِ.',
+    sentDe: 'Die zwei Studenten sind fleißig.'
+  },
+  /* مَشْهُورَانِ — berühmt (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45882#du': {
+    sentAr: 'الطَّبِيبَانِ مَشْهُورَانِ.',
+    sentDe: 'Die zwei Ärzte sind berühmt.'
+  },
+  /* صَعْبَانِ — schwierig (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45884#du': {
+    sentAr: 'السُّؤَالَانِ صَعْبَانِ.',
+    sentDe: 'Die zwei Fragen sind schwierig.'
+  },
+  /* مَدِينَتَانِ — zwei Städte (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45885#du': {
+    sentAr: 'الْقَاهِرَةُ وَبَغْدَادُ مَدِينَتَانِ كَبِيرَتَانِ.',
+    sentDe: 'Kairo und Bagdad sind zwei große Städte.'
+  },
+  /* كُوبَانِ — zwei Tassen / Becher / Trinkgläser (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45889#du': {
+    sentAr: 'عَلَى الْمَكْتَبِ كُوبَانِ.',
+    sentDe: 'Auf dem Schreibtisch stehen zwei Becher.'
+  },
+  /* مَكْتَبَتَانِ — zwei Bibliotheken / Buchläden (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45890#du': {
+    sentAr: 'فِي الْجَامِعَةِ مَكْتَبَتَانِ.',
+    sentDe: 'An der Universität gibt es zwei Bibliotheken.'
+  },
+  /* مُسْتَوْصَفَانِ — zwei Kliniken / kleine Krankenhäuser (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45892#du': {
+    sentAr: 'فِي الْمَدِينَةِ مُسْتَوْصَفَانِ.',
+    sentDe: 'In der Stadt gibt es zwei Kliniken.'
+  },
+  /* مِرْوَحَتَانِ — zwei Ventilatoren (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45893#du': {
+    sentAr: 'فِي الْفَصْلِ مِرْوَحَتَانِ.',
+    sentDe: 'Im Klassenzimmer gibt es zwei Ventilatoren.'
+  },
+  /* ثَانَوِيَّتَانِ — weiterführende Schule (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45895#du': {
+    sentAr: 'فِي الْمَدِينَةِ ثَانَوِيَّتَانِ.',
+    sentDe: 'In der Stadt gibt es zwei weiterführende Schulen.'
+  },
+  /* وَزِيرَانِ — zwei Minister (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45896#du': {
+    sentAr: 'فِي الْمَطَارِ وَزِيرَانِ.',
+    sentDe: 'Am Flughafen sind zwei Minister.'
+  },
+  /* حَادَّانِ — scharf (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45897#du': {
+    sentAr: 'السِّكِّينَانِ حَادَّانِ.',
+    sentDe: 'Die zwei Messer sind scharf.'
+  },
+  /* وَلَدَانِ — zwei Jungen (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45762#du': {
+    sentAr: 'هَذَانِ الْوَلَدَانِ صَغِيرَانِ.',
+    sentDe: 'Diese zwei Jungen sind klein.'
+  },
+  /* يَوْمَانِ — zwei Tage (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45887#du': {
+    sentAr: 'الْخَمِيسُ وَالْجُمُعَةُ يَوْمَانِ جَمِيلَانِ.',
+    sentDe: 'Donnerstag und Freitag sind zwei schöne Tage.'
+  },
+  /* مُهَنْدِسَانِ — zwei Ingenieure (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten)
+     Ein Mann und eine Frau: das Prädikat steht im männlichen Dual. */
+  '36e01b96-9367-4f09-acaf-31a82bdcf061#du': {
+    sentAr: 'أَخِي وَأُخْتِي مُهَنْدِسَانِ.',
+    sentDe: 'Mein Bruder und meine Schwester sind Ingenieure.'
+  },
+  /* أُخْتَانِ — zwei Schwestern (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  'madina1-l6-ucht#du': {
+    sentAr: 'لِي أُخْتَانِ.',
+    sentDe: 'Ich habe zwei Schwestern.'
+  },
+  /* مَفْتُوحَانِ — offen / geöffnet (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  'madina1-l3-maftuh#du': {
+    sentAr: 'الْبَابَانِ مَفْتُوحَانِ.',
+    sentDe: 'Die zwei Türen sind offen.'
+  },
+  /* مُسْلِمَتَانِ — Muslimin (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  'isl-muslima#du': {
+    sentAr: 'الْفَتَاتَانِ مُسْلِمَتَانِ.',
+    sentDe: 'Die zwei jungen Frauen sind Musliminnen.'
+  },
+  /* صَلَاتَانِ — Pflichtgebet (Salah) (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  'isl-salah#du': {
+    sentAr: 'فِي الْمَسَاءِ صَلَاتَانِ.',
+    sentDe: 'Am Abend gibt es zwei Pflichtgebete.'
+  },
+  /* أَذَانَانِ — Gebetsruf (Adhan) (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  'isl-adhan#du': {
+    sentAr: 'لِلْجُمُعَةِ أَذَانَانِ.',
+    sentDe: 'Für das Freitagsgebet gibt es zwei Gebetsrufe.'
+  },
+  /* مُؤْمِنَانِ — Gläubiger (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  'isl-mumin#du': {
+    sentAr: 'الرَّجُلَانِ مُؤْمِنَانِ.',
+    sentDe: 'Die zwei Männer sind Gläubige.'
+  },
+  /* سُبْحَتَانِ — Gebetskette (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  'isl-subha#du': {
+    sentAr: 'عِنْدِي سُبْحَتَانِ.',
+    sentDe: 'Ich habe zwei Gebetsketten.'
+  },
+  /* خُطْبَتَانِ — Predigt (Khutba) (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  'isl-khutba#du': {
+    sentAr: 'لِلْجُمُعَةِ خُطْبَتَانِ.',
+    sentDe: 'Das Freitagsgebet hat zwei Predigten.'
+  },
+  /* زَمِيلَانِ — zwei Kollegen / Mitschüler (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45899#du': {
+    sentAr: 'لِي زَمِيلَانِ مِنَ الصِّينِ.',
+    sentDe: 'Ich habe zwei Mitschüler aus China.'
+  },
+  /* زَوْجَتَانِ — zwei Ehefrauen (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45900#du': {
+    sentAr: 'لِلشَّيْخِ زَوْجَتَانِ.',
+    sentDe: 'Der alte Mann hat zwei Ehefrauen.'
+  },
+  /* طِفْلَانِ — zwei Kinder (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45901#du': {
+    sentAr: 'لِلْمُمَرِّضَةِ طِفْلَانِ.',
+    sentDe: 'Die Krankenschwester hat zwei Kinder.'
+  },
+  /* عَمَّتَانِ — zwei Tanten väterlicherseits (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45904#du': {
+    sentAr: 'لِي عَمَّتَانِ.',
+    sentDe: 'Ich habe zwei Tanten väterlicherseits.'
+  },
+  /* خَالَتَانِ — zwei Tanten mütterlicherseits (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45905#du': {
+    sentAr: 'لِي خَالَتَانِ فِي الْقَاهِرَةِ.',
+    sentDe: 'Ich habe zwei Tanten mütterlicherseits in Kairo.'
+  },
+  /* شَجَرَتَانِ — zwei Bäume (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45906#du': {
+    sentAr: 'فِي الْحَدِيقَةِ شَجَرَتَانِ كَبِيرَتَانِ.',
+    sentDe: 'Im Garten stehen zwei große Bäume.'
+  },
+  /* مُفَتِّشَانِ — zwei Inspektoren (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45909#du': {
+    sentAr: 'فِي الْمَدْرَسَةِ مُفَتِّشَانِ.',
+    sentDe: 'In der Schule sind zwei Inspektoren.'
+  },
+  /* فَتَاتَانِ — junge Frau (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45910#du': {
+    sentAr: 'هَاتَانِ فَتَاتَانِ مُجْتَهِدَتَانِ.',
+    sentDe: 'Das sind zwei fleißige junge Frauen.'
+  },
+  /* مَمْلَكَتَانِ — zwei Königreiche (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45912#du': {
+    sentAr: 'هَاتَانِ مَمْلَكَتَانِ قَدِيمَتَانِ.',
+    sentDe: 'Das sind zwei alte Königreiche.'
+  },
+  /* ضَيْفَانِ — zwei Gäste (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45913#du': {
+    sentAr: 'عِنْدَنَا ضَيْفَانِ الْيَوْمَ.',
+    sentDe: 'Wir haben heute zwei Gäste.'
+  },
+  /* حَقْلَانِ — zwei Felder (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45914#du': {
+    sentAr: 'لِلْفَلَّاحِ حَقْلَانِ.',
+    sentDe: 'Der Bauer hat zwei Felder.'
+  },
+  /* مَطْعَمَانِ — zwei Restaurants (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45916#du': {
+    sentAr: 'فِي الشَّارِعِ مَطْعَمَانِ.',
+    sentDe: 'In der Straße gibt es zwei Restaurants.'
+  },
+  /* شَيْخَانِ — alter Mann / Gelehrter (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45917#du': {
+    sentAr: 'فِي الْمَسْجِدِ شَيْخَانِ.',
+    sentDe: 'In der Moschee sind zwei Gelehrte.'
+  },
+  /* أُسْتَاذَتَانِ — zwei Professorinnen (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45918#du': {
+    sentAr: 'فِي الْجَامِعَةِ أُسْتَاذَتَانِ مِنَ الْهِنْدِ.',
+    sentDe: 'An der Universität sind zwei Professorinnen aus Indien.'
+  },
+  /* امْرَأَتَانِ — zwei Frauen (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45919#du': {
+    sentAr: 'فِي السُّوقِ امْرَأَتَانِ.',
+    sentDe: 'Auf dem Markt sind zwei Frauen.'
+  },
+  /* دُسْتُورَانِ — zwei Verfassungen (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45921#du': {
+    sentAr: 'لِلْمَمْلَكَتَيْنِ دُسْتُورَانِ مُخْتَلِفَانِ.',
+    sentDe: 'Die zwei Königreiche haben zwei unterschiedliche Verfassungen.'
+  },
+  /* قِبْلَتَانِ — zwei Gebetsrichtungen (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten)
+     Genitivverbindung: al-qiblatayni mit -ayni. */
+  '45922#du': {
+    sentAr: 'فِي الْمَدِينَةِ مَسْجِدُ الْقِبْلَتَيْنِ.',
+    sentDe: 'In Medina steht die Moschee der zwei Gebetsrichtungen.'
+  },
+  /* مَحْكَمَتَانِ — zwei Gerichte (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45923#du': {
+    sentAr: 'فِي الْقَاهِرَةِ مَحْكَمَتَانِ كَبِيرَتَانِ.',
+    sentDe: 'In Kairo gibt es zwei große Gerichte.'
+  },
+  /* حَفِيدَانِ — zwei Enkel (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45924#du': {
+    sentAr: 'لِلْأُسْتَاذَةِ حَفِيدَانِ.',
+    sentDe: 'Die Professorin hat zwei Enkel.'
+  },
+  /* حَدِيقَتَانِ — zwei Gärten (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45925#du': {
+    sentAr: 'لِلْبَيْتِ حَدِيقَتَانِ.',
+    sentDe: 'Das Haus hat zwei Gärten.'
+  },
+  /* مَطَارَانِ — zwei Flughäfen (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45928#du': {
+    sentAr: 'فِي إِسْطَنْبُولَ مَطَارَانِ.',
+    sentDe: 'In Istanbul gibt es zwei Flughäfen.'
+  },
+  /* نَبِيَّانِ — zwei Propheten (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45933#du': {
+    sentAr: 'الرَّسُولَانِ نَبِيَّانِ.',
+    sentDe: 'Die zwei Gesandten sind Propheten.'
+  },
+  /* أُسْبُوعَانِ — zwei Wochen (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45934#du': {
+    sentAr: 'هَذَانِ أُسْبُوعَانِ صَعْبَانِ.',
+    sentDe: 'Das sind zwei schwere Wochen.'
+  },
+  /* نَهْرَانِ — zwei Flüsse (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45935#du': {
+    sentAr: 'فِي الْعِرَاقِ نَهْرَانِ كَبِيرَانِ.',
+    sentDe: 'Im Irak gibt es zwei große Flüsse.'
+  },
+  /* بَحْرَانِ — zwei Meere (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45936#du': {
+    sentAr: 'لِلْمَمْلَكَةِ بَحْرَانِ.',
+    sentDe: 'Das Königreich hat zwei Meere.'
+  },
+  /* فُنْدُقَانِ — zwei Hotels (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45937#du': {
+    sentAr: 'عِنْدَ الْمَطَارِ فُنْدُقَانِ.',
+    sentDe: 'Beim Flughafen gibt es zwei Hotels.'
+  },
+  /* رَخِيصَانِ — billig (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45938#du': {
+    sentAr: 'الْفُنْدُقَانِ رَخِيصَانِ.',
+    sentDe: 'Die zwei Hotels sind billig.'
+  },
+  /* عَجَلَتَانِ — zwei Räder (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45939#du': {
+    sentAr: 'لِلدَّرَّاجَةِ عَجَلَتَانِ.',
+    sentDe: 'Das Fahrrad hat zwei Räder.'
+  },
+  /* سَنَتَانِ — zwei Jahre (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45940#du': {
+    sentAr: 'هَاتَانِ سَنَتَانِ جَمِيلَتَانِ.',
+    sentDe: 'Das sind zwei schöne Jahre.'
+  },
+  /* مِسْطَرَتَانِ — zwei Lineale (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45941#du': {
+    sentAr: 'فِي الْحَقِيبَةِ مِسْطَرَتَانِ.',
+    sentDe: 'In der Tasche sind zwei Lineale.'
+  },
+  /* سَبُّورَتَانِ — zwei Tafeln (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45942#du': {
+    sentAr: 'فِي الْفَصْلِ سَبُّورَتَانِ.',
+    sentDe: 'Im Klassenzimmer hängen zwei Tafeln.'
+  },
+  /* رَكْعَتَانِ — zwei Gebetseinheiten (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45943#du': {
+    sentAr: 'صَلَاةُ الْجُمُعَةِ رَكْعَتَانِ.',
+    sentDe: 'Das Freitagsgebet hat zwei Gebetseinheiten.'
+  },
+  /* مُخْتَلِفَانِ — unterschiedlich (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45945#du': {
+    sentAr: 'الْكِتَابَانِ مُخْتَلِفَانِ.',
+    sentDe: 'Die zwei Bücher sind unterschiedlich.'
+  },
+  /* نِصْفَانِ — zwei Hälften (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45949#du': {
+    sentAr: 'لِلسَّنَةِ نِصْفَانِ.',
+    sentDe: 'Das Jahr hat zwei Hälften.'
+  },
+  /* قِرْشَانِ — zwei Geldeinheiten (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45950#du': {
+    sentAr: 'ثَمَنُ الْقَلَمِ قِرْشَانِ.',
+    sentDe: 'Der Preis des Stifts ist zwei Qirsch.'
+  },
+  /* رَاكِبَانِ — zwei Passagiere (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45951#du': {
+    sentAr: 'فِي السَّيَّارَةِ رَاكِبَانِ.',
+    sentDe: 'Im Auto sitzen zwei Passagiere.'
+  },
+  /* سُؤَالَانِ — zwei Fragen (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45952#du': {
+    sentAr: 'عِنْدِي سُؤَالَانِ.',
+    sentDe: 'Ich habe zwei Fragen.'
+  },
+  /* كَلِمَتَانِ — zwei Wörter (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45953#du': {
+    sentAr: 'هَاتَانِ كَلِمَتَانِ صَعْبَتَانِ.',
+    sentDe: 'Das sind zwei schwierige Wörter.'
+  },
+  /* حَرْفَانِ — zwei Buchstaben (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45954#du': {
+    sentAr: 'فِي هَذِهِ الْكَلِمَةِ حَرْفَانِ.',
+    sentDe: 'Dieses Wort hat zwei Buchstaben.'
+  },
+  /* دَرْسَانِ — zwei Unterrichte; Lektionen (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45955#du': {
+    sentAr: 'الْيَوْمَ عِنْدَنَا دَرْسَانِ.',
+    sentDe: 'Heute haben wir zwei Unterrichtsstunden.'
+  },
+  /* وَاسِعَانِ — geräumig (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45956#du': {
+    sentAr: 'الْفَصْلَانِ وَاسِعَانِ.',
+    sentDe: 'Die zwei Klassenzimmer sind geräumig.'
+  },
+  /* فِنْجَانَانِ — zwei Teetassen (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45966#du': {
+    sentAr: 'هَذَانِ فِنْجَانَانِ لِلشَّايِ.',
+    sentDe: 'Das sind zwei Teetassen für den Tee.'
+  },
+  /* دَقِيقَتَانِ — zwei Minuten (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten)
+     Nach baʿda (Zeitangabe) steht der Genitiv: daqīqatayni. */
+  '45967#du': {
+    sentAr: 'الدَّرْسُ بَعْدَ دَقِيقَتَيْنِ.',
+    sentDe: 'Der Unterricht beginnt in zwei Minuten.'
+  },
+  /* مُسْلِمَانِ — zwei Muslime (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50312#du': {
+    sentAr: 'الطَّبِيبَانِ مُسْلِمَانِ.',
+    sentDe: 'Die zwei Ärzte sind Muslime.'
+  },
+  /* مَتْجَرَانِ — zwei Läden / Geschäfte (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50338#du': {
+    sentAr: 'فِي الشَّارِعِ مَتْجَرَانِ.',
+    sentDe: 'In der Straße gibt es zwei Läden.'
+  },
+  /* عَاقِلَانِ — vernünftig / verständig (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50358#du': {
+    sentAr: 'الْوَلَدَانِ عَاقِلَانِ.',
+    sentDe: 'Die zwei Jungen sind vernünftig.'
+  },
+  /* حَاجَّانِ — zwei Pilger (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50387#du': {
+    sentAr: 'فِي الْفُنْدُقِ حَاجَّانِ مِنَ الْهِنْدِ.',
+    sentDe: 'Im Hotel sind zwei Pilger aus Indien.'
+  },
+  /* فَاعِلَانِ — (gr) Subjekt des Verbalsatzes; Täter (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50469#du': {
+    sentAr: 'فِي الدَّرْسِ فَاعِلَانِ.',
+    sentDe: 'In der Lektion kommen zwei Subjekte des Verbalsatzes vor.'
+  },
+  /* مَرْفُوعَانِ — (gr) im Nominativ (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50470#du': {
+    sentAr: 'الِاسْمَانِ مَرْفُوعَانِ.',
+    sentDe: 'Die zwei Nomen stehen im Nominativ.'
+  },
+  /* مَنْصُوبَانِ — (gr) im Akkusativ (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50471#du': {
+    sentAr: 'الِاسْمَانِ مَنْصُوبَانِ.',
+    sentDe: 'Die zwei Nomen stehen im Akkusativ.'
+  },
+  /* مَجْرُورَانِ — (gr) im Genitiv (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50472#du': {
+    sentAr: 'الِاسْمَانِ مَجْرُورَانِ.',
+    sentDe: 'Die zwei Nomen stehen im Genitiv.'
+  },
+  /* مُضَافَانِ — (gr) Besitzobjekt (Mudaf) (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50473#du': {
+    sentAr: 'فِي الدَّرْسِ مُضَافَانِ.',
+    sentDe: 'In der Lektion kommen zwei Mudaf vor.'
+  },
+  /* إِضَافَتَانِ — (gr) Genitivverbindung (Idafa) (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50474#du': {
+    sentAr: 'فِي هَذَا الدَّرْسِ إِضَافَتَانِ.',
+    sentDe: 'In dieser Lektion kommen zwei Genitivverbindungen vor.'
+  },
+  /* نَعْتَانِ — (gr) Attribut / Adjektiv (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50428#du': {
+    sentAr: 'لِلِاسْمِ نَعْتَانِ.',
+    sentDe: 'Das Nomen hat zwei Attribute.'
+  },
+  /* يَابَانِيَّانِ — Japaner / japanisch (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50498#du': {
+    sentAr: 'الطَّالِبَانِ يَابَانِيَّانِ.',
+    sentDe: 'Die zwei Studenten sind Japaner.'
+  },
+  /* اِبْتِدَائِيَّانِ — Grund- / Anfangs- (z. B. Grundschule) (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50503#du': {
+    sentAr: 'الدَّرْسَانِ ابْتِدَائِيَّانِ.',
+    sentDe: 'Die zwei Lektionen sind für Anfänger.'
+  },
+  /* حِوَارَانِ — zwei Dialoge / Gespräche (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50173#du': {
+    sentAr: 'فِي الدَّرْسِ حِوَارَانِ.',
+    sentDe: 'In der Lektion gibt es zwei Dialoge.'
+  },
+  /* مُرْشِدَانِ — zwei Studienberater / Mentoren (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50174#du': {
+    sentAr: 'فِي الْجَامِعَةِ مُرْشِدَانِ.',
+    sentDe: 'An der Universität gibt es zwei Studienberater.'
+  },
+  /* عِمَادَتَانِ — Dekanat (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50175#du': {
+    sentAr: 'فِي الْجَامِعَةِ عِمَادَتَانِ.',
+    sentDe: 'An der Universität gibt es zwei Dekanate.'
+  },
+  /* اِسْتِمَارَتَانِ — zwei Formulare (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50176#du': {
+    sentAr: 'عِنْدِي اسْتِمَارَتَانِ.',
+    sentDe: 'Ich habe zwei Formulare.'
+  },
+  /* شُعْبَتَانِ — zwei Abteilungen / Sektionen (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50179#du': {
+    sentAr: 'فِي الْكُلِّيَّةِ شُعْبَتَانِ.',
+    sentDe: 'In der Fakultät gibt es zwei Abteilungen.'
+  },
+  /* مُبَكِّرَانِ — früh / zeitig (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50182#du': {
+    sentAr: 'الطَّالِبَانِ مُبَكِّرَانِ الْيَوْمَ.',
+    sentDe: 'Die zwei Studenten sind heute früh dran.'
+  },
+  /* طَاهِرَانِ — rein / sauber (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50185#du': {
+    sentAr: 'الْمِنْدِيلَانِ طَاهِرَانِ.',
+    sentDe: 'Die zwei Tücher sind rein.'
+  },
+  /* خَاصِرَتَانِ — zwei Taillen / Flanken (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50187#du': {
+    sentAr: 'لِلرَّجُلِ خَاصِرَتَانِ.',
+    sentDe: 'Der Mann hat zwei Flanken.'
+  },
+  /* هِوَايَتَانِ — zwei Hobbys (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50189#du': {
+    sentAr: 'لِي هِوَايَتَانِ.',
+    sentDe: 'Ich habe zwei Hobbys.'
+  },
+  /* فَرْعَانِ — zwei Zweige / Filialen (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50190#du': {
+    sentAr: 'لِلْمَطْعَمِ فَرْعَانِ.',
+    sentDe: 'Das Restaurant hat zwei Filialen.'
+  },
+  /* لُقْمَتَانِ — zwei Bissen / Happen (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50191#du': {
+    sentAr: 'فِي يَدِي لُقْمَتَانِ.',
+    sentDe: 'In meiner Hand sind zwei Bissen.'
+  },
+  /* أُضْحِيَتَانِ — zwei Opfertiere (zum Opferfest) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50193#du': {
+    sentAr: 'لِلْفَلَّاحِ أُضْحِيَتَانِ.',
+    sentDe: 'Der Bauer hat zwei Opfertiere.'
+  },
+  /* قَارُورَتَانِ — zwei Fläschchen / Kolben (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50194#du': {
+    sentAr: 'فِي الثَّلَّاجَةِ قَارُورَتَانِ.',
+    sentDe: 'Im Kühlschrank sind zwei Fläschchen.'
+  },
+  /* سَائِلَانِ — zwei Flüssigkeiten (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50195#du': {
+    sentAr: 'فِي الْقَارُورَتَيْنِ سَائِلَانِ مُخْتَلِفَانِ.',
+    sentDe: 'In den zwei Fläschchen sind zwei unterschiedliche Flüssigkeiten.'
+  },
+  /* شَهْرَانِ — zwei Monate (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '46070#du': {
+    sentAr: 'شَعْبَانُ وَرَمَضَانُ شَهْرَانِ مُبَارَكَانِ.',
+    sentDe: 'Schaban und Ramadan sind zwei gesegnete Monate.'
+  },
+  /* حَدِيثَانِ — zwei Hadithe (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '46126#du': {
+    sentAr: 'فِي الدَّرْسِ حَدِيثَانِ.',
+    sentDe: 'In der Lektion kommen zwei Hadithe vor.'
+  },
+  /* ضَعِيفَانِ — schwach (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '46549#du': {
+    sentAr: 'الشَّيْخَانِ ضَعِيفَانِ.',
+    sentDe: 'Die zwei alten Männer sind schwach.'
+  },
+  /* نَصْرَانِيَّانِ — zwei Christen (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '46913#du': {
+    sentAr: 'الزَّمِيلَانِ نَصْرَانِيَّانِ.',
+    sentDe: 'Die zwei Mitschüler sind Christen.'
+  },
+  /* ذَنْبَانِ — zwei Sünden (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '47016#du': {
+    sentAr: 'هَذَانِ ذَنْبَانِ كَبِيرَانِ.',
+    sentDe: 'Das sind zwei große Sünden.'
+  },
+  /* حِجَابَانِ — zwei Bedeckungen / Schleier / Hijabs (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '48038#du': {
+    sentAr: 'عِنْدَ أُخْتِي حِجَابَانِ.',
+    sentDe: 'Meine Schwester hat zwei Hijabs.'
+  },
+  /* مِئْذَنَتَانِ — zwei Minarette (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '46235#du': {
+    sentAr: 'لِلْمَسْجِدِ مِئْذَنَتَانِ.',
+    sentDe: 'Die Moschee hat zwei Minarette.'
+  },
+  /* مَلْعَبَانِ — zwei Spielplätze / Sportplätze (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50339#du': {
+    sentAr: 'فِي الْمَدْرَسَةِ مَلْعَبَانِ.',
+    sentDe: 'In der Schule gibt es zwei Sportplätze.'
+  },
+  /* جَنَّتَانِ — zwei Gärten; Paradiese (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '47215#du': {
+    sentAr: 'لِلرَّجُلِ الْغَنِيِّ جَنَّتَانِ.',
+    sentDe: 'Der reiche Mann hat zwei Gärten.'
+  },
+  /* مُقَدَّسَانِ — heilig (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '47216#du': {
+    sentAr: 'الْمَسْجِدَانِ مُقَدَّسَانِ.',
+    sentDe: 'Die zwei Moscheen sind heilig.'
+  },
+  /* صَدَقَتَانِ — zwei Almosen / Wohltätigkeiten (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '47858#du': {
+    sentAr: 'هَاتَانِ صَدَقَتَانِ لِلْفَقِيرِ.',
+    sentDe: 'Das sind zwei Almosen für den Armen.'
+  },
+  /* حَسَنَتَانِ — gute Taten / gute Dinge (Dual) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '47944#du': {
+    sentAr: 'هَاتَانِ حَسَنَتَانِ.',
+    sentDe: 'Das sind zwei gute Taten.'
+  },
+  /* مَلَكَانِ — zwei Engel (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50385#du': {
+    sentAr: 'مَعَ كُلِّ مُسْلِمٍ مَلَكَانِ.',
+    sentDe: 'Bei jedem Muslim sind zwei Engel.'
+  },
+  /* سُورَتَانِ — zwei Suren / Kapitel im Quran (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '47991#du': {
+    sentAr: 'هَاتَانِ سُورَتَانِ قَصِيرَتَانِ.',
+    sentDe: 'Das sind zwei kurze Suren.'
+  },
+  /* صَامَ — fasten (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '46155': {
+    sentAr: 'صَامَ الْوَلَدُ الْيَوْمَ.',
+    sentDe: 'Der Junge hat heute gefastet.'
+  },
+  /* مِئْذَنَةٌ — Minarett (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '46235': {
+    sentAr: 'مِئْذَنَةُ الْمَسْجِدِ طَوِيلَةٌ.',
+    sentDe: 'Das Minarett der Moschee ist hoch.'
+  },
+  /* شَكَرَ — danken (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '46283': {
+    sentAr: 'شَكَرَ الطَّالِبُ الْمُدَرِّسَ.',
+    sentDe: 'Der Student hat dem Lehrer gedankt.'
+  },
+  /* نَفْسٌ — Selbst / Seele (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten)
+     nafs ist weiblich, obwohl kein Ta marbuta dran ist. */
+  '46552': {
+    sentAr: 'النَّفْسُ ضَعِيفَةٌ.',
+    sentDe: 'Die Seele ist schwach.'
+  },
+  /* ذَنْبٌ — Sünde (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '47016': {
+    sentAr: 'هَذَا ذَنْبٌ كَبِيرٌ.',
+    sentDe: 'Das ist eine große Sünde.'
+  },
+  /* جَنَّةٌ — Garten; Paradies (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '47215': {
+    sentAr: 'الْجَنَّةُ لِلْمُؤْمِنِينَ.',
+    sentDe: 'Das Paradies ist für die Gläubigen.'
+  },
+  /* مُقَدَّسٌ — heilig (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '47216': {
+    sentAr: 'الْقُرْآنُ كِتَابٌ مُقَدَّسٌ.',
+    sentDe: 'Der Koran ist ein heiliges Buch.'
+  },
+  /* صَدَقَةٌ — Almosen / Wohltätigkeit (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '47858': {
+    sentAr: 'هَذِهِ صَدَقَةٌ لِلْفَقِيرِ.',
+    sentDe: 'Das ist ein Almosen für den Armen.'
+  },
+  /* حَسَنَةٌ — gute Taten / gute Dinge (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '47944': {
+    sentAr: 'الصَّدَقَةُ حَسَنَةٌ.',
+    sentDe: 'Das Almosen ist eine gute Tat.'
+  },
+  /* حِجَابٌ — Bedeckung / Schleier / Hijab (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '48038': {
+    sentAr: 'حِجَابُ أُخْتِي أَسْوَدُ.',
+    sentDe: 'Der Hijab meiner Schwester ist schwarz.'
+  },
+  /* صَبَاحٌ — Morgen (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50317': {
+    sentAr: 'الدَّرْسُ فِي الصَّبَاحِ.',
+    sentDe: 'Der Unterricht ist am Morgen.'
+  },
+  /* مَلَكٌ — Engel (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50385': {
+    sentAr: 'جِبْرِيلُ مَلَكٌ.',
+    sentDe: 'Jibril ist ein Engel.'
+  },
+  /* جَهَنَّمُ — Hölle (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  'isl-jahannam': {
+    sentAr: 'جَهَنَّمُ حَارَّةٌ جِدًّا.',
+    sentDe: 'Die Hölle ist sehr heiß.'
+  },
+  /* زَكَاةٌ — Zakat (Pflichtabgabe) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  'isl-zakat': {
+    sentAr: 'الزَّكَاةُ لِلْفُقَرَاءِ.',
+    sentDe: 'Die Zakat ist für die Armen.'
+  },
+  /* يَوْمُ الْقِيَامَةِ — Tag des Gerichts (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  'isl-qiyama': {
+    sentAr: 'يَوْمُ الْقِيَامَةِ قَرِيبٌ.',
+    sentDe: 'Der Tag des Gerichts ist nah.'
+  },
+  /* تَوَضَّأْتُ — Ich habe die Waschung gemacht. (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  'isl-s09': {
+    sentAr: 'تَوَضَّأْتُ فِي الْمَسْجِدِ.',
+    sentDe: 'Ich habe die Waschung in der Moschee gemacht.'
+  },
+  /* إِلَهٌ — Gottheit (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '47223': {
+    sentAr: 'اللَّهُ إِلَهٌ وَاحِدٌ.',
+    sentDe: 'Allah ist ein einziger Gott.'
+  },
+  /* 45903#pr (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45903#pr': {
+    sentAr: 'الْوَلَدُ يُحِبُّ أُمَّهُ.',
+    sentDe: 'Der Junge liebt seine Mutter.'
+  },
+  /* 45968#pr (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45968#pr': {
+    sentAr: 'الْمُدَرِّسُ يَقُولُ: هَذَا سَهْلٌ.',
+    sentDe: 'Der Lehrer sagt: Das ist leicht.'
+  },
+  /* 50466#pr (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50466#pr': {
+    sentAr: 'الطَّالِبُ يَدْأَبُ عَلَى الدَّرْسِ.',
+    sentDe: 'Der Student lernt unermüdlich.'
+  },
+  /* 50196#pr (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50196#pr': {
+    sentAr: 'الطَّالِبُ يَسْتَذْكِرُ الدَّرْسَ.',
+    sentDe: 'Der Student lernt die Lektion.'
+  },
+  /* 50197#pr (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50197#pr': {
+    sentAr: 'هَذَا الْكِتَابُ يَفْضُلُ ذَلِكَ الْكِتَابَ.',
+    sentDe: 'Dieses Buch ist besser als jenes Buch.'
+  },
+  /* 46155#pr (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '46155#pr': {
+    sentAr: 'الْمُسْلِمُ يَصُومُ رَمَضَانَ.',
+    sentDe: 'Der Muslim fastet im Ramadan.'
+  },
+  /* 46283#pr (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '46283#pr': {
+    sentAr: 'الْوَلَدُ يَشْكُرُ الْمُدَرِّسَ.',
+    sentDe: 'Der Junge dankt dem Lehrer.'
+  },
+  /* 47718#pr (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '47718#pr': {
+    sentAr: 'الصَّائِمُ يُفْطِرُ فِي الْمَسَاءِ.',
+    sentDe: 'Der Fastende bricht am Abend das Fasten.'
+  },
+  /* خَوَاصِرُ — Taillen / Flanken (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '50187#pl': {
+    sentAr: 'لِلرِّجَالِ خَوَاصِرُ.',
+    sentDe: 'Männer haben Flanken.'
+  },
+  /* آلِهَة — Gottheiten (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '47223#pl': {
+    sentAr: 'آلِهَةُ النَّاسِ مِنْ حَجَرٍ.',
+    sentDe: 'Die Götter der Leute sind aus Stein.'
+  },
+  /* رَكَعَاتٌ — Gebetseinheiten (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45943#pl': {
+    sentAr: 'فِي الصَّلَاةِ رَكَعَاتٌ.',
+    sentDe: 'Im Gebet gibt es mehrere Gebetseinheiten.'
+  },
+  /* قِبَلٌ — Gebetsrichtungen (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45922#pl': {
+    sentAr: 'الْقِبَلُ مُخْتَلِفَةٌ.',
+    sentDe: 'Die Gebetsrichtungen sind unterschiedlich.'
+  },
+  /* >>> MEHRZAHL-DUAL-SAETZE-ENDE */
+  /* لِي — mir / für mich (30.11.2026, Claude, volles Programm für seine eigene Vokabel eig-li, data/kalender.js).
+     Nur Wörter, die er hat: hādhā, al-kitāb, lī. */
+  'eig-li': {
+    sentAr: 'هَذَا الْكِتَابُ لِي.',
+    sentDe: 'Dieses Buch gehört mir.'
+  },
 };
