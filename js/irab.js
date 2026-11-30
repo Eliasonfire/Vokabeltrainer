@@ -956,7 +956,12 @@ function funktionenVon(w){
      Kasra. Ueber alle 4.687 Karten gemessen: die einzige Mehrwortkarte, die das traf. */
   if (ohneAl && endetAufDamma && !hatTanwin && !karteUnveraenderlich && !/\s/.test(wort)
       && (w.type === 'noun' || w.type === 'adjective'))
-    nenn('مَمْنُوع مِنَ الصَّرْف — nie Tanwīn, nie Kasra');
+    /* Deutlicher seit 30.11.2026. Elias zum alten Wortlaut („nie Tanwīn, nie Kasra"): „was hat es
+       damit auf sich? ich verstehe das gar nicht", dann: „ja machs deutlicher aber auch bei allen
+       wörtern die da so ähnlich sind und das haben, auch bei talib". Die Zeile entsteht hier für
+       JEDES solche Wort, also gilt der neue Satz für alle. Die Ausnahmen (al- davor, erstes Glied
+       einer Genitivverbindung) stehen mit drin, damit er „fī l-masāǧidi" nicht für falsch hält. */
+    nenn('مَمْنُوع مِنَ الصَّرْف — hinten nie die doppelte Endung (Tanwīn). Im Genitiv, z. B. nach fī, steht -a statt -i — außer mit al- davor oder in einer Genitivverbindung');
 
   /* 6. Zum Schluss die Wortart, falls noch nichts Genaueres dasteht. */
   const art = WORTART[w.type] === 'Wort' ? erschlosseneWortart(wort) : WORTART[w.type];
