@@ -186,6 +186,263 @@ function tonFehlertext(code, stimmenZahl){
   }
 }
 
+/* ⭐ EIGENE STIMMEN (30.11.2026). Elias, 26.11.2026: „kannst du die gebündelten stimmen auch in mein
+   vokabeltrainer arabisch rein machen jetzt schon? oder geht nicht?“ — und schon am 25.11.2026: „die stimmen
+   sollen auch zum vokabeltrainer kommen übrigens. in den einstellungen soll man einstellen welche stimme man
+   nehmen möchte“. Übernommen aus Talib (G:\1. Workspace\Arabisch-App\js\sprachausgabe.js, Stand 26.11.2026),
+   dort nachzulesen, warum jede Regel so ist (Freigabe des Abspielers, Hörprobe beim Wechsel, Zähler).
+   Vier Stimmen von Google Cloud TTS (Chirp 3 HD): Alnilam, Sadaltager (männlich), Autonoe, Leda (weiblich).
+   Die Aufnahmen liegen je Stimme in Bündeln (ton/app/<stimme>/b001.mp3 …), ton/app/<stimme>/verzeichnis.json
+   sagt je Schlüssel [Bündel, Anfang, Länge]; gebaut von werkzeuge/stimme/buendeln.mjs. Steht ein Text darin,
+   spielt die App die Aufnahme, sonst spricht wie bisher die Stimme des Geräts — auch wenn die Datei nicht kommt
+   (kein Netz, Fehler). Ohne ton/app/stimmen.json ist alles wie vor diesem Tag.
+   ⛔ tonText und tonSchluessel stehen gleich in werkzeuge/stimme/ton-schluessel.mjs (test-stimme.mjs) und in
+   Talib: derselbe Text hat in beiden Apps denselben Schlüssel, darum lassen sich Talibs Aufnahmen übernehmen.
+   Eigener Speicher TON_SPEICHER, den sw.js beim Wechsel der Fassung nicht löscht. */
+const TON_SPEICHER = 'vt-ton';
+/* Die gewählte Stimme steht in SETTINGS.tonStimme ('geraet' = Stimme des Geräts). Anders als in Talib (dort nur
+   dieses Gerät) läuft sie damit im Geräteabgleich und in der Sicherung mit — Elias' Ziel für den Vokabeltrainer:
+   „ich will das handy und tablet die beiden komplett identische daten haben“ (js/sync.js). */
+/* Vorgabe Leda wie in Talib (Elias, 26.11.2026, für Talib: „jeder der neu in die app kommt soll Leda als
+   standart sprecher haben“). Für den Vokabeltrainer übernommen von Claude; die Wahl steht unter
+   Einstellungen → Hören → „Vorlesestimme“. */
+const TON_VORGABE = 'leda';
+let TON = null;                      // { stand, stimme, verzeichnis: { Schlüssel: [Bündel, Anfang, Länge] } }
+let TON_STIMMEN = null;              // Inhalt von ton/app/stimmen.json
+const TON_ZAEHLER = { aufnahme: 0, ohneVerzeichnis: 0, ohneText: 0, fehlt: 0, abgelehnt: 0, lade: 0 };  // siehe tonDiagnose
+let TON_OHNE_TEXT = '';              // Anfang des letzten Textes, für den es keine Aufnahme gab
+function tonText(roh){
+  return String(roh || '').normalize('NFC').replace(/\s+/g, ' ').trim();
+}
+function tonSchluessel(text){
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (let i = 0; i < text.length; i++){
+    const c = text.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 2654435761);
+    h2 = Math.imul(h2 ^ c, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+}
+function tonGewaehlt(){
+  return (typeof SETTINGS !== 'undefined' && SETTINGS && SETTINGS.tonStimme) || TON_VORGABE;
+}
+/* Für die Zähler: warum die Gerätestimme spricht, obwohl eine eigene Stimme gewählt ist. */
+function tonGeraetZaehlen(text){
+  if (!TON_STIMMEN || tonGewaehlt() === 'geraet') return;
+  if (!TON) TON_ZAEHLER.ohneVerzeichnis++;
+  else { TON_ZAEHLER.ohneText++; TON_OHNE_TEXT = tonText(text).slice(0, 24); }
+}
+/* JSON vom Netz; ohne Netz aus TON_SPEICHER, damit die Aufnahmen auch offline spielen. Die Anmeldeseite
+   (Cloudflare Access) ist kein JSON und zählt darum als „nicht da“. */
+async function tonJson(adresse){
+  let speicher = null;
+  try { speicher = await caches.open(TON_SPEICHER); } catch (e){ speicher = null; }
+  try {
+    const r = await fetch(adresse);
+    if (r.ok && /json/.test(r.headers.get('content-type') || '')){
+      if (speicher) speicher.put(adresse, r.clone()).catch(e => stillerFehler('Stimme: Verzeichnis nicht gespeichert', e));
+      return await r.json();
+    }
+  } catch (e){ /* ohne Netz: Vorrat */ }
+  try { const da = speicher && await speicher.match(adresse); return da ? await da.json() : null; } catch (e){ /* Vorrat fehlt oder ist kaputt: dann ohne Aufnahme, es spricht die Gerätestimme */ return null; }
+}
+function tonStimmenLaden(){
+  if (typeof fetch !== 'function' || typeof caches === 'undefined') return;
+  tonJson('ton/app/stimmen.json').then(d => {
+    if (!d || typeof d.stand !== 'string' || !Array.isArray(d.stimmen) || !d.stimmen.length) return;
+    TON_STIMMEN = d;
+    tonWahlZeigen();
+    tonVerzeichnisLaden();
+    tonAltesLoeschen(d.stand);
+  }).catch(e => stillerFehler('Stimme: stimmen.json', e));
+}
+tonStimmenLaden();
+/* Antwort (Versprechen): true, sobald das Verzeichnis der gewählten Stimme da ist. */
+function tonVerzeichnisLaden(){
+  TON = null;
+  const st = TON_STIMMEN && TON_STIMMEN.stimmen.find(s => s.id === tonGewaehlt());
+  if (!st) return Promise.resolve(false);            // „Stimme des Geräts“ gewählt
+  TON_ZAEHLER.lade++;
+  return tonJson('ton/app/' + st.id + '/verzeichnis.json?v=' + TON_STIMMEN.stand).then(v => {
+    if (!v || tonGewaehlt() !== st.id) return false;
+    TON = { stand: TON_STIMMEN.stand, stimme: st.id, verzeichnis: v };
+    return true;
+  });
+}
+/* Hörprobe beim Wechsel (aus Talib, 26.11.2026): „Arabisch testen“ prüft mit Absicht immer die Stimme des
+   GERÄTS; darum liest die neu gewählte Stimme sofort einen Satz vor. */
+function tonProbe(){
+  if (typeof speakArabic !== 'function') return;
+  const liste = (typeof VOCAB_DATA !== 'undefined' && Array.isArray(VOCAB_DATA)) ? VOCAB_DATA : [];
+  const mitTon = TON ? liste.find(x => x && typeof x.sentAr === 'string' && tonAdresse(x.sentAr)) : null;
+  const text = mitTon ? mitTon.sentAr : (typeof arabischProbeText === 'function' ? arabischProbeText() : '');
+  if (text) speakArabic(text);
+}
+/* Einstellungen → Hören → „Vorlesestimme“: die vier Stimmen und die Stimme des Geräts. */
+function tonWahlZeigen(){
+  const wahl = document.getElementById('tonStimmeWahl'), zeile = document.getElementById('zeileTonStimme');
+  if (!wahl || !zeile || !TON_STIMMEN) return;
+  wahl.innerHTML = '';
+  for (const s of TON_STIMMEN.stimmen){
+    const o = document.createElement('option');
+    o.value = s.id;
+    o.textContent = s.name + (s.geschlecht === 'w' ? ' (weiblich)' : ' (männlich)');
+    wahl.appendChild(o);
+  }
+  const g = document.createElement('option');
+  g.value = 'geraet'; g.textContent = 'Stimme des Geräts';
+  wahl.appendChild(g);
+  wahl.value = TON_STIMMEN.stimmen.some(s => s.id === tonGewaehlt()) ? tonGewaehlt() : 'geraet';
+  wahl.onchange = () => {
+    SETTINGS.tonStimme = wahl.value;
+    saveSettings();
+    tonStopp();
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
+    const gewollt = wahl.value;
+    /* Noch innerhalb der Berührung: gibt den Abspieler frei, auch wenn vorher „Stimme des Geräts“ galt. */
+    if (gewollt !== 'geraet') tonFreigeben(true);
+    /* Erst wenn das Verzeichnis da ist, und nur für die zuletzt gewählte Stimme (schnelles Umschalten). */
+    tonVerzeichnisLaden().then(() => { if (wahl.value === gewollt) tonProbe(); });
+  };
+  zeile.classList.remove('hidden');
+}
+/* Bündel eines älteren Stands (neu gebündelt) aus dem Vorrat nehmen. */
+function tonAltesLoeschen(stand){
+  caches.open(TON_SPEICHER).then(c => c.keys().then(ks => ks.forEach(k => {
+    if (!k.url.includes('v=' + stand) && !/stimmen\.json$/.test(k.url)) c.delete(k);
+  }))).catch(e => stillerFehler('Stimme: alte Bündel aufräumen', e));
+}
+function tonStelle(text){
+  if (!TON) return null;
+  const e = TON.verzeichnis[tonSchluessel(tonText(text))];
+  if (!Array.isArray(e) || e.length !== 3) return null;
+  return { url: 'ton/app/' + TON.stimme + '/b' + String(e[0]).padStart(3, '0') + '.mp3?v=' + TON.stand, anfang: e[1], laenge: e[2] };
+}
+/* Wahr (eine Zeichenkette), wenn es für den Text eine Aufnahme gibt; die Aufrufer fragen nur danach. */
+function tonAdresse(text){
+  const s = tonStelle(text);
+  return s ? s.url + '#' + s.anfang : '';
+}
+const TON_UNTERWEGS = new Map();     // gleichzeitige Anfragen an dasselbe Bündel teilen sich einen Abruf
+function tonBuendel(url){
+  if (TON_UNTERWEGS.has(url)) return TON_UNTERWEGS.get(url);
+  const p = (async () => {
+    let speicher = null;
+    try { speicher = await caches.open(TON_SPEICHER); const da = await speicher.match(url); if (da) return await da.blob(); }
+    catch (e){ speicher = null; }
+    const r = await fetch(url);
+    if (!r.ok || !/^audio\//.test(r.headers.get('content-type') || '')) return null;
+    if (speicher) await speicher.put(url, r.clone()).catch(e => stillerFehler('Stimme: Bündel nicht gespeichert', e));
+    return await r.blob();
+  })().finally(() => TON_UNTERWEGS.delete(url));
+  TON_UNTERWEGS.set(url, p);
+  return p;
+}
+async function tonHolen(stelle){
+  const b = await tonBuendel(stelle.url);
+  return b ? b.slice(stelle.anfang, stelle.anfang + stelle.laenge, 'audio/mpeg') : null;
+}
+/* Lädt die Bündel zu diesen Texten im Hintergrund, eins nach dem anderen, ohne zu spielen. */
+function tonVorladen(texte){
+  if (!TON || !Array.isArray(texte)) return;
+  const urls = [...new Set(texte.filter(Boolean).map(tonStelle).filter(Boolean).map(s => s.url))];
+  (async () => { for (const u of urls){ try { await tonBuendel(u); } catch (e){ /* später beim Antippen */ } } })();
+}
+/* EIN Abspieler für alles. Er wird frei, sobald er einmal INNERHALB einer Berührung gespielt hat (stille.wav).
+   Aus Talib (26.11.2026): auf das LOSLASSEN horchen (touchend, pointerup, click, keydown), und zwar so lange,
+   bis wirklich etwas gespielt hat (TON_FREI) — nie nach einem bloßen Versuch aufhören. */
+const TON_SPIELER = (typeof Audio === 'function') ? new Audio() : null;
+let TON_URL = '';
+let TON_FREI = false;                // der Abspieler hat schon einmal wirklich gespielt
+let TON_LETZTER = null;              // für die Diagnose: { art: 'ok' | 'nein' | 'fehlt', stimme, grund }
+const TON_BERUEHRUNG = ['touchend', 'pointerup', 'click', 'keydown'];
+function tonFreiMerken(){
+  if (TON_FREI) return;
+  TON_FREI = true;
+  for (const e of TON_BERUEHRUNG) document.removeEventListener(e, tonFreigeben, true);
+}
+function tonFreigeben(sofort){
+  /* Erst wenn es Aufnahmen gibt: ein stiller Ton hielte sonst grundlos fremde Musik an. */
+  if (TON_FREI || !TON_SPIELER) return;
+  if (!TON && sofort !== true) return;
+  if (TON_SPIELER._anlauf || TON_SPIELER._fertig) return;
+  const stille = /stille\.wav$/;
+  if (!stille.test(String(TON_SPIELER.src || ''))) TON_SPIELER.src = 'stille.wav';
+  let p = null;
+  try { p = TON_SPIELER.play(); } catch (e){ p = null; }
+  if (!p || typeof p.then !== 'function') return;
+  p.then(() => {
+    tonFreiMerken();
+    if (!TON_SPIELER._anlauf && !TON_SPIELER._fertig && stille.test(String(TON_SPIELER.src || ''))) TON_SPIELER.pause();
+  }, () => { /* abgelehnt oder von einer Aufnahme überholt: bei der nächsten Berührung wieder */ });
+}
+if (TON_SPIELER) for (const e of TON_BERUEHRUNG) document.addEventListener(e, tonFreigeben, true);
+/* Eine Zeile für die Diagnosekarte: welche Stimme gilt und ob Aufnahmen wirklich spielen. */
+function tonDiagnose(){
+  const wahl = tonGewaehlt();
+  const z = TON_ZAEHLER;
+  const zahlen = ' · seit dem Öffnen: Aufnahme ' + z.aufnahme + '×, Gerätestimme ' + (z.ohneVerzeichnis + z.ohneText + z.fehlt + z.abgelehnt) + '×'
+    + ' (Verzeichnis fehlte ' + z.ohneVerzeichnis + ', Text ohne Aufnahme ' + z.ohneText + (TON_OHNE_TEXT ? ' [' + TON_OHNE_TEXT + ']' : '')
+    + ', Datei kam nicht ' + z.fehlt + ', abgelehnt ' + z.abgelehnt + ')'
+    + ' · Verzeichnis-Ladeversuche ' + z.lade;
+  if (!TON_STIMMEN) return 'keine Aufnahmen geladen (ton/app/stimmen.json kam nicht) — es spricht die Stimme des Geräts' + zahlen;
+  if (wahl === 'geraet') return 'gewählt: Stimme des Geräts' + zahlen;
+  return 'gewählt: ' + wahl
+    + ' · Verzeichnis ' + (TON && TON.stimme === wahl ? 'geladen' : 'NICHT geladen')
+    + ' · Abspieler ' + (TON_FREI ? 'frei' : 'noch nicht frei')
+    + ' · letzte Aufnahme: ' + (!TON_LETZTER ? 'noch keine'
+      : TON_LETZTER.art === 'ok' ? 'gespielt (' + TON_LETZTER.stimme + ')'
+      : TON_LETZTER.art === 'nein' ? 'abgelehnt (' + TON_LETZTER.grund + ', ' + TON_LETZTER.stimme + ')'
+      : 'Datei kam nicht')
+    + zahlen;
+}
+function tonStopp(){
+  if (!TON_SPIELER) return;
+  try { TON_SPIELER.pause(); } catch (e){ /* nichts zu unterbrechen */ }
+  if (TON_SPIELER._fertig){ const f = TON_SPIELER._fertig; TON_SPIELER._fertig = null; f(); }
+}
+/* Spielt die Aufnahme. Antwort: true, sobald sie läuft; false, wenn es keine gibt oder sie nicht kommt —
+   dann spricht der Aufrufer mit der Gerätestimme. `beiEnde` kommt genau einmal: am Ende, bei einem Fehler
+   oder wenn ein anderer Ton sie abbricht. `tempo` wie bei der Gerätestimme (0.85 = normal). */
+async function spieleTon(text, tempo, beiEnde){
+  const stelle = tonStelle(text);
+  if (!stelle || !TON_SPIELER) return false;
+  const meiner = (spieleTon._nr = (spieleTon._nr || 0) + 1);
+  let datei = null;
+  try { datei = await tonHolen(stelle); } catch (e){ datei = null; }
+  if (meiner !== spieleTon._nr) return true;      // ein neuerer Ton ist unterwegs: nichts nachsprechen
+  if (!datei){ TON_LETZTER = { art: 'fehlt' }; TON_ZAEHLER.fehlt++; return false; }
+  tonStopp();
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  if (TON_URL) URL.revokeObjectURL(TON_URL);
+  TON_URL = URL.createObjectURL(datei);
+  let einmal = false;
+  const fertig = () => { if (einmal) return; einmal = true; TON_SPIELER._fertig = null; if (beiEnde) beiEnde(); };
+  TON_SPIELER.onended = fertig;
+  TON_SPIELER.onerror = fertig;
+  TON_SPIELER.src = TON_URL;
+  TON_SPIELER.playbackRate = (typeof tempo === 'number' && tempo > 0) ? Math.min(1.5, Math.max(0.5, tempo / 0.85)) : 1;
+  const stimme = TON ? TON.stimme : '';
+  TON_SPIELER._anlauf = meiner;                   // tonFreigeben() fährt jetzt nicht dazwischen
+  try { await TON_SPIELER.play(); }
+  catch (e){
+    if (meiner !== spieleTon._nr){ if (!einmal){ einmal = true; if (beiEnde) beiEnde(); } return true; }
+    if (TON_SPIELER._anlauf === meiner) TON_SPIELER._anlauf = 0;
+    TON_SPIELER.onended = TON_SPIELER.onerror = null;
+    TON_LETZTER = { art: 'nein', stimme, grund: (e && e.name) || '?' };
+    TON_ZAEHLER.abgelehnt++;
+    return false;
+  }
+  if (TON_SPIELER._anlauf === meiner) TON_SPIELER._anlauf = 0;
+  TON_SPIELER._fertig = fertig;
+  TON_LETZTER = { art: 'ok', stimme };
+  TON_ZAEHLER.aufnahme++;
+  tonFreiMerken();
+  return true;
+}
+
 /* `probe` = der Knopf „Arabisch testen": sprechen, als wäre Arabisch ohne
    Liste schon bestätigt — genau so, wie die App es nach seinem Ja tut. Der
    Test geht also durch DIESELBEN Wachen (onend, 1400-ms-Uhr) wie jedes Wort. */
@@ -194,6 +451,21 @@ function tonFehlertext(code, stimmenZahl){
    (hoerAbspielen(true) in js/hoeren.js, seit 23.11.2026). */
 /* `zweiterVersuch` (22.11.2026): intern, siehe u.onerror. */
 function speakArabic(text, probe, tempo, zweiterVersuch){
+  /* Eigene Stimme zuerst (oben, 30.11.2026). Die Probe „Arabisch testen“ prüft die Stimme des GERÄTS und
+     nimmt darum nie die Aufnahme. */
+  /* `typeof`: Prüfstände schneiden speakArabic einzeln aus (werkzeuge/pruefe-sprachausgabe.mjs). */
+  if (probe !== true && !zweiterVersuch && !speakArabic._geraet && typeof tonAdresse === 'function'){
+    if (tonAdresse(text)){
+      spieleTon(text, tempo).then(ok => {
+        if (ok) return;
+        speakArabic._geraet = true;
+        try { speakArabic(text, probe, tempo); } finally { speakArabic._geraet = false; }
+      });
+      return;
+    }
+    tonGeraetZaehlen(text);
+  }
+  if (typeof tonStopp === 'function') tonStopp();
   if (!('speechSynthesis' in window)){
     toast('Sprachausgabe wird von diesem Browser nicht unterstützt');
     return;

@@ -443,6 +443,8 @@ function startLearningSession(){
   const anordnung = ersterTagAnordnen(words);
   words = anordnung.worte;
   SESSION = { words, idx:0, dirs:[], fertig:false, laut: waehleLautKarten(words), ziel, rollen: anordnung.rollen };
+  /* Aufnahmen dieser Runde schon im Hintergrund holen (aus Talib, 30.11.2026; Elias dort: „das hört sich gut an“). */
+  if (typeof tonVorladen === 'function') tonVorladen(words.flatMap(w => [sprechText(w), w.sentAr]));
   /* Schon vor der ersten Antwort sichern: wer die App auf Karte 1 schließt,
      soll dieselbe Runde wiederfinden und nicht eine neu gewürfelte. */
   rundeSichern(0);

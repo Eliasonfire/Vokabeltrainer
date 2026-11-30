@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vokabeltrainer-v794';
+const CACHE_NAME = 'vokabeltrainer-v795';
 
 /* ⚠️ In diese Liste gehoeren KEINE Kommentare zwischen die Eintraege.
    validate.js liest sie zeilenweise und hat am 18.08.2026 einen erklaerenden
@@ -171,7 +171,9 @@ self.addEventListener('install', (e)=>{
 
 self.addEventListener('activate', (e)=>{
   e.waitUntil(
-    caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE_NAME).map(k=>caches.delete(k))))
+    /* 'vt-ton' gehört den eigenen Stimmen (js/sprachausgabe.js, 30.11.2026): die Aufnahmen ändern sich nie,
+       sie bleiben über jede Fassung hinweg. */
+    caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE_NAME && k!=='vt-ton').map(k=>caches.delete(k))))
   );
   self.clients.claim();
 });
@@ -276,6 +278,9 @@ self.addEventListener('fetch', (e)=>{
      danach als "aktuell" wieder hochladen. Der Abgleich haette dann die Arbeit
      zerstoert, die er schuetzen soll. */
   if (new URL(e.request.url).pathname.startsWith('/api/')) return;
+  /* Die eigenen Stimmen (30.11.2026): Bündel, Verzeichnisse und stimmen.json speichert die App selbst in
+     'vt-ton' (tonHolen in js/sprachausgabe.js); hier nicht noch einmal in den Vorrat. */
+  if (/\/ton\//.test(new URL(e.request.url).pathname)) return;
   /* ⛔ Die Rezitation (26.09.2026, v625) geht am Service Worker VORBEI.
      Bis v624 lief jede Vers-Datei durch den Zweig unten, und der holt mit
      `cache: 'reload'` — also IMMER übers Netz, auch den Vers, der in der

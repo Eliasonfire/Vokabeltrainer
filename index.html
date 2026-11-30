@@ -7841,6 +7841,17 @@ Teil 3</span>
            Tag. Zwei Orte hätten sie getrennt." Getrennt waren sie trotzdem, in
            zwei verschiedenen Gruppen. Jetzt stehen alle vier beieinander.
            ⚠️ Die Gruppenzahl ist deshalb von 2 auf 1 gefallen. -->
+      <!-- Vorlesestimme (30.11.2026, aus Talib). Elias, 25.11.2026: „die stimmen sollen auch zum vokabeltrainer
+           kommen übrigens. in den einstellungen soll man einstellen welche stimme man nehmen möchte“. Die Auswahl
+           füllt tonWahlZeigen in js/sprachausgabe.js aus ton/app/stimmen.json; ohne Aufnahmen bleibt die Zeile
+           verborgen. -->
+      <div class="setting-row setting-row-block hidden" id="zeileTonStimme">
+        <div>
+          <div class="setting-title">Vorlesestimme</div>
+          <div class="setting-sub">Wer Wörter und Sätze vorliest. Was keine Aufnahme hat (deine eigenen Vokabeln, neue Sätze), liest die Stimme des Geräts. Ohne Internet nur, was schon einmal geladen wurde.</div>
+        </div>
+        <select id="tonStimmeWahl" class="select-input select-full" aria-label="Vorlesestimme"></select>
+      </div>
       <div class="setting-row">
         <div>
           <div class="setting-title">TTS-Stimme</div>

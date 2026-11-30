@@ -191,3 +191,7 @@ quran-text.js
 grammar-data.js.*
 vocab-data.js.*
 lehrbuch-saetze.js.*
+
+# Eigene Stimmen (30.11.2026): Bündel und neue Aufnahmen, zu groß für Git (werkzeuge/stimme/buendeln.mjs)
+ton/
+werkzeuge/stimme/texte.json

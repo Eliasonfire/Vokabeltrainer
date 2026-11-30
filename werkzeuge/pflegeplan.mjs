@@ -1569,4 +1569,15 @@ export const PFLEGEPLAN = [
     eingaben: { nein: 'Nimmt selbst keine Eingaben entgegen, die jemand weiterverarbeiten müsste.' },
     veralten: { nein: 'Erzeugt nichts, das gespeichert wird und alt werden kann — bis auf seine Antwort bei „Arabisch testen" (vt_arabischOhneListe, v575): die kann nach einer Deinstallation stehen bleiben, dann meldet die App „Kein Ton" mit dem Weg zum Test, und sein Nein nimmt sie zurück. Kein Werkzeug sieht die Sprachausgabe seines Geräts, also auch kein Routineschritt.' },
   },
+  {
+    /* 30.11.2026, Elias am 26.11.2026: „kannst du die gebündelten stimmen auch in mein vokabeltrainer arabisch
+       rein machen jetzt schon? oder geht nicht?“ — Abspielen in js/sprachausgabe.js (spieleTon), Bündel in ton/app/
+       (nicht in Git), gebaut von werkzeuge/stimme/buendeln.mjs, Speicher 'vt-ton', Wahl SETTINGS.tonStimme. */
+    funktion: 'Eigene Stimmen (Einstellungen → Hören → Vorlesestimme)',
+    dateien: [],
+    bildschirme: [],
+    neuerInhalt: { luecke: 'Ein neues Wort, ein neuer Satz oder ein geänderter Text hat keine Aufnahme (neuer Schlüssel): die App liest ihn mit der Gerätestimme, bis neu aufgenommen und gebündelt ist (werkzeuge/stimme/buendeln.mjs). Aufnehmen kostet Zeichen bei Google (1 Mio im Monat frei) und geschieht nur auf Elias\' Wort, darum keine Routine.', seit: '2026-11-30', todo: 'Eigene Stimmen auch im Vokabeltrainer' },
+    eingaben: { nein: 'Die Wahl der Stimme steht in SETTINGS.tonStimme und läuft mit dem Abgleich und der Sicherung mit; niemand muss sie weiterverarbeiten.' },
+    veralten: { nein: 'Gleicher Text, gleiche Aufnahme: Bündel veralten nicht von selbst. Ein geänderter Text fällt unter neuerInhalt (neuer Schlüssel).' },
+  },
 ];

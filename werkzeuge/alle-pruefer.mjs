@@ -888,6 +888,7 @@ const PRUEFER = [
   ['test-hifz-sync.mjs', []],  ['test-sync.mjs', []],
   ['test-sync-anzeige.mjs', []],
   ['test-wurzel.mjs', []],
+  ['test-stimme.mjs', []],
   /* ⭐ Neu am 09.09.2026: `arabischInSeite()` laeuft EINMAL ueber jede erzeugte
      Seite und verpackt dort die arabischen Laeufe — vier Entscheidungsseiten
      zeigten „X → Y" verkehrt herum (19 + 49 + 60 + 7 Paare). Ein Muster, das

@@ -1174,6 +1174,19 @@ function gehProtokoll(){
    Geraete melden weder `onend` noch `onerror`, und ohne sie bliebe die Kette
    fuer immer stehen — lautlos, mitten im Gehen. */
 function gehSprich(text, sprache){
+  /* Eigene Stimme zuerst (spieleTon in js/sprachausgabe.js, 30.11.2026, wie in Talib); kommt die Aufnahme
+     nicht, wie bisher. */
+  if (sprache.startsWith('ar') && typeof tonAdresse === 'function' && tonAdresse(text)){
+    return new Promise((fertig)=>{
+      const uhr = setTimeout(()=>fertig(true), 15000);   // Notbremse wie unten
+      spieleTon(text, undefined, ()=>{ clearTimeout(uhr); fertig(true); }).then(ok => {
+        if (!ok){ clearTimeout(uhr); gehSprichGeraet(text, sprache).then(fertig); }
+      });
+    });
+  }
+  return gehSprichGeraet(text, sprache);
+}
+function gehSprichGeraet(text, sprache){
   return new Promise((fertig)=>{
     if (!('speechSynthesis' in window) || !text) return fertig();
     const u = new SpeechSynthesisUtterance(text);
