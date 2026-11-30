@@ -1684,6 +1684,10 @@ function analysiereSatz(satz){
       return;
     } else if (ohneVokale(rein) === 'لا' && i + 1 < woerter.length && (() => {
       const n = woerter[i + 1], g = endung(n);
+      /* Nicht hinter «لَا،» (Antwort „Nein, …") und nicht vor لَيْسَ oder einem Verb: die „er"-Form
+         der Vergangenheit endet auch auf Fatḥa ohne Tanwīn. Gemeldet von der Talib-Sitzung, hier
+         nachgemessen am 30.11.2026: «لَا، لَيْسَ هَذَا قَلَمِي» wurde zu lā der Gattung + ism lā (laysa). */
+      if (/[،؛:]$/.test(wort) || istLaysa(n.replace(/[.،؟!«»:؛]/g, '')) || giltAlsVerb(n)) return false;
       return !istBestimmt(n) && !istIndeklinabel(n) && !!g && g.kasus === 'nasb' && !g.tanwin;
     })()){
       /* ⭐ لَا النَّافِيَةُ لِلْجِنْسِ — „es gibt überhaupt kein …" (30.11.2026).
@@ -1717,6 +1721,9 @@ function analysiereSatz(satz){
       rolle = 'إِلَّا — أَدَاة اسْتِثْنَاء (مَبْنِيّ)';
       nachIlla = laJinsImSatz;
       vorherJarr = false; vorherMudaf = false;
+      /* Ohne لَا der Gattung richtet sich das Nomen dahinter nach seiner Stelle im Satz: in
+         «مَا فِي الْبَيْتِ إِلَّا الْجَدُّ» ist الْجَدُّ kein نَعْت von الْبَيْتِ (gemessen 30.11.2026: „نَعْت ✘"). */
+      letzterKasus = null; letzteBestimmtheit = null;
       out.push({ wort, rein, rolle, erwartet:null, gelesen, stimmt:null });
       return;
     } else if (nachIlla){

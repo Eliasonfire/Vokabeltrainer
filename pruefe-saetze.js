@@ -981,7 +981,12 @@ let lexikonSchwer = 0;
       ['Gegenprobe la vor Verb', () => { const r = analysiereSatz('لَا أَشْرَبُ.'); return r[0].rolle !== LA_J; },
         'la vor einem Verb (la ashrabu) verneint keine Gattung'],
       ['Gegenprobe la vor Tanwin', () => { const r = analysiereSatz('لَا رَجُلًا.'); return r[0].rolle !== LA_J; },
-        'la vor einem Nomen mit Tanwin ist keine Gattungsverneinung']
+        'la vor einem Nomen mit Tanwin ist keine Gattungsverneinung'],
+      /* Zwei Fälle aus der Talib-Sitzung, hier nachgemessen am 30.11.2026 (vorher beide falsch). */
+      ['Gegenprobe la, laysa', () => { const r = analysiereSatz('لَا، لَيْسَ هَذَا قَلَمِي.'); return r[0].rolle !== LA_J && /لَيْسَ/.test(r[1].rolle); },
+        'la mit Komma (Antwort Nein) vor laysa ist keine Gattungsverneinung, laysa bleibt laysa'],
+      ['illa ohne la der Gattung', () => { const r = analysiereSatz('مَا فِي الْبَيْتِ إِلَّا الْجَدُّ.'); return r[4].stimmt !== false && !/نَعْت/.test(r[4].rolle); },
+        'nach illa ohne la der Gattung ist das Nomen kein naat des Wortes vor illa']
     ];
     eiche(EICH_LA.map(([n, , warum]) => [n, true, warum]),
           n => { try { return EICH_LA.find(e => e[0] === n)[1](); } catch (e) { return false; } },
