@@ -1166,6 +1166,11 @@ function diagnoseText(){
       + ' — benutzt wird ' + benutzt.name
       + (gewaehlt ? ' (von dir gewählt)' : ' (nichts gewählt, also die erste)');
   });
+  /* Die eigenen Stimmen (01.12.2026). Elias: „die 4 stimmen [sind] zwar da … jedoch dann die karteikarten
+     weiterhin in der Geräte Stimme gesprochen“ — die Zähler aus tonDiagnose() (js/sprachausgabe.js) sagen,
+     WARUM: Verzeichnis fehlte, Text ohne Aufnahme, Datei kam nicht oder vom Handy abgelehnt. Die Zeile
+     stand bisher nirgends. */
+  sicher('Vorlesestimme', () => typeof tonDiagnose === 'function' ? tonDiagnose() : 'tonDiagnose fehlt');
   /* ⛔⛔ DIE VERSION MUSS OBEN STEHEN (09.09.2026). „Service Worker aktiv"
      sagte nur, DASS einer läuft — nicht WELCHE Fassung er ausliefert. Genau
      das war zweimal hintereinander die offene Frage („die lücke beim tablet
