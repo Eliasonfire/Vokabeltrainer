@@ -326,16 +326,35 @@ function tonAdresse(text){
   return s ? s.url + '#' + s.anfang : '';
 }
 const TON_UNTERWEGS = new Map();     // gleichzeitige Anfragen an dasselbe Bündel teilen sich einen Abruf
+/* ⭐ BÜNDEL IM ARBEITSSPEICHER (01.12.2026). Elias: „die 4 stimmen [sind] zwar da … und direkt dann auch ein
+   Wort in der Stimme gesprochen …, jedoch dann die karteikarten weiterhin in der Geräte Stimme gesprochen“ —
+   nach dem Neustart der App stimmte es plötzlich; dasselbe bei einem Freund in Talib.
+   Vermutete Ursache (am Rechner nachgestellt, NICHT auf einem iPhone gemessen): spieleTon() holte das Bündel
+   mit `await` aus dem Vorrat und rief play() erst danach — also nicht mehr in der Berührung. Ob das iPhone das
+   erlaubt, hing allein daran, ob der Abspieler vorher schon einmal wirklich frei geworden war (tonFreigeben);
+   sonst lehnte es ab, und es sprach die Gerätestimme. Jetzt liegen geholte Bündel auch hier im Speicher, und
+   liegt die Aufnahme schon da, startet play() noch IN der Berührung, ohne ein einziges `await` davor.
+   tonVorladen() füllt das beim Beginn einer Lernrunde. Höchstens TON_IM_SPEICHER_MAX Bündel (je etwa 200 KB). */
+const TON_IM_SPEICHER = new Map();
+const TON_IM_SPEICHER_MAX = 60;
+function tonMerken(url, blob){
+  if (!blob) return blob;
+  TON_IM_SPEICHER.delete(url);
+  TON_IM_SPEICHER.set(url, blob);
+  while (TON_IM_SPEICHER.size > TON_IM_SPEICHER_MAX) TON_IM_SPEICHER.delete(TON_IM_SPEICHER.keys().next().value);
+  return blob;
+}
 function tonBuendel(url){
+  if (TON_IM_SPEICHER.has(url)) return Promise.resolve(TON_IM_SPEICHER.get(url));
   if (TON_UNTERWEGS.has(url)) return TON_UNTERWEGS.get(url);
   const p = (async () => {
     let speicher = null;
-    try { speicher = await caches.open(TON_SPEICHER); const da = await speicher.match(url); if (da) return await da.blob(); }
+    try { speicher = await caches.open(TON_SPEICHER); const da = await speicher.match(url); if (da) return tonMerken(url, await da.blob()); }
     catch (e){ speicher = null; }
     const r = await fetch(url);
     if (!r.ok || !/^audio\//.test(r.headers.get('content-type') || '')) return null;
     if (speicher) await speicher.put(url, r.clone()).catch(e => stillerFehler('Stimme: Bündel nicht gespeichert', e));
-    return await r.blob();
+    return tonMerken(url, await r.blob());
   })().finally(() => TON_UNTERWEGS.delete(url));
   TON_UNTERWEGS.set(url, p);
   return p;
@@ -411,8 +430,14 @@ async function spieleTon(text, tempo, beiEnde){
   if (!stelle || !TON_SPIELER) return false;
   const meiner = (spieleTon._nr = (spieleTon._nr || 0) + 1);
   let datei = null;
-  try { datei = await tonHolen(stelle); } catch (e){ datei = null; }
-  if (meiner !== spieleTon._nr) return true;      // ein neuerer Ton ist unterwegs: nichts nachsprechen
+  /* ⛔ Liegt das Bündel schon im Arbeitsspeicher, KEIN await bis zum play() — sonst ist die Berührung vorbei
+     (siehe TON_IM_SPEICHER oben). */
+  const schonDa = TON_IM_SPEICHER.get(stelle.url);
+  if (schonDa) datei = schonDa.slice(stelle.anfang, stelle.anfang + stelle.laenge, 'audio/mpeg');
+  else {
+    try { datei = await tonHolen(stelle); } catch (e){ datei = null; }
+    if (meiner !== spieleTon._nr) return true;      // ein neuerer Ton ist unterwegs: nichts nachsprechen
+  }
   if (!datei){ TON_LETZTER = { art: 'fehlt' }; TON_ZAEHLER.fehlt++; return false; }
   tonStopp();
   if ('speechSynthesis' in window) speechSynthesis.cancel();

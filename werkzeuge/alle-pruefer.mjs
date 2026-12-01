@@ -583,6 +583,10 @@ const PRUEFER = [
      Elias: „sie sollen da bleiben auch wenn ich eine notiz mache". Fährt
      renderNotiz() und wkEselsbruecke() aus dem Quelltext; vier Störtests. */
   ['test-vorschlag-bleibt.mjs', []],
+  /* 01.12.2026 — eine vorgeladene Aufnahme startet noch IN der Berührung (play() ohne await davor).
+     Elias: „die karteikarten [werden] weiterhin in der Geräte Stimme gesprochen“. Unsichtbarer Edge,
+     eine Störprobe. */
+  ['test-ton-sofort.mjs', []],
   /* Ohne --schreiben misst es nur. Rot, sobald in einer Projektnotiz ein
      aelterer Abschnitt vor einem neueren steht — Elias am 22.09.2026:
      „oben, räume demtentsprechend um". */
