@@ -8,8 +8,9 @@
      Hörmodus (js/hoeren.js). Dazu die Mehrzahl- und Dualkarten, die die App beim Start baut.
    - jeder Satz des Satzmodus: sentAr (js/saetze.js, Knopf btnSentSpeak) — Sätze an den Karten,
      LEHRBUCH_SAETZE, data/beispielsaetze.js (auch satz-lang-…).
-   Nicht dabei: Wörter, die Elias in der App selbst anlegt (vt_personalVocab, nur in seinem Browser:
-   dort spricht weiter die Gerätestimme), das deutsche Wort im Hörmodus, der Koran (Rezitatoren).
+   Seit 01.12.2026 auch die Wörter, die Elias in der App selbst anlegt, und seine Änderungen an Karten (aus dem
+   Geräteabgleich, data/eigene-woerter.json; siehe sammleTexte). Nicht dabei: das deutsche Wort im Hörmodus,
+   der Koran (Rezitatoren).
 
    ⛔ Gerechnet wird mit dem ECHTEN Code der App: js/kern.js und js/buecher.js laufen hier in einer
    nachgebauten Umgebung ohne Bildschirm (alles, was den Bildschirm anfasst, tut nichts). So bleiben
@@ -54,6 +55,17 @@ const CODE = ['js/kern.js', 'js/buecher.js'];
 /* Liefert { woerter, saetze }: je eine Map schluessel -> { text, art, wo }. */
 export function sammleTexte(){
   const speicher = new Map();
+  /* ⭐ Seine eigenen Wörter und seine Änderungen an Karten (01.12.2026). Elias, zu „Wörter, die du selbst in der App
+     anlegst … spricht weiter die Gerätestimme“: „die brauche ich auch“. Beide kommen aus dem Geräteabgleich in
+     data/eigene-woerter.json (geschrieben von vorrat.mjs --app auto, Mi/So in der Wartung): `woerter` ist sein
+     vt_personalVocab, `aenderungen` sein vt_wortAenderungen. Sie gehen in den Gerätespeicher der nachgebauten App,
+     damit der ECHTE Code sie einhängt (js/kern.js: PERSONAL_VOCAB, wendeWortAenderungenAn) — ein geänderter Satz
+     ist ein neuer Text und braucht eine eigene Aufnahme. */
+  try {
+    const eig = JSON.parse(fs.readFileSync(path.join(WURZEL, 'data', 'eigene-woerter.json'), 'utf8'));
+    if (Array.isArray(eig.woerter)) speicher.set('vt_personalVocab', JSON.stringify(eig.woerter));
+    if (eig.aenderungen && typeof eig.aenderungen === 'object') speicher.set('vt_wortAenderungen', JSON.stringify(eig.aenderungen));
+  } catch (e){ /* Datei fehlt (frischer Klon): dann ohne seine eigenen Wörter, wie bisher */ }
   const kontext = {
     console: { log(){}, warn(){}, error(){}, info(){} },
     document: nichts(), navigator: nichts(), location: nichts(), history: nichts(),
@@ -83,6 +95,9 @@ export function sammleTexte(){
     }
     const da = new Set(VOCAB_DATA.map(w => String(w.id)));
     VOCAB_DATA.push(...(window.EIGENE_VOKABELN || []).filter(w => !da.has(String(w.id))).map(w => Object.assign({}, w)));
+    /* Wie js/buecher.js nach dem Einhängen: erst die Nachtragungen, dann seine eigenen Änderungen. */
+    if (typeof wendeFeldErgaenzungenAn === 'function') wendeFeldErgaenzungenAn(VOCAB_DATA);
+    if (typeof wendeWortAenderungenAn === 'function') wendeWortAenderungenAn();
     /* Wie nach dem Laden in js/buecher.js: Mehrzahl- und Dualkarten frisch aus allen Einzahlen. Sie tragen
        zum Teil eigene Sätze (gemessen 30.11.2026 im Browser: 201 Karten mit „#“ und Satz). */
     wendePluralKartenAn(pluralKartenStufe({}));

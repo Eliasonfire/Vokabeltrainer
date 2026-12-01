@@ -1576,7 +1576,10 @@ export const PFLEGEPLAN = [
     funktion: 'Eigene Stimmen (Einstellungen → Hören → Vorlesestimme)',
     dateien: [],
     bildschirme: [],
-    neuerInhalt: { luecke: 'Ein neues Wort, ein neuer Satz oder ein geänderter Text hat keine Aufnahme (neuer Schlüssel): die App liest ihn mit der Gerätestimme, bis neu aufgenommen und gebündelt ist (werkzeuge/stimme/buendeln.mjs). Aufnehmen kostet Zeichen bei Google (1 Mio im Monat frei) und geschieht nur auf Elias\' Wort, darum keine Routine.', seit: '2026-11-30', todo: 'Eigene Stimmen auch im Vokabeltrainer' },
+    /* Bis 01.12.2026 eine Lücke („nur auf Elias' Wort, darum keine Routine“). Elias, 01.12.2026: „einmal am ende des
+       monats soll das aufgenommen werden. ein prüfer soll das kontrollieren und beauftragen“. */
+    neuerInhalt: { aufgabe: 'Vokabeltrainer Stimmen (monatlich)', werkzeug: 'werkzeuge/stimme/monatsaufnahme.mjs',
+      wie: 'am 28. jedes Monats: Texte ohne Aufnahme zählen (auch seine eigenen Wörter und Änderungen aus data/eigene-woerter.json), mit aufnehmen.mjs innerhalb der Monatsgrenze aufnehmen, bündeln, prüfen, hochladen; Befund in die Warteschlange' },
     eingaben: { nein: 'Die Wahl der Stimme steht in SETTINGS.tonStimme und läuft mit dem Abgleich und der Sicherung mit; niemand muss sie weiterverarbeiten.' },
     veralten: { nein: 'Gleicher Text, gleiche Aufnahme: Bündel veralten nicht von selbst. Ein geänderter Text fällt unter neuerInhalt (neuer Schlüssel).' },
   },

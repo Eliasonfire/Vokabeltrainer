@@ -20,9 +20,11 @@
    Ergebnis: ton/neu/<stimme>/<Schlüssel>.mp3 (die gewählte Fassung, Byte für Byte), Bericht ton/roh/bericht.json.
    Danach: node werkzeuge/stimme/buendeln.mjs --schreiben, dann ausliefern.
 
-   Zeichen: jede Anfrage wird VOR dem Abschicken gegen GRENZE gezählt und in ton/roh/verbrauch.json festgehalten.
-   Die Grenze ist das, was dieses Werkzeug im Monat höchstens verbrauchen darf: frei 1.000.000, davon laut
-   Talib-Sitzung am 01.12.2026 schon 705.475 verbraucht, dazu ein Rand von 20.000 für Talib.
+   Zeichen: jede Anfrage wird VOR dem Abschicken gegen GRENZE gezählt und in ton/roh/verbrauch.json festgehalten
+   (je Monat). Die Grenze ist das, was dieses Werkzeug im Monat höchstens verbrauchen darf: im Dezember 2026
+   frei 1.000.000, davon laut Talib-Sitzung am 01.12.2026 schon 705.475 verbraucht, dazu ein Rand von 20.000 für
+   Talib; ab Januar 2027 MONATS_GRENZE. Exitcode 3 = angehalten (Grenze oder zehn Fehler).
+   Monatlich ruft es werkzeuge/stimme/monatsaufnahme.mjs auf (Windows-Aufgabe, siehe dort).
 
      node werkzeuge/stimme/aufnehmen.mjs                   zählt nur (nichts wird abgeschickt)
      node werkzeuge/stimme/aufnehmen.mjs --aufnehmen       nimmt auf, hört, prüft, wählt
@@ -42,7 +44,12 @@ const { sprich, schluessel, schreibe, ende } = await import(T('aufnehmen.mjs'));
 const { pruefeAussprache } = await import(T('aussprache.mjs'));
 
 const ARG = Object.fromEntries(process.argv.slice(2).map(a => a.replace(/^--/, '').split('=')).map(([k, v]) => [k, v ?? true]));
-const GRENZE = 1_000_000 - 705_475 - 20_000;
+/* Je Monat. Dezember 2026: der Rest neben Talibs gemessenem Verbrauch. Ab Januar 2027 gehören dem Vokabeltrainer
+   höchstens MONATS_GRENZE Zeichen, der Rest der freien Million Talib (Festlegung von Claude, 01.12.2026, der
+   Talib-Sitzung mitgeteilt; ein Monat braucht hier nur neue Sätze und Karten, also wenige tausend Zeichen). */
+const MONAT = new Date().toISOString().slice(0, 7);
+const MONATS_GRENZE = 30_000;
+const GRENZE = MONAT === '2026-12' ? 1_000_000 - 705_475 - 20_000 : MONATS_GRENZE;
 const FASSUNGEN = 3;
 const VIER = [
   { id: 'alnilam', name: 'Alnilam', g: 'm' }, { id: 'sadaltager', name: 'Sadaltager', g: 'm' },
@@ -71,7 +78,8 @@ const zeichen = (k) => texte.get(k).text.length;
 console.log(`${texte.size} Texte, ohne Talib-Aufnahme ${fehlt.size}; jetzt ${liste.length} (${liste.reduce((a, k) => a + zeichen(k), 0)} Zeichen je Stimme)`);
 
 fs.mkdirSync(ROH, { recursive: true });
-const verbrauch = fs.existsSync(VERBRAUCH) ? JSON.parse(fs.readFileSync(VERBRAUCH, 'utf8')) : { zeichen: 0, anfragen: 0, monat: '2026-12' };
+let verbrauch = fs.existsSync(VERBRAUCH) ? JSON.parse(fs.readFileSync(VERBRAUCH, 'utf8')) : null;
+if (!verbrauch || verbrauch.monat !== MONAT) verbrauch = { zeichen: 0, anfragen: 0, monat: MONAT };   // neuer Monat, neues Kontingent
 console.log(`verbraucht von diesem Werkzeug: ${verbrauch.zeichen} von höchstens ${GRENZE} Zeichen`);
 if (!ARG.aufnehmen && !ARG.waehlen){ await ende(0); }
 

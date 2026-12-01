@@ -72,10 +72,22 @@ function ladeRoutinen(){
 /* ---------- eine Antwort ---------- */
 function pruefeAntwort(a, routinen, todoText){
   if (!a || typeof a !== 'object') return { art: 'fehlt', fehler: ['keine Antwort'] };
-  const formen = ['routine', 'sitzung', 'nein', 'luecke'].filter(k => k in a);
-  if (formen.length !== 1) return { art: 'ungültig', fehler: ['genau eine Form: routine | sitzung | nein | luecke — gefunden: ' + (formen.join(', ') || 'keine')] };
+  const formen = ['routine', 'aufgabe', 'sitzung', 'nein', 'luecke'].filter(k => k in a);
+  if (formen.length !== 1) return { art: 'ungültig', fehler: ['genau eine Form: routine | aufgabe | sitzung | nein | luecke — gefunden: ' + (formen.join(', ') || 'keine')] };
   const art = formen[0];
   const fehler = [];
+  /* ⭐ „aufgabe“ (01.12.2026): eine Windows-Aufgabe OHNE KI aus Automation/register-tasks.ps1 (etwa „Vokabeltrainer
+     Stimmen (monatlich)“). Geprüft wird, dass sie dort mit genau diesem Namen UND diesem Skript steht und das Skript
+     existiert. Ob die Aufgabenplanung sie wirklich hat, misst register-tasks.ps1 -CheckOnly (Anweisungsprüfer). */
+  if (art === 'aufgabe'){
+    const reg = lies(path.resolve(REPO, '..', 'Automation', 'register-tasks.ps1')) || '';
+    const block = reg.split(/\n\s*@\{/).find(b => b.includes("Name        = '" + a.aufgabe + "'"));
+    if (!block) fehler.push('Aufgabe „' + a.aufgabe + '" steht nicht in Automation/register-tasks.ps1');
+    else if (!a.werkzeug || !block.includes(a.werkzeug.replace(/\//g, '\\'))) fehler.push('die Aufgabe ruft „' + a.werkzeug + '" nicht auf');
+    if (a.werkzeug && !fs.existsSync(path.join(REPO, a.werkzeug))) fehler.push('Werkzeug ' + a.werkzeug + ' gibt es nicht');
+    if (!a.wie || String(a.wie).trim().length < 15) fehler.push('„wie" fehlt');
+    return { art, fehler };
+  }
   if (art === 'routine'){
     const r = routinen && routinen[a.routine];
     if (!r) fehler.push('Routine „' + a.routine + '" steht nicht in routines.json');
@@ -134,7 +146,7 @@ const routinen = ladeRoutinen();
 const todoText = lies(TODO);
 
 let fehler = 0, luecken = 0;
-const zaehl = { routine: 0, sitzung: 0, nein: 0, luecke: 0 };
+const zaehl = { routine: 0, aufgabe: 0, sitzung: 0, nein: 0, luecke: 0 };
 
 console.log('');
 console.log('=== 1. Bestand gegen Plan ===');
@@ -157,6 +169,7 @@ for (const f of PFLEGEPLAN){
       const r = pruefeAntwort(a, routinen, todoText);
       if (r.art in zaehl) zaehl[r.art]++;
       const kurz = r.art === 'routine' ? 'Routine, Schritt ' + a.schritt + ' — ' + a.wie
+        : r.art === 'aufgabe' ? 'Windows-Aufgabe „' + a.aufgabe + '" — ' + a.wie
         : r.art === 'sitzung' ? 'in einer Sitzung' + (a.werkzeug ? ' (' + path.basename(a.werkzeug) + ')' : '')
         : r.art === 'nein' ? 'keine Pflege nötig — ' + a.nein
         : r.art === 'luecke' ? 'LÜCKE seit ' + a.seit + ' — ' + a.luecke : r.art;
@@ -190,12 +203,14 @@ if (!regelsammlung || !routinen || !routinen['vokabeltrainer-wartung']){
   const ohneFreigabe = { ...routinen, 'vokabeltrainer-wartung': { def: { ...w.def, allowedTools: (w.def.allowedTools || []).filter(t => !t.includes('regeln-holen')) }, text: w.text } };
   muss('die Freigabe für regeln-holen.mjs fehlt in allowedTools', pruefeAntwort(regelsammlung.eingaben, ohneFreigabe, todoText).fehler.length > 0);
 }
-muss('ein „nein" ohne Grund', pruefeAntwort({ nein: '—' }, routinen, todoText).fehler.length > 0);
+muss('eine Windows-Aufgabe, die es nicht gibt', pruefeAntwort({ aufgabe: 'Gibt es nicht (monatlich)', werkzeug: 'werkzeuge/stimme/monatsaufnahme.mjs', wie: 'irgendwas Langes hier' }, routinen, todoText).fehler.length > 0);
+muss('eine Windows-Aufgabe mit fremdem Skript', pruefeAntwort({ aufgabe: 'Vokabeltrainer Stimmen (monatlich)', werkzeug: 'werkzeuge/vorrat.mjs', wie: 'irgendwas Langes hier' }, routinen, todoText).fehler.length > 0);
+muss('ein „nein" ohne Grund',pruefeAntwort({ nein: '—' }, routinen, todoText).fehler.length > 0);
 muss('eine Routine, die es nicht gibt', pruefeAntwort({ routine: 'gibt-es-nicht', schritt: '1', beleg: 'x', wie: 'irgendwas Langes hier' }, routinen, todoText).fehler.length > 0);
 muss('eine Lücke, die nicht in der To-Do steht', todoText == null || pruefeAntwort({ luecke: 'eine erfundene Lücke zum Testen des Prüfers', seit: '2026-09-11', todo: 'STICHWORT_DAS_NIRGENDS_STEHT_4711' }, routinen, todoText).fehler.length > 0);
 
 console.log('');
-console.log('  Antworten: ' + zaehl.routine + ' über eine Routine · ' + zaehl.sitzung + ' in einer Sitzung · ' + zaehl.nein + ' ohne Pflegebedarf · ' + zaehl.luecke + ' Lücke(n)');
+console.log('  Antworten: ' + zaehl.routine + ' über eine Routine · ' + zaehl.aufgabe + ' über eine Windows-Aufgabe · ' + zaehl.sitzung + ' in einer Sitzung · ' + zaehl.nein + ' ohne Pflegebedarf · ' + zaehl.luecke + ' Lücke(n)');
 console.log('');
 if (stoer){
   console.log('⛔ ' + stoer + ' Störtest(s) gescheitert — dieser Prüfer sieht nicht, wofür er gebaut ist.');
