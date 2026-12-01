@@ -4870,4 +4870,11 @@ const BEISPIELSAETZE = {
     sentAr: 'هَذَا الْكِتَابُ لِي.',
     sentDe: 'Dieses Buch gehört mir.'
   },
+  /* دُعَاةٌ — Prediger (Plural) zu دَاعِيَةٌ 50404 (01.12.2026). Elias: „übernimm von talib, der hat gefixt“ —
+     Talib 0081edd: Mehrzahl duʿāt statt dawāʿin, Karte wieder an, dieser Satz (dort w0264#pl). Die Karte bleibt
+     hier an (v803); am 01.12. liegt sie nicht in seinen Kapiteln. */
+  '50404#pl': {
+    sentAr: 'جَاءَ الدُّعَاةُ إِلَى الْقَرْيَةِ.',
+    sentDe: 'Die Prediger kamen ins Dorf.'
+  },
 };
