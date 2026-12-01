@@ -52,10 +52,15 @@ function zaehlen(){
   const r = lauf('werkzeuge/stimme/buendeln.mjs', [], 20 * 60 * 1000);
   const j = JSON.parse(r.text.slice(r.text.indexOf('{'), r.text.lastIndexOf('}') + 1));
   const ohne = Math.max(...Object.values(j.bericht).map(b => b.ohne));
+  /* ⛔ Verglichen wird mit dem AUSGELIEFERTEN Stand, nicht mit ton/app/stimmen.json. Erster echter Lauf
+     (01.12.2026, 23:19): gebündelt, Hochladen scheiterte — danach hieß es „Bündel aktuell“, und der nächste
+     Monat hätte nie nachgeladen. */
   let stand = null;
-  try { stand = JSON.parse(fs.readFileSync(path.join(W, 'ton', 'app', 'stimmen.json'), 'utf8')).stand; } catch (e){ /* noch keine Bündel */ }
-  return { ohne, neuerStand: j.stand !== stand, texte: j.texte };
+  try { stand = JSON.parse(fs.readFileSync(AUSGELIEFERT, 'utf8')).stand; } catch (e){ /* noch nie über diesen Weg ausgeliefert */ }
+  return { ohne, neuerStand: j.stand !== stand, stand: j.stand, texte: j.texte };
 }
+const AUSGELIEFERT = path.join(W, 'ton', 'roh', 'ausgeliefert.json');
+const schwanz = (t) => String(t || '').trim().split('\n').slice(-12).join(' ⏎ ').slice(0, 1500);
 
 try {
   const vorher = zaehlen();
@@ -67,7 +72,7 @@ try {
     const a = lauf('werkzeuge/stimme/aufnehmen.mjs', ['--aufnehmen']);
     log('aufnehmen.mjs Exit ' + a.code + ': ' + (a.text.match(/verbraucht \d+ Zeichen/) || ['?'])[0]);
     if (a.code === 3) melden('ACHTUNG', 'Vokabeltrainer-Stimmen: Monatsgrenze erreicht oder zu viele Fehler, nicht alles aufgenommen (Protokoll). Mehr Zeichen nur auf Elias\' Wort.');
-    else if (a.code !== 0){ melden('FEHLER', 'Vokabeltrainer-Stimmen: aufnehmen.mjs endete mit ' + a.code); process.exit(1); }
+    else if (a.code !== 0){ log(schwanz(a.text)); melden('FEHLER', 'Vokabeltrainer-Stimmen: aufnehmen.mjs endete mit ' + a.code); process.exit(1); }
   }
   const b = lauf('werkzeuge/stimme/buendeln.mjs', ['--schreiben'], 30 * 60 * 1000);
   if (b.code !== 0 || !/0 Abweichungen/.test(b.text)){ melden('FEHLER', 'Vokabeltrainer-Stimmen: buendeln.mjs rot (Exit ' + b.code + ')'); process.exit(1); }
@@ -83,11 +88,14 @@ try {
     melden('ACHTUNG', 'Vokabeltrainer-Stimmen: neu gebündelt, aber NICHT hochgeladen, weil in Git Dateien offen sind (halbe Arbeit ginge mit). Nach dem Commit: node werkzeuge/veroeffentlichen.mjs --mit-daten');
     process.exit(0);
   }
-  const v = lauf('werkzeuge/veroeffentlichen.mjs', ['--mit-daten']);
-  if (v.code !== 0){ melden('FEHLER', 'Vokabeltrainer-Stimmen: veroeffentlichen.mjs endete mit ' + v.code); process.exit(1); }
+  /* Ein zweiter Versuch: am 01.12.2026 scheiterte der erste Upload, derselbe Befehl lief gleich danach durch. */
+  let v = lauf('werkzeuge/veroeffentlichen.mjs', ['--mit-daten']);
+  if (v.code !== 0){ log('veroeffentlichen.mjs Exit ' + v.code + ', zweiter Versuch: ' + schwanz(v.text)); v = lauf('werkzeuge/veroeffentlichen.mjs', ['--mit-daten']); }
+  if (v.code !== 0){ log(schwanz(v.text)); melden('FEHLER', 'Vokabeltrainer-Stimmen: veroeffentlichen.mjs endete zweimal mit ' + v.code + ' (Ausgabe im Protokoll)'); process.exit(1); }
   const g = lauf('werkzeuge/pruefe-ausgeliefert.mjs', [], 20 * 60 * 1000);
-  if (g.code !== 0){ melden('FEHLER', 'Vokabeltrainer-Stimmen: hochgeladen, aber pruefe-ausgeliefert.mjs rot'); process.exit(1); }
-  log('Hochgeladen und geprüft.' + (nachher.ohne ? ' Noch ohne Aufnahme: ' + nachher.ohne : ''));
+  if (g.code !== 0){ log(schwanz(g.text)); melden('FEHLER', 'Vokabeltrainer-Stimmen: hochgeladen, aber pruefe-ausgeliefert.mjs rot'); process.exit(1); }
+  fs.writeFileSync(AUSGELIEFERT, JSON.stringify({ stand: nachher.stand, zeit: new Date().toISOString() }) + '\n');
+  log('Hochgeladen und geprüft (Stand ' + nachher.stand + ').' + (nachher.ohne ? ' Noch ohne Aufnahme: ' + nachher.ohne : ''));
   process.exit(0);
 } catch (e){
   melden('FEHLER', 'Vokabeltrainer-Stimmen: Lauf abgestürzt: ' + String(e && e.message || e).slice(0, 200));
