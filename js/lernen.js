@@ -1778,7 +1778,7 @@ function zeigeVorschlag(){
          nötig" einfach weg falls du das da hin gemacht hast". */
       ? 'Gemerkt ✓ — wird ersetzt'
       : (mehrere ? 'Taugt nicht — bitte ersetzen' : 'Taugt nicht — merken');
-    knopf.title = mehrere ? '' : 'Für dieses Wort gibt es nur diesen einen Vorschlag.';
+    knopf.title = mehrere ? '' : 'Für dieses Wort gibt es nur diese eine Merkhilfe.';
   }
   document.getElementById('neVorschlag').classList.toggle('ist-weg', weg);
 }

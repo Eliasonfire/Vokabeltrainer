@@ -560,13 +560,13 @@ function wkEselsbruecke(w){
     const huelle = notiz ? 'class="wk-abschnitt" data-wkvorschlag'
       : 'class="wk-abschnitt wk-tippbar" data-wkmerk role="button" tabindex="0" aria-label="Eigene Eselsbrücke schreiben"';
     t.push(`<div ${huelle}>
-      <div class="wk-marke"><span>Vorschlag</span>
+      <div class="wk-marke"><span>Merkhilfe</span>
         <span>${liste.length>1?`${nr+1} von ${liste.length}`:''}
         ${notiz ? '' : `<span class="wk-stift" aria-hidden="true">${icon('note')}eigene</span>`}</span></div>
       <div class="de">${arabischHervorheben(liste[nr])}</div>
       ${liste.length>1?`<div class="wk-blaettern">
-        <button class="btn btn-secondary btn-klein" data-wkblatt="-1">← Vorheriger</button>
-        <button class="btn btn-secondary btn-klein" data-wkblatt="1">Anderer →</button>
+        <button class="btn btn-secondary btn-klein" data-wkblatt="-1">← Vorherige</button>
+        <button class="btn btn-secondary btn-klein" data-wkblatt="1">Andere →</button>
       </div>`:''}
     </div>`);
   }
@@ -1033,7 +1033,7 @@ function baueMerkFormular(w){
     </div>
     <div class="wk-ar" lang="ar" dir="rtl" style="font-size:clamp(1.8rem,8vw,2.6rem)">${escapeHtml(w.sg || w.ar)}</div>
     <label class="wk-feld">
-      <span>Deine eigene Eselsbrücke — leer lassen, um wieder den Vorschlag zu sehen</span>
+      <span>Deine eigene Eselsbrücke — leer lassen, um wieder die Merkhilfe zu sehen</span>
       <textarea id="wkMerkText" rows="5" lang="de" placeholder="Wie merkst du dir dieses Wort?">${escapeHtml(getNote(w.id))}</textarea>
     </label>
     <div class="wk-aktionen">
@@ -1157,7 +1157,7 @@ function speichereOffenesFormular(){
     const text = wert('wkMerkText');
     if (text === getNote(WK_WORT.id)) return 'nichts';
     setNote(WK_WORT.id, text);
-    toast(text ? 'Eselsbrücke gespeichert' : 'Eigene Eselsbrücke entfernt — der Vorschlag steht wieder da.');
+    toast(text ? 'Eselsbrücke gespeichert' : 'Eigene Eselsbrücke entfernt — die Merkhilfe steht wieder da.');
     return 'gespeichert';
   }
 

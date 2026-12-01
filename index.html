@@ -3232,8 +3232,10 @@ html.neuladen-wartet #screen-home{visibility:hidden;}
 .note-eigene #cardNoteEigeneText::before{
   content:"Deine Eselsbrücke: ";color:var(--red-soft);font-weight:700;
 }
+/* „Merkhilfe" statt „Vorschlag" (01.12.2026, Elias für beide Arabisch-Apps: „eigentlich
+   sollte das vorschlag heißen bzw sollten wir das Merkhilfe nennen"). */
 .note-box.ist-vorschlag #cardNoteText::before{
-  content:"Vorschlag: ";color:var(--red-soft);font-weight:700;
+  content:"Merkhilfe: ";color:var(--red-soft);font-weight:700;
 }
 /* ⭐ r6: ein Wort, das aus Box 3 oder höher zurückgefallen ist. Der Kasten
    bekommt eine durchgezogene Kante in der Akzentfarbe und darüber einen Satz,
@@ -8224,15 +8226,15 @@ Teil 3</span>
        „Speichern". Damit kann eine vorgeschlagene Eselsbrücke seine eigene weder
        überschreiben noch heimlich zu seiner werden. -->
   <div class="ne-vorschlag hidden" id="neVorschlag">
-    <div class="ne-vorschlag-marke">Vorschlag<span id="neVorschlagZaehler"></span></div>
+    <div class="ne-vorschlag-marke">Merkhilfe<span id="neVorschlagZaehler"></span></div>
     <div id="neVorschlagText"></div>
     <!-- Blättern durch die Vorschläge (Elias, 16.08.2026). Zwei Knöpfe statt
          einem: „Anderer" allein wäre eine Einbahnstraße, und er hat den Rückweg
          ausdrücklich verlangt — „ob man den alten wieder zurück haben will".
          Bleibt verborgen, solange es für das Wort nur einen Vorschlag gibt. -->
     <div class="ne-vorschlag-blaettern hidden" id="neVorschlagBlaettern">
-      <button class="btn btn-secondary btn-klein" id="btnVorschlagZurueck">← Vorherigen</button>
-      <button class="btn btn-secondary btn-klein" id="btnVorschlagWeiter">Anderer Vorschlag →</button>
+      <button class="btn btn-secondary btn-klein" id="btnVorschlagZurueck">← Vorherige</button>
+      <button class="btn btn-secondary btn-klein" id="btnVorschlagWeiter">Andere Merkhilfe →</button>
     </div>
     <button class="btn btn-secondary btn-klein" id="btnVorschlagUebernehmen">Übernehmen und bearbeiten</button>
     <!-- „Taugt nicht" (Elias, 19.08.2026). Der Vorschlag verschwindet dabei

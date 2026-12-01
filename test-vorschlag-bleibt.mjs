@@ -195,7 +195,7 @@ function wortkarte(quelle, { notiz = '', liste = [], nr = 0 }) {
 }
 const zahl = (html, was) => html.split(was).length - 1;
 const wBeides = q => { const h = wortkarte(q, { notiz: EIGENE, liste: DREI });
-  return h.includes('Deine Eselsbrücke') && h.includes(EIGENE) && h.includes('<span>Vorschlag</span>') && h.includes(DREI[0])
+  return h.includes('Deine Eselsbrücke') && h.includes(EIGENE) && h.includes('<span>Merkhilfe</span>') && h.includes(DREI[0])
     && h.indexOf(DREI[0]) < h.indexOf(EIGENE) && zahl(h, EIGENE) === 1 && h.includes('1 von 3')
     && h.includes('data-wkblatt="-1"') && h.includes('data-wkblatt="1"'); };
 const wEinKnopf = q => { const h = wortkarte(q, { notiz: EIGENE, liste: DREI });
@@ -215,7 +215,7 @@ pruefe(wEinKnopf(KAT), 'neben seiner eigenen ist der Vorschlagskasten auch ein K
 }
 {
   const h = wortkarte(KAT, { notiz: EIGENE });
-  pruefe(h.includes(EIGENE) && !h.includes('<span>Vorschlag</span>') && !h.includes('Noch keine'), 'eigene Eselsbrücke ohne Vorschlag zeigt etwas Falsches');
+  pruefe(h.includes(EIGENE) && !h.includes('<span>Merkhilfe</span>') && !h.includes('Noch keine'), 'eigene Eselsbrücke ohne Vorschlag zeigt etwas Falsches');
 }
 {
   const h = wortkarte(KAT, {});
