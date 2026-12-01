@@ -40,7 +40,29 @@ import { sammleTexte, WURZEL } from './texte-sammeln.mjs';
 
 const TALIB = path.resolve(WURZEL, '..', 'Arabisch-App');
 const T = (p) => pathToFileURL(path.join(TALIB, 'werkzeuge', 'stimme', p)).href;
-const { sprich, schluessel, schreibe, ende } = await import(T('aufnehmen.mjs'));
+const { schluessel, schreibe, ende } = await import(T('aufnehmen.mjs'));
+/* ⛔ NICHT Talibs sprich(): seit Talib c5e7ab5 (01.12.2026) bucht es jede Google-Anfrage in Talibs ton/verbrauch.json
+   und zählt sie gegen Talibs Grenze — dieses Werkzeug schriebe damit in Talib, und der Vokabeltrainer verbrauchte
+   Talibs Anteil. Darum hier dieselbe Anfrage (Google Chirp 3 HD, wie Talib), gebucht nur in ton/roh/verbrauch.json. */
+const warte = (ms) => new Promise(f => setTimeout(f, ms));
+async function sprich(text, stimme, key){
+  text = text.replace(/\s*\|\s*/g, '، ');          // zwei Formen einer Mehrzahl: mit kurzer Pause gesprochen (wie Talib)
+  for (let versuch = 1; ; versuch++){
+    const antwort = await fetch('https://texttospeech.googleapis.com/v1/text:synthesize', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json; charset=utf-8', 'X-Goog-Api-Key': key },
+      body: JSON.stringify({ input: { text }, voice: { languageCode: 'ar-XA', name: 'ar-XA-Chirp3-HD-' + stimme }, audioConfig: { audioEncoding: 'MP3' } }),
+    });
+    if (antwort.ok){
+      const mp3 = Buffer.from((await antwort.json()).audioContent || '', 'base64');
+      if (mp3.length < 500) throw new Error('Antwort ohne Ton (' + mp3.length + ' Byte)');
+      return mp3;
+    }
+    const grund = (await antwort.text()).slice(0, 300);
+    if ((antwort.status === 429 || antwort.status >= 500) && versuch < 6){ await warte(2000 * versuch * versuch); continue; }
+    throw new Error('Google antwortet ' + antwort.status + ': ' + grund);
+  }
+}
 const { pruefeAussprache } = await import(T('aussprache.mjs'));
 
 const ARG = Object.fromEntries(process.argv.slice(2).map(a => a.replace(/^--/, '').split('=')).map(([k, v]) => [k, v ?? true]));
