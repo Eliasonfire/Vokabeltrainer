@@ -1290,7 +1290,12 @@ function kartenSatz(id){
 /* Kennungen der Grundkarten, deren Mehrzahlkarte abgeschaltet ist — Begründung in bauePluralKarte(). */
 const PLURAL_ABGESCHALTET = new Set([
   '45787', '45788', 'madina1-l3-maftuh', '45837', '45897',   /* kalt, heiß, offen, geschlossen, scharf: -ūna nur für Männer */
-  '45880', '45956'   /* leicht (suhūl = Ebenen), geräumig (wusaʿāʾ, selten) */
+  '45880', '45956',   /* leicht (suhūl = Ebenen), geräumig (wusaʿāʾ, selten) */
+  /* 01.12.2026, aus Talib: Formen ohne Satz (abwertend, sinnlos, kaum gebräuchlich, falsch vokalisiert).
+     Elias: „abschalten in beiden arabisch apps“. Abgeglichen über die arabische Grundform; am 01.12. lag
+     keines davon in seinen Kapiteln — abgeschaltet für später. NICHT 50404 دَاعِيَةٌ: hier steht die richtige
+     Mehrzahl دُعَاةٌ (Talibs Grund war die falsche dawāʿin). */
+  '50476', '47792', '47553', '47923', '49138', '50089', '48046', '47965', '49005'   /* feminin, Nichts, Ausweg (budd), Ausweg (maḥāla), Ruhm, Vornehme, bedingt, Spektrum, Muster */
 ]);
 function bauePluralKarte(w){
   if (!w || !w.pl || istPluralKarte(w.id) || istZahlwort(w)) return null;
@@ -1368,7 +1373,10 @@ const DUAL_ABGESCHALTET = new Set([
   'isl-iman', 'isl-siyam', 'isl-hajj', 'isl-iftar', 'isl-suhur', 'isl-zakat', 'isl-halal', 'isl-haram',
   'isl-sabr', 'isl-maghfira', 'isl-niyya', 'isl-tawba', 'isl-sunna',
   '45920', '45944', '45948', '50285', '50172', '50177', '50178', '50183', '50184', '50186', '50188', '50192',   /* zawǧ (= Ehepaar), kull, ṯaman, baʿḍ, … */
-  '46552', '50317', '47223'   /* nafs, ṣabāḥ, ilāh */
+  '46552', '50317', '47223',   /* nafs, ṣabāḥ, ilāh */
+  /* 01.12.2026, aus Talib (Elias: „abschalten in beiden arabisch apps“), abgeglichen über die Grundform;
+     am 01.12. keines in seinen Kapiteln. Golf, Karate, Software gibt es hier nicht. */
+  '47824', '50024', '47512', '47320', '47792', '48610', '50485', '50495'   /* Ewigkeit, gute Dinge, Eden, bāl, Nichts, Reitkunst, Afghanistan, Hadramaut */
 ]);
 function istDualKarte(id){
   return typeof id === 'string' && id.endsWith(DUAL_MARKE);
