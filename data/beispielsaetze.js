@@ -4858,6 +4858,11 @@ const BEISPIELSAETZE = {
     sentAr: 'الْقِبَلُ مُخْتَلِفَةٌ.',
     sentDe: 'Die Gebetsrichtungen sind unterschiedlich.'
   },
+  /* فَوَاكِهُ — Obst (Plural) (30.11.2026, Claude, volles Programm für Mehrzahl-/Dualkarten) */
+  '45875#pl': {
+    sentAr: 'الْفَوَاكِهُ حُلْوَةٌ.',
+    sentDe: 'Das Obst ist süß.'
+  },
   /* >>> MEHRZAHL-DUAL-SAETZE-ENDE */
   /* لِي — mir / für mich (30.11.2026, Claude, volles Programm für seine eigene Vokabel eig-li, data/kalender.js).
      Nur Wörter, die er hat: hādhā, al-kitāb, lī. */
