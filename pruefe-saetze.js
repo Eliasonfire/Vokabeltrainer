@@ -986,7 +986,13 @@ let lexikonSchwer = 0;
       ['Gegenprobe la, laysa', () => { const r = analysiereSatz('لَا، لَيْسَ هَذَا قَلَمِي.'); return r[0].rolle !== LA_J && /لَيْسَ/.test(r[1].rolle); },
         'la mit Komma (Antwort Nein) vor laysa ist keine Gattungsverneinung, laysa bleibt laysa'],
       ['illa ohne la der Gattung', () => { const r = analysiereSatz('مَا فِي الْبَيْتِ إِلَّا الْجَدُّ.'); return r[4].stimmt !== false && !/نَعْت/.test(r[4].rolle); },
-        'nach illa ohne la der Gattung ist das Nomen kein naat des Wortes vor illa']
+        'nach illa ohne la der Gattung ist das Nomen kein naat des Wortes vor illa'],
+      /* 01.12.2026, isl-s42 „Ich trinke keinen Alkohol“ — vorher أَشْرَبُ = مُبْتَدَأ, الْخَمْرَ = خَبَر ✘.
+         Elias: „Ja, beheben“. gegenwartNachLa() in js/irab.js. */
+      ['la + Gegenwart ohne Buchverb', () => mitLexikon([], () => { const r = analysiereSatz('لَا أَشْرَبُ الْخَمْرَ'); return r[1].rolle === 'فِعْل' && /مَفْعُول/.test(r[2].rolle) && r[2].stimmt !== false; }),
+        'la ashrabu al-khamra: ashrabu ist ein Verb der Gegenwart, al-khamra sein Objekt, auch ohne trinken im Wortschatz'],
+      ['Gegenprobe la vor Tanwin bleibt Nomen', () => { const r = analysiereSatz('لَا أَحَدٌ هُنَا.'); return r[1].rolle !== 'فِعْل'; },
+        'ein Wort mit Tanwin hinter la wird nicht zum Verb']
     ];
     eiche(EICH_LA.map(([n, , warum]) => [n, true, warum]),
           n => { try { return EICH_LA.find(e => e[0] === n)[1](); } catch (e) { return false; } },

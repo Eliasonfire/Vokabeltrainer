@@ -1161,6 +1161,24 @@ function endetAufDammaOhneVerbform(w){
   return !/^[أنيت]/.test(kern);      // أ ن ي ت — Gegenwart
 }
 
+/* ⭐ لَا + GEGENWART (01.12.2026). In «لَا أَشْرَبُ الْخَمْرَ» („Ich trinke keinen Alkohol“, isl-s42)
+   galt أَشْرَبُ als مُبْتَدَأ und الْخَمْرَ als خَبَر ✘: das Verb „trinken“ steht in keinem seiner Bücher,
+   istMudariForm() kennt den Stamm also nicht. Elias auf die Frage, ob das behoben wird (01.12.2026):
+   „Ja, beheben“. Die Regel statt eines Eintrags in VERBEN_MUDARI: direkt hinter dem verneinenden لَا
+   (nicht hinter «لَا،») ist ein Wort, das wie die Gegenwart gebaut ist — أ ت ي ن mit Fatḥa oder Ḍamma
+   vorn, blankes Ḍamma oder ـُونَ am Ende, kein Tanwīn, kein Artikel, mindestens vier Buchstaben —
+   ein فِعْل مُضَارِع. Ein Nomen stünde dort nach dem لَا der Gattung auf Fatḥa (لَا إِلَهَ), nicht auf Ḍamma.
+   Bewusst NICHT ـِينَ (auch „lā muslimīna“) und nicht ـَانِ. */
+function gegenwartNachLa(woerter, i){
+  if (!i || i < 1) return false;
+  const vor = String(woerter[i - 1] || '');
+  if (/[،؛:.؟!]$/.test(vor) || ohneVokale(vor.replace(/[.،؟!«»:؛]/g, '')) !== 'لا') return false;
+  const w = String(woerter[i] || '').normalize('NFC').replace(/[.،؟!«»:؛]/g, '').trim();
+  if (traegtTanwin(w) || istBestimmt(w)) return false;
+  if (!/^[أتين][َُ]/.test(w) || ohneVokale(w).length < 4) return false;
+  return /[^ُ]ُ$/.test(w) || /ُونَ$/.test(w);
+}
+
 /* لَيْسَ / لَيْسَتْ, auch mit وَ/فَ davor (Regel jumla-laysa-01, Schlüssel 2, L2, S. 7). */
 function istLaysa(rein){
   return /^[وف]?ليست?$/.test(ohneVokale(rein));
@@ -1774,7 +1792,7 @@ function analysiereSatz(satz){
                  stimmt: erwartet && gelesen && gelesen.kasus ? gelesen.kasus === erwartet : null });
       if (satzende){ neuerSatz(); }
       return;
-    } else if (!nachNida && !kannNurNameSein() && !istFragePronomen(wort) && giltAlsVerb(wort)){
+    } else if (!nachNida && !kannNurNameSein() && !istFragePronomen(wort) && (giltAlsVerb(wort) || gegenwartNachLa(woerter, i))){
       /* ⛔ !istFragePronomen (04.10.2026): أَ + Personalpronomen ist nie ein Verb.
          Gefunden vom LEXIKON-VERGLEICH am ersten Satz mit هُمْ hinter der
          Fragepartikel, «أَهُمْ مُجْتَهِدُونَ؟» (mb1-68-2, Madina 1, S. 68): mit
