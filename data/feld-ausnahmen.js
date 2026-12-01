@@ -211,7 +211,10 @@ const FELD_ERGAENZUNGEN = {
   '45851': { pl: 'قَهَوَات / قَهَاوٍ' },
   '45902': { pl: 'فِتْيَةٌ / فِتْيَانٌ' },
   '45908': { pl: 'مَدَارِسُ مُتَوَسِّطَةٌ' },
+  '46058': { de: 'enden / aufhören (mit) / fertig werden (mit)' },
   '48402': { type: 'noun' },
+  '49367': { imperative: 'آنِسْ' },
+  '49503': { imperative: 'اِئْنَسْ' },
   '50297': { gender: 'feminine' },
   '50298': { gender: 'feminine' },
   '50299': { gender: 'feminine' },
@@ -279,7 +282,18 @@ const FELD_ERGAENZUNGEN = {
 
 const FELD_ZWEIFEL = {
   '45902': { pl: 'auf Elias’ Auftrag nachgeschlagen am 13.10.2026 — فَتًى (junger Mann)' },
+  /* intahā ist intransitiv: „beenden“ war falsch. en.wiktionary (kaikki-Abzug, „انتهى“): „to end“, „to give up,
+     to desist, to cease“, „to finish (min something)“. Elias, 01.12.2026, auf die Frage, ob die Berichtigungen
+     aus Talib auch in den Vokabeltrainer sollen: „Ja, auch dort“. Die übrigen drei aus Talib trafen hier nicht
+     zu (khallaṣa 48633 und barra 48075 stehen richtig, ānasa 49367 trägt eine andere Bedeutung als der Fehler). */
+  '46058': { de: 'auf Elias’ Auftrag berichtigt am 1.12.2026 — اِنْتَهَى (beenden / fertig werden)' },
   '48402': { type: 'auf Elias’ Auftrag nachgeschlagen am 16.9.2026 — الْيَوْمُ (heute)' },
+  /* ānasa, Stamm IV: im Abzug stand als Befehlsform das Verbalnomen إِينَاس. en.wiktionary (kaikki-Abzug, „آنس“,
+     Stamm IV): Befehlsform آنِسْ. Elias, 01.12.2026, auf die Frage, ob ich sie berichtigen soll: „mach richtig“. */
+  '49367': { imperative: 'auf Elias’ Auftrag berichtigt am 1.12.2026 — آنَسَ (Befehlsform war إِينَاس)' },
+  /* anisa, Stamm I (yaʾnasu): auch hier stand das Verbalnomen أُنْس als Befehlsform. en.wiktionary (kaikki-Abzug,
+     „أنس“, Stamm I, Form anisa): Befehlsform اِئْنَسْ. Elias, 01.12.2026, auf die Frage, ob auch das: „ja“. */
+  '49503': { imperative: 'auf Elias’ Auftrag berichtigt am 1.12.2026 — أَنِسَ (Befehlsform war أُنْس)' },
   'p_1787183484954': { type: 'von Elias bestritten am 15.9.2026 — مَكْسُورٌ (Kaputt)' },
   'p_1787184718572': { type: 'auf Elias’ Auftrag nachgeschlagen am 16.9.2026 — لِمَن ((für) wem/wen)' },
   'p_1787185309933': { type: 'auf Elias’ Auftrag nachgeschlagen am 16.9.2026 — لَكَ (Für dich (M))' },
