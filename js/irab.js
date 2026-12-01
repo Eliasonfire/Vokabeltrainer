@@ -325,6 +325,8 @@ function ohneSuffix(w){
   return w;
 }
 
+/* Wörter, deren End-ه zur Wurzel gehört und kein angehängtes „sein“ ist (siehe endung()). */
+const H_IST_WURZEL = ['فواكه'];
 function endung(wort){
   /* Die Schadda ist kein Kasuszeichen, steht in den Daten aber mal vor und mal
      hinter dem Vokal (عَمُّ liegt als Damma+Schadda vor). Solange sie drinsteht,
@@ -342,8 +344,12 @@ function endung(wort){
      مُبْتَدَأ war weg — „Kasusendung fehlt". Mit Schadda geschrieben blieb
      sogar die Fatḥa des Lam als vermeintliche Endung stehen. */
   const gottesname = ['الله', 'والله', 'فالله'].includes(ohneVokale(roh));
+  /* ⛔ Ebenso ein ه, das zur WURZEL gehört (01.12.2026): فَوَاكِهُ (Plural von فَاكِهَةٌ, Wurzel
+     ف ك ه) verlor sein ـهُ als „sein“, und «الْفَوَاكِهُ حُلْوَةٌ» galt als Kasusfehler. Darum hatte
+     die Karte „Obst (Plural)“ als einzige keinen Satz — Elias: „aber da fehtl dann doch einer“. */
+  const hWurzel = H_IST_WURZEL.includes(ohneVokale(roh).replace(/^(وال|فال|بال|لل|ال|و|ف)/, ''));
   const w = abSchadda !== null ? abSchadda.replace(/ّ/g, '')
-    : gottesname ? roh.replace(/ّ/g, '') : ohneSuffix(roh.replace(/ّ/g, ''));
+    : (gottesname || hWurzel) ? roh.replace(/ّ/g, '') : ohneSuffix(roh.replace(/ّ/g, ''));
   if (w === null) return null;
   /* Ein Schluss-Alif gehoert nur zur Endung, wenn ein Fathatan davorsteht
      (كِتَابًا). Bei einfacher Fatha ist es ein langes aa und ueberhaupt keine
