@@ -25,6 +25,11 @@ const MESSUNG = (stoer) => `(async () => {
   const raten = [];
   /* Ohne Stimmenliste sprechen (wie nach seinem Ja beim Test) — eine erfundene Stimme nimmt der Browser nicht an. */
   window.arabischeStimmen = () => []; ARABIC_VOICES = []; window.arabischOhneListe = () => true;
+  /* Gemessen wird das Tempo der GERÄTESTIMME. Hat ein Text eine eigene Aufnahme (seit v806, 01.12.2026, jeder), nimmt
+     speakArabic sie, sobald ton/app geladen ist; der Testbrowser spielt sie nicht ab und fällt erst später auf die
+     Gerätestimme zurück: T1–T4 sahen dann keinen Aufruf von speak (ist: []), je nachdem, wie schnell die Liste
+     geladen war. speakArabic._geraet ist der Schalter der App selbst für „nur Gerätestimme“ (js/sprachausgabe.js). */
+  speakArabic._geraet = true;
   speechSynthesis.speak = u => { raten.push(Math.round(u.rate * 100) / 100); };
   speechSynthesis.cancel = () => {};
   const warte = ms => new Promise(r => setTimeout(r, ms));

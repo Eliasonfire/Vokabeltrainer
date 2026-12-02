@@ -762,9 +762,11 @@ function renderCard(){
        kleiner sein“). */
     if (w.istGegenwart && w.vgAr && SETTINGS.gegenwartMitVergangenheit === true)
       forms.push({label:'Vergangenheit', value:formenAnzeige(w.vgAr), klein:true});
+    /* Ebenfalls klein (02.12.2026). Elias, mit Bild der Karte „reich“ und dem großen Kasten „FEM.“: „das female bzw
+       singular usw das soll alles auch wie bei talib sein also etwas kleiner halt“. */
     if (w.pl && typeof istZahlwort === 'function' && istZahlwort(w))
-      forms.push({label:(typeof plBeschriftung === 'function' ? plBeschriftung(w) : 'Plural'), value:formenAnzeige(w.pl)});
-    if (w.femSg) forms.push({label:'Fem.', value:formenAnzeige(w.femSg)});
+      forms.push({label:(typeof plBeschriftung === 'function' ? plBeschriftung(w) : 'Plural'), value:formenAnzeige(w.pl), klein:true});
+    if (w.femSg) forms.push({label:'Fem.', value:formenAnzeige(w.femSg), klein:true});
   }
   /* ⚠️ Die arabische Form steht in einem EIGENEN inline-Element, nicht als
      nackter Text im Chip. Der Chip selbst ist `display:inline-flex` (er stellt

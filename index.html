@@ -5955,6 +5955,18 @@ body[data-wurzelfarbe="aus"]    .wz-ar .fm{color:var(--text);text-shadow:none;}
   text-align:center;line-height:1.3;}  /* „Neue Wörter“ füllt auf 375 px die Kachel genau (96 von 96 px); schmaler bricht es um */
 .rf{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;max-width:520px;
   margin:0 auto;padding:clamp(12px,4vh,40px) 4px 8px;}
+/* Unten in Daumennähe (02.12.2026, übernommen aus dem Russisch-Trainer). Elias dort, mit Bildschirmfoto vom Handy,
+   auf dem der Platz über der Leiste leer war: „das ganze sollte so nach unten so dass die knöpfe ungefähr dort sind
+   das man mit dem daumen auf handy das gut erreichen kann. mach das für alle drei apps“, zur ersten Fassung (ganz
+   unten): „mach das aber etwas höher“, und hier: „mach auch das was russisch sitzung dir sagt“. Darum zwei Füller:
+   der freie Platz geht zu 3 Teilen nach oben und zu 2 nach unten. Nur bei Touch (pointer:coarse): am PC bleibt die
+   Seite in der Mitte (Abgrenzung der Russisch-Sitzung, nicht seine). Ohne freien Platz sind beide Füller 0. */
+@media (pointer:coarse){
+  #screen-fertig.active{display:flex;flex-direction:column;min-height:100%;}
+  #screen-fertig.active::before{content:"";flex:3 1 0;}
+  #screen-fertig.active::after{content:"";flex:2 1 0;}
+  #screen-fertig .rf{width:100%;}
+}
 .rf-ring{width:132px;height:132px;position:relative;}
 .rf-ring::before{content:"";position:absolute;inset:-36px;border-radius:50%;z-index:-1;opacity:.5;
   background:radial-gradient(closest-side,var(--red-glow),transparent 72%);}
