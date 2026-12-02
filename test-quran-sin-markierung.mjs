@@ -130,6 +130,11 @@ try {
     await page.evaluate(async () => { await document.fonts.load("40px 'Uthmanic Hafs'"); await document.fonts.ready; });
     await page.evaluate((sel) => document.querySelector(sel).scrollIntoView({ block: 'center', behavior: 'instant' }), sel);
     await page.waitForTimeout(300);
+    /* Erst messen, wenn das Einblenden des Bildschirms fertig ist (screenIn, 340 ms, mit scale .988).
+       Ohne das war 75:27 als erster Fall rot (verschwunden 79–80): das Bild „flach“ entstand noch
+       mitten in der Animation, unscharf und kleiner, das Bild „markiert“ danach. 02.12.2026. */
+    await page.evaluate(() => Promise.all(document.getAnimations()
+      .filter(a => a.effect && a.effect.getTiming().iterations !== Infinity).map(a => a.finished.catch(() => {}))));
     await setze(sure, vers, wort, []);
     const vorher = await page.evaluate((sel) => {
       const sp = document.querySelector(sel);
