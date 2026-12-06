@@ -351,6 +351,271 @@ const FOLGE19_KARTEN = [
   }
 ];
 
+/* ---------- Karten aus Folge 36 und 37 (06.12.2026) ----------
+
+   Folge 37 bespricht das Übungsblatt seines Lehrers (lehrerblatt-data.js,
+   Madina 1 bis Lektion 17), Aufgabe für Aufgabe. Folge 36 nennt, was man
+   können muss, darunter „Plural mit und ohne Verstand". Dieselbe Form wie die
+   Karten aus Folge 19; Vorlage ist hier das Lehrerblatt statt der Musterlösung.
+
+   ⛔ WER WAS GESAGT HAT: Die Untertitel trennen die Sprecher nicht. In beiden
+   Folgen antworten auch Schüler (Elias eingeschlossen). Die Zitate stehen
+   deshalb unter „Im Unterricht", nicht unter „Dein Lehrer".
+
+   ⛔ Das Arabisch stammt aus lehrerblatt-data.js oder wörtlich aus
+   grammar-data.js; pruefe-regelsammlung.mjs hält es gegen beide.
+
+   ⚠️ Die Auswahl der Themen ist meine (Claude), nicht seine. Erst eine Karte
+   als Beispiel; die übrigen erst nach seinem Wort. */
+const FOLGE37_KARTEN = [
+  {
+    id: 'f37-wortarten',
+    nr: 10,
+    titel: 'Die drei Wortarten',
+    untertitel: 'Nomen, Verb, Partikel',
+    ar: 'أَقْسَامُ الْكَلِمَةِ',
+    kern: 'Im Arabischen gibt es nur drei Wortarten. Alles, was kein Verb und keine Partikel ist, ist ein Nomen, auch das Adjektiv.',
+    gruppen: [
+      { ar: 'اِسْمٌ', name: 'Ism', rolle: 'Nomen',
+        merkmale: ['dazu gehören auch Adjektive, Ortsangaben und Hinweiswörter', 'Beispiel: مَسْجِدٌ', 'Beispiel: جَمِيلٌ'] },
+      { ar: 'فِعْلٌ', name: 'Fiʿl', rolle: 'Verb',
+        merkmale: ['Beispiel: ذَهَبَ', 'Beispiel: يَكْتُبُ'] },
+      { ar: 'حَرْفٌ', name: 'Ḥarf', rolle: 'Partikel',
+        merkmale: ['dazu gehören auch die Fragepartikeln', 'Beispiel: فِي'] }
+    ],
+    beispiele: [
+      { ar: 'مَسْجِدٌ', de: 'Moschee: Nomen' },
+      { ar: 'ذَهَبَ', de: 'er ging: Verb' },
+      { ar: 'فِي', de: 'in: Partikel' },
+      { ar: 'جَمِيلٌ', de: 'schön: Nomen, denn auch das Adjektiv ist im Arabischen ein Nomen' },
+      { ar: 'يَكْتُبُ', de: 'er schreibt: Verb' }
+    ],
+    lehrer: [],
+    quelle: { name: 'Folge 37', folge: '1:00–2:17', vorlage: 'Lehrerblatt', muster: 'Aufgabe 1',
+              beispiele: 'Beispiele aus dem Lehrerblatt', zitate: 'Im Unterricht, Folge 37' },
+    regeln: ['wortarten-01'],
+    genauer: [
+      { regel: 'wortarten-01', text: 'Auch die Hinweiswörter sind Nomen: اِسْمُ الْإِشَارَةِ heißt wörtlich „das Nomen des Zeigens". Die Fragepartikeln gehören dagegen zu حَرْفٌ.' }
+    ]
+  },
+  {
+    id: 'f37-bestimmt',
+    nr: 11,
+    titel: 'Bestimmt und unbestimmt',
+    untertitel: 'Maʿrifa und Nakira',
+    ar: 'الْمَعْرِفَةُ وَالنَّكِرَةُ',
+    kern: 'Ein unbestimmtes Nomen hat Tanwīn. Bestimmt wird es mit اَلْ, und dann fällt das Tanwīn weg.',
+    gruppen: [
+      { ar: 'نَكِرَةٌ', name: 'Nakira', rolle: 'unbestimmt',
+        merkmale: ['hat Tanwīn', 'meint irgendeins, kein bestimmtes', 'Beispiel: بَيْتٌ'] },
+      { ar: 'مَعْرِفَةٌ', name: 'Maʿrifa', rolle: 'bestimmt',
+        merkmale: ['bekommt اَلْ', 'das Tanwīn fällt weg, beides zusammen geht nicht', 'Beispiel: الْبَيْتُ'] }
+    ],
+    beispiele: [
+      { ar: 'كِتَابٌ', de: 'ein Buch: unbestimmt' },
+      { ar: 'الْكِتَابُ', de: 'das Buch: bestimmt' },
+      { ar: 'مَدْرَسَةٌ', de: 'eine Schule' },
+      { ar: 'الْمَدْرَسَةُ', de: 'die Schule' },
+      { ar: 'رَجُلٌ', de: 'ein Mann' },
+      { ar: 'الرَّجُلُ', de: 'der Mann. Das L spricht man hier nicht, weil ein Sonnenbuchstabe folgt.' }
+    ],
+    lehrer: [
+      { zeit: 'Folge 37, 3:23', text: 'Okay, genau. Was passiert aber noch?' },
+      { zeit: 'Folge 37, 3:42', text: 'wenn Alif Lam da ist, dann kein Tanwin.' },
+      { zeit: 'Folge 36, 34:40', text: 'Natürlich noch bestimmt, ne? Aber das ist aber das jetzt sowieso denke ich mittlerweile im Blut drinne' }
+    ],
+    quelle: { name: 'Folge 37', folge: '2:43–4:51', vorlage: 'Lehrerblatt', muster: 'Aufgabe 3',
+              beispiele: 'Beispiele aus dem Lehrerblatt', zitate: 'Im Unterricht, Folge 36 und 37' },
+    regeln: ['nakira-marifa-01', 'al-tanwin-tilgung-01', 'al-gesamtheit-01', 'schams-qamar-01'],
+    genauer: [
+      { regel: 'al-gesamtheit-01', text: 'اَلْ kann auch „alles davon" meinen: اَلْحَمْدُ ist nicht ein Lob, sondern alles Lob.' },
+      { regel: 'al-tanwin-tilgung-01', text: 'Falsch ist deshalb الْقَلَمٌ: اَلْ und Tanwīn zugleich.' }
+    ]
+  },
+  {
+    id: 'f37-li-inda',
+    nr: 12,
+    titel: 'Haben und gehören',
+    untertitel: 'li oder ʿinda',
+    ar: 'عِنْدَ · لِ',
+    kern: 'Beides heißt auf Deutsch „ich habe". لِ steht für das, was untrennbar zu einem gehört, عِنْدَ für das, was man von sich trennen kann.',
+    gruppen: [
+      { ar: 'لِ', name: 'li', rolle: 'untrennbar',
+        merkmale: ['Verwandte und Körperteile', 'heißt „mir gehört"', 'ist ein حَرْفُ جَرٍّ'] },
+      { ar: 'عِنْدَ', name: 'ʿinda', rolle: 'trennbar',
+        merkmale: ['Dinge, die man bei sich haben kann', 'heißt „bei mir ist"', 'ist ein ظَرْفٌ, also selbst ein Nomen; das Wort danach ist مُضَافٌ إِلَيْهِ'] }
+    ],
+    beispiele: [
+      { ar: 'عِنْدِي كِتَابٌ.', de: 'Ich habe ein Buch.' },
+      { ar: 'عِنْدَ الْمُدَرِّسِ سَيَّارَةٌ.', de: 'Der Lehrer hat ein Auto.' },
+      { ar: 'عِنْدَنَا ضَيْفٌ.', de: 'Bei uns ist ein Gast.' },
+      { ar: 'هَذَا الْكِتَابُ لِمُحَمَّدٍ.', de: 'Dieses Buch gehört Muḥammad.' },
+      { ar: 'لِي أَخٌ', de: 'Ich habe einen Bruder. Ein Bruder gehört untrennbar zu dir, darum steht hier nicht ʿinda.' }
+    ],
+    hinweis: 'Auf dem Blatt steht noch لَدَى. Es heißt dasselbe wie عِنْدَ, kommt in deinem Buch bis Lektion 17 aber nicht vor.',
+    lehrer: [
+      { zeit: 'Folge 37, 25:36', text: 'die fest mir zugeschrieben sind. Z.B. wie mein Bruder oder mein Vater' },
+      { zeit: 'Folge 37, 26:00', text: 'für Dinge, die du bei dir haben kannst' },
+      { zeit: 'Folge 37, 26:03', text: 'für Dinge, die von dir untrennbar sind.' }
+    ],
+    quelle: { name: 'Folge 37', folge: '25:29–28:27', vorlage: 'Lehrerblatt', muster: 'Aufgabe 12',
+              beispiele: 'Beispiele aus dem Lehrerblatt', zitate: 'Im Unterricht, Folge 37' },
+    regeln: ['li-vs-inda-01', 'inda-ort-und-zeit-01', 'harf-jarr-li-01', 'zarf-lada-01', 'zarf-maa-inda-01', 'li-mit-suffix-01'],
+    genauer: [
+      { regel: 'zarf-maa-inda-01', text: 'Neben مَعَ: Bei عِنْدَ ist man zu jemandem hingegangen; مَعَ heißt nur „zusammen", irgendwo.' },
+      { regel: 'inda-ort-und-zeit-01', text: 'عِنْدَ gibt nicht nur einen Ort an, sondern auch eine Zeit, etwa „zum Fajr".' }
+    ]
+  },
+  {
+    id: 'f37-plural',
+    nr: 13,
+    titel: 'Regelmäßige und gebrochene Mehrzahl',
+    untertitel: 'Einzahl und Mehrzahl',
+    ar: 'الْمُفْرَدُ وَالْجَمْعُ',
+    kern: 'Es gibt zwei Arten der Mehrzahl. Die regelmäßige hängt eine Endung an, die gebrochene baut das Wort selbst um.',
+    gruppen: [
+      { ar: 'جَمْعٌ سَالِمٌ', name: 'Regelmäßig', rolle: 'eine Endung kommt dazu',
+        merkmale: ['männlich: ـُونَ wird angehängt, etwa مُسْلِمُونَ',
+                   'weiblich: das ة wird durch ـَات ersetzt, etwa مُسْلِمَاتٌ'] },
+      { ar: 'جَمْعُ تَكْسِيرٍ', name: 'Gebrochen', rolle: 'das Wort wird umgebaut',
+        merkmale: ['keine Endung, sondern ein eigenes Muster',
+                   'etwa كُتُبٌ von كِتَابٌ',
+                   'die Probe: kein ـُونَ und kein ـَاتٌ, dann ist es gebrochen'] }
+    ],
+    beispiele: [
+      { ar: 'كُتُبٌ', de: 'Bücher: gebrochen' },
+      { ar: 'طُلَّابٌ', de: 'Studenten: gebrochen' },
+      { ar: 'مُسْلِمَاتٌ', de: 'Musliminnen: regelmäßig weiblich' },
+      { ar: 'مَدَارِسُ', de: 'Schulen: gebrochen' },
+      { ar: 'رِجَالٌ', de: 'Männer: gebrochen' }
+    ],
+    hinweis: 'Manche Wörter haben mehrere Mehrzahlformen (Folge 37, 37:13). Die Mehrzahl lernst du deshalb mit dem Wort mit; auf deinen Karten steht sie dabei.',
+    lehrer: [
+      { zeit: 'Folge 37, 33:43', text: 'wir haben zwei Arten vom Plural. Einmal den regelmäßigen und einmal den unregelmäßigen.' },
+      { zeit: 'Folge 37, 35:21', text: 'Also, es gibt verschiedene Muster bei dem unregelmäßigen' },
+      { zeit: 'Folge 37, 37:13', text: 'weil manche Wörter haben einfach mehrere Plurale.' }
+    ],
+    quelle: { name: 'Folge 37', folge: '33:15–37:32', vorlage: 'Lehrerblatt', muster: 'Aufgabe 15',
+              beispiele: 'Beispiele aus dem Lehrerblatt', zitate: 'Im Unterricht, Folge 37' },
+    regeln: ['jam-salim-taksir-01', 'jam-mudhakkar-salim-01', 'jam-muannath-salim-01', 'jam-taksir-01', 'mamnu-min-as-sarf-plural-01'],
+    genauer: [
+      { regel: 'jam-muannath-salim-01', text: 'Ersetzen, nicht verlängern: Das ة bleibt nicht stehen, an seine Stelle tritt ـَات.' },
+      { regel: 'mamnu-min-as-sarf-plural-01', text: 'Manche Mehrzahlformen haben nur eine Ḍamma und kein Tanwīn, etwa فُقَرَاءُ (arm) und أَطِبَّاءُ (Ärzte).' }
+    ]
+  },
+  {
+    id: 'f37-ghayr-aqil',
+    nr: 14,
+    titel: 'Mehrzahl ohne Verstand',
+    untertitel: 'Personen und Dinge',
+    ar: 'الْعَاقِلُ وَغَيْرُ الْعَاقِلِ',
+    kern: 'Die Mehrzahl von Dingen und Tieren, also ohne Verstand, wird behandelt wie weiblich Einzahl. Nur bei Personen steht auch das Adjektiv in der Mehrzahl.',
+    gruppen: [
+      { name: 'Mit Verstand', rolle: 'Menschen, dazu Engel und Dschinn',
+        merkmale: ['das Adjektiv steht in der Mehrzahl',
+                   'Hinweiswort nah: هَؤُلَاءِ', 'Hinweiswort fern: أُولَئِكَ'] },
+      { name: 'Ohne Verstand', rolle: 'Dinge und Tiere',
+        merkmale: ['das Adjektiv steht weiblich Einzahl',
+                   'Hinweiswort nah: هَذِهِ', 'Hinweiswort fern: تِلْكَ',
+                   '„sie" heißt هِيَ'] }
+    ],
+    beispiele: [
+      { ar: 'الْكُتُبُ جَدِيدَةٌ.', de: 'Die Bücher sind neu.' },
+      { ar: 'الْبُيُوتُ كَبِيرَةٌ.', de: 'Die Häuser sind groß.' },
+      { ar: 'هَذِهِ الْكُتُبُ جَدِيدَةٌ.', de: 'Diese Bücher sind neu.' },
+      { ar: 'الطُّلَّابُ مُجْتَهِدُونَ.', de: 'Die Studenten sind fleißig. Das sind Personen, darum steht das Adjektiv in der Mehrzahl.' }
+    ],
+    hinweis: 'In Folge 36 fragt dein Lehrer an Sätzen aus Lektion 21 zweimal nach genau dieser Regel (26:12 und 29:40) und will, dass ihr sie beim Namen nennt.',
+    lehrer: [
+      { zeit: 'Folge 36, 29:40', text: 'Wir haben wieder die Regel Plural ohne Verstand wird behandelt wie weiblich Singular' },
+      { zeit: 'Folge 37, 39:28', text: 'wenn wir ein Plural haben ohne Verstand, was er behandelt wird weiblich Singular.' },
+      { zeit: 'Folge 37, 43:05', text: 'weil Bücher haben keinen Verstand, deswegen weiblich Singular.' }
+    ],
+    quelle: { name: 'Folge 37', folge: '37:48–40:12', vorlage: 'Lehrerblatt', muster: 'Aufgabe 16',
+              beispiele: 'Beispiele aus dem Lehrerblatt', zitate: 'Im Unterricht, Folge 36 und 37' },
+    regeln: ['jam-ghayr-aqil-01', 'ismul-isara-haulai-01', 'ismul-isara-ulaika-01', 'jam-salim-taksir-01', 'jam-taksir-01'],
+    genauer: [
+      { regel: 'jam-ghayr-aqil-01', text: 'Tiere zählen zu „ohne Verstand". Dein Lehrer in Folge 31: Ein Hund bleibt in der Einzahl männlich, „Hunde im Plural kriegen weiblich Singular".' },
+      { regel: 'jam-salim-taksir-01', text: 'Ob eine Mehrzahl regelmäßig oder gebrochen ist, ändert an dieser Regel nichts. الْكُتُبُ ist gebrochen und wird trotzdem wie weiblich Einzahl behandelt.' }
+    ]
+  },
+  /* Dual und Zahlen stehen nicht auf dem Lehrerblatt (es endet bei Lektion 17).
+     Sie kommen aus seiner Liste in Folge 36 (34:20–34:34: „Man braucht den Dual.
+     Man braucht die Zahlen von 1 2 und 3 bis 10."); Vorlage ist das Buch. Ihr
+     arabischer Name ist im Bestand nicht vokalisiert belegt, oben steht deshalb
+     ein Beispiel statt des Namens. */
+  {
+    id: 'f37-dual',
+    nr: 15,
+    titel: 'Dual',
+    untertitel: 'die Zweizahl',
+    ar: 'كِتَابَانِ',
+    kern: 'Für genau zwei hängt man an die Einzahl ـَانِ an, bei männlichen und weiblichen Wörtern gleich.',
+    gruppen: [
+      { name: 'Männlich',
+        merkmale: ['كِتَابَانِ – zwei Bücher', 'قَلَمَانِ – zwei Stifte', 'مَسْجِدَانِ – zwei Moscheen'] },
+      { name: 'Weiblich',
+        merkmale: ['أُخْتَانِ – zwei Schwestern', 'aus ة wird ت: سَيَّارَتَانِ – zwei Autos'] },
+      { name: 'Was mitgeht',
+        merkmale: ['das Adjektiv steht auch im Dual', 'Hinweiswort männlich: هَذَانِ', 'Hinweiswort weiblich: هَاتَانِ'] }
+    ],
+    beispiele: [
+      { ar: 'لِي أُخْتَانِ.', de: 'Ich habe zwei Schwestern.' },
+      { ar: 'عِنْدَهُ سَيَّارَتَانِ كَبِيرَتَانِ', de: 'Er hat zwei große Autos.' },
+      { ar: 'لِمَنْ هَذَانِ الدَّفْتَرَانِ؟ هُمَا لِي.', de: 'Wem gehören diese beiden Hefte? Sie gehören mir.' }
+    ],
+    hinweis: 'Das ist die Form im Nominativ. Im Genitiv und Akkusativ heißt die Endung ـَيْنِ; das kommt erst in Buch 2.',
+    lehrer: [
+      { zeit: 'Folge 36, 34:26', text: 'Man braucht den Dual.' }
+    ],
+    quelle: { name: 'Folge 36', folge: '34:20–34:34', vorlage: 'Madina 1', muster: 'Kapitel 18',
+              beispiele: 'Beispiele aus deinen Regeln', zitate: 'Im Unterricht, Folge 36' },
+    regeln: ['muthanna-bildung-01', 'adad-1-2-nat-01'],
+    genauer: [
+      { regel: 'adad-1-2-nat-01', text: 'Das Wort für „zwei" lässt man meist weg, weil der Dual schon „zwei" sagt. اِثْنَانِ steht nur zur Verstärkung.' }
+    ]
+  },
+  {
+    id: 'f37-zahlen',
+    nr: 16,
+    titel: 'Zahlen von 3 bis 10',
+    untertitel: 'Zahl und Gezähltes',
+    ar: 'ثَلَاثَةُ كُتُبٍ',
+    kern: 'Die Zahl steht vorn als مُضَافٌ, das Gezählte folgt im Genitiv und in der Mehrzahl. Und die Zahl hat das gegenteilige Geschlecht.',
+    gruppen: [
+      { name: 'Regel 1', rolle: 'Iḍāfa',
+        merkmale: ['die Zahl steht vorn und hat kein Tanwīn',
+                   'das Gezählte (مَعْدُودٌ) steht im Genitiv und in der Mehrzahl'] },
+      { name: 'Regel 2', rolle: 'gegenteiliges Geschlecht',
+        merkmale: ['männliches Gezähltes: die Zahl hat ة',
+                   'weibliches Gezähltes: die Zahl hat kein ة',
+                   'es zählt das Geschlecht der Einzahl: طُلَّابٌ kommt von „Student", also männlich'] },
+      { name: 'Eins und zwei', rolle: 'anders',
+        merkmale: ['sie stehen hinter dem Wort als Adjektiv, mit gleichem Geschlecht', 'Beispiel: كِتَابٌ وَاحِدٌ'] }
+    ],
+    beispiele: [
+      { ar: 'فِيهِ عَشَرَةُ طُلَّابٍ جُدُدٍ.', de: 'Darin sind zehn neue Studenten.' },
+      { ar: 'سَبْعَةُ طُلَّابٍ', de: 'sieben Studenten' },
+      { ar: 'سَبْعُ طَالِبَاتٍ', de: 'sieben Studentinnen' },
+      { ar: 'ثَلَاثُ بَنَاتٍ', de: 'drei Töchter' },
+      { ar: 'أَرْبَعَةُ بُيُوتٍ', de: 'vier Häuser' }
+    ],
+    hinweis: 'Ab 11 steht das Gezählte in der Einzahl. Das kommt erst in Buch 2 (Folge 36, 0:56).',
+    lehrer: [
+      { zeit: 'Folge 36, 0:41', text: 'gegenteiligen Geschlecht als die Zahl.' },
+      { zeit: 'Folge 36, 1:02', text: 'Das heißt, wir sagen nicht Kutub, wir sagen dann Kitab. Aber das lernen wir erst im Buch 2' },
+      { zeit: 'Folge 36, 24:21', text: 'Einfach einfach muss sag einfach nur die Zahl von 3 bis 10.' },
+      { zeit: 'Folge 36, 34:30', text: 'Man braucht die Zahlen von 1 2 und 3 bis 10.' }
+    ],
+    quelle: { name: 'Folge 36', folge: '0:04–1:14', vorlage: 'Madina 1', muster: 'Kapitel 19–20',
+              beispiele: 'Beispiele aus deinen Regeln', zitate: 'Im Unterricht, Folge 36' },
+    regeln: ['adad-3-10-idafa-01', 'adad-3-10-genus-01', 'adad-1-2-nat-01'],
+    genauer: [
+      { regel: 'adad-3-10-genus-01', text: 'Bei ثَمَانِي und bei der Zehn ändert sich mehr als das ة: عَشَرَةُ mit Fatḥa, عَشْرُ mit Sukūn.' }
+    ]
+  }
+];
+
 /* ---------- Entwürfe für bessere Fassungen (11.09.2026) ----------
 
    Elias im Satzmodus-Export vom 11.09.2026 zu verb-madi-endungen-01: „hier

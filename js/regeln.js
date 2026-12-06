@@ -105,8 +105,19 @@ function regelnJetzt(){ return Date.now(); }
 
 /* ---------- Woher eine Regel kommt ---------- */
 
+/* Seit 06.12.2026 auch die Karten aus Folge 36/37 (FOLGE37_KARTEN, Vorlage
+   Lehrerblatt). Sie stehen in derselben Liste unter den neun aus Folge 19. */
 function f19Karten(){
-  return (typeof FOLGE19_KARTEN !== 'undefined' && Array.isArray(FOLGE19_KARTEN)) ? FOLGE19_KARTEN : [];
+  const f19 = (typeof FOLGE19_KARTEN !== 'undefined' && Array.isArray(FOLGE19_KARTEN)) ? FOLGE19_KARTEN : [];
+  const f37 = (typeof FOLGE37_KARTEN !== 'undefined' && Array.isArray(FOLGE37_KARTEN)) ? FOLGE37_KARTEN : [];
+  return f19.concat(f37);
+}
+/* Woher eine Karte stammt; ohne Angabe ist es Folge 19 mit der Musterlösung. */
+function kartenQuelle(k){
+  const q = (k && k.quelle) || {};
+  return { folge: q.name || 'Folge 19', vorlage: q.vorlage || 'Musterlösung',
+           beispiele: q.beispiele || 'Beispiele aus der Musterlösung',
+           zitate: q.zitate || 'Dein Lehrer in Folge 19' };
 }
 function f19Karte(id){ return f19Karten().find(k => k.id === id) || null; }
 function grammatikRegel(id){
@@ -409,7 +420,7 @@ function regelSuchZeilenHtml(treffer, max){
     const t = regelText(x.id);
     const k = f19Karte(x.id);
     const unter = [];
-    if (k) unter.push('Folge 19');
+    if (k) unter.push(kartenQuelle(k).folge);
     else if (regelArt(x.id) === 'eigen') unter.push('von dir');
     if (regelImPapierkorb(x.id)) unter.push('im Papierkorb');
     else if (regelVerborgen(x.id)) unter.push('verborgen');
@@ -690,7 +701,7 @@ function zeichneF19Karte(k){
     ? rkAbschnitt('Zerlegt', k.zerlegung.map(z => `<div class="rk-zerlegung"><span class="rk-ar" lang="ar" dir="rtl">${escapeHtml(z.ar)}</span> = <span class="rk-ar" lang="ar" dir="rtl">${escapeHtml(z.rolle)}</span></div>`).join(''))
     : '';
   const beispiele = (k.beispiele || []).length
-    ? rkAbschnitt('Beispiele aus der Musterlösung', k.beispiele.map(b => `<div class="rk-beispiel"><div class="ar" lang="ar" dir="rtl">${escapeHtml(b.ar)}</div><div class="de">${escapeHtml(b.de)}</div></div>`).join(''))
+    ? rkAbschnitt(kartenQuelle(k).beispiele, k.beispiele.map(b => `<div class="rk-beispiel"><div class="ar" lang="ar" dir="rtl">${escapeHtml(b.ar)}</div><div class="de">${escapeHtml(b.de)}</div></div>`).join(''))
     : '';
   const abgrenzung = k.abgrenzung
     ? rkAbschnitt('Aber: kein Adjektiv', `<div class="ar" lang="ar" dir="rtl">${escapeHtml(k.abgrenzung.ar)}</div><div class="de">${regelnAr(k.abgrenzung.text)}</div>` +
@@ -698,7 +709,7 @@ function zeichneF19Karte(k){
     : '';
   const hinweis = k.hinweis ? `<div class="rk-hinweis">${regelnAr(k.hinweis)}</div>` : '';
   const lehrer = (k.lehrer || []).length
-    ? rkAbschnitt('Dein Lehrer in Folge 19', k.lehrer.map(l => `<div class="de"><span class="rk-zeit">${escapeHtml(l.zeit)}</span> „${escapeHtml(l.text)}"</div>`).join(''))
+    ? rkAbschnitt(kartenQuelle(k).zitate, k.lehrer.map(l => `<div class="de"><span class="rk-zeit">${escapeHtml(l.zeit)}</span> „${escapeHtml(l.text)}"</div>`).join(''))
     : '';
   const genauer = (k.genauer || []).length
     ? rkAbschnitt('Genauer in deinen Regeln', k.genauer.map(x => {
@@ -711,7 +722,8 @@ function zeichneF19Karte(k){
     ? rkAbschnitt(`Alle Regeln dazu <span class="regeln-zahl">${verwandt.length}</span>`,
         `<div class="rk-verwandt">${verwandt.map(rid => `<button class="rk-link" type="button" data-regelkarte="${escapeHtml(rid)}">${regelnAr(grammatikRegel(rid).name)}</button>`).join('')}</div>`)
     : '';
-  return rkKopfHtml(`<span class="chip">Folge 19</span><span class="chip chip-fremd">Musterlösung ${escapeHtml(k.quelle.muster)}</span>`)
+  const q = kartenQuelle(k);
+  return rkKopfHtml(`<span class="chip">${escapeHtml(q.folge)}</span><span class="chip chip-fremd">${escapeHtml(q.vorlage)} ${escapeHtml(k.quelle.muster)}</span>`)
     + `<div class="rk-ar-gross" lang="ar" dir="rtl">${escapeHtml(k.ar)}</div>`
     + rkTextBlockHtml(id)
     + (k.untertitel ? `<div class="rk-klein">${escapeHtml(k.untertitel)}</div>` : '')
@@ -719,7 +731,7 @@ function zeichneF19Karte(k){
     + rkBeispielsatzHtml(verwandt)
     + rkUebenHtml(id)
     + genauer + lehrer + verwandtHtml
-    + `<div class="wk-quelle">Folge 19, ${escapeHtml(k.quelle.folge)} · Musterlösung ${escapeHtml(k.quelle.muster)}</div>`
+    + `<div class="wk-quelle">${escapeHtml(q.folge)}, ${escapeHtml(k.quelle.folge)} · ${escapeHtml(q.vorlage)} ${escapeHtml(k.quelle.muster)}</div>`
     + rkNotizHtml(id) + rkAktionenHtml(id, 'f19');
 }
 

@@ -127,7 +127,8 @@ function loeschFaelle(app){
   let g = f('sammlungsGliederung')();
   if (g.liste.length !== anzahl - gestrichen.length) falsch.push(`Liste ${g.liste.length}, erwartet ${anzahl - gestrichen.length}`);
   if (g.verborgen.length !== gestrichen.length) falsch.push(`verborgen ${g.verborgen.length}, erwartet ${gestrichen.length}`);
-  if (g.karten.length !== karten.length) falsch.push('nicht alle Karten sichtbar');
+  /* f19Karten() = Folge 19 plus Folge 36/37 (seit 06.12.2026) */
+  if (g.karten.length !== f('f19Karten')().length || g.karten.length < karten.length) falsch.push('nicht alle Karten sichtbar');
 
   for (const id of ['idafa-01', karten[0].id]){
     f('regelLoeschen')(id);
@@ -196,6 +197,27 @@ console.log('\n=== 3. Die neun Karten aus Folge 19 ===');
     luecken.push('f19-idafa: Merkmale nicht nach Rolle getrennt (Muḍāf / Muḍāf ilayhi)');
   pruefe('jede Karte: Kern, Merkmale, Beispiel, Quelle (Minute + Nr./Seite), Satz aus SENTENCE_TAGS', !luecken.length, luecken.join(' · '));
 
+  /* Die Karten aus Folge 36/37 (seit 06.12.2026): dieselben Pflichtteile, die
+     Quelle ist eine Aufgabe des Lehrerblatts, und die Nummern schließen an die
+     neun an. Die App zeigt beide Listen in einer (f19Karten in js/regeln.js). */
+  const karten37 = app.hol('typeof FOLGE37_KARTEN !== "undefined" ? FOLGE37_KARTEN : []');
+  const l37 = [];
+  karten37.forEach((k, i) => {
+    if (k.nr !== karten.length + i + 1) l37.push(k.id + ': Nummer ' + k.nr + ', erwartet ' + (karten.length + i + 1));
+    if (!k.kern || !String(k.kern).trim()) l37.push(k.id + ': kein Kern');
+    if (!(k.gruppen || []).length || k.gruppen.some(g => !(g.merkmale || []).length)) l37.push(k.id + ': Merkmale fehlen');
+    if (!(k.beispiele || []).length) l37.push(k.id + ': kein Beispiel');
+    if (!k.quelle || !/^Folge \d+$/.test(k.quelle.name || '') || !/\d+:\d\d/.test(k.quelle.folge || '') || !/^(Aufgabe|Kapitel) \d+/.test(k.quelle.muster || ''))
+      l37.push(k.id + ': Quelle unvollständig');
+    const fremd = (k.regeln || []).filter(id => !regeln.some(r => r.id === id));
+    if (fremd.length) l37.push(k.id + ': unbekannte Regel ' + fremd.join(','));
+    if (!Object.values(tags).some(arr => (arr || []).some(t => (k.regeln || []).includes(t.ruleId)))) l37.push(k.id + ': kein markierter Satz zu ihren Regeln');
+    for (const x of (k.genauer || [])) if (!regeln.some(r => r.id === x.regel)) l37.push(k.id + ': „genauer" verweist auf ' + x.regel);
+  });
+  const ids = new Set(karten.concat(karten37).map(k => k.id));
+  if (ids.size !== karten.length + karten37.length) l37.push('eine Kennung kommt doppelt vor');
+  pruefe(`die Karten aus Folge 36/37 (${karten37.length}): Kern, Merkmale, Beispiel, Quelle (Folge + Aufgabe), Satz`, !l37.length, l37.join(' · '));
+
   /* --- Das Arabisch: abgeschrieben, nicht vokalisiert --- */
   const TATWEEL = /\u0640/g;
   const AR_WORT = /[\u0621-\u063A\u0641-\u065F\u0670\u0671\u0640]+/g;
@@ -203,11 +225,12 @@ console.log('\n=== 3. Die neun Karten aus Folge 19 ===');
   const abschrift = JSON.parse(lies('werkzeuge/regelsammlung-abschrift.json'));
   const bestand = new Set();
   abschrift.forEach(e => woerter(e.text).forEach(w => bestand.add(w)));
-  ['grammar-data.js', 'vocab-data.js', 'lehrbuch-saetze.js', 'data/beispielsaetze.js', 'data/fachbegriffe.js']
+  ['grammar-data.js', 'vocab-data.js', 'lehrbuch-saetze.js', 'data/beispielsaetze.js', 'data/fachbegriffe.js', 'lehrerblatt-data.js']
     .forEach(f => { try { woerter(lies(f)).forEach(w => bestand.add(w)); } catch { /* Datei fehlt: dann steht ihr Wort eben nicht im Bestand */ } });
   const texte = [];
   const sammle = v => { if (typeof v === 'string') texte.push(v); else if (Array.isArray(v)) v.forEach(sammle); else if (v && typeof v === 'object') Object.values(v).forEach(sammle); };
   karten.forEach(k => sammle(k));
+  karten37.forEach(k => sammle(k));
   /* Die Entwürfe gehören dazu: ein Entwurf, der ein Wort selbst vokalisiert,
      wäre genau das, was die Karten nicht dürfen. */
   const entwuerfe = app.hol('REGEL_ENTWUERFE');
