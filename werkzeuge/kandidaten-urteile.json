@@ -1391,6 +1391,77 @@
     "f35-2315": {
       "urteil": "weg",
       "grund": "Stundenende: Hinweis, die beiden Aufgaben zu machen, dann sitzen die Zahlen von 3 bis 10. Organisatorisches."
+    },
+    "f36-045": {
+      "urteil": "schon-regel",
+      "quelle": "adad-3-10-idafa-01 · adad-3-10-genus-01",
+      "grund": "Kurze Zusammenfassung von Kapitel 19 und 20: Zahl 3 bis 10 als Mudaf, das Gezaehlte als Mudaf ilayhi im Plural und im Gegenteilgeschlecht. Beides steht in den zwei Regeln. Der Ausblick 'ab 11 im Singular' gehoert nach Lehrer ausdruecklich in Buch 2 ('das lernen wir erst im Buch 2') — vorausgreifend, keine Regel fuer jetzt."
+    },
+    "f36-1015": {
+      "urteil": "schon-regel",
+      "quelle": "adad-3-10-genus-01",
+      "grund": "Lehrer: beim Plural fuer das Geschlecht zur Einzahl zurueckgehen (kutub -> kitab, buyut -> bayt, 'hadha'). Steht in adad-3-10-genus-01 ('Es zaehlt das Geschlecht der Einzahl', Lehrer Folge 34). Wiederholung, kein neuer Lehrsatz."
+    },
+    "f36-1515": {
+      "urteil": "weg",
+      "grund": "Uebung aus Kapitel 21: li-hadhihi s-sayyarati arba'atu abwabin, khamsatu hurufin. Anwendung der Zahlenregeln und Wortschatz."
+    },
+    "f36-1745": {
+      "urteil": "schon-regel",
+      "quelle": "zarf-als-mudaf-01 · adad-3-10-idafa-01",
+      "grund": "qabla thalathati ayyamin: qabla ist Zeitangabe und macht Mudaf, darum steht die Zahl im Genitiv — 'die Zahl kann sich veraendern, je nachdem was vor ihr ist'. Zarf als Mudaf und 'die Zahl bekommt ihren Fall aus dem Satz' stehen in beiden Regeln; dazu Wortschatz (yawm ist maennlich)."
+    },
+    "f36-1945": {
+      "urteil": "schon-regel",
+      "quelle": "mansub-nach-kam-01 · tanwin-fath-alif-01",
+      "grund": "Schuelerfrage: nach kam steht das Wort im Singular und mansub (kam akhan, kam kitaban); ein unbestimmtes Nomen im Mansub bekommt hinten ein Alif. Beides gibt es als eigene Regel. Wiederholung."
+    },
+    "f36-2415": {
+      "urteil": "schon-regel",
+      "quelle": "nat-vier-bedingungen-01 · adad-3-10-genus-01",
+      "grund": "Satzanalyse im Dialog von Kapitel 21: madrasatun kabiratun als Na't, thalathatu abwabin mit Gegenteilgeschlecht. Schueler nennt beide Regeln, Lehrer bestaetigt. Anwendung."
+    },
+    "f36-2645": {
+      "urteil": "schon-regel",
+      "quelle": "jam-ghayr-aqil-01",
+      "grund": "Plural ohne Verstand wird behandelt wie Singular weiblich, Lehrer nennt den Begriff ghayr 'aqil (at-tullabu judud, aber die Buecher jadida). Steht in jam-ghayr-aqil-01. Wiederholung."
+    },
+    "f36-2945": {
+      "urteil": "schon-regel",
+      "quelle": "jam-ghayr-aqil-01 · mamnu-min-as-sarf-namen-01",
+      "grund": "min biladin mukhtalifatin: Harf jarr, Ism majrur, Na't nach Plural ohne Verstand; danach die Namensreihe Mahmudun, Khalidun, Ahmadu, Ibrahimu und die Frage nach dem fehlenden Tanwin. Beide Punkte haben eine Regel."
+    },
+    "f36-3145": {
+      "urteil": "schon-regel",
+      "quelle": "mamnu-min-as-sarf-namen-01 · adad-1-2-nat-01",
+      "grund": "Dialog: nicht-arabischer Name ohne Tanwin, Abu Bakrin als Idafa; dinuhum wahidun ... qiblatuhum wahidatun — 'maennlich ... weiblich', die Eins richtet sich als Adjektiv nach dem Wort. Steht in den Regeln. Anwendung."
+    },
+    "f36-3315": {
+      "urteil": "schon-regel",
+      "quelle": "adad-1-2-nat-01 · nat-vier-bedingungen-01",
+      "grund": "Fortsetzung des Dialogs (wahidun/wahidatun, rajulun salihun als Na't), neues Verb ahabba yuhibbu (Wortschatz), dann Beginn der Regeluebersicht. Kein neuer Lehrsatz."
+    },
+    "f36-3445": {
+      "urteil": "weg",
+      "grund": "Uebersicht: welche Regeln man 'auf jeden Fall drauf haben muss' (Jarr und Majrur, Idafa, Na't, Plural, Dual, Zahlen, bestimmt, Faelle). Aufzaehlung vorhandener Regeln, Lernrat, kein Lehrsatz."
+    },
+    "f36-3915": {
+      "urteil": "schon-regel",
+      "quelle": "jam-ghayr-aqil-01 · jam-muannath-salim-01 · nat-bestimmtheit-01",
+      "grund": "al-kalimatu l-jadidatu: Na't, Plural ohne Verstand wie weiblich Singular, weiblicher gesunder Plural. Alle drei als Regel vorhanden. Anwendung."
+    },
+    "f36-4115": {
+      "urteil": "schon-regel",
+      "quelle": "mamnu-min-as-sarf-namen-01",
+      "grund": "Ausblick: Kapitel 22 heisst al-mamnu' min as-sarf (weibliche Eigennamen, Ahmadu, Ibrahimu ohne Tanwin), Kapitel 23 dasselbe in verschiedenen Faellen, danach Ende von Madina 1, dann Bayna Yadayk 1 und Abschlusspruefung. Die Regel gibt es schon; die Behandlung in Kapitel 22 kommt mit der naechsten Folge — dort neu pruefen."
+    },
+    "f36-4315": {
+      "urteil": "weg",
+      "grund": "Regeluebersicht am Bildschirm (Genitivpartikel, Idafa, Na't, Man'ud, Jam'), Lernrat: die arabischen Begriffe kennen. Keine neue Regel."
+    },
+    "f36-4515": {
+      "urteil": "weg",
+      "grund": "Zusammenfassung, was man braucht, und Kapitelzuordnung (Dual Kapitel 18, Zahlen 19 und 20, Na't Kapitel 9). Organisatorisches, kein Lehrsatz."
     }
   }
 }
