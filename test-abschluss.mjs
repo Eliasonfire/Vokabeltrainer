@@ -97,8 +97,12 @@ function laufe(t, still){
     let f = null; try { f = new Function(rNae + '\nreturn rundeNaechstes;')(); } catch (e) { f = null; }
     if (f) {
       const hoeren = { nav: 'hoeren', stand: 2, ziel: 10 }, saetze = { nav: 'sentences', stand: 0, ziel: 3 }, voll = { nav: 'hoeren', stand: 10, ziel: 10 };
+      /* Seit 06.12.2026 zuerst der zweite Ring (Elias: „hier soll nicht nächste runde stehen sondern
+         halt das was ich an dem tag offen haben also entweder satzmodus oder hören“). */
       const a = f({ stand: 10, ziel: 30 }, hoeren, 50);
-      pruefe(a.nav === 'learn-entry' && a.taste === 'Nächste Runde' && a.satz === 'Noch 20 Karten bis zu deinem Tagesziel.', 'Tagesziel offen und Karten da: „Nächste Runde“', a);
+      pruefe(a.nav === 'hoeren' && a.taste === 'Weiter mit Hören' && a.satz === 'Noch 20 Karten bis zu deinem Tagesziel.', 'Karten und Hören offen: zuerst „Weiter mit Hören“', a);
+      const a2 = f({ stand: 10, ziel: 30 }, voll, 50);
+      pruefe(a2.nav === 'learn-entry' && a2.taste === 'Nächste Runde', 'zweiter Ring voll, Karten offen: „Nächste Runde“', a2);
       pruefe(f({ stand: 29, ziel: 30 }, hoeren, 5).satz === 'Noch 1 Karte bis zu deinem Tagesziel.', 'eine Karte fehlt: Einzahl');
       const b = f({ stand: 10, ziel: 30 }, hoeren, 0);
       pruefe(b.nav === 'hoeren' && b.taste === 'Weiter mit Hören', 'Tagesziel offen, aber keine Karte mehr da: weiter zum zweiten Ring (Hören)', b);
@@ -135,8 +139,10 @@ function laufe(t, still){
   }
   pruefe(/weiter\.addEventListener\('click', \(\) => rundeFertigVerlassen\(weiter\.dataset\.ziel \|\| 'home'\)\)/.test(ab)
     && /heim\.addEventListener\('click', \(\) => rundeFertigVerlassen\('home'\)\)/.test(ab), 'beide Tasten verlassen die Seite über rundeFertigVerlassen()');
-  pruefe(/weiter\.dataset\.ziel = n\.nav/.test(rRender) && /heim\.hidden = n\.nav === 'home'/.test(rRender),
-    'die große Taste trägt ihr Ziel; führt sie zur Startseite, ist die zweite Taste weg');
+  /* Seit 06.12.2026 nie eine Taste zur Startseite (Elias: „mach das raus aus beiden apps“): die kleine ist
+     immer verborgen, die große fällt weg, wenn sie zur Startseite führen würde. */
+  pruefe(/weiter\.dataset\.ziel = n\.nav/.test(rRender) && /heim\.hidden = true/.test(rRender) && /weiter\.hidden = n\.nav === 'home'/.test(rRender),
+    'die große Taste trägt ihr Ziel; keine Taste führt zur Startseite');
   pruefe(/ringKarten\(\)/.test(rRender) && /ringExtra\(\)/.test(rRender), 'die Wahl der Taste nimmt dieselben Ringe wie die Startseite');
 
   // 7. Dieselbe Ring-Rechnung auf der Startseite

@@ -2628,3 +2628,24 @@ document.getElementById('answerButtons').addEventListener('click', (e)=>{
   if (k) k.addEventListener('click', () => answer('weiter'));
 })();
 
+/* ---------- ?start=lernen: aus der anderen App direkt ins Lernen (06.12.2026) ----------
+   Elias (über die Talib-Sitzung): „ich will das diese end bildschirme mich auch zur nächsten
+   app weiter leiten also arabisch zu russisch und umgekehrt … die app soll sich öffnen und
+   mich ins lernen rein setzten“. Die Taste „Weiter mit Russisch“ auf „Runde geschafft“
+   (index.html, #rfAndereApp) ist das Gegenstück im Russisch-Trainer.
+   Der Parameter wird sofort aus der Adresse genommen, damit ein Neuladen nicht wieder
+   ins Lernen springt. lernenBeginnen() wartet selbst, bis der Bestand steht. */
+function appStartParameter(){
+  let p;
+  try { p = new URLSearchParams(location.search); } catch { return; }
+  if (p.get('start') !== 'lernen') return;
+  p.delete('start');
+  const rest = p.toString();
+  /* Ohne replaceState (sehr alter Browser) bleibt nur der Parameter in der Adresse stehen;
+     das Lernen öffnet trotzdem, nichts geht verloren. */
+  try { history.replaceState(history.state, '', location.pathname + (rest ? '?' + rest : '') + location.hash); } catch { /* siehe oben */ }
+  setTimeout(() => { if (typeof lernenBeginnen === 'function') lernenBeginnen(); }, 0);
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', appStartParameter);
+else appStartParameter();
+

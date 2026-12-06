@@ -130,13 +130,10 @@ const GESEHEN = {
      gelegt („Wartet auf Elias"): 45928 Flughafen (MEINE Einschätzung: nah, weiblicher
      Plural auf -āt am unveränderten Stamm) und 45933 Prophet (MEINE Einschätzung: weit,
      eigene Karte lohnt). */
-  '45928': 'wartet', '45933': 'wartet',
-  /* 29.10.2026 (Wartung Mi), eine neue aus Madina 1 Kapitel 15 — ihm in die To-Do gelegt:
-     45934 Woche (MEINE Einschätzung: weit, gebrochener Plural afāʿīl ohne Tanwīn). */
-  '45934': 'wartet',
-  /* 18.11.2026 (Wartung Mi), eine neue — ihm in die To-Do gelegt: 45937 Hotel
-     (MEINE Einschätzung: weit, gebrochener Plural faʿāliq ohne Tanwīn, wie Woche). */
-  '45937': 'wartet',
+  /* 06.12.2026 entschieden, Elias auf meine Erklärung (drei weit, Flughafen nah): „dann mach“.
+     45928 Flughafen → 'nah'. Prophet 45933, Woche 45934, Hotel 45937 stehen jetzt in
+     PLURAL_FERN (js/kern.js) mit eigener Brücke und deshalb hier nicht mehr. */
+  '45928': 'nah',
 };
 
 /* ---------- Zeichen, als Codepunkte (nichts Arabisches getippt) ---------- */

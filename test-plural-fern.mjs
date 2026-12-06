@@ -31,7 +31,8 @@ const ECHT = {
 };
 /* Von Elias am 14.10.2026 bestätigt (To-Do Vokabeltrainer, Übergabe vom 13.10.2026, Abschnitt 10):
    Frau, Mutter, Imam, Tag, Hand, Vater, Mund, Spiegel. */
-const BESTAETIGT = ['45919', '45846', '45779', '45887', '45857', '45847', '45853', '46020'];
+/* 06.12.2026 dazu: Woche, Hotel, Prophet (Elias: „dann mach“). */
+const BESTAETIGT = ['45919', '45846', '45779', '45887', '45857', '45847', '45853', '46020', '45934', '45937', '45933'];
 const OHNE_BRUECKE = ['46020'];   /* Spiegel: kein ehrlicher Aufhänger gefunden */
 
 function schneideFunktion(quelle, kopf){
@@ -107,12 +108,13 @@ function pruefe(q){
   w.wende('fern');
   if (JSON.stringify(plural()) !== JSON.stringify(soll)) f.push('2: fern baut nicht genau die acht: ' + plural().join(','));
   w.wende(true);
-  if (plural().length !== 10) f.push('2: true baut nicht alle zehn (' + plural().length + ')');
+  /* Alle = die Liste plus die zwei Probekarten 99901/99902 (bis 06.12.2026 fest „zehn"). */
+  if (plural().length !== BESTAETIGT.length + 2) f.push('2: true baut nicht alle (' + plural().length + ')');
   w.wende('fern');
   if (JSON.stringify(plural()) !== JSON.stringify(soll)) f.push('2: der Wechsel von alle zu fern lässt ' + plural().length + ' statt 8');
   w.wende(false);
   if (plural().length) f.push('2: false lässt Pluralkarten stehen');
-  if (w.VOCAB_DATA.length !== 11) f.push('2: nach dem Ausschalten stimmt die Zahl der Grundkarten nicht (' + w.VOCAB_DATA.length + ')');
+  if (w.VOCAB_DATA.length !== BESTAETIGT.length + 3) f.push('2: nach dem Ausschalten stimmt die Zahl der Grundkarten nicht (' + w.VOCAB_DATA.length + ')');
   /* 3, der Bestand */
   for (const id of liste){
     const k = BESTAND.get(id);

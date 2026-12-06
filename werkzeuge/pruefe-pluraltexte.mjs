@@ -90,7 +90,7 @@ const echt = new Set();
 for (const w of V){
   if (!w.pl) continue;
   for (const p of String(w.pl).split('/'))
-    echt.add(String(w.ar).trim() + '→' + p.trim());
+    echt.add(String(w.ar).trim().normalize('NFC') + '→' + p.trim().normalize('NFC'));
 }
 /* Auch die Paare der BUCHkarten (14.10.2026). Seit Paket A3 nennt eine Eselsbrücke das Paar
    einer Buchkarte (Frau, 45919, madina-1) — die steht nicht in vocab-data.js, sondern in
@@ -104,7 +104,7 @@ for (const datei of fs.readdirSync(path.join(REPO, 'data')).filter(n => n.starts
     for (const w of (Array.isArray(liste) ? liste : [])){
       if (!w || !w.pl) continue;
       for (const p of String(w.pl).split('/'))
-        echt.add(String(w.ar).trim() + '→' + p.trim());
+        echt.add(String(w.ar).trim().normalize('NFC') + '→' + p.trim().normalize('NFC'));
     }
   }
 }
@@ -135,7 +135,9 @@ for (const e of texte){
   PAAR.lastIndex = 0;
   let m;
   while ((m = PAAR.exec(e.t))){
-    const schluessel = m[1] + '→' + m[2];
+    /* NFC auf beiden Seiten (06.12.2026): die Buchkarte 45933 trägt Schadda VOR dem Tanwīn
+       (nicht NFC), die Eselsbrücke steht in NFC — gleich aussehend, ungleich verglichen. */
+    const schluessel = m[1].normalize('NFC') + '→' + m[2].normalize('NFC');
     paare++;
     if (!echt.has(schluessel)){
       befunde++;

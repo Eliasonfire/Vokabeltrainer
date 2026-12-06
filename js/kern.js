@@ -1582,7 +1582,9 @@ function wendePluralKartenAn(an){
    Die Eselsbrücken stehen in data/eselsbruecken-alt.js unter `<id>#pl` und kommen über
    vorschlagsListe() (js/lernen.js) VOR den geerbten. Spiegel hat keine eigene: kein
    ehrlicher Aufhänger gefunden. Bewacht von test-plural-fern.mjs. */
-const PLURAL_FERN = ['45919', '45846', '45779', '45887', '45857', '45847', '45853', '46020'];
+/* 06.12.2026: Woche (45934), Hotel (45937), Prophet (45933) dazu. Elias auf meine Erklärung
+   („bei drei von vier lohnt sich das“; Flughafen bleibt draußen, Mehrzahl nur mit -āt): „dann mach“. */
+const PLURAL_FERN = ['45919', '45846', '45779', '45887', '45857', '45847', '45853', '46020', '45934', '45937', '45933'];
 
 /* Welche Pluralkarten es gibt.
    ⭐⭐ SEIT 19.10.2026: ALLE, OHNE SCHALTER. Elias: „wir sollen jeden einzelnen plural als

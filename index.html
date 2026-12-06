@@ -5989,6 +5989,7 @@ body[data-wurzelfarbe="aus"]    .wz-ar .fm{color:var(--text);text-shadow:none;}
 .rf-serie .ic{width:20px;height:20px;color:#ff9d2e;}
 .rf-tasten{display:flex;flex-direction:column;gap:8px;width:100%;margin-top:12px;}
 .rf-tasten .btn-big{min-height:56px;font-size:1.05rem;}
+.rf-tasten a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none;}
 .rf-heim{min-height:48px;border:none;background:none;color:var(--text-weich);font-family:var(--font-ui);
   font-size:1rem;font-weight:700;cursor:pointer;border-radius:var(--r-2);}
 .rf-heim:hover{color:var(--text);}
@@ -8106,7 +8107,13 @@ Teil 3</span>
         </div>
         <div class="rf-tasten">
           <button type="button" class="btn btn-primary btn-big" id="rfWeiter">Zur Startseite</button>
-          <button type="button" class="rf-heim" id="rfHeim">Zur Startseite</button>
+          <!-- 06.12.2026, Elias (über die Talib-Sitzung): „ich will das diese end bildschirme mich auch zur
+               nächsten app weiter leiten also arabisch zu russisch und umgekehrt … die app soll sich öffnen
+               und mich ins lernen rein setzten“, und: „ich habe ein android, es ist nur für mich“.
+               Ein echter Link (kein Skript): nur so kann Android ihn an die installierte App übergeben.
+               Die Gegenseite liest ?start=lernen (dort wie hier in js/lernen.js, appStartParameter). -->
+          <a class="btn btn-secondary btn-big" id="rfAndereApp" href="https://russisch.elias-lueck.de/?start=lernen">Weiter mit Russisch</a>
+          <button type="button" class="rf-heim" id="rfHeim" hidden>Zur Startseite</button>
         </div>
       </div>
     </section>

@@ -40,17 +40,20 @@ function rundeErgebnis(worte, rollen, gewusst, lernstand, heute){
    `vorrat` = wie viele Karten heute noch zu holen sind.
    Erst die Karten (solange das Tagesziel offen ist und es noch Karten gibt), dann der zweite Ring,
    sonst nur noch die Startseite. */
+/* ⭐ 06.12.2026: ZUERST der zweite Ring. Elias (in der Russisch-Sitzung, mit dem Bild dieser Seite):
+   „hier soll nicht nächste runde stehen sondern halt das was ich an dem tag offen haben also entweder
+   satzmodus oder hören und soll mich dann da hin bringen und genauso bei arabisch“. Erst wenn Hören bzw.
+   Sätze für heute voll sind, bietet die Taste die nächste Kartenrunde an. */
 function rundeNaechstes(karten, extra, vorrat){
   const k = karten || {}, x = extra || {};
-  if (k.ziel && k.stand !== null && k.stand < k.ziel && vorrat > 0){
-    const rest = k.ziel - k.stand;
-    return { nav: 'learn-entry', taste: 'Nächste Runde',
-      satz: rest === 1 ? 'Noch 1 Karte bis zu deinem Tagesziel.' : `Noch ${rest} Karten bis zu deinem Tagesziel.` };
-  }
+  const kartenOffen = !!(k.ziel && k.stand !== null && k.stand < k.ziel && vorrat > 0);
+  const rest = kartenOffen ? k.ziel - k.stand : 0;
+  const kartenSatz = rest === 1 ? 'Noch 1 Karte bis zu deinem Tagesziel.' : `Noch ${rest} Karten bis zu deinem Tagesziel.`;
   if (x.ziel && x.stand !== null && x.stand < x.ziel && x.nav){
     return { nav: x.nav, taste: x.nav === 'hoeren' ? 'Weiter mit Hören' : 'Weiter mit Sätzen',
-      satz: 'Dein Tagesziel bei den Karten ist erreicht.' };
+      satz: kartenOffen ? kartenSatz : 'Dein Tagesziel bei den Karten ist erreicht.' };
   }
+  if (kartenOffen) return { nav: 'learn-entry', taste: 'Nächste Runde', satz: kartenSatz };
   return { nav: 'home', taste: 'Zur Startseite', satz: 'Für heute hast du alles geschafft.' };
 }
 
@@ -84,8 +87,12 @@ function renderRundeFertig(){
   const weiter = document.getElementById('rfWeiter');
   const heim = document.getElementById('rfHeim');
   if (weiter){ weiter.textContent = n.taste; weiter.dataset.ziel = n.nav; }
-  /* Führt die große Taste schon zur Startseite, wäre die zweite dieselbe Taste noch einmal. */
-  if (heim) heim.hidden = n.nav === 'home';
+  /* ⛔ 06.12.2026, Elias zu „Zur Startseite“: „mach das raus aus beiden apps“. Diese Seite zeigt nie
+     mehr eine Taste zur Startseite (die Leiste unten hat „Start“). Ist alles geschafft, fällt die große
+     Taste weg und es bleibt „Weiter mit Russisch“. rfHeim bleibt im Markup, damit rundeFertigVerlassen()
+     und test-abschluss.mjs unverändert gelten, ist aber immer verborgen. */
+  if (weiter) weiter.hidden = n.nav === 'home';
+  if (heim) heim.hidden = true;
 
   /* Der Haken zeichnet sich neu, wenn die Seite kommt. */
   const ring = document.querySelector('#screen-fertig .rf-ring');

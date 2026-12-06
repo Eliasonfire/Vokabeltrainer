@@ -5311,4 +5311,16 @@ const ESELSBRUECKEN_ALT = {
     '⭐ Aus deiner „Abend Dua 1“: فَاغْفِرْ لِي — „so vergib MIR“. Wer die Dua spricht, sagt jeden Abend لِي.',
     'Gebaut aus zwei Teilen, die du hast: لِ (für, gehört) + ـِي (mein) = لِي „mir, für mich“. Gegenstück aus Sure 93, Vers 4: خَيْرٌ لَكَ — „besser für DICH“; mit ـِي statt ـكَ wird daraus „für mich“.'
   ],
+
+  '45934#pl': [
+    'أُسْبُوعٌ → أَسَابِيعُ. Darin steckt سَبْعَةٌ, sieben: Eine Woche hat sieben Tage. Die Mehrzahl behält س ب ع und bekommt nur ein langes ā dazwischen: a-sā-bīʿ. Dasselbe Muster wie مَفَاتِيحُ (Schlüssel), auch ohne Tanwīn.'
+  ],
+
+  '45937#pl': [
+    'فُنْدُقٌ → فَنَادِقُ. Gebaut wie مَسَاجِدُ (Moscheen), مَدَارِسُ (Schulen) und دَفَاتِرُ (Hefte): vier Buchstaben, nach dem zweiten ein langes ā, am Ende nur eine Ḍamma und kein Tanwīn. fa-nā-diq klingt wie ma-sā-jid.'
+  ],
+
+  '45933#pl': [
+    'نَبِيٌّ → أَنْبِيَاءُ. Dein Aufhänger: Qiṣaṣ al-Anbiyāʾ, „die Geschichten der Propheten“. Dasselbe Muster wie أَطِبَّاءُ (Ärzte), أَصْدِقَاءُ (Freunde) und أَغْنِيَاءُ (reich): vorn أَ, hinten ـَاءُ, kein Tanwīn.'
+  ],
 };
