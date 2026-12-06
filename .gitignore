@@ -186,6 +186,12 @@ vocab-data.js
 grammar-data.js
 lehrbuch-saetze.js
 quran-text.js
+# Dieselbe Begruendung, nachgetragen am 06.12.2026 (die zwei lagen seit dem
+# 09.11.2026 ungetrackt im Ordner, nie committet):
+#   lehrerblatt-data.js  das Uebungsblatt seines Lehrers (Madina 1 bis Lektion 17)
+#   lesetexte-data.js    die Lektionstexte aus Madina Buch 1
+lehrerblatt-data.js
+lesetexte-data.js
 # Altkopien derselben Dateien (grammar-data.js.vor-markierung stand bis
 # 21.11.2026 im Verlauf und wurde mit herausgeschrieben).
 grammar-data.js.*

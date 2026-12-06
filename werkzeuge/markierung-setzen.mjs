@@ -552,8 +552,13 @@ function einbauen(p) {
      da, obwohl ihr Lauf laengst durch und committet war.
      ⚠️ Gemessen wird VOR dem Schreiben; hinterher ist die Datei immer
      geaendert und die Frage nicht mehr beantwortbar. */
+  /* ⛔ Seit 21.11.2026 steht grammar-data.js in .gitignore (83dd741, Lehrerinhalte nicht ins
+     öffentliche Repo). Für eine ignorierte Datei ist `git status --porcelain` LEER — bis
+     06.12.2026 hielt das Werkzeug sie darum für „committet“ und löschte nach einem grünen Lauf
+     die einzige Sicherung. Darum zuerst fragen, ob git die Datei überhaupt verfolgt. */
   let alterStandInGit = false;
   try {
+    execFileSync('git', ['ls-files', '--error-unmatch', '--', 'grammar-data.js'], { cwd: REPO, stdio: 'ignore' });
     alterStandInGit = execFileSync('git', ['status', '--porcelain', '--', 'grammar-data.js'],
       { cwd: REPO, encoding: 'utf8' }).trim() === '';
   } catch (e) { alterStandInGit = false; }
@@ -584,9 +589,15 @@ function einbauen(p) {
 
   function sicherungWegraeumen(){
     if (!alterStandInGit){
-      console.log('  Sicherung bleibt liegen: grammar-data.js war vor dem Lauf nicht');
-      console.log('  committet, git hat den alten Stand also nicht. Nach dem Commit');
-      console.log('  von Hand wegraeumen.');
+      /* Git hat den alten Stand nicht. Die Sicherung bleibt also der Rückweg, wandert aber unter
+         einen Namen mit Zeitstempel, damit sie den nächsten Lauf nicht blockiert (die Sperre oben
+         prüft nur den festen Namen). `grammar-data.js.*` steht in .gitignore. */
+      const z = new Date(), zwei = n => String(n).padStart(2, '0');
+      const ziel = sicherung + '-' + z.getFullYear() + zwei(z.getMonth() + 1) + zwei(z.getDate())
+        + '-' + zwei(z.getHours()) + zwei(z.getMinutes()) + zwei(z.getSeconds());
+      try { fs.renameSync(sicherung, ziel);
+            console.log('  Sicherung aufbewahrt als ' + path.basename(ziel) + ' (git verfolgt grammar-data.js nicht).'); }
+      catch (e){ console.log('  Sicherung bleibt unter altem Namen liegen: ' + e.message); }
       return;
     }
     try { fs.unlinkSync(sicherung);

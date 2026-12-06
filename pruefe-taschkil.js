@@ -171,7 +171,11 @@ const AUSNAHMEN = [
          und لِلتَّاجِرِ und لِلطَّبِيبِ standen faelschlich in der Fehlerliste. */
       if (wort[i] !== 'ل') return false;
       const davor = wort.slice(0, i).replace(new RegExp(`[${'ًٌٍَُِّْٰ'}]`, 'g'), '');
-      if (davor !== 'ا' && davor !== 'ل' && davor !== 'لل' && davor !== '') return false;
+      /* ⭐ 06.12.2026: auch hinter angeschriebenem وَ/فَ/بِ/كَ (وَالشَّايُ, Dualkarte 45806#du) —
+         das Alif davor deckt schon „Alif des Artikels hinter بِ/وَ/فَ/كَ ohne Zeichen“ ab, nur das
+         Lam stand bis dahin als Lücke in der Liste. */
+      if (davor !== 'ا' && davor !== 'ل' && davor !== 'لل' && davor !== ''
+          && !/^[وفبك]ا$/.test(davor)) return false;
       /* Naechster Buchstabe nach dem Lam - traegt er eine Schadda? */
       let j = i + 1;
       while (j < wort.length && (HARAKA.test(wort[j]) || wort[j] === SCHADDA)) j++;
@@ -230,7 +234,9 @@ const AUSNAHMEN = [
     name: 'Hamzat al-wasl hinter dem Artikel mit Kasra (الِامْتِحَانُ, stumm, richtig so)',
     keineFrage: true,
     trifft: (wort, i) => wort[i] === 'ا'
-      && /^(?:[\u0648\u0641\u0628\u0643\u0644][\u064E\u0650]?)?\u0627\u0644\u0650$/.test(wort.slice(0, i)),
+      && /^(?:(?:[\u0648\u0641\u0628\u0643\u0644][\u064E\u0650]?)?\u0627\u0644\u0650|\u0644\u0650\u0644\u0650)$/.test(wort.slice(0, i)),
+      /* \u2B50 06.12.2026: dazu \u0644\u0650\u0644\u0650 \u2014 \u0644\u0650 + \u0627\u0644\u0650\u0640 verschmilzt zu \u0644\u0650\u0644\u0650 (lil-verschmelzung-01), das Alif
+         des Artikels f\u00E4llt dabei weg: \u0644\u0650\u0644\u0650\u0627\u0633\u0652\u0645\u0650 (Dualkarte 50428#du). Dieselbe Kasra auf dem Lam. */
     nurMelden: true
   },
   {

@@ -275,6 +275,14 @@ const GEPRUEFT_2011 = {
   'muthanna-bildung-01': 'jam-ghayr-aqil-01 jam-muannath-salim-01 jam-mudhakkar-salim-01 jam-taksir-01'
 };
 for (const [a, bs] of Object.entries(GEPRUEFT_2011)) GEPRUEFT[a] = ((GEPRUEFT[a] || '') + ' ' + bs).trim();
+/* 06.12.2026, nach der Markierung لِي in eig-li (هَذَا الْكِتَابُ لِي., Auftrag der Wartung vom 03.12.):
+   7 neue Paare am Wort gelesen. لِي ist لِ mit angehängtem Pronomen. Es steht nicht am Satzanfang
+   (Nominal-/Verbalsatz), ist kein Nomen (also weder مُضَاف noch مُضَافٌ إِلَيْهِ, auch keine Besitzendung
+   an einem Nomen), keine Zahl, kein Eigenname, kein لَيْسَ, kein „heute“. Keine der sieben gilt dort mit. */
+const GEPRUEFT_0612 = {
+  'li-mit-suffix-01': 'mamnu-min-as-sarf-namen-01 jumla-ismiya-filiya-01 possessiv-ist-idafa-01 adad-3-10-idafa-01 jumla-laysa-01 zarf-al-yawma-heute-01 mudaf-ilayh-01'
+};
+for (const [a, bs] of Object.entries(GEPRUEFT_0612)) GEPRUEFT[a] = ((GEPRUEFT[a] || '') + ' ' + bs).trim();
 const GEPRUEFT_PAARE = new Set(Object.entries(GEPRUEFT).flatMap(([a, bs]) => bs.split(' ').map(b => a + ' → ' + b)));
 
 function schneideFunktion(text, name){
