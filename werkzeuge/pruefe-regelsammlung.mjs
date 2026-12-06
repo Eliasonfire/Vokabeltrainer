@@ -227,6 +227,13 @@ console.log('\n=== 3. Die neun Karten aus Folge 19 ===');
   abschrift.forEach(e => woerter(e.text).forEach(w => bestand.add(w)));
   ['grammar-data.js', 'vocab-data.js', 'lehrbuch-saetze.js', 'data/beispielsaetze.js', 'data/fachbegriffe.js', 'lehrerblatt-data.js']
     .forEach(f => { try { woerter(lies(f)).forEach(w => bestand.add(w)); } catch { /* Datei fehlt: dann steht ihr Wort eben nicht im Bestand */ } });
+  /* Seine Buchkarten (data/vokabeln-*.js, arabicroots-Abzug, nur lokal) zählen
+     als Beleg: daher stammen مُثَنًّى (Madina 3) und عَدَدٌ (Bayna Yadayk 1)
+     in den Karten aus Folge 36/37 (06.12.2026). */
+  try {
+    fs.readdirSync(path.join(REPO, 'data')).filter(f => /^vokabeln-.*\.js$/.test(f))
+      .forEach(f => woerter(lies('data/' + f)).forEach(w => bestand.add(w)));
+  } catch { /* Ordner fehlt: dann eben ohne */ }
   const texte = [];
   const sammle = v => { if (typeof v === 'string') texte.push(v); else if (Array.isArray(v)) v.forEach(sammle); else if (v && typeof v === 'object') Object.values(v).forEach(sammle); };
   karten.forEach(k => sammle(k));

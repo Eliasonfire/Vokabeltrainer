@@ -541,15 +541,17 @@ const FOLGE37_KARTEN = [
   },
   /* Dual und Zahlen stehen nicht auf dem Lehrerblatt (es endet bei Lektion 17).
      Sie kommen aus seiner Liste in Folge 36 (34:20–34:34: „Man braucht den Dual.
-     Man braucht die Zahlen von 1 2 und 3 bis 10."); Vorlage ist das Buch. Ihr
-     arabischer Name ist im Bestand nicht vokalisiert belegt, oben steht deshalb
-     ein Beispiel statt des Namens. */
+     Man braucht die Zahlen von 1 2 und 3 bis 10."); Vorlage ist das Buch.
+     Die arabischen Namen oben (Elias: „such danach", 06.12.2026): مُثَنًّى aus
+     seinen Buchkarten Madina 3, Kapitel 9 (Karte 47224, „Dual"); عَدَدٌ aus
+     Bayna Yadayk 1, Kapitel 1 (Karte 45994, „Zahl"); مَعْدُودٌ aus
+     adad-3-10-idafa-01. Mit Artikel ist keines belegt, deshalb ohne. */
   {
     id: 'f37-dual',
     nr: 15,
     titel: 'Dual',
     untertitel: 'die Zweizahl',
-    ar: 'كِتَابَانِ',
+    ar: 'مُثَنًّى',
     kern: 'Für genau zwei hängt man an die Einzahl ـَانِ an, bei männlichen und weiblichen Wörtern gleich.',
     gruppen: [
       { name: 'Männlich',
@@ -580,7 +582,7 @@ const FOLGE37_KARTEN = [
     nr: 16,
     titel: 'Zahlen von 3 bis 10',
     untertitel: 'Zahl und Gezähltes',
-    ar: 'ثَلَاثَةُ كُتُبٍ',
+    ar: 'عَدَدٌ · مَعْدُودٌ',
     kern: 'Die Zahl steht vorn als مُضَافٌ, das Gezählte folgt im Genitiv und in der Mehrzahl. Und die Zahl hat das gegenteilige Geschlecht.',
     gruppen: [
       { name: 'Regel 1', rolle: 'Iḍāfa',

@@ -1462,6 +1462,80 @@
     "f36-4515": {
       "urteil": "weg",
       "grund": "Zusammenfassung, was man braucht, und Kapitelzuordnung (Dual Kapitel 18, Zahlen 19 und 20, Na't Kapitel 9). Organisatorisches, kein Lehrsatz."
+    },
+    "f37-045": {
+      "urteil": "schon-regel",
+      "quelle": "wortarten-01 · Regelkarte f37-wortarten",
+      "grund": "Beginn der Besprechung des Lehrerblatts (Grammatikregeln bis Kapitel 17), Aufgabe 1: Ism = Nomen (masjidun), Fi'l = Verb (dhahaba), Harf (fi, 'ala). Steht in wortarten-01; seit v810 auch als Regelkarte 10."
+    },
+    "f37-315": {
+      "urteil": "schon-regel",
+      "quelle": "nakira-marifa-01 · al-tanwin-tilgung-01 · Regelkarte f37-bestimmt",
+      "grund": "Aufgabe 3: bestimmt mit Alif-Lam, unbestimmt mit Tanwin; 'wenn Alif Lam da ist, dann kein Tanwin'. Steht in nakira-marifa-01 und al-tanwin-tilgung-01; seit v810 Regelkarte 11."
+    },
+    "f37-445": {
+      "urteil": "schon-regel",
+      "quelle": "al-tanwin-tilgung-01 · irab-drei-faelle-01",
+      "grund": "Aufgabe 3c (Tanwin faellt mit Alif-Lam weg, am Ende bleibt eine Haraka) und Beginn von Aufgabe 4 (marfu', mansub, majrur). Beides steht in den Regeln."
+    },
+    "f37-815": {
+      "urteil": "schon-regel",
+      "quelle": "irab-drei-faelle-01 · harf-jarr-01",
+      "grund": "Aufgabe 4c: jaa'a Muhammadun marfu', ra'aytu Muhammadan mansub, marartu bi-Muhammadin majrur wegen bi; Grundzeichen Damma/Fatha/Kasra. Steht in irab-drei-faelle-01 und harf-jarr-01. Der Ausblick 'zwei davon gehen auch fuer Verben … dazu spaeter mehr' ist vorausgreifend, keine Regel fuer jetzt."
+    },
+    "f37-1315": {
+      "urteil": "schon-regel",
+      "quelle": "istifham-uebersicht-01",
+      "grund": "Aufgabe 7: man wer, ma was, ayna wo, ila ayna wohin, kam wie viel, ayyu welcher. Steht in istifham-uebersicht-01 und der Folge-19-Karte Fragewoerter."
+    },
+    "f37-1445": {
+      "urteil": "schon-regel",
+      "quelle": "fragepartikel-hal-01 · fragepartikel-alif-01",
+      "grund": "Aufgabe 8: hal nur fuer Ja/Nein, a kann mehr, auch rhetorisch. Steht in fragepartikel-hal-01 und fragepartikel-alif-01 (dort mit dem Hinweis, dass 'eher rhetorisch' eine Vereinfachung ist)."
+    },
+    "f37-1945": {
+      "urteil": "schon-regel",
+      "quelle": "harf-jarr-01 · mina-al-01",
+      "grund": "Aufgabe 9: sechs Praepositionen, ihre Wirkung (Harf jarr macht das Ism majrur) und mina l-masjidi. Steht in harf-jarr-01 und mina-al-01."
+    },
+    "f37-2145": {
+      "urteil": "schon-regel",
+      "quelle": "idafa-01 · mudaf-ohne-al-01 · mudaf-ilayh-01",
+      "grund": "Aufgabe 10: Mudaf ohne Tanwin und Artikel, jeder Fall moeglich; Mudaf ilayhi immer majrur, bestimmt oder unbestimmt (kitabu t-talibi, babu masjidin, sayyaratu l-mudarrisi). Steht in den Idafa-Regeln und der Folge-19-Karte."
+    },
+    "f37-2415": {
+      "urteil": "schon-regel",
+      "quelle": "mubtada-khabar-shibh-jumla-01 · harf-jarr-01",
+      "grund": "Aufgabe 11: at-talibu mubtada', fi l-fasli khabar; die Praepositionalgruppe sagt, wo sich der Mubtada' befindet. Steht in mubtada-khabar-shibh-jumla-01 (Schluessel 3, S. 68)."
+    },
+    "f37-2815": {
+      "urteil": "schon-regel",
+      "quelle": "li-vs-inda-01 · harf-jarr-li-01 · Regelkarte f37-li-inda",
+      "grund": "Aufgabe 12b: 'indana dayfun; hadha l-kitabu li-Muhammadin oder kitabu Muhammadin (Idafa statt Harf jarr). Steht in li-vs-inda-01 und harf-jarr-li-01; seit v810 Regelkarte 12. Danach Beginn von Aufgabe 13 (Na't), steht in nat-vier-bedingungen-01."
+    },
+    "f37-3345": {
+      "urteil": "schon-regel",
+      "quelle": "fem-ohne-ta-marbuta-01 · jam-salim-taksir-01 · Regelkarte f37-plural",
+      "grund": "Ende von Aufgabe 14 (feminine Nomen ohne Ta marbuta: bint) und Aufgabe 15: zwei Arten des Plurals, regelmaessig (una bzw. Ta marbuta wird zu Alif-Ta) und unregelmaessig mit Mustern. Steht in fem-ohne-ta-marbuta-01, jam-salim-taksir-01, jam-mudhakkar-salim-01, jam-muannath-salim-01; seit v810 Regelkarte 13."
+    },
+    "f37-3715": {
+      "urteil": "schon-regel",
+      "quelle": "jam-taksir-01 · jam-mudhakkar-salim-01 · Regelkarte f37-plural",
+      "grund": "Aufgabe 15b: rajulun -> rijalun; Rueckfrage zum weiblichen Plural; Lehrer: 'manche Woerter haben einfach mehrere Plurale', bei der Schule ist madaris gelaeufiger; mudarrisun -> mudarrisuna regelmaessig. Gebrochene Muster und das Mitlernen der Mehrzahl stehen in jam-taksir-01. 'Mehrere Plurale' ist ein Lernhinweis zum Wortschatz, keine Grammatikregel; eine gedruckte Quelle dafuer gibt es im Bestand nicht. Er steht seit v810 als Hinweis auf Regelkarte 13, ohne eine zweite arabische Form (die ist im Bestand nicht belegt)."
+    },
+    "f37-3845": {
+      "urteil": "schon-regel",
+      "quelle": "jam-ghayr-aqil-01 · Regelkarte f37-ghayr-aqil",
+      "grund": "Aufgabe 16: al-'aqil wa ghayr al-'aqil. Plural ohne Verstand wird wie weiblich Singular behandelt. Steht in jam-ghayr-aqil-01 (Lehrer Folge 31, Schluessel 1 Lektion 16-17); seit v810 Regelkarte 14."
+    },
+    "f37-4015": {
+      "urteil": "schon-regel",
+      "quelle": "jam-ghayr-aqil-01 · Regelkarte f37-ghayr-aqil",
+      "grund": "Fortsetzung von Aufgabe 16: al-kutubu jadidatun, al-buyutu kabiratun, aber at-tullabu mit Plural-Adjektiv; danach Aufgabe 17 (Uebersetzen). Steht in jam-ghayr-aqil-01."
+    },
+    "f37-4815": {
+      "urteil": "weg",
+      "grund": "Organisation zum Schluss: Fragen? Fuer das naechste Mal eine kleine Zusammenfassung zu Dual (Kapitel 18) und Zahlen 3 bis 10 (Kapitel 19-20), dazu evtl. Extra-Aufgaben. Keine Regel; beide Themen stehen schon (muthanna-bildung-01, adad-3-10-idafa-01, adad-3-10-genus-01) und seit v810 als Regelkarten 15 und 16."
     }
   }
 }
