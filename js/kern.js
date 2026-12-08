@@ -1694,20 +1694,36 @@ function verschiebeInBox(id, ziel){
    Kommt es danach dran, läuft alles wie bei jeder anderen Karte (richtig → Box 7, falsch → zurück).
    Aus der Lerngruppe geht es heraus (wie nach „gut“ in stufeErgebnis(), js/lernen.js), sonst nähme es
    beim nächsten Rückfall in Box 1 sofort wieder einen Platz ein, ohne sich anzustellen.
-   Drei Dinge wie in verschiebeInBox(): box, nextReview, ts. Bewacht von werkzeuge/pruefe-nach-hinten.mjs. */
+   Drei Dinge wie in verschiebeInBox(): box, nextReview, ts. Bewacht von werkzeuge/pruefe-nach-hinten.mjs.
+
+   ⛔⛔ GEÄNDERT AM 08.12.2026: DIE BOX BLEIBT. Elias von unterwegs (Eingang 07.12.2026): „Aktuell sortiert
+   die Funktion die Vokabel einfach in eine Box ein. So soll sie nicht funktionieren.“ — „Die Vokabel soll
+   nur später dran kommen (Fälligkeit um 30/60/90 Tage nach hinten), also jetzt nicht mehr angezeigt
+   werden. Ihre Box bleibt dabei unverändert.“ — „Im Code prüfen, ob dieselbe Funktion auch im
+   Arabisch-Trainer so gebaut ist, und dort gleich mitfixen.“ Und am 08.12. im Russisch-Chat: „die hinten
+   boxen müssen bei beiden vokabeltrainern verbessert werden“. Also nur noch `nextReview` (und ts). Dazu
+   `hintenBis` = derselbe Tag: Bis dahin zieht keine Runde die Karte auf einen freien Platz vor
+   (vorziehVorrat() unten) — sonst käme ein Wort aus Box 2 oder 3 am nächsten Tag als „vorgezogen“ wieder,
+   und seit „Immer weiterlernen“ (08.12.2026, startLearningSession()) erst recht. Ist der Tag erreicht, gilt
+   die Karte wie jede andere. Die Lerngruppe verlässt sie weiter: deren andere Hälfte wird sonst ebenfalls
+   vorgezogen. Gleich gebaut wie im Russisch-Trainer (dort zuerst, 08.12.2026). */
 const NACH_HINTEN_TAGE = [30, 60, 90];
 function legeNachHinten(id, tage){
   const n = Number(tage);
   if (!NACH_HINTEN_TAGE.includes(n)) return false;
   if (!PROGRESS[id]) PROGRESS[id] = { box:1, nextReview: todayStr(0), correct:0, wrong:0 };
   const p = PROGRESS[id];
-  const passend = Object.keys(INTERVALS).map(Number).filter(b => INTERVALS[b] <= n);
-  p.box = Math.max(Number(p.box) || 1, Math.max(...passend));
   p.nextReview = todayStr(n);
+  p.hintenBis = p.nextReview;
   delete p.gruppe; delete p.gruppeArt; delete p.zurueck;
   p.ts = Date.now();
   saveProgress();
   return true;
+}
+/** Liegt die Karte gerade „nach hinten“ (legeNachHinten)? Dann wird sie nicht vorgezogen. */
+function istNachHinten(id, heute){
+  const p = PROGRESS[id];
+  return !!(p && p.hintenBis && String(p.hintenBis) > (heute || todayStr(0)));
 }
 
 function addPersonalVocab({ar, de, sentAr, sentDe, root, pl}){
@@ -4425,7 +4441,9 @@ function vorziehVorrat(ohne){
   return VOCAB_DATA.filter(w => {
     const p = PROGRESS[w.id];
     return !!p && (p.box || 1) > 1 && String(p.nextReview || '') > heute
-      && !weg.has(String(w.id)) && passtZurAuswahl(w);
+      && !weg.has(String(w.id)) && passtZurAuswahl(w)
+      /* 08.12.2026: was Elias „nach hinten“ gelegt hat, wird nie vorgezogen (legeNachHinten()). */
+      && !(typeof istNachHinten === 'function' && istNachHinten(w.id, heute));
   }).sort((a, b) => String(PROGRESS[a.id].nextReview).localeCompare(String(PROGRESS[b.id].nextReview))
     || (PROGRESS[a.id].box - PROGRESS[b.id].box));
 }

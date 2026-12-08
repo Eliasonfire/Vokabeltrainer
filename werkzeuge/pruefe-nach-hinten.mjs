@@ -5,7 +5,10 @@
 //
 // Geprüft wird am echten Code (legeNachHinten aus js/kern.js, im vm ausgeführt):
 //   - nextReview = heute + gewählte Tage, für 30, 60 und 90
-//   - Box steigt auf die passende (30 → 6, 60/90 → 7), fällt aber nie
+//   - die Box bleibt, wie sie ist (seit 08.12.2026; bis dahin stieg sie auf 6 oder 7). Elias, Eingang
+//     07.12.2026: „Ihre Box bleibt dabei unverändert.“ — und am 08.12.: „die hinten boxen müssen bei beiden
+//     vokabeltrainern verbessert werden“
+//   - hintenBis = derselbe Tag, und vorziehVorrat() zieht so eine Karte nie auf einen freien Platz vor
 //   - Lerngruppe wird verlassen, Zeitstempel gesetzt, gespeichert
 //   - andere Längen werden abgelehnt, nichts geändert
 //   - die Wortkarte hat die drei Knöpfe und der Klick ruft legeNachHinten
@@ -60,21 +63,37 @@ function laufe(kern, kat, still){
       return { ok, p: ctx.PROGRESS.x, gespeichert: ctx.gespeichert > vorher };
     };
     const a = fall(3, 30);
-    pruefe(a.ok && a.p.nextReview === '2026-12-26' && a.p.box === 6, '30 Tage: wieder am 26.12., Box 3 → 6', a.p);
+    pruefe(a.ok && a.p.nextReview === '2026-12-26' && a.p.box === 3 && a.p.hintenBis === '2026-12-26', '30 Tage: wieder am 26.12., Box 3 bleibt Box 3, hintenBis gesetzt', a.p);
     const b = fall(3, 60);
-    pruefe(b.ok && b.p.nextReview === '2027-01-25' && b.p.box === 7, '60 Tage: wieder am 25.01., Box 7', b.p);
+    pruefe(b.ok && b.p.nextReview === '2027-01-25' && b.p.box === 3, '60 Tage: wieder am 25.01., Box 3 bleibt', b.p);
     const c = fall(1, 90, { gruppe: '2026-11-20', gruppeArt: 'neu', zurueck: '2026-11-21' });
-    pruefe(c.ok && c.p.nextReview === '2027-02-24' && c.p.box === 7, '90 Tage: wieder am 24.02., Box 7', c.p);
+    pruefe(c.ok && c.p.nextReview === '2027-02-24' && c.p.box === 1, '90 Tage: wieder am 24.02., Box 1 bleibt', c.p);
     pruefe(!('gruppe' in c.p) && !('gruppeArt' in c.p) && !('zurueck' in c.p), 'das Wort verlässt die Lerngruppe', c.p);
     pruefe(c.gespeichert && typeof c.p.ts === 'number', 'gespeichert und mit Zeitstempel für den Abgleich');
     const d = fall(7, 30);
-    pruefe(d.ok && d.p.box === 7 && d.p.nextReview === '2026-12-26', 'die Box fällt nie (Box 7 bleibt bei 30 Tagen)', d.p);
+    pruefe(d.ok && d.p.box === 7 && d.p.nextReview === '2026-12-26', 'Box 7 bleibt Box 7', d.p);
     const e = fall(3, 45);
     pruefe(!e.ok && e.p.box === 3 && e.p.nextReview === '2026-11-26' && !e.gespeichert, 'eine andere Länge ändert nichts', e.p);
     delete ctx.PROGRESS.neu;
     const f = lege('neu', 60);
-    pruefe(f && ctx.PROGRESS.neu && ctx.PROGRESS.neu.box === 7, 'ein Wort ohne Lernstand bekommt einen', ctx.PROGRESS.neu);
+    pruefe(f && ctx.PROGRESS.neu && ctx.PROGRESS.neu.box === 1 && ctx.PROGRESS.neu.nextReview === '2027-01-25', 'ein Wort ohne Lernstand bekommt einen (Box 1, später fällig)', ctx.PROGRESS.neu);
   }
+  // Vorziehen: eine nach hinten gelegte Karte darf auf keinen freien Platz einspringen (auch nicht beim Weiterlernen).
+  const istFn = schneide(kern, 'function istNachHinten(');
+  const vorFn = schneide(kern, 'function vorziehVorrat(');
+  let vorgezogen = null;
+  try {
+    const HEUTE = '2026-11-26';
+    const c2 = { PROGRESS: {
+        a: { box: 3, nextReview: '2026-12-26', hintenBis: '2026-12-26' },
+        b: { box: 3, nextReview: '2026-11-29' },
+        c: { box: 4, nextReview: '2026-12-01', hintenBis: '2026-11-20' } },
+      VOCAB_DATA: [{ id: 'a' }, { id: 'b' }, { id: 'c' }], passtZurAuswahl: () => true, todayStr: () => HEUTE };
+    vm.createContext(c2);
+    vm.runInContext(istFn + '\n' + vorFn + '\nthis.ids = vorziehVorrat().map(w => w.id).join(",");', c2);
+    vorgezogen = c2.ids;
+  } catch (e) { vorgezogen = 'Fehler: ' + e.message; }
+  pruefe(vorgezogen === 'b,c', 'vorziehVorrat() lässt die nach hinten gelegte Karte aus (eine abgelaufene Frist zählt nicht mehr)', vorgezogen);
   /* Am 26.11.2026 landete der Block in Russisch beim Übertragen mitten in einem Kommentar: die Funktion
      allein lief hier grün, die App startete nicht. Darum werden beide Dateien ganz übersetzt. */
   const uebersetzbar = text => { try { new vm.Script(text); return true; } catch (e) { return false; } };
@@ -90,10 +109,12 @@ function laufe(kern, kat, still){
 }
 
 console.log('pruefe-nach-hinten.mjs — „Nach hinten“ auf der Wortkarte\n');
-const fehler = laufe(KERN, KAT, false);
+let fehler = laufe(KERN, KAT, false);
 console.log('\nStörtest:');
 const stoerungen = [
-  ['Box fällt (min statt max)', KERN.replace('p.box = Math.max(Number(p.box) || 1,', 'p.box = Math.min(Number(p.box) || 1,'), KAT],
+  ['Box steigt wieder (wie bis 07.12.2026)', KERN.replace('p.hintenBis = p.nextReview;', 'p.hintenBis = p.nextReview; p.box = Math.max(Number(p.box) || 1, n >= 60 ? 7 : 6);'), KAT],
+  ['kein hintenBis', KERN.replace('p.hintenBis = p.nextReview;', ''), KAT],
+  ['nach hinten Gelegtes wird vorgezogen', KERN.replace("&& !(typeof istNachHinten === 'function' && istNachHinten(w.id, heute));", ';'), KAT],
   ['Tage nicht übernommen', KERN.replace('p.nextReview = todayStr(n);', 'p.nextReview = todayStr(INTERVALS[p.box]);'), KAT],
   ['bleibt in der Lerngruppe', KERN.replace('delete p.gruppe; delete p.gruppeArt; delete p.zurueck;', ''), KAT],
   ['kein Zeitstempel', (f => KERN.replace(f, f.replace('p.ts = Date.now();', '')))(schneide(KERN, 'function legeNachHinten(')), KAT],
@@ -110,6 +131,14 @@ for (const [name, k, c] of stoerungen){
   if (r > 0) console.log('  ✔ ' + name + ' → ' + r + ' rot');
   else { alleRot = false; console.log('  ✘ ' + name + ' → blieb grün'); }
 }
+// Hören (08.12.2026): „Soll ein Wort, das du nach hinten legst, auch beim Hören wegbleiben?“ — Elias: „ja“.
+const HOER = readFileSync(join(HIER, 'js', 'hoeren.js'), 'utf8');
+const hoerOk = t => /const nichtInBox7 = w => \{[^}]*?if \(typeof istNachHinten === 'function' && istNachHinten\(w\.id\)\) return false;/.test(t);
+const hoerEcht = hoerOk(HOER), hoerStoer = hoerOk(HOER.replace("if (typeof istNachHinten === 'function' && istNachHinten(w.id)) return false;", ''));
+console.log((hoerEcht ? '  ✔ ' : '  ✘ ') + 'beim Hören bleibt ein nach hinten gelegtes Wort weg (js/hoeren.js, nichtInBox7)');
+console.log((!hoerStoer ? '  ✔ ' : '  ✘ ') + 'Störtest: ohne die Zeile wird es rot');
+if (!hoerEcht) fehler++;
+if (hoerStoer) alleRot = false;
 console.log('');
 console.log(!fehler && alleRot ? '✔ Nach hinten stimmt, jede Störung erkannt (' + stoerungen.length + ')'
   : '✘ ' + fehler + ' gescheitert' + (alleRot ? '' : ', mindestens eine Störung unbemerkt'));

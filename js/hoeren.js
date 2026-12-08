@@ -218,7 +218,15 @@ function hoerbareVokabeln(){
      Box 7, in 400 Hörfragen 15-mal gefragt und 62-mal als Antwort angeboten; danach 0 von 261.
      Bewacht von werkzeuge/pruefe-hoer-auswahl.mjs. */
   const HOER_OHNE_AB_BOX = 7;
-  const nichtInBox7 = w => { const p = PROGRESS[w.id]; return !(p && (Number(p.box) || 1) >= HOER_OHNE_AB_BOX); };
+  /* ⛔ UND NIE EIN WORT, DAS GERADE „NACH HINTEN“ LIEGT (08.12.2026). Seit „Nach hinten“ die Box nicht mehr
+     auf 7 hebt, fiel so ein Wort nicht mehr von selbst aus dem Hören. Gefragt (in der Russisch-Sitzung)
+     „Soll ein Wort, das du nach hinten legst, auch beim Hören wegbleiben?“ — Elias: „ja“; dazu sein
+     „die hinten boxen müssen bei beiden vokabeltrainern verbessert werden“. Bis zum Tag hintenBis
+     (istNachHinten() in js/kern.js), danach gilt wieder nur die Box-7-Grenze. Der Name bleibt, damit
+     alle Aufrufer gleich bleiben. Gleich gebaut wie im Russisch-Trainer. */
+  const nichtInBox7 = w => { const p = PROGRESS[w.id];
+    if (typeof istNachHinten === 'function' && istNachHinten(w.id)) return false;
+    return !(p && (Number(p.box) || 1) >= HOER_OHNE_AB_BOX); };
   const brauchbar = w => w.ar && w.de && String(w.de).trim().length > 1 && schonGesehen(w) && nichtInBox7(w);
   let pool = bekannteVokabeln().filter(brauchbar);
   /* Die Kapitelauswahl von der Startseite gilt auch hier - sonst uebt man das

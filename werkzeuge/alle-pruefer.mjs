@@ -1037,7 +1037,11 @@ const PRUEFER = [
   ['werkzeuge/pruefe-loeschen-buchkarte.mjs', []],
   /* 17.11.2026 — jede der 114 Suren hat ihre deutsche Bedeutung (Feld `de`, Quelle deutsche Wikipedia,
      Elias: „Ja, Wikipedia") und js/quran.js zeigt sie in Liste, Zeile unter dem Kopf und Suche. */
-  ['werkzeuge/pruefe-surenbedeutung.mjs', []]
+  ['werkzeuge/pruefe-surenbedeutung.mjs', []],
+  /* 08.12.2026 — „Jetzt lernen“ baut auch bei 0 Fälligen eine Runde (unsichtbarer Browser, Störtest;
+     übernommen aus dem Russisch-Trainer). Elias (Eingang 06./07.12.): „Man soll immer lernen können,
+     auch wenn heute nichts mehr fällig ist.“ */
+  ['werkzeuge/pruefe-weiterlernen.mjs', []]
 ];
 
 /* ⛔ pruefe-oberflaeche.js läuft NICHT unter node — es prüft die laufende App

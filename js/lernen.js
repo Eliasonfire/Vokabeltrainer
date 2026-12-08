@@ -418,6 +418,20 @@ function startLearningSession(){
      Tagesziel offen ist, freie Plätze mit noch nicht fälligen Karten. */
   let words = (typeof tagesRunde === 'function') ? tagesRunde()
             : (typeof tagesPool === 'function') ? tagesPool() : currentPool();
+  /* ⭐⭐ IMMER WEITERLERNEN (08.12.2026). Elias von unterwegs (Eingang 06.12. und 07.12.2026, dort
+     „WICHTIG, GANZ OBEN“): „Man soll immer lernen können, auch wenn heute nichts mehr fällig ist.“ Die
+     Notiz dazu: „Prüfen, ob der Arabisch-Trainer dasselbe Problem hat, und dort gleich mitfixen.“
+     Bis hierher war die Runde nach erreichtem Tagesziel nur das Fällige (zielHeuteOffen() in
+     js/kern.js, dort als MEINE Grenze vermerkt) — bei 0 Fälligen kam nur „Nichts fällig“. Jetzt baut
+     dieselbe Auswahl in dem Fall die Runde wie vor dem Ziel: Karten vorziehen (Box 2/3, dann
+     Lerngruppe, dann Box 4–7) und mit neuen Wörtern bis zum Pensum auffüllen. Eine vorgezogene Karte
+     zählt bei der Antwort wie eine fällige (stufeErgebnis(), 17.11.2026). „Alles erledigt“ auf der
+     Startseite bleibt stehen: tagesRunde() selbst ist unverändert. Deckel „Aus“: 10 Plätze.
+     Gleich gebaut wie im Russisch-Trainer (dort zuerst, 08.12.2026); bewacht von
+     werkzeuge/pruefe-weiterlernen.mjs. */
+  if (!words.length && typeof tagesAuswahl === 'function' && typeof vorziehVorrat === 'function')
+    words = tagesAuswahl(currentPool(), tagesDeckel() || 10, vorziehVorrat(),
+      (typeof lerngruppe === 'function') ? lerngruppe() : undefined);
   /* v604: wer heute neu in die Lerngruppe rückt, wird JETZT aufgenommen —
      beim Bau der Runde, nie bei der Anzeige (lerngruppeAufnehmen()). */
   if (typeof lerngruppeAufnehmen === 'function') lerngruppeAufnehmen(words);
