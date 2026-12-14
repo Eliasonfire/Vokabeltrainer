@@ -666,8 +666,8 @@ const ESELSBRUECKEN_ALT = {
 
   /* مِكْوَاةٌ - Bügeleisen */
   '45841': [
-    'Das Werkzeug-مِـ ist hier das ganze Wort: مِفْتَاحٌ (Schlüssel), مِلْعَقَةٌ (Löffel), مِنْدِيلٌ (Tuch), مِرْحَاضٌ (Toilette) — alle hast du, alle fangen mit مِـ an. Das Muster heißt „das Ding, mit dem man …". Wer die Wurzel kennt, rät das Werkzeug richtig.',
-    'Die Wurzel ك و ي bedeutet brennen und bügeln — ein Bügeleisen ist heiß. ⚠️ Das و in der Mitte ist schwach: im Wort selbst ist es sichtbar (مِكْوَاة), aber es verhält sich anders als ein normaler Buchstabe. Solche Wurzeln kommen dir noch öfter unter; hier siehst du eine zum ersten Mal.'
+    'Dein Lehrbuch fragt (Bayna Yadayk 1, Seite 85): مَنْ سَيَكْوِي الْمَلَابِسَ؟ — „Wer wird die Kleidung bügeln?“ Die Kandidaten stehen im selben Kapitel wie die مِكْوَاةٌ: أُمٌّ, أَبٌ, أَخٌ, أُخْتٌ. Stell dir vor, wie die Familie überlegt, wer heute dran ist. Wer am Ende das Bügeleisen in der Hand hält, an dem hängt das Wort.',
+    'Dein eigener Beispielsatz malt ein schiefes Bild: eine مِكْوَاةٌ جَدِيدَةٌ فِي الْمَطْبَخِ — ein neues Bügeleisen in der Küche. Da gehört es eigentlich nicht hin, neben قِدْرٌ (Kochtopf) und ثَلَّاجَةٌ (Kühlschrank). Gerade weil das Bild nicht passt, bleibt es hängen: das Bügeleisen, das sich in die Küche verirrt hat.'
   ],
 
   /* بَقَرَةٌ - Kuh */

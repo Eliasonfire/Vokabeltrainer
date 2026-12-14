@@ -10713,3 +10713,15 @@ Ausgeliefert wurde nichts: kein App-Code und keine ausgelieferten Daten geänder
 - `pruefe-taschkil.js` Exit 1 nur wegen ابْتِدَائِيَّانِ mitten im Satz (Vorschlag vom 09.12. für eine Sitzung gilt weiter).
 - madina-2 Kapitel 1–24 nur in `FREIGESCHALTET` · 8× `pl`, 2× `femSg` · 57 Kalenderkarten ohne Satz · Scheinlücke Übung 19 · Übung 17 ohne „huma-f“ · 13 Entscheidungen auf seiner Warteseite · 6 Regelkandidaten für ihn · Tagesziel-Frage (jetzt 50 Tage) · حَرْفٌ-Befund · Lernstand-Frage Kapitel 20 (To-Do) · Folge 36 ohne Karten · Box-1-Schlange 1337.
 - Veröffentlichung in einer Sitzung: `regelauswahl.html`, `verschmelzung.html` (Stand 09.12.), Regelkategorien-Netzfassung.
+
+## 2026-12-14 21:40 – Eselsbrücken ersetzt
+
+Routine `vokabeltrainer-eselsbruecken`. Auftrag: 3 abgelehnte Texte an 1 Wort, alle drei Stellen von **45841 مِكْوَاةٌ (Bügeleisen)**, abgelehnt am 12.12.2026. Die abgelehnten Ideen waren Werkzeug-مِـ und die Wurzel ك و ي; beide kommen in den neuen Texten nicht mehr vor.
+
+- `mnemo`: Ein Bild aus dem Alltag. Vor dem يَوْمُ الْجُمُعَةِ und am Festmorgen (عِيدٌ مُبَارَكٌ) wird das gute Gewand gebügelt; das Gerät hängt damit an einem festen Tag.
+- `alt[0]`: Der Lehrbuchsatz مَنْ سَيَكْوِي الْمَلَابِسَ؟ (Bayna Yadayk 1, S. 85, `by1-85-7`) und die Familie aus demselben Madina-Kapitel 6 (أُمٌّ, أَبٌ, أَخٌ, أُخْتٌ): Wer ist heute mit Bügeln dran?
+- `alt[1]`: Sein eigener Beispielsatz, das Bügeleisen in der Küche, als schiefes Bild neben قِدْرٌ und ثَلَّاجَةٌ.
+
+Arabisch nur abgeschrieben (Auftrag, `vocab-data.js`, `lehrbuch-saetze.js`, `data/eselsbruecken*.js`), keine Koranstelle, kein Ḥadīth. Im ersten Anlauf meldete `pruefe-eselsbruecken.js` Abschnitt 2 einen arabischen Lauf mit 5 Wörtern (هَذِهِ … الْمَطْبَخِ). Danach gekürzt auf 4, und die Prüfung lief mit Exit 0 durch (2695 Einzelprüfungen). Abnahme `vorschlaege-holen.mjs --auftrag`: **Exit 3**, nichts mehr zu tun. `pruefe-quran.js` 0, `taschkil-belegen.mjs` 0, `validate.js` 0. `pruefe-taschkil.js` 1 und `pruefe-duplikate.js` 2 sind dieselben bekannten Befunde wie bei der Wartung (ابْتِدَائِيَّانِ, مَكْسُورَة/سَيِّدَات).
+
+⛔ **Nicht ausgeliefert.** `alle-pruefer.mjs` meldet **NEU ROT: `werkzeuge/pruefe-gedaechtnis-luecken.mjs`**. Der Wartungscommit `8dd8c07` (14.12., 21:27) steht nicht im Gedächtnis, und der Störtest „ein Hash, der dasteht, wird auch gefunden“ liefert `false`. Mit dieser Änderung hat das nichts zu tun, die Routine verbietet die Auslieferung trotzdem. `CACHE_NAME` bleibt deshalb v813. Die neuen Texte stehen im Repo (`data/eselsbruecken-alt.js`) und lokal in `vocab-data.js` (gitignored). In der App erscheinen sie erst mit der nächsten Auslieferung `veroeffentlichen.mjs --mit-daten`.
