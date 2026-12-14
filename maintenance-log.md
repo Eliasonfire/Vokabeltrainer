@@ -10704,7 +10704,7 @@ Rot:
 
 ### Schritt 7 / 8
 
-Ausgeliefert wurde nichts: kein App-Code und keine ausgelieferten Daten geändert, `CACHE_NAME` bleibt v813. Commit mit expliziten Pfaden: `data/abgelehnt.json`, `data/auswendig.json`, `data/boxen.json`, `data/tajweed-archiv.json` und dieses Log (`transcripts/` und `.aufnahmen.json` sind per `.gitignore` ausgeschlossen). Fremde ungetrackte Dateien bleiben unberührt. Vault: To-Do (🔄 Lernlast auf 50 Tage). Projektnotiz: zwei neue Folgen (38, 39) eingetragen.
+Ausgeliefert wurde nichts: kein App-Code und keine ausgelieferten Daten geändert, `CACHE_NAME` bleibt v813. Commit mit expliziten Pfaden: `data/abgelehnt.json`, `data/auswendig.json`, `data/boxen.json`, `data/lernstand.json`, `data/tajweed-archiv.json` und dieses Log; Commit `8dd8c07`, gepusht (`transcripts/` und `.aufnahmen.json` sind per `.gitignore` ausgeschlossen). Fremde ungetrackte Dateien bleiben unberührt. Vault: To-Do (🔄 Lernlast auf 50 Tage). Projektnotiz: zwei neue Folgen (38, 39) eingetragen.
 
 ### ⬜ Offen nach diesem Lauf (gemessen am 14.12.2026)
 
