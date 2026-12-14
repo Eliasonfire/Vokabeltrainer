@@ -10636,3 +10636,80 @@ Ausgeliefert wurde nichts: Kein App-Code und keine ausgelieferten Daten wurden g
 - Folge 36 ohne Karten für die Regelsammlung (To-Do seit 03.12.).
 - madina-2 Kapitel 1–24 nur in `FREIGESCHALTET` · 8× `pl`, 2× `femSg` · 57 Kalenderkarten ohne Satz · Scheinlücke Übung 19 · Übung 17 ohne „huma-f“ · 13 Entscheidungen auf seiner Warteseite · 6 Regelkandidaten für ihn · Tagesziel-Frage (jetzt 45 Tage) · حَرْفٌ-Befund · Lernstand-Frage Kapitel 20 (To-Do) · Box-1-Schlange 1337.
 - Zwei geänderte Seiten (`regelauswahl.html`, `verschmelzung.html`) und die Regelkategorien-Netzfassung warten auf Veröffentlichung in einer Sitzung.
+
+## 2026-12-14 21:27 – Wöchentliche Wartung (So-Check, Nachholer am Abend) — **nichts ausgeliefert**; Folgen 38 und 39 neu, Eselsbrücken zu مِكْوَاةٌ abgelehnt
+
+Live bleibt **v813** (`pruefe-erreichbarkeit.js` 0: „der ausgelieferte Stand ist aktuell“). Seit dem 09.12. gab es keine Sitzung und keinen Commit; die offenen Punkte unten sind trotzdem neu gemessen. Der Lauf startete um 21:15 statt 13:00 (Rechner war aus, die Aufgabenplanung hat nachgeholt).
+
+### Schritt 0 / 0a — Marke, Prompt-Wächter, vorige Läufe
+
+`git pull --ff-only`: „Already up to date.“ Marke gesetzt. `pruefe-volles-programm.mjs` Exit **0** (Anfang und Schritt 6).
+`pruefe-laeufe.mjs --tage 30` Exit **2**: **4 Lücken** (am 09.12. waren es 8; ältere sind aus dem Fenster gefallen). Diese Routine: 9 Soll, 8 ok, 0 abgebrochen, der heutige Lauf läuft. Keine neue Lücke seit dem 09.12.: `routinen-befunde` 07.12. „gar nicht gelaufen“ (Rechner aus, nur melden, To-Do N7), `eingang-einsortieren` 17.11. ohne STATUS, 21.11. Sitzungslimit, 05.12. OAuth abgelaufen. 39 Termine fielen auf Zeiten, zu denen der Rechner aus war (kein Befund). ⚠️ Meldeweg und Freigaben seit 4 Tagen nicht geprüft (der tägliche Abgleich läuft beim ersten Routinenlauf des Tages; der Rechner war vom 10. bis 14.12. weitgehend aus).
+
+### Schritt 0b / 4 / 1b.9 — Samsung Notes
+
+`samsung-notes-sicherung.mjs`: „Ein anderer Lauf ist noch aktiv — dieser endet sofort.“ Gewartet, bis die Sperrdatei weg war. `sicherung-log.txt`: „**Abgeholt: 0 Notiz(en)** in 2 Runde(n), 206 s — Hintergrundteil lief nicht, gestartet“, Archiv „0 neu, 0 geändert, 1136 unverändert · 0 Fehler“. `export-index.mjs --sicherung` Exit **0** → **Samsung: nichts Neues**. `--abendlisten` Exit **0** → keine neue Liste.
+
+### Schritt 1 — Aufzeichnungen
+
+`get_recordings` liefert **39 Einträge** (am 09.12.: 37). **Neu:**
+- **Folge 38 | MB1 Kapitel 22 Mamnu mina sarf** — https://youtu.be/Mg18NNzK1xI — eingestellt 12.12.2026 15:24 UTC
+- **Folge 39 | MB1 Kapitel 23 (1)** — https://youtu.be/GttZK3J1Gzo — eingestellt 13.12.2026 10:57 UTC
+
+Beide stehen jetzt in `transcripts/backlog.md` mit Status **`offen`**; `backlog-tor.mjs` meldet „offen: Folge 38, 39“, der Nachholer `arabicroots-backfill-retry` startet also beim nächsten Tor. Kein Transkript abgerufen. `.aufnahmen.json` um die zwei Einträge ergänzt.
+
+### Schritt 1b — Regeln
+
+`rueckstand.mjs --knapp` Exit **0**: „kein Rueckstand. (1 ausser Wertung: 21)“. Folge 38/39 zählen noch nicht, weil es kein Rohmaterial gibt. `kandidaten-bewerten.mjs --pruefen` Exit **0**: 314 Kandidaten aus 24 Folgen, 308 von mir (schon-regel 176, weg 132), 35 eingebaut, **0 einzubauen**, **6 für Elias** (Abweichung 1, unbelegt 5). Keine Regel eingebaut, keine ausgeblendet.
+**1b.8 Satzmodus:** `pruefe-satzmodus-aktuell.mjs` Exit **2**, nur wegen der bekannten Scheinlücke „19 mehrzahl-dinge“. **Balance 6,4 % (39 von 610 Sätzen)**, Richtwert 20 % ist **mein** Vorschlag. 16 Wörter der neuesten Kapitel, 0 ohne Satz. Übung 17: Lücke „huma-f“ (wie bisher). Übung 18: 46 Aufgaben (`test-mehrzahl-einsetzen.mjs`). Keine neue Regel, also kein Übungsvorschlag.
+**1b.10 Lernlast:** `lernlast.mjs` Exit **2**: „eine Wiederholung wartet seit **50 Tagen**“. In der To-Do nachgetragen (Block 🔄 auf 14.12. aktualisiert, kein zweiter Eintrag). Tagesziel nicht angefasst.
+- **Schlange Box 1: 1337** (nie beantwortet 1230 · falsch 107), unverändert.
+- **Trefferquote je Box seit v603:** Box 1 51/263 = 19 % · Box 2 61/111 = 55 % · Box 3 58/232 = 25 % · Box 4 49/95 = 52 % · Box 5 27/143 = 19 % · **Box 6 und 7 noch keine Antwort**.
+- **Vorgezogen:** 1 Karte markiert, 0 von 1; früher vorgezogene in Box 4/5 noch ohne Antwort. Keine ⏰-Zeile.
+
+### Schritt 1c — Vorrat
+
+`get_unlocked_chapters`: **bayna-yadayk-1 1–4 · madina-1 1–19**, unverändert (`.stand-roots.json` deckungsgleich). `vorrat.mjs --stand .stand-roots.json --app auto` Exit 0: eigene Wörter **14**, auswendig **19 Suren + 1 Vers**, abgelehnt **87 an 38 Wörtern** (am 09.12.: 84 an 37 — neu: alle drei Eselsbrücken zu مِكْوَاةٌ, siehe Schritt 6), Leitner-Boxen **5934**. App-Auswahl (KV 14.12.2026, 17:33:34): madina-1 bis 20, bayna-yadayk-1 bis 4. Lernstand **nicht** fortgeschrieben, `FREIGESCHALTET` unverändert. ⚠️ „Nicht zugemacht“: madina-2 Kapitel 1–24 bleiben stehen. `pruefe-buecher-aktuell.mjs` Exit **0**. `vorrat.mjs --lernstand`: „unveraendert“. Tajweed: 0 neu im Archiv (59 Markierungen). `neue-kapitel.mjs`: kein Auftrag.
+`vorrat.mjs --knapp`: **67 von 475** unvollständig — 0 Eselsbrücken, **57 Sätze** (Kalenderkarten), 0 Markierungen, 0 Kategorien, **8× pl**, **2× femSg**. Unverändert; keinen Satz übernommen oder erfunden.
+**1c.5:** `pruefe-saetze.js` **0** (1221 Sätze) · `pruefe-funktionen.js` **0** · `pruefe-duplikate.js` **2** (nur der bekannte حَرْفٌ-Befund, steht auf seiner Warteseite) · `pruefe-eigene-vorrang.mjs` **0** (alle 475) · `validate.js` **0** (36 Prüfungen, 2 Hinweise).
+**1c.5b `pruefe-plural.mjs`:** Exit **0**. A 0 · B 25 m., 28 w. · C 33 ohne Klang-Partner, **NEU 0** · D 3 (Endung fehlt) · E 10. **1c.5c `pruefe-de-mehrzahl.mjs`:** Exit **0**, 2146 gedeckt, **0** nachgetragen.
+
+**Seiten (jede unter IHRER Adresse; veröffentlichen braucht eine Sitzung):**
+- `aussenbelege.mjs`: 2 Feldbelege, 0 Taschkīl-Belege. `woerterbuch-belege.mjs`: 11 Belege (vorher 11).
+- `wartungsfragen-artefakt.mjs`: **2 Fragen, 10 Wörter** (pl 8, femSg 2) → https://claude.ai/artifact/5ChpdN9n7PAiTY4B5ZHud3
+- `wartet-auf-elias.mjs` Exit **2**: **13 Entscheidungen** (4 mit Stückarbeit über 16 Einzelstücke, 9 nur ansehen). Kein Befund des Artefakt-Wächters → https://claude.ai/artifact/Hukk2F5jbFqnLsnW5H9QfN
+- `freigabe-artefakt.mjs`: **6 von 314** für ihn → https://claude.ai/artifact/2GJFK49B8LvWJaBu337qU4
+- `regelauswahl.html`, `verschmelzung.html`: neu gebaut, **unverändert** gegenüber dem Commit vom 09.12. (die Veröffentlichung vom 09.12. steht aber weiter aus). `regelpruefung-seite.mjs`: „unverändert gegenüber dem letzten BAU“.
+
+### Schritt 1d / 1e / 1f
+
+`regeln-holen.mjs` Exit 0: letzter Abgleich 14.12.2026, 17:34:01, keine Regelsammlung im Stand; `--merken`: „Nichts zu merken“ (wie am 09.12.). `regelsammlung-wache.mjs` Exit **0**: Wiedervorlage `asma-khamsa-vollstaendig-01` ohne Treffer (Transkripte bis Folge 37). Folge 36 weiter ohne Karten (gemeldet 03.12., in der To-Do). 10 Grammatik-Notizen, keine neue. `--merken` gesetzt.
+`satzmodus-sichtbar.mjs` Exit 0 (App v813): **483 Sätze sichtbar**, 227 markiert, aber nicht sichtbar. `regelkategorien-seite.mjs` Exit 0: **130 Regeln** in 15 Kategorien, kein „Nicht zuordbar“, „zuerst“ unverändert (Nominalsatz 47 · Plural 39 · اَلْ 38 · Schrift 34) → https://claude.ai/artifact/DHhYFwtTNJADVwE2tVUDz3
+`pruefe-pflegeplan.mjs` Exit **0** (77 / 1 / 11 / 89, 0 Lücken). `fachbegriffe-finden.mjs` Exit **0** („Nichts zu entscheiden“). `fachbegriffe-nachschlagen.mjs --zeigen`: nichts zu belegen. Keine neue Frage an Elias.
+
+### Schritt 2 / 2b — Vokabelabzug und Ersatzdatenbank
+
+`hole-vokabeln.mjs`: 4433 Einträge, 11 eigene, `behalten: 0` überall. Je Buch: bayna-yadayk-1 231 · -2 552 · -3 445 · -4 881 · madina-1 298 · madina-2 445 · madina-3 1238 · quran 343 — wie am 09.12. `baue-vokabelpaket.mjs`: **UNVERAENDERT**. `pruefe-ersatz.mjs --knapp`: „ERSATZ VOLLSTÄNDIG: 4433 von 4433 Plätzen, 8 von 8 Büchern (davon 19 mit Grund nicht gefunden)“, keine Zeile „Bestand geändert“. `ersatz-wechsel.mjs --stand`: Die App läuft auf dem Abzug.
+
+### Schritt 3 / 5
+
+Schritt 3: `vocab-data.js` und `lehrbuch-saetze.js` nicht angefasst. Schritt 5: `get_personal_vocabulary` 11 Wörter, keines neu. `get_weak_vocabulary` (0,2): **17 Wörter**, dieselben wie am 09.12.; لَحْمٌ wurde am 10.12. zum ersten Mal richtig beantwortet (1 von 6).
+
+### Schritt 6 — Qualitätssicherung
+
+Grün (Exit 0): `pruefe-erreichbarkeit.js`, `pruefe-markierungen.js`, `pruefe-transkripte.js` (5 Regeln ohne Fund im Fenster, wie bisher), `pruefe-sprecher.js`, `taschkil-belegen.mjs`, `pruefe-wortfelder.js --fenster` (303 von 475), `pruefe-quran.js`, `pruefe-schreibpfade.mjs`, `pruefe-artefakt-inhalt.mjs`, `pruefe-erreichbarkeit-eichung.mjs`, alle sieben `eiche-*`, `pruefe-datumsangaben.mjs`, `test-satzmodus-schwerer.mjs`, `validate.js`.
+Rot:
+- **`pruefe-taschkil.js` (Exit 1)** — derselbe Fall wie am 09.12.: ابْتِدَائِيَّانِ mitten im Satz (`50503#du`). Kein neuer Befund, nichts gesetzt.
+- **`pruefe-eselsbruecken.js` (Exit 1) — NEU:** Abschnitt 8, „3 Verstösse“: Elias hat an **مِكْوَاةٌ (Bügeleisen, 45841)** alle drei Eselsbrücken abgelehnt (`mnemo`, `alt[0]`, `alt[1]`), sie stehen noch in der Datei. Ersetzen ist die Aufgabe der Routine `vokabeltrainer-eselsbruecken`: ihr Lauf um 21:16 hat den Fall erkannt und wegen meiner Arbeitsmarke nichts geändert („der nächste Lauf übernimmt das, sobald die Wartung fertig ist“; nächster Termin heute 23:50). Ich habe nicht vorgegriffen, damit nicht zwei Läufe dieselbe Stelle schreiben. Die übrigen Abschnitte sind ohne Befund; 1 Anker in einem vorausgeschriebenen Wort (شَكَرَ ← عَبَدَ K14), nur Hinweis.
+
+### Schritt 7 / 8
+
+Ausgeliefert wurde nichts: kein App-Code und keine ausgelieferten Daten geändert, `CACHE_NAME` bleibt v813. Commit mit expliziten Pfaden: `data/abgelehnt.json`, `data/auswendig.json`, `data/boxen.json`, `data/tajweed-archiv.json` und dieses Log (`transcripts/` und `.aufnahmen.json` sind per `.gitignore` ausgeschlossen). Fremde ungetrackte Dateien bleiben unberührt. Vault: To-Do (🔄 Lernlast auf 50 Tage). Projektnotiz: zwei neue Folgen (38, 39) eingetragen.
+
+### ⬜ Offen nach diesem Lauf (gemessen am 14.12.2026)
+
+- Folgen 38 und 39: Rohmaterial holt `arabicroots-backfill-retry`, danach Schritt 1b der nächsten Wartung. Folge 38 behandelt al-mamnūʿ min aṣ-ṣarf; mit `mamnu-min-as-sarf-namen-01` abgleichen.
+- مِكْوَاةٌ: drei abgelehnte Eselsbrücken — `vokabeltrainer-eselsbruecken` heute 23:50.
+- `pruefe-taschkil.js` Exit 1 nur wegen ابْتِدَائِيَّانِ mitten im Satz (Vorschlag vom 09.12. für eine Sitzung gilt weiter).
+- madina-2 Kapitel 1–24 nur in `FREIGESCHALTET` · 8× `pl`, 2× `femSg` · 57 Kalenderkarten ohne Satz · Scheinlücke Übung 19 · Übung 17 ohne „huma-f“ · 13 Entscheidungen auf seiner Warteseite · 6 Regelkandidaten für ihn · Tagesziel-Frage (jetzt 50 Tage) · حَرْفٌ-Befund · Lernstand-Frage Kapitel 20 (To-Do) · Folge 36 ohne Karten · Box-1-Schlange 1337.
+- Veröffentlichung in einer Sitzung: `regelauswahl.html`, `verschmelzung.html` (Stand 09.12.), Regelkategorien-Netzfassung.
