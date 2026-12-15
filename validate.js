@@ -1166,8 +1166,19 @@ try {
     const swRoh = fs.readFileSync(path.join(DIR, 'sw.js'), 'utf8');
     const fetchBlock = swRoh.slice(swRoh.indexOf("addEventListener('fetch'"));
     if (fetchBlock){
-      const iNetz  = fetchBlock.indexOf('fetch(new Request');
-      const iCache = fetchBlock.indexOf('caches.match');
+      /* Seit 15.12.2026 (ZEITGRENZE in sw.js): der Netzabruf steht in
+         ausDemNetz(), und ein Fenster, das nach der Zeitgrenze schon aus dem
+         Vorrat startet, holt den Rest von dort (Zeile mit AUS_DEM_VORRAT.has).
+         Diese eine Zeile ist bewusst „Vorrat zuerst“ und zählt hier nicht mit;
+         für jeden ANDEREN Abruf gilt weiter: Netz zuerst. */
+      const ohneVorratsZweig = fetchBlock.replace(/^.*AUS_DEM_VORRAT\.has[\s\S]*?\n\s*return;\n\s*\}\n/m, '');
+      const netzStellen = [ohneVorratsZweig.indexOf('fetch(new Request'), ohneVorratsZweig.indexOf('ausDemNetz(e.request, lauf)')].filter(i => i !== -1);
+      const iNetz  = netzStellen.length ? Math.min(...netzStellen) : -1;
+      const iCache = ohneVorratsZweig.indexOf('caches.match');
+      if (!/ZEITGRENZE_MS\s*=\s*\d+/.test(fetchBlock) || !/zuSpaet/.test(fetchBlock))
+        fail('sw.js hat keine ZEITGRENZE mehr. Dann wartet die App auf schwachem Netz auf jede '
+           + 'Datei, obwohl alle im Vorrat liegen — gemessen 36 s bei 500 kbit/s, 144 s bei '
+           + '120 kbit/s (15.12.2026, Elias: „bei wenig internet oder kaum lädt das einfach nicht“).');
       if (iNetz === -1 || (iCache !== -1 && iCache < iNetz))
         fail('sw.js liefert nicht mehr NETZ ZUERST. Dann sieht Elias tagelang eine alte '
            + 'Fassung und meldet Fehler, die laengst behoben sind (18.08.2026). Das Ritual '

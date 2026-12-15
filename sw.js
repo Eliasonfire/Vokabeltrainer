@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vokabeltrainer-v813';
+const CACHE_NAME = 'vokabeltrainer-v815';
 
 /* ⚠️ In diese Liste gehoeren KEINE Kommentare zwischen die Eintraege.
    validate.js liest sie zeilenweise und hat am 18.08.2026 einen erklaerenden
@@ -233,7 +233,8 @@ self.addEventListener('message', (e)=>{
   })());
 });
 
-/* Netz zuerst, Cache als Rueckfallebene.
+/* Netz zuerst, Cache als Rueckfallebene — seit 15.12.2026 mit ZEITGRENZE
+ * (ganz unten): ein langsames Netz zaehlt nach 3 Sekunden wie keines.
  *
  * Vorher lief hier "Cache zuerst, im Hintergrund erneuern". Das ist schnell,
  * liefert aber grundsaetzlich den Stand von gestern - eine Aenderung wird
@@ -294,25 +295,93 @@ self.addEventListener('fetch', (e)=>{
      ohne Grenze. Ohne diese Zeile wächst der Speicher mit jeder Sure. */
   const wirt = new URL(e.request.url).hostname;
   if (wirt === 'verses.quran.com' || wirt === 'mirrors.quranicaudio.com') return;
-  e.respondWith(
-    fetch(new Request(e.request, { cache: 'reload' })).then(resp=>{
-      if (istAnmeldeAntwort(resp)){
-        /* Bei einem Seitenaufruf muss die Anmeldeseite durch - sonst koennte
-           Elias sich nie wieder anmelden. Bei allem anderen (Skripte, Daten)
-           lieber die gecachte Fassung als HTML an einer JS-Adresse. */
-        if (e.request.mode === 'navigate') return resp;
-        return caches.match(e.request).then(cached=> cached || resp);
+  const istSeite = e.request.mode === 'navigate';
+  const fenster = istSeite ? e.resultingClientId : e.clientId;
+
+  /* Dieses Fenster startet schon aus dem Vorrat (siehe ZEITGRENZE unten):
+     alles Weitere auch von dort, ohne noch einmal zu warten. Nur wenn eine
+     Datei im Vorrat fehlt, geht es doch ins Netz. */
+  if (!istSeite && fenster && AUS_DEM_VORRAT.has(fenster)){
+    e.respondWith(caches.match(e.request).then(cached=> cached || ausDemNetz(e.request, { zuSpaet: false })));
+    return;
+  }
+
+  const lauf = { zuSpaet: false, abbruch: new AbortController() };
+  const netz = ausDemNetz(e.request, lauf);
+  const ersatz = ()=> caches.match(e.request).then(cached=>{
+    if (cached){
+      if (fenster){
+        if (AUS_DEM_VORRAT.size > 50) AUS_DEM_VORRAT.clear();
+        AUS_DEM_VORRAT.add(fenster);
       }
-      if (resp && resp.status===200 && resp.type !== 'opaque'){
-        const clone = resp.clone();
-        caches.open(CACHE_NAME).then(cache=>cache.put(e.request, clone));
-      }
-      return resp;
-    }).catch(()=> caches.match(e.request).then(cached=>{
-      if (cached) return cached;
-      /* Bei einem Seitenaufruf ohne Netz und ohne Treffer wenigstens die
-         Startseite zeigen statt des Browser-Fehlers. */
-      return e.request.mode === 'navigate' ? caches.match('./index.html') : Response.error();
-    }))
-  );
+      /* Der Abruf wird abgebrochen: seine Antwort käme ohnehin nicht mehr in
+         den Vorrat (zuSpaet), und auf einer dünnen Leitung nähme er nur den
+         Dateien die Bandbreite, die wirklich fehlen. */
+      netz.catch(()=>{});
+      lauf.abbruch.abort();
+      return cached;
+    }
+    /* Nichts im Vorrat: dann bleibt nur das Netz, auch wenn es langsam ist.
+       Bei einem Seitenaufruf ohne Netz und ohne Treffer wenigstens die
+       Startseite zeigen statt des Browser-Fehlers. */
+    return netz.catch(()=> istSeite ? caches.match('./index.html') : Response.error());
+  });
+  e.respondWith(new Promise(fertig=>{
+    const uhr = setTimeout(()=>{ lauf.zuSpaet = true; fertig(ersatz()); }, ZEITGRENZE_MS);
+    netz.then(resp=>{ clearTimeout(uhr); fertig(resp); },
+              ()=>{ clearTimeout(uhr); fertig(ersatz()); });
+  }));
 });
+
+/* ---------- ZEITGRENZE: schwaches Netz (15.12.2026) ----------
+   Elias: „bei wenig internet oder kaum lädt das einfach nicht".
+   Gemessen am 15.12.2026 (Vorschau hinter einem gedrosselten Proxy, alles
+   schon im Vorrat): bei rund 500 kbit/s stand die App erst nach 36 Sekunden,
+   bei rund 120 kbit/s nach 144 Sekunden. Der Grund war „Netz zuerst" OHNE
+   Grenze: der Worker wartete auf jede der 53 Dateien, obwohl jede im Vorrat
+   lag. Ohne Netz ging es schnell (der Abruf scheitert sofort) — nur das
+   langsame Netz scheitert nie, es dauert bloß.
+
+   Jetzt: Antwortet das Netz nicht binnen ZEITGRENZE_MS, kommt die Datei aus
+   dem Vorrat, und das ganze Fenster lädt ab da aus dem Vorrat
+   (AUS_DEM_VORRAT) — so passen alle Dateien eines Starts zueinander, statt
+   je Datei neu zu warten. Mit gutem Netz ändert sich nichts: Neuladen holt
+   weiter die neueste Fassung (Elias: „ich lade schon selbst immer").
+
+   ⚠️ Eine Antwort, die erst NACH der Grenze kommt, wird nicht mehr in den
+   Vorrat gelegt (`zuSpaet`). Sonst stünde beim nächsten Start eine neue
+   index.html neben altem JavaScript. Neue Fassungen kommen vollständig über
+   den install-Schritt eines neuen Workers in den Vorrat.
+
+   ⚠️ Die Merkliste lebt nur im Speicher des Workers. Beendet der Browser ihn
+   zwischendurch, wartet die nächste Datei wieder höchstens ZEITGRENZE_MS.
+
+   ⚠️ Die Grenze gilt für die GANZE Datei, nicht nur für die erste Antwort.
+   Gemessen beim ersten Versuch: die Kopfzeilen der index.html kamen nach
+   0,5 Sekunden, die Datei selbst erst nach 5,3 — die Grenze war „eingehalten"
+   und die App stand trotzdem erst nach 11 Sekunden. Deshalb liest
+   ausDemNetz() eine erfolgreiche Antwort ganz, bevor sie zählt. */
+const ZEITGRENZE_MS = 3000;
+const AUS_DEM_VORRAT = new Set();
+
+function ausDemNetz(anfrage, lauf){
+  const signal = lauf.abbruch ? lauf.abbruch.signal : undefined;
+  return fetch(new Request(anfrage, { cache: 'reload', signal })).then(resp=>{
+    if (istAnmeldeAntwort(resp)){
+      /* Bei einem Seitenaufruf muss die Anmeldeseite durch - sonst koennte
+         Elias sich nie wieder anmelden. Bei allem anderen (Skripte, Daten)
+         lieber die gecachte Fassung als HTML an einer JS-Adresse. */
+      if (anfrage.mode === 'navigate') return resp;
+      return caches.match(anfrage).then(cached=> cached || resp);
+    }
+    if (!(resp && resp.status===200 && resp.type !== 'opaque')) return resp;
+    return resp.arrayBuffer().then(inhalt=>{
+      const ganz = new Response(inhalt, { status: resp.status, statusText: resp.statusText, headers: resp.headers });
+      if (!lauf.zuSpaet){
+        const clone = ganz.clone();
+        caches.open(CACHE_NAME).then(cache=>cache.put(anfrage, clone));
+      }
+      return ganz;
+    });
+  });
+}
