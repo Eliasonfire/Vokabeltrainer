@@ -82,7 +82,7 @@ function zeichenketteUeberspringen(q, start, aus, texte, leeren) {
   return i;
 }
 
-export function ohneKommentareUndTexte(quelle, { texte = true } = {}) {
+export function ohneKommentareUndTexte(quelle, { texte = true, regexLeeren = true } = {}) {
   const aus = quelle.split('');
   const n = quelle.length;
   let i = 0;
@@ -129,7 +129,9 @@ export function ohneKommentareUndTexte(quelle, { texte = true } = {}) {
         j++;
       }
       if (zu > 0) {
-        leeren(i + 1, zu);
+        /* regexLeeren:false (16.12.2026, auslieferform.mjs): nur Kommentare entfernen,
+           den Inhalt eines Regex-Literals stehen lassen. */
+        if (regexLeeren) leeren(i + 1, zu);
         i = zu + 1;
         davor = '/';
         continue;

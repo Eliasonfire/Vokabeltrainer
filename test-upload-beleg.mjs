@@ -63,7 +63,9 @@ try {
   fs.cpSync(path.join(HIER, '.deploy'), K, { recursive: true,
     filter: q => path.basename(q) !== '.hochgeladen.json' });
   fs.mkdirSync(path.join(K, 'werkzeuge'));
+  /* auslieferform.mjs und js-quelltext.mjs: seit 16.12.2026 laden beide Werkzeuge sie (ohne Kommentare ausliefern). */
   for (const f of ['werkzeuge/veroeffentlichen.mjs', 'werkzeuge/pruefe-ausgeliefert.mjs',
+                   'werkzeuge/auslieferform.mjs', 'werkzeuge/js-quelltext.mjs',
                    'pruefe-erreichbarkeit.js', '.access-geprueft.json'])
     fs.copyFileSync(path.join(HIER, f), path.join(K, f));
   fs.mkdirSync(BIN);
@@ -85,7 +87,8 @@ try {
   ok(!MELDUNG.test(e.text), '   pruefe-erreichbarkeit ohne Upload-Befund');
 
   /* 2. Eine Aenderung, und der Upload scheitert — der Fall vom 24.09. */
-  fs.appendFileSync(path.join(K, 'sw.js'), '\n// test-upload-beleg: eine Aenderung, die nie oben ankommt\n');
+  /* Als CODE, nicht als Kommentar: Kommentare gehen seit 16.12.2026 nicht mehr mit hinaus. */
+  fs.appendFileSync(path.join(K, 'sw.js'), "\nself.testUploadBeleg = 'test-upload-beleg: eine Aenderung, die nie oben ankommt';\n");
   fs.writeFileSync(SCHEITERN, '');
   v = ausliefern();
   ok(v.code !== 0 && /Upload ist fehlgeschlagen/.test(v.text), '2. Upload scheitert (E404) → Exit ' + v.code);

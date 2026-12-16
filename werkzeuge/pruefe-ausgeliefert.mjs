@@ -31,6 +31,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { auslieferform } from './auslieferform.mjs';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 
@@ -123,7 +124,8 @@ for (const rel of dateien){
   }
 
   const a = ohneZeilenenden(fs.readFileSync(imDeploy, 'utf8'));
-  const b = ohneZeilenenden(fs.readFileSync(imRepo, 'utf8'));
+  /* Verglichen wird mit der Form, die veroeffentlichen.mjs hochlaedt: ohne Kommentare (16.12.2026). */
+  const b = ohneZeilenenden(auslieferform(rel, fs.readFileSync(imRepo)).toString('utf8'));
   if (a === b){ gleich++; continue; }
 
   abweichend++;

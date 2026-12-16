@@ -290,34 +290,10 @@ if (typeof window === 'undefined' || typeof localStorage === 'undefined'){
     return `${GRAMMAR_RULES.length - ohne.length} von ${GRAMMAR_RULES.length} erreichbar`;
   });
 
-  /* ---- 5. Lernkarte fuer jede Vokabel ---- */
-  versuch('Quran-Anzeige fuer jede Vokabel', ()=>{
-    let mit = 0;
-    /* ⛔ Bis zum 21.08.2026 ohne Untergrenze: eine leere Vokabelliste ergab
-       „0 von 0 mit Quran-Bezug" und galt als in Ordnung.
-       Am 21.08.2026 im Browser gezaehlt: 326 Vokabeln. */
-    if (!buchVokabeln().length) throw new Error('buchVokabeln() ist leer — keine einzige Vokabel geladen');
-    /* ⛔ `renderQuranFreqBadge(w)` stand hier bis zum 21.08.2026. Das Abzeichen
-       auf der Lernkarte ist an dem Tag entfallen (Elias: „das kann man aus den
-       karteikarten komplett raus nehmen"), die Funktion mit ihm.
-
-       ⛔ Und am 22.09.2026 ist auch der AUFKLAPPER weg. Bis dahin stand hier
-       „solange er im Quelltext steht, soll er auch funktionieren" — der Satz
-       war richtig und hat trotzdem etwas falsch gemacht: er hielt ein Stueck
-       Code am Leben, dessen einziger Aufrufer diese Pruefung selbst war. Ein
-       Aufrufer, den nur der Pruefer stellt, ist kein Aufrufer.
-       [[werkzeug_ohne_aufrufer]]
-
-       Geprueft wird jetzt, was uebrig ist und wirklich zaehlt: dass die
-       Zuordnung Wurzel → Koranhaeufigkeit ueberhaupt greift. Eine Zahl, die
-       niemand mehr anzeigt, waere sonst still auf 0 gefallen. */
-    buchVokabeln().forEach(w=>{
-      const wurzel = w.root && w.root.replace(/\s+/g,'');
-      if (wurzel && QURAN_FREQ[wurzel]) mit++;
-    });
-    if (!mit) throw new Error('keine einzige Vokabel mit Quran-Bezug — QURAN_FREQ greift nicht mehr');
-    return `${mit} von ${buchVokabeln().length} mit Quran-Bezug`;
-  });
+  /* ---- 5. (entfallen 16.12.2026) Die Koran-Haeufigkeit QURAN_FREQ laedt die App nicht mehr:
+     keine Anzeige liest sie seit dem 20.10.2026 (Abzeichen in der Suche weg, Elias). Die Datei
+     quran-frequency-data.js bleibt fuer Werkzeuge und validate.js im Ordner. Elias zu
+     „laedt bei jedem Start, liest aber keiner": „fix all das". */
 
   /* ---- 6. Kategorien: jede Liste einmal oeffnen ---- */
   versuch('Kategorien-Listen', ()=>{

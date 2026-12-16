@@ -384,6 +384,7 @@ const PRUEFER = [
      nicht mehr, und die Seite sieht genauso aus wie vorher. Geprueft wird die
      WIRKUNG auf die Pfade, die wirklich im Ordner liegen. [[daten_ohne_zugang]] */
   ['werkzeuge/pruefe-auslieferliste.mjs', []],
+  ['werkzeuge/pruefe-auslieferform.mjs', []],
   /* ⭐⭐ Neu am 09.09.2026, die Schwesterpruefung zu pruefe-abgleich.mjs: dort
      zwei GERAETE, hier zwei ZEITPUNKTE. In js/einstellungen.js stand zweimal
      derselbe Satz („wer eine Sicherung einspielte, verlor X lautlos") — und

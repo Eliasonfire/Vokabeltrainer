@@ -34,6 +34,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { auslieferform } from './auslieferform.mjs';
 import { execSync, execFileSync } from 'child_process';
 
 /* ⚠️ fileURLToPath, NICHT die URL von Hand zerlegen: der Ordner heisst
@@ -351,7 +352,8 @@ dabei.forEach(d => {
   const von  = path.join(WURZEL, d.rel.replace(/\//g, path.sep));
   const nach = path.join(ZIEL,   d.rel.replace(/\//g, path.sep));
   fs.mkdirSync(path.dirname(nach), { recursive: true });
-  fs.copyFileSync(von, nach);
+  /* Ohne Kommentare (16.12.2026, werkzeuge/auslieferform.mjs; geprüft von pruefe-auslieferform.mjs). */
+  fs.writeFileSync(nach, auslieferform(d.rel, fs.readFileSync(von)));
 });
 console.log('Ordner .deploy gebaut: ' + dabei.length + ' Dateien, ' + mb(gesamt));
 

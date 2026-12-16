@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vokabeltrainer-v816';
+const CACHE_NAME = 'vokabeltrainer-v817';
 
 /* ⚠️ In diese Liste gehoeren KEINE Kommentare zwischen die Eintraege.
    validate.js liest sie zeilenweise und hat am 18.08.2026 einen erklaerenden
@@ -143,7 +143,6 @@ const ASSETS = [
   './regelsammlung-data.js',
   './wortfelder-data.js',
   './lehrbuch-saetze.js',
-  './quran-frequency-data.js',
   './koran-haeufig-data.js',
   './namen-allahs-data.js',
   './quran-text.js',
