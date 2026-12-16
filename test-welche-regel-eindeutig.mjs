@@ -275,6 +275,33 @@ const GEPRUEFT_2011 = {
   'muthanna-bildung-01': 'jam-ghayr-aqil-01 jam-muannath-salim-01 jam-mudhakkar-salim-01 jam-taksir-01'
 };
 for (const [a, bs] of Object.entries(GEPRUEFT_2011)) GEPRUEFT[a] = ((GEPRUEFT[a] || '') + ' ' + bs).trim();
+/* 16.12.2026 (Wartung Mi), nach mamnu-min-as-sarf-gruppen-01 (an مَسَاجِدُ) und
+   mamnu-min-as-sarf-genitiv-01 (an إِسْطَنْبُولَ), beide aus Folge 38: 58 neue Paare am Wort gelesen.
+   Was dort mitgilt, steht jetzt in js/uebung.js (Oberbegriff für die Gruppen, die Einzelgruppen
+   beim Genitiv, marfūʿ an مَسَاجِدُ). Diese 35 gelten NICHT zusammen — MEINE Lesart:
+   - eine alte Regel ist richtig: an mina l-bayti, ʿalā, al-mustashfā, man, min ayna, ghurfatan,
+     ukhtan, nāfidhatan, mindīlun, muḥammadun, li-khālidin (Tanwīn) und an Usāmatu / wuzarāʾu
+     (Nominativ) steht weder ein Wort ohne Tanwīn im Genitiv noch eine der acht Gruppen.
+   - eine neue Regel ist richtig: إِسْطَنْبُولَ hat kein Tanwīn, kein Alif, kein yā, kein kam davor
+     und ist nicht im Nominativ; مَسَاجِدُ steht nicht nach einer Präposition, nicht nach kam, nicht nach yā. */
+const GEPRUEFT_1612 = {
+  'alif-maqsura-01': 'mamnu-min-as-sarf-genitiv-01 mamnu-min-as-sarf-gruppen-01',
+  'alif-maqsura-unveraenderlich-01': 'mamnu-min-as-sarf-genitiv-01 mamnu-min-as-sarf-gruppen-01',
+  'harf-jarr-min-ila-01': 'mamnu-min-as-sarf-genitiv-01 mamnu-min-as-sarf-gruppen-01',
+  'istifham-men-01': 'mamnu-min-as-sarf-genitiv-01 mamnu-min-as-sarf-gruppen-01',
+  'mamnu-min-as-sarf-genitiv-01': 'alif-maqsura-01 alif-maqsura-unveraenderlich-01 mansub-nach-kam-01 marfu-grundfall-01 tanwin-fath-alif-01 tanwin-nach-harf-jarr-01 ya-nida-01',
+  'mamnu-min-as-sarf-gruppen-01': 'alif-maqsura-01 alif-maqsura-unveraenderlich-01 mansub-nach-kam-01 tanwin-fath-alif-01 tanwin-nach-harf-jarr-01 ya-nida-01',
+  'mamnu-min-as-sarf-plural-01': 'mamnu-min-as-sarf-genitiv-01',
+  'mansub-nach-kam-01': 'mamnu-min-as-sarf-genitiv-01 mamnu-min-as-sarf-gruppen-01',
+  'marfu-grundfall-01': 'mamnu-min-as-sarf-genitiv-01',
+  'min-ayna-01': 'mamnu-min-as-sarf-genitiv-01 mamnu-min-as-sarf-gruppen-01',
+  'mina-al-01': 'mamnu-min-as-sarf-genitiv-01 mamnu-min-as-sarf-gruppen-01',
+  'tanwin-eigennamen-01': 'mamnu-min-as-sarf-genitiv-01',
+  'tanwin-fath-alif-01': 'mamnu-min-as-sarf-genitiv-01 mamnu-min-as-sarf-gruppen-01',
+  'tanwin-maennername-ta-01': 'mamnu-min-as-sarf-genitiv-01',
+  'tanwin-nach-harf-jarr-01': 'mamnu-min-as-sarf-genitiv-01 mamnu-min-as-sarf-gruppen-01'
+};
+for (const [a, bs] of Object.entries(GEPRUEFT_1612)) GEPRUEFT[a] = ((GEPRUEFT[a] || '') + ' ' + bs).trim();
 /* 06.12.2026, nach der Markierung لِي in eig-li (هَذَا الْكِتَابُ لِي., Auftrag der Wartung vom 03.12.):
    7 neue Paare am Wort gelesen. لِي ist لِ mit angehängtem Pronomen. Es steht nicht am Satzanfang
    (Nominal-/Verbalsatz), ist kein Nomen (also weder مُضَاف noch مُضَافٌ إِلَيْهِ, auch keine Besitzendung

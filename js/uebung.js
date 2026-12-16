@@ -2775,7 +2775,8 @@ const UEBUNG_DAZU = {
   'mudari-sa-zukunft-01':  ['mudari-erkennen-01', 'verb-enthaelt-pronomen-01'],
   'mudari-erkennen-01':    ['verb-enthaelt-pronomen-01'],
   'marfu-grundfall-01':    ['tanwin-eigennamen-01', 'tanwin-maennername-ta-01', 'mamnu-min-as-sarf-01',
-                            'mamnu-min-as-sarf-plural-01', 'mamnu-min-as-sarf-namen-01', 'ya-nida-01'],
+                            'mamnu-min-as-sarf-plural-01', 'mamnu-min-as-sarf-namen-01', 'ya-nida-01',
+                            'mamnu-min-as-sarf-gruppen-01'],
   'tanwin-eigennamen-01':  ['marfu-grundfall-01', 'eigennamen-fem-ohne-tanwin-01'],
   'tanwin-nach-harf-jarr-01': ['tanwin-eigennamen-01', 'harf-jarr-01', 'harf-jarr-li-01', 'li-eigenname-01'],
   'ya-nida-01':            ['marfu-grundfall-01', 'tanwin-eigennamen-01'],
@@ -2803,7 +2804,14 @@ const UEBUNG_DAZU = {
      نَعْتٌ — an أَخٌ وَاحِدٌ / أُخْتٌ وَاحِدَةٌ gelten die allgemeinen نَعْت-Regeln mit
      (vier Bedingungen, Geschlecht, Bestimmtheit, Endung). Die Angleichung des Prädikats
      (mutabaqa-genus-01) gilt dort NICHT: وَاحِدٌ ist kein خَبَر. */
-  'adad-1-2-nat-01':       ['nat-vier-bedingungen-01', 'nat-fem-01', 'nat-bestimmtheit-01', 'nat-wen-beschreibt-01']
+  'adad-1-2-nat-01':       ['nat-vier-bedingungen-01', 'nat-fem-01', 'nat-bestimmtheit-01', 'nat-wen-beschreibt-01'],
+  /* 16.12.2026, Genitiv mit Fatḥa (Folge 38, 2:45): das Wort, an dem das gilt, gehört
+     immer zu einer der Gruppen ohne Tanwīn — welche, hängt am Wort. Im Zweifel alle mit. */
+  'mamnu-min-as-sarf-genitiv-01': ['mamnu-min-as-sarf-namen-01', 'mamnu-min-as-sarf-plural-01', 'tanwin-maennername-ta-01',
+                                   'eigennamen-fem-ohne-tanwin-01', 'tanwin-eigennamen-01', 'adjektive-an-ohne-tanwin-01'],
+  /* An مَسَاجِدُ (45752#pl, Subjekt) ist das Wort zugleich im Nominativ — wie bei
+     mamnu-min-as-sarf-plural-01. */
+  'mamnu-min-as-sarf-gruppen-01': ['marfu-grundfall-01']
 };
 const UEBUNG_DAZU_MEHRWORTIG = {
   'mudaf-01':            ['mudaf-ilayh-01', 'idafa-zweitglied-01'],
@@ -2828,9 +2836,15 @@ const UEBUNG_OBERBEGRIFF = {
   'zarf-mansub-01':        ['zarf-als-mudaf-01', 'zuruf-makan-weitere-01', 'zarf-makan-rollenname-01'],
   'irab-drei-faelle-01':   ['marfu-grundfall-01', 'tanwin-fath-alif-01', 'mansub-nach-kam-01', 'tanwin-nach-harf-jarr-01', 'tanwin-eigennamen-01',
                             'ya-nida-01', 'tanwin-maennername-ta-01', 'mamnu-min-as-sarf-01', 'mamnu-min-as-sarf-plural-01',
-                            'mamnu-min-as-sarf-namen-01'],
+                            'mamnu-min-as-sarf-namen-01', 'mamnu-min-as-sarf-gruppen-01', 'mamnu-min-as-sarf-genitiv-01'],
   'mamnu-min-as-sarf-01':  ['mamnu-min-as-sarf-plural-01', 'mamnu-min-as-sarf-namen-01', 'tanwin-maennername-ta-01',
-                            'adjektive-an-ohne-tanwin-01', 'eigennamen-fem-ohne-tanwin-01', 'tanwin-eigennamen-01'],
+                            'adjektive-an-ohne-tanwin-01', 'eigennamen-fem-ohne-tanwin-01', 'tanwin-eigennamen-01',
+                            'mamnu-min-as-sarf-gruppen-01', 'mamnu-min-as-sarf-genitiv-01'],
+  /* 16.12.2026: die acht Gruppen (Folge 38, 13:15) sind derselbe Oberbegriff wie
+     mamnu-min-as-sarf-01, nur aus dem Unterricht — jede Einzelgruppe gilt mit. */
+  'mamnu-min-as-sarf-gruppen-01': ['mamnu-min-as-sarf-01', 'mamnu-min-as-sarf-plural-01', 'mamnu-min-as-sarf-namen-01',
+                            'tanwin-maennername-ta-01', 'adjektive-an-ohne-tanwin-01', 'eigennamen-fem-ohne-tanwin-01',
+                            'tanwin-eigennamen-01', 'mamnu-min-as-sarf-genitiv-01'],
   'nat-vier-bedingungen-01': ['nat-fem-01', 'mutabaqa-genus-01', 'nat-bestimmtheit-01', 'nat-wen-beschreibt-01',
                               'nat-bestimmter-mudaf-01', 'nat-eigenname-01', 'adjektive-an-ohne-tanwin-01']
 };

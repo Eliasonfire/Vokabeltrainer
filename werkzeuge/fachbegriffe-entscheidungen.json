@@ -413,12 +413,46 @@
       "am": "2026-09-11"
     },
     "ممنوع من صرف": {
-      "entscheidung": "zurueckgestellt",
-      "grund": "Nur aus einer Buchregel, im Unterricht noch nicht gefallen.",
+      "entscheidung": "frage",
+      "frage": "Soll „al-mamnūʿ min aṣ-ṣarf“ (Wörter ohne Tanwīn) eine Karteikarte werden? Dein Lehrer benutzt den Begriff in Folge 38 und 39 durchgehend; Schreibung الْمَمْنُوعُ مِنَ الصَّرْفِ (4× im Bestand, Schlüssel 1 L22). Seit 23.09.2026 trägt die Wartung keinen Fachbegriff selbst ein.",
+      "form": "الْمَمْنُوعُ مِنَ الصَّرْفِ",
       "regeln": [
-        "mamnu-min-as-sarf-01"
+        "mamnu-min-as-sarf-01",
+        "mamnu-min-as-sarf-gruppen-01",
+        "mamnu-min-as-sarf-genitiv-01"
       ],
-      "am": "2026-09-11"
+      "am": "2026-12-16",
+      "vorher": "zurueckgestellt am 2026-09-11: Nur aus einer Buchregel, im Unterricht noch nicht gefallen."
+    },
+    "امنة": {
+      "entscheidung": "abgelehnt",
+      "grund": "Name (Āmina) als Beispiel in tanwin-eigennamen-01, eigennamen-fem-ohne-tanwin-01 und mamnu-min-as-sarf-gruppen-01, kein Fachbegriff",
+      "am": "2026-12-16"
+    },
+    "زينب": {
+      "entscheidung": "abgelehnt",
+      "grund": "Name (Zaynab) als Beispiel in tanwin-eigennamen-01, jumla-laysa-01 und mamnu-min-as-sarf-gruppen-01, kein Fachbegriff",
+      "am": "2026-12-16"
+    },
+    "ممنوع": {
+      "entscheidung": "abgelehnt",
+      "grund": "Wortteil von al-mamnūʿ min aṣ-ṣarf (als Ganzes eine Frage an Elias), kein eigener Begriff",
+      "am": "2026-12-16"
+    },
+    "صرف": {
+      "entscheidung": "abgelehnt",
+      "grund": "Wortteil von al-mamnūʿ min aṣ-ṣarf (als Ganzes eine Frage an Elias), kein eigener Begriff",
+      "am": "2026-12-16"
+    },
+    "ممنوع من": {
+      "entscheidung": "abgelehnt",
+      "grund": "Wortteil von al-mamnūʿ min aṣ-ṣarf (als Ganzes eine Frage an Elias), kein eigener Begriff",
+      "am": "2026-12-16"
+    },
+    "من صرف": {
+      "entscheidung": "abgelehnt",
+      "grund": "Wortteil von al-mamnūʿ min aṣ-ṣarf (als Ganzes eine Frage an Elias), kein eigener Begriff",
+      "am": "2026-12-16"
     },
     "عاقل": {
       "entscheidung": "zurueckgestellt",

@@ -1536,6 +1536,146 @@
     "f37-4815": {
       "urteil": "weg",
       "grund": "Organisation zum Schluss: Fragen? Fuer das naechste Mal eine kleine Zusammenfassung zu Dual (Kapitel 18) und Zahlen 3 bis 10 (Kapitel 19-20), dazu evtl. Extra-Aufgaben. Keine Regel; beide Themen stehen schon (muthanna-bildung-01, adad-3-10-idafa-01, adad-3-10-genus-01) und seit v810 als Regelkarten 15 und 16."
+    },
+    "f38-245": {
+      "urteil": "schon-regel",
+      "quelle": "Lehrer Folge 38, 2:45 + Schluessel 1, Lektion 23 (S. 73)",
+      "regel": "mamnu-min-as-sarf-genitiv-01",
+      "eingebaut": "2026-12-16",
+      "grund": "Die Grundregel des Kapitels 22: 'wenn ein Wort mamnu min as-sarf ist, passieren mit diesem Wort zwei Sachen ... Es traegt kein Tanwin ... Wenn es majrur ist, bekommt es kein Kasra, sondern ein Fatha.' Der Schluessel 1, L23 sagt dasselbe ('ein Diptot bekommt in diesen Faellen ein Fatha an Stelle des Kasra', min Ahmada, kitabu Ibrahima). Belegt, eingebaut (Wartung Mi 16.12.2026)."
+    },
+    "f38-1315": {
+      "urteil": "schon-regel",
+      "quelle": "Lehrer Folge 38, 13:15 (dazu 7:45, 9:15, 22:15) + Schluessel 1, Lektion 22 (S. 70-72)",
+      "regel": "mamnu-min-as-sarf-gruppen-01",
+      "eingebaut": "2026-12-16",
+      "grund": "Die Zusammenfassung der acht Gruppen: weibliche Eigennamen, maennliche auf Ta marbuta, maennliche und Adjektive auf Alif und Nun, maennliche Namen und Farben nach afʿalu, nicht-arabische Namen, gebrochene Plurale. Deckungsgleich mit der Tabelle im Schluessel 1, L22. Neu gegenueber dem Bestand: Namen auf -an, Namen nach afʿalu, Plurale nach mafaʿil/mafaʿil. Belegt, eingebaut (Wartung Mi 16.12.2026)."
+    },
+    "f38-1915": {
+      "urteil": "schon-regel",
+      "quelle": "mamnu-min-as-sarf-genitiv-01 · mamnu-min-as-sarf-gruppen-01",
+      "grund": "Zusammenfassung am Stundenende ('kriegt kein Tanwin. Majrur bekommt Fetha an der Stelle des Kasra ... nur die acht Grundregeln reichen'), dazu Kapitel 23 vertagt und Hausaufgabe. Steht in den beiden am 16.12.2026 eingebauten Regeln (aus f38-245 und f38-1315)."
+    },
+    "f38-045": {
+      "urteil": "schon-regel",
+      "quelle": "al-tanwin-tilgung-01 · tanwin-eigennamen-01",
+      "grund": "Einstieg in Kapitel 22: Woerter mit und ohne Tanwin, kitabun / al-kitabu, Muhammadun / Ahmadu. Wiederholung des Bekannten; der neue Teil steht ab 2:45 (f38-245)."
+    },
+    "f38-615": {
+      "urteil": "schon-regel",
+      "quelle": "eigennamen-fem-ohne-tanwin-01 · tanwin-maennername-ta-01 · mamnu-min-as-sarf-genitiv-01",
+      "grund": "Gruppe 1 und 2 (Zaynabu, Maryamu, Fatimatu; Hamzatu, Usamatu, Muʿawiyatu, Talhatu), jeweils mit Fatha im Genitiv. Alles schon Regel; die Genitivendung seit 16.12.2026."
+    },
+    "f38-745": {
+      "urteil": "schon-regel",
+      "quelle": "mamnu-min-as-sarf-gruppen-01 · adjektive-an-ohne-tanwin-01",
+      "grund": "Gruppe 3 und 4: Namen auf Alif und Nun (ʿUthmanu, Sufyanu, Marwan, Nuʿman; 'nicht ʿUthmani, sondern ʿUthmana') und Adjektive nach faʿlanu. Zitiert in mamnu-min-as-sarf-gruppen-01 (eingebaut 16.12.2026)."
+    },
+    "f38-915": {
+      "urteil": "schon-regel",
+      "quelle": "mamnu-min-as-sarf-gruppen-01 · mamnu-min-as-sarf-01",
+      "grund": "Gruppe 5 und 6: maennliche Namen nach afʿalu (Ahmadu, Anwaru, Akbaru, Ahsanu) und die Farben (abyadu, aswadu, ahmaru, asfaru, akhdaru, azraqu). Zitiert in mamnu-min-as-sarf-gruppen-01; die Farben sind schon an mamnu-min-as-sarf-01 markiert. Davor Vokabelsuche (shabʿan, satt)."
+    },
+    "f38-445": {
+      "urteil": "schon-regel",
+      "quelle": "mamnu-min-as-sarf-genitiv-01",
+      "grund": "Das Beispiel zur Genitivregel: ana maʿa Muhammadin, aber ana maʿa Zaynaba. Zitiert in mamnu-min-as-sarf-genitiv-01 (eingebaut 16.12.2026)."
+    },
+    "f38-1115": {
+      "urteil": "schon-regel",
+      "quelle": "mamnu-min-as-sarf-namen-01 · mamnu-min-as-sarf-plural-01 · mamnu-min-as-sarf-gruppen-01",
+      "grund": "Gruppe 7 (nicht-arabische Namen: William, London, Paris, Pakistan, die Prophetennamen) und Gruppe 8 (Plurale nach afʿilaʾ und fuʿalaʾ). Beides stand schon als Regel; die Staedtenamen nennt jetzt mamnu-min-as-sarf-gruppen-01 mit (lan-danu, bakistanu aus dem Schluessel)."
+    },
+    "f38-1445": {
+      "urteil": "schon-regel",
+      "quelle": "mamnu-min-as-sarf-gruppen-01",
+      "grund": "Lernrat ('Du musst nicht die ganzen Woerter auswendig lernen. Die Regel auswendig lernen reicht'), dann Lesetext des Kapitels mit Aminatu, Hamzatu, ʿUthmanu, Ahmadu, Ibrahimu. Der Rat ist in der Regel zitiert; der Text wendet nur an."
+    },
+    "f38-2215": {
+      "urteil": "schon-regel",
+      "quelle": "mamnu-min-as-sarf-gruppen-01",
+      "grund": "Antwort auf eine Schuelerfrage, wie man die Muster unterscheidet: Ahmadu und abyadu = afʿalu, ʿUthmanu = Alif und Nun wie kaslanu, masajid = mafaʿil. Zitiert in mamnu-min-as-sarf-gruppen-01."
+    },
+    "f38-2045": {
+      "urteil": "weg",
+      "grund": "Hausaufgaben (Kapitel 22 und Aufgaben 1-2 aus Kapitel 21) und der Anfang einer Schuelerfrage; die Antwort steht in f38-2215."
+    },
+    "f38-2515": {
+      "urteil": "weg",
+      "grund": "Verbindungsprobleme im Unterricht, unverstaendlicher Text; dann Lesen von Frage 3. Keine Regel."
+    },
+    "f38-2845": {
+      "urteil": "weg",
+      "grund": "Lesen von Aufgabe 2 (min ayna ...), Organisation zum Schluss. Keine Regel."
+    },
+    "f39-2115": {
+      "urteil": "schon-regel",
+      "quelle": "mamnu-min-as-sarf-genitiv-01 · mamnu-min-as-sarf-gruppen-01",
+      "grund": "Wiederholung in Folge 39: 'hat zwei Regeln. Regel Nummer 1, kein Tanwin. Regel Nummer 2, wenn sie majrur werden, bekommen sie Fetha', dann die Gruppen 1 bis 3. Steht in beiden Regeln vom 16.12.2026."
+    },
+    "f39-2315": {
+      "urteil": "schon-regel",
+      "quelle": "mamnu-min-as-sarf-gruppen-01",
+      "grund": "Gruppe 5 bis 7: Namen und Farben nach afʿalu, die weibliche Farbform (Sawdaʾ, Hamraʾ) gehoert nicht dazu, nicht-arabische Namen (William, London, Pakistan). Der Hinweis zur weiblichen Form steht als Warnung in mamnu-min-as-sarf-gruppen-01."
+    },
+    "f39-2515": {
+      "urteil": "schon-regel",
+      "quelle": "mamnu-min-as-sarf-plural-01 · mamnu-min-as-sarf-gruppen-01",
+      "grund": "Gruppe 8: Plurale nach afʿilaʾ (asdiqaʾu, aghniyaʾu), fuʿalaʾ (fuqaraʾu, zumalaʾu) und mafaʿil / mafaʿil (masajid, fanadiq, makatib, manadil, fanajin). Steht in beiden Regeln."
+    },
+    "f39-2715": {
+      "urteil": "schon-regel",
+      "quelle": "mamnu-min-as-sarf-plural-01 · mamnu-min-as-sarf-genitiv-01",
+      "grund": "Atibbaʾ nach afʿilaʾ, dann Kapitel 23: 'dass sie sich jetzt veraendern anhand der Faelle' - Muhammadun maʿa Hamidin, aber Muhammadun maʿa Ahmada. Das ist mamnu-min-as-sarf-genitiv-01 (Schluessel 1, L23)."
+    },
+    "f39-3045": {
+      "urteil": "schon-regel",
+      "quelle": "mamnu-min-as-sarf-genitiv-01 · adad-3-10-idafa-01",
+      "grund": "Uebung zu Kapitel 23: sabʿatu dafatira (Zahl als mudaf, dafatir nach mafaʿil mit Fatha), li-Muhammadin, li-Hamidin, aber li-Ibrahima, li-ʿUthmana, li-Yusufa, li-Talhata. Wendet die Genitivregel an."
+    },
+    "f39-3315": {
+      "urteil": "schon-regel",
+      "quelle": "mamnu-min-as-sarf-genitiv-01",
+      "grund": "qabla khamsi daqaʾiqa und das Beispiel des Buchs: min / ila / li-Muhammadin, kitabu Muhammadin, aber min / ila / li-Zaynaba, kitabu Zaynaba. Zitiert in mamnu-min-as-sarf-genitiv-01."
+    },
+    "f39-4515": {
+      "urteil": "schon-regel",
+      "quelle": "mamnu-min-as-sarf-genitiv-01 · mamnu-min-as-sarf-namen-01",
+      "grund": "Schuelerfrage zu sayyaratu Hamidin / sayyaratu Ibrahima: Hamid ist arabisch (Kasratan als mudaf ilayh), Ibrahim nicht (Fatha). Wendet beide Regeln an."
+    },
+    "f39-845": {
+      "urteil": "schon-regel",
+      "quelle": "mamnu-min-as-sarf-gruppen-01",
+      "grund": "Uebung mit Begruendung; dabei zeigt der Lehrer, wie man mafaʿil am Wort abliest ('Das Mim kommt vorne rein ... Also haben wir Mafaʿil'). Zitiert in mamnu-min-as-sarf-gruppen-01."
+    },
+    "f39-1245": {
+      "urteil": "schon-regel",
+      "quelle": "mamnu-min-as-sarf-namen-01",
+      "grund": "Uebung: Ibrahimu ist kein arabischer Name, die Prophetennamen sind keine arabischen Ursprungsnamen; Makkatu wegen Eigenname und Ta marbuta; Baghdadu wie London. Steht in mamnu-min-as-sarf-namen-01 und mamnu-min-as-sarf-gruppen-01."
+    },
+    "f39-715": {
+      "urteil": "weg",
+      "grund": "Uebungsabfrage (Aufgabe 1, erste Reihe: Tanwin oder nicht, mit Begruendung). Wendet nur an, was in mamnu-min-as-sarf-gruppen-01 und tanwin-eigennamen-01 steht."
+    },
+    "f39-1015": {
+      "urteil": "weg",
+      "grund": "Uebungsabfrage, zweite Reihe (manadilu, buyutun, zumalaʾu, Landanu, Sufyanu, Ahmadu). Keine neue Regel."
+    },
+    "f39-1715": {
+      "urteil": "weg",
+      "grund": "Uebungsabfrage (Pakistanu, Ahmaru, Ismaʿilu, Barisu ...). Wendet mamnu-min-as-sarf-namen-01 und mamnu-min-as-sarf-gruppen-01 an."
+    },
+    "f39-4215": {
+      "urteil": "weg",
+      "grund": "Uebersetzungsuebung (ukhtu Marwana, ayna zawjuhu). Keine Regel."
+    },
+    "f39-345": {
+      "urteil": "weg",
+      "grund": "Korrektur einer Hausaufgabe (Adjektiv, Zahl ʿasharatu tullabin). Keine neue Regel."
+    },
+    "f39-545": {
+      "urteil": "weg",
+      "grund": "Organisation: welcher Ort im Buch steht (Suriya oder al-ʿIraq), dann Beginn der Uebung. Keine Regel."
     }
   }
 }

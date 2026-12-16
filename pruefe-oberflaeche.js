@@ -974,7 +974,11 @@ if (typeof window === 'undefined' || typeof localStorage === 'undefined'){
   versuch('Kette: einzeln freigeschaltete Woerter', () => {
     if (typeof setzeEinzelnFrei !== 'function' || typeof istEinzelnFrei !== 'function')
       throw new Error('setzeEinzelnFrei/istEinzelnFrei fehlen — die Freischaltung ist ausgebaut');
-    const kandidat = VOCAB_DATA.find(w => w.book === 'madina-1' && !w.istPlural
+    /* 16.12.2026: Dualkarten (seit v800, 20.11.) ausgenommen — sie folgen ihrer Einzahl und
+       lassen sich nicht einzeln freischalten. Seit Madina 1 bis Kapitel 24 frei ist, fand die
+       Suche nur noch ضَيْفَانِ und wurde rot, obwohl die Freischaltung stimmt. */
+    const kandidat = VOCAB_DATA.find(w => w.book === 'madina-1' && !w.istPlural && !w.istDual
+                                       && !String(w.id).includes('#')
                                        && Number(w.chapter) >= 13 && !istBekannt(w));
     if (!kandidat) return 'kein gesperrtes Wort mehr da — nichts zu pruefen';
 

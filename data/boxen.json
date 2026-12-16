@@ -1,7 +1,7 @@
 {
   "_hinweis": "Leitner-Box je Wort-Id aus vt_progress. box 1 = noch nie richtig beantwortet; `angefangen` = davon die, die er schon einmal beantwortet hat (Fortschritt nach seiner Grundregel). Nur ein Messwert fuer Pruefer — massgeblich ist die App.",
-  "stempel": 1797265981762,
-  "geholt": "14.12.2026",
+  "stempel": 1797385187367,
+  "geholt": "16.12.2026",
   "verteilung": {
     "1": 5759,
     "2": 5,
