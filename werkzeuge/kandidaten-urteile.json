@@ -1676,6 +1676,102 @@
     "f39-545": {
       "urteil": "weg",
       "grund": "Organisation: welcher Ort im Buch steht (Suriya oder al-ʿIraq), dann Beginn der Uebung. Keine Regel."
+    },
+    "f36-3745": {
+      "urteil": "schon-regel",
+      "quelle": "nat-vier-bedingungen-01 · nat-bestimmtheit-01",
+      "grund": "Vokabeln aus Kapitel 21 (makatib, alwan, karasi, qibla, dhaka = dhalika), dann die Frage, wie viele Regeln in al-kalimatu l-jadidatu stecken: 'Na't'. Steht in den beiden Na't-Regeln."
+    },
+    "f37-245": {
+      "urteil": "schon-regel",
+      "quelle": "wortarten-01 · nakira-marifa-01 · al-tanwin-tilgung-01",
+      "grund": "Abfrage der Zusammenfassung: jamilun ist ein Ism, yaktubu ein Fi'l; Unterschied bestimmt/unbestimmt an al-masjidu / masjidun ('kommt dann Alif Lam dazu'). Alles schon Regel."
+    },
+    "f37-515": {
+      "urteil": "schon-regel",
+      "quelle": "al-tanwin-tilgung-01 · irab-drei-faelle-01 · marfu-grundfall-01",
+      "grund": "Abfrage: 'Tanwin faellt bei Nomen mit Alif Lam weg', dann marfu', mansub, majrur als Nominativ, Akkusativ, Genitiv, marfu' als Standardfall mit Damma. Alles schon Regel."
+    },
+    "f39-4315": {
+      "urteil": "weg",
+      "grund": "Uebersetzungsuebung (ukhtu Marwana, ayna zawju Khadijata, huwa fi Landana) mit Lesehilfe. Wendet nur mamnu-min-as-sarf an, keine neue Regel."
+    },
+    "f39-4815": {
+      "urteil": "weg",
+      "grund": "Stundenende: Hausaufgabe (Aufgabe 2, Nr. 9 bis 20), Ausblick auf Bayna Yadayk. Keine Regel."
+    },
+    "f40-045": {
+      "urteil": "schon-regel",
+      "quelle": "mamnu-min-as-sarf-01 · mamnu-min-as-sarf-genitiv-01",
+      "grund": "Wiederholung zu Beginn: 'Regel Nummer 1, diese Worte tragen kein Tanwin ... Nummer 2, wenn diese Worte majrur sind ... bekommen sie Fetha.' Steht in beiden Regeln."
+    },
+    "f40-215": {
+      "urteil": "schon-regel",
+      "quelle": "mamnu-min-as-sarf-namen-01 · mamnu-min-as-sarf-plural-01",
+      "grund": "Uebung Nr. 9: fi Istanbula masajidu kathiratun. Istanbul ist kein arabischer Eigenname, masajidu folgt mafa'il. Wendet beide Regeln an."
+    },
+    "f40-915": {
+      "urteil": "schon-regel",
+      "quelle": "mamnu-min-as-sarf-genitiv-01 · mamnu-min-as-sarf-namen-01",
+      "grund": "Schuelerfrage: marfu' heisst nur ohne Tanwin, Fatha erst im Genitiv ('ismuhu Luwisu'). Steht in beiden Regeln."
+    },
+    "f40-1045": {
+      "urteil": "schon-regel",
+      "quelle": "mamnu-min-as-sarf-gruppen-01 · nat-vier-bedingungen-01",
+      "grund": "Farben: ohne Tanwin, Fatha erst majrur; 'indi qalamun ahmaru' als Na't; die weibliche Form hamra' passt nicht ins Muster af'alu. Die Warnung zur weiblichen Farbform steht schon in mamnu-min-as-sarf-gruppen-01."
+    },
+    "f40-1215": {
+      "urteil": "schon-regel",
+      "quelle": "mamnu-min-as-sarf-gruppen-01",
+      "grund": "Fortsetzung: Farbpaare aswad/sawda', akhdar/khadra', azraq/zarqa', ahmar/hamra'; 'nur wenn es in af'alu passt'. Dann al-baytu l-abyadu. Steht in mamnu-min-as-sarf-gruppen-01."
+    },
+    "f40-1545": {
+      "urteil": "weg",
+      "grund": "Abschluss von Madina 1, Lernrat zu den Vokabeln aus Bayna Yadayk (\"einmal gehoert haben reicht\"), Frage nach offenen Regeln. Keine Regel."
+    },
+    "f40-1715": {
+      "urteil": "schon-regel",
+      "quelle": "mansub-nach-kam-01",
+      "grund": "Uebergang zu Bayna Yadayk, Kapitel 5 (at-ta'am wa-sh-sharab). Dabei: 'Kam ... macht das Wort danach ... mansub und es ist im Singular.' Steht in mansub-nach-kam-01."
+    },
+    "f40-1845": {
+      "urteil": "weg",
+      "grund": "Vokabeln aus dem Dialog (wajba, futur, ghada', 'asha' gegen 'isha', kathir/qalil). Keine Grammatikregel."
+    },
+    "f40-2115": {
+      "urteil": "weg",
+      "grund": "Dialog und Vokabeln (wazn, samin/nahif, Speisen, ya'kulu, mat'am). 'Die Zahlen haben verschiedene Regeln' ist nur ein Ausblick."
+    },
+    "f40-2715": {
+      "urteil": "schon-regel",
+      "regel": "wortarten-ism-fail-01",
+      "eingebaut": "2026-12-17",
+      "quelle": "Lehrer Folge 40, 27:15 + Schluessel Band 3, Lektion 4 (S. 35) — Seite gerendert und gelesen",
+      "grund": "Der Lehrer am Verb talaba: 'dann haben wir den talib', ebenso kataba: 'Was ist dann katib? Der Schreiber, Autor. Das ist eine Regel.' Der Schluessel 3, Lektion 4 (S. 35): ismul-fa'il (Partizip aktiv) nach dem Schema fa'ilun bezeichnet den, der die Aktion ausfuehrt, Beispiel kataba -> katibun. Belegt, also eingebaut (Elias, 11.10.2026)."
+    },
+    "f40-2845": {
+      "urteil": "weg",
+      "grund": "Dialog im Restaurant, Vokabeln (ba'd, min fadlik, ma', fadala, tamr, 'inab). Keine Regel."
+    },
+    "f40-3315": {
+      "urteil": "schon-regel",
+      "regel": "verb-verneinung-01",
+      "eingebaut": "2026-12-17",
+      "quelle": "Lehrer Folge 40, 33:15 + Schluessel Band 2, Lektion 4 (S. 18), Lektion 11 (S. 50), Lektion 29 (S. 129) — Seiten gerendert und gelesen",
+      "grund": "Der Lehrer: 'wir verneinen die Vergangenheit mit ma und die Gegenwart mit la ... das ist jetzt nur der Grundsatz', Beispiele ma dhahabtu ila l-masjid, la adhhabu; dazu 'la, wa-shukran' statt 'la shukran'. Der Schluessel 2 druckt alle drei Punkte (L4: ma vor dem madi, L11: la vor dem mudari', L29: la, wa-shukran). Belegt, also eingebaut. Bisher stand im Bestand kein Satz mit ma oder la vor einem Verb; die drei gedruckten Beispiele stehen jetzt als sk2-18-1, sk2-50-1, sk2-129-1 in lehrbuch-saetze.js. Verwandt: f15-3515 (ma 'indi sayyara, ma vor einem Nomen) bleibt als Frage an Elias."
+    },
+    "f40-3915": {
+      "urteil": "weg",
+      "grund": "Vokabeln (ma'ida = gedeckter Tisch gegen tawila, Speisen). Keine Regel."
+    },
+    "f40-4145": {
+      "urteil": "schon-regel",
+      "quelle": "idafa-01 · harf-jarr-idafa-01",
+      "grund": "ghurfatu l-julus (Wohnzimmer) und ghurfatu n-nawm (Schlafzimmer) als Idafa, nach fi majrur. Wendet die Idafa-Regeln an."
+    },
+    "f40-4315": {
+      "urteil": "weg",
+      "grund": "Kursorganisation: Bayna Yadayk nur fuer Dialoge und Vokabeln, 16 Kapitel, Madina war das Grammatikbuch. Keine Regel."
     }
   }
 }

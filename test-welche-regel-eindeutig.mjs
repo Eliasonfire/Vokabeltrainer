@@ -310,6 +310,26 @@ const GEPRUEFT_0612 = {
   'li-mit-suffix-01': 'mamnu-min-as-sarf-namen-01 jumla-ismiya-filiya-01 possessiv-ist-idafa-01 adad-3-10-idafa-01 jumla-laysa-01 zarf-al-yawma-heute-01 mudaf-ilayh-01'
 };
 for (const [a, bs] of Object.entries(GEPRUEFT_0612)) GEPRUEFT[a] = ((GEPRUEFT[a] || '') + ' ' + bs).trim();
+/* 17.12.2026, nach verb-verneinung-01 (an مَا ذَهَبْتُ, لَا أَشْرَبُ, لَا، وَشُكْرًا) und
+   wortarten-ism-fail-01 (an جَالِسٌ, التَّاجِرُ), beide aus Folge 40: 17 neue Paare am Wort gelesen.
+   Was dort mitgilt, steht jetzt in js/uebung.js (UEBUNG_DAZU: an مَا ذَهَبْتُ die Endung der
+   Vergangenheit und das Pronomen im Verb, an لَا أَشْرَبُ der Anfang der Gegenwart; an جَالِسٌ
+   die Wortart Ism). Diese gelten NICHT zusammen — MEINE Lesart:
+   - eine neue Regel ist richtig: مَا ist hier keine Frage (weder مَاذَا noch Ortsangabe), لَا أَشْرَبُ
+     ist kein Adjektiv, kein هَؤُلَاءِ und kein weibliches Wort; جَالِسٌ ist kein Verb und kein Pronomen.
+   - eine alte Regel ist richtig: an نَظَرَ, سَأَكْنُسُ, يَغْسِلُ steht keine Verneinung; هَذَا und هُنَّ
+     sind kein فَاعِلٌ-Muster; سَأَكْنُسُ ist Gegenwart mit سَـ, keine Endung der Vergangenheit;
+     an اِسْمٌ (Wortart) geht es nicht um den Satzanfang (jumla-ismiya-filiya-01). */
+const GEPRUEFT_1712 = {
+  'wortarten-ism-fail-01': 'verb-enthaelt-pronomen-01 huwa-hiya-01 huwa-hiya-weitere-01',
+  'wortarten-01': 'wortarten-ism-fail-01 jumla-ismiya-filiya-01',
+  'verb-madi-endungen-01': 'verb-verneinung-01',
+  'huwa-hiya-weitere-01': 'wortarten-ism-fail-01',
+  'mudari-sa-zukunft-01': 'verb-madi-endungen-01 verb-verneinung-01',
+  'mudari-erkennen-01': 'verb-verneinung-01',
+  'verb-verneinung-01': 'mudari-sa-zukunft-01 istifham-madha-01 zuruf-makan-01 adjektive-an-ohne-tanwin-01 ismul-isara-haulai-01 fem-ohne-ta-marbuta-01'
+};
+for (const [a, bs] of Object.entries(GEPRUEFT_1712)) GEPRUEFT[a] = ((GEPRUEFT[a] || '') + ' ' + bs).trim();
 const GEPRUEFT_PAARE = new Set(Object.entries(GEPRUEFT).flatMap(([a, bs]) => bs.split(' ').map(b => a + ' → ' + b)));
 
 function schneideFunktion(text, name){

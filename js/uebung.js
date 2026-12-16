@@ -2753,6 +2753,11 @@ const UEBUNG_ZARF_IMMER = ['zarf-mansub-01', 'zarf-als-mudaf-01', 'zuruf-makan-w
 const UEBUNG_LI_BI = ['harf-jarr-li-01', 'li-al-lil-01', 'lil-vs-li-01', 'li-eigenname-01', 'li-mit-suffix-01',
                       'li-vs-inda-01', 'harf-jarr-bi-01', 'harf-jarr-bi-fi-01'];
 const UEBUNG_DAZU = {
+  /* 17.12.2026, Folge 40: an مَا ذَهَبْتُ zeigt das Verb zugleich die Endung der Vergangenheit und
+     das Pronomen „ich“; an لَا أَشْرَبُ den Anfang der Gegenwart und das Pronomen. An جَالِسٌ
+     (Muster فَاعِلٌ) ist das Wort zugleich ein Ism (wortarten-01). Im Zweifel mit. */
+  'verb-verneinung-01':    ['verb-madi-endungen-01', 'mudari-erkennen-01', 'verb-enthaelt-pronomen-01'],
+  'wortarten-ism-fail-01': ['wortarten-01'],
   'mudaf-ilayh-01':        ['idafa-erkennen-01'],
   'idafa-zweitglied-01':   ['idafa-erkennen-01'],
   'idafa-erkennen-01':     ['mudaf-ilayh-01', 'idafa-zweitglied-01', 'idafa-ayyu-01'],   // auch an ayyu kitābin markiert
