@@ -127,7 +127,7 @@ function pruefe(quelle){
   if (!nummern.every((n, i) => n === i + 1)) f.push('1: Nummern nicht linear 1 bis N: ' + nummern.join(','));
   const nrVon = id => (UEBUNGEN.find(u => u.id === id) || {}).nr;
   /* 13.10.2026 (v677): 18/19 → 19/20, seit „Mehrzahl einsetzen" die 18 trägt. */
-  if (nrVon('uebersetzen') !== 20 || nrVon('satz-bauen') !== 21) f.push(`1: Übersetzen ${nrVon('uebersetzen')}, Satzbau ${nrVon('satz-bauen')} (erwartet 20 und 21)`);
+  if (nrVon('uebersetzen') !== 21 || nrVon('satz-bauen') !== 22) f.push(`1: Übersetzen ${nrVon('uebersetzen')}, Satzbau ${nrVon('satz-bauen')} (erwartet 21 und 22, seit 17.12.2026)`);
   if (hole('UEBUNG_WARUM')['verb-einsetzen'] !== 'verb-madi-endungen-01') f.push('1: „Warum?" zeigt nicht auf verb-madi-endungen-01');
   /* ⛔ Seit 15.11.2026 verteilt satzTeile() nach seinen echten Zeiten (ZEIT_ELIAS) bewusst neu
      (Elias: „damit alle ungefähr gleich zeitaufwändig sind"). Dass die neue Übung nichts

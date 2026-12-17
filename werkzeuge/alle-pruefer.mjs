@@ -1042,7 +1042,10 @@ const PRUEFER = [
   /* 08.12.2026 — „Jetzt lernen“ baut auch bei 0 Fälligen eine Runde (unsichtbarer Browser, Störtest;
      übernommen aus dem Russisch-Trainer). Elias (Eingang 06./07.12.): „Man soll immer lernen können,
      auch wenn heute nichts mehr fällig ist.“ */
-  ['werkzeuge/pruefe-weiterlernen.mjs', []]
+  ['werkzeuge/pruefe-weiterlernen.mjs', []],
+  /* 17.12.2026 — Übung 23 „Verneinung einsetzen“: مَا vor der Vergangenheit, لَا vor der Gegenwart, nur an
+     Sätzen mit verb-verneinung-01 (unsichtbarer Browser, Störtest). Elias: „Ja, bauen“. */
+  ['werkzeuge/pruefe-uebung-verneinung.mjs', []]
 ];
 
 /* ⛔ pruefe-oberflaeche.js läuft NICHT unter node — es prüft die laufende App

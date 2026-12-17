@@ -2072,6 +2072,49 @@ const BEISPIELSAETZE = {
     sentDe: 'Das Haus des Direktors ist groß wie die Schule.'
   },
 
+  /* ---------- Verneinung (17.12.2026, Folge 40, verb-verneinung-01) ----------
+   * Elias zur neuen Übung 23 „Verneinung einsetzen“, auf meinen Satz „Die Übung wäre also klein, bis
+   * mehr Sätze mit Verben dazukommen“: „mach selbst einfach ein paar“. Gebaut aus Sätzen, die er
+   * schon hat: jede Wortform steht genau so in einem vorhandenen Satz (Beleg dahinter), dazu nur
+   * مَا vor einem Verb der Vergangenheit und لَا vor einem Verb der Gegenwart — die Regel aus Folge 40
+   * (33:15) und dem Schlüssel 2 (L4 S. 18, L11 S. 50). Keine Ḥaraka ohne Beleg. Das Deutsch ist meins. */
+
+  /* مَا mb1-63-1 · خَرَجَ الْمُدَرِّسُ mb1-25-2 · مِنَ mb1-24-1 · الْفَصْلِ mb1-25-2 */
+  'satz-lang-22': {
+    sentAr: 'مَا خَرَجَ الْمُدَرِّسُ مِنَ الْفَصْلِ.',
+    sentDe: 'Der Lehrer verließ das Klassenzimmer nicht.'
+  },
+  /* مَا mb1-63-1 · جَلَسَتِ الطَّالِبَةُ mb1-66-1 · فِي mb1-21-1 · الْفَصْلِ mb1-25-2 */
+  'satz-lang-23': {
+    sentAr: 'مَا جَلَسَتِ الطَّالِبَةُ فِي الْفَصْلِ.',
+    sentDe: 'Die Studentin setzte sich nicht ins Klassenzimmer.'
+  },
+  /* مَا mb1-63-1 · ذَهَبَ mb1-71-1 · الطَّالِبُ mb1-17-1 · إِلَى mb1-25-2 · الْمَطْعَمِ mb1-69-1 */
+  'satz-lang-24': {
+    sentAr: 'مَا ذَهَبَ الطَّالِبُ إِلَى الْمَطْعَمِ.',
+    sentDe: 'Der Student ging nicht ins Restaurant.'
+  },
+  /* الطُّلَّابُ ذَهَبُوا إِلَى الْمَطْعَمِ mb1-71-1 · مَا mb1-63-1 */
+  'satz-lang-25': {
+    sentAr: 'الطُّلَّابُ مَا ذَهَبُوا إِلَى الْمَطْعَمِ.',
+    sentDe: 'Die Studenten gingen nicht ins Restaurant.'
+  },
+  /* هُوَ mb1-27-2 · لَا mb1-13-1 · يَقْرَأُ by1-108-1 · الْقُرْآنَ by1-85-4 */
+  'satz-lang-26': {
+    sentAr: 'هُوَ لَا يَقْرَأُ الْقُرْآنَ.',
+    sentDe: 'Er liest den Koran nicht.'
+  },
+  /* لَا mb1-13-1 · يَسْتَيْقِظُ طَاهِرٌ عِنْدَ الْفَجْرِ by1-102-1 */
+  'satz-lang-27': {
+    sentAr: 'لَا يَسْتَيْقِظُ طَاهِرٌ عِنْدَ الْفَجْرِ.',
+    sentDe: 'Tahir wacht nicht bei der Morgendämmerung auf.'
+  },
+  /* هُوَ mb1-27-2 · لَا mb1-13-1 · يَغْسِلُ by1-85-2 · الْمَلَابِسَ by1-84-8 */
+  'satz-lang-28': {
+    sentAr: 'هُوَ لَا يَغْسِلُ الْمَلَابِسَ.',
+    sentDe: 'Er wäscht die Kleidung nicht.'
+  },
+
   /* ---------- Bayna Yadayk 1, Kapitel 3 (20.09.2026) ----------
      Elias: „ja mach die beispielsätze". Die elf Wörter des Kapitels hatten
      keinen. Jedes fremde Wort im Satz ist eine im Bestand nachgemessene

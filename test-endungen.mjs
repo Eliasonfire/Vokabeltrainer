@@ -115,7 +115,7 @@ function pruefeAlles(app){
      und trägt die 17; Übersetzen ist damit noch einmal eine Nummer aufgerückt. */
   /* 13.10.2026 (v677): 18 → 19. „Mehrzahl einsetzen" steht bei den Auswahl-Übungen
      und trägt die 18; Übersetzen ist damit noch einmal eine Nummer aufgerückt. */
-  if (!Ue || Ue.nr !== 20) f(1, `uebersetzen: nr ${Ue && Ue.nr} (erwartet 20)`);
+  if (!Ue || Ue.nr !== 21) f(1, `uebersetzen: nr ${Ue && Ue.nr} (erwartet 21; seit 17.12.2026, Übung 20 = Verneinung)`);
   if (typeof E.hinweisVerraet !== 'boolean') f(1, 'hinweisVerraet fehlt (Pflichtfeld)');
   // 2
   const glieder = hole('uebEndungGlieder')();

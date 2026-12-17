@@ -2483,6 +2483,51 @@ const UEBUNGEN = [
       return out;
     }
   },
+  /* ⭐ ÜBUNG 20 — VERNEINUNG (17.12.2026; Übersetzen, Satzbau und Geschichte rücken auf 21–23). Elias, nachdem die Regel verb-verneinung-01 aus Folge 40
+     eingebaut war, auf mein Beispiel (Satz zeigen, mā oder lā davor wählen): „Ja, bauen“.
+     Gefragt wird nur an einem Satz, der die Markierung verb-verneinung-01 trägt, und nur dort, wo
+     مَا oder لَا direkt vor einem Verb steht — so ist مَا als Fragewort (مَا اسْمُكِ؟) nie gemeint,
+     und لَا، وَشُكْرًا (Komma, kein Verb dahinter) bleibt aus der Übung heraus.
+     Zur Wahl stehen genau die beiden Partikeln der Regel. Die Auflösung sagt den Grund mit den
+     Worten der Regel: مَا vor der Vergangenheit, لَا vor der Gegenwart.
+     ⛔ `ausserhalbTeile`: wird in keinen Tagesteil verteilt, damit keine andere Übung den Teil
+     wechselt (MEINE Entscheidung, wie bei Übung 22). „Gemischt“ nimmt sie in jedem Teil mit.
+     Bewacht von werkzeuge/pruefe-uebung-verneinung.mjs. */
+  {
+    id:'verneinung', nr:20, name:'مَا / لَا — Verneinung einsetzen', art:'wahl',
+    ausserhalbTeile:true,
+    optionenRtl: true,
+    hinweis:'Vergangenheit oder Gegenwart? Davon hängt ab, welches „nicht“ davor gehört.',
+    hinweisVerraet:false,
+    baue(z, satz){
+      const tags = ((typeof SENTENCE_TAGS !== 'undefined' && satz && SENTENCE_TAGS[satz.id]) || []);
+      if (!tags.some(t => t.ruleId === 'verb-verneinung-01')) return [];
+      const regel = (typeof GRAMMAR_RULES !== 'undefined') ? GRAMMAR_RULES.find(r => r.id === 'verb-verneinung-01') : null;
+      const name = regel ? regel.name : '';
+      const ma = (name.match(/(\S+) vor der Vergangenheit/) || [])[1];
+      const la = (name.match(/(\S+) vor der Gegenwart/) || [])[1];
+      if (!ma || !la) return [];
+      const out = [];
+      z.forEach((t, i) => {
+        const sk = uebSkelett(t.rein);
+        if (sk !== 'ما' && sk !== 'لا') return;
+        if (/[،,]/.test(String(t.wort || ''))) return;          // لَا، … — kein Verb dahinter
+        const nach = z[i + 1];
+        if (!nach) return;
+        const istMa = sk === 'ما';
+        out.push({
+          frage:'Welches „nicht“ gehört hierhin?',
+          wortIdx:i, verdeckt:true,
+          loesung: istMa ? ma : la,
+          optionen: [ma, la].map(f => ({ wert:f, text:f })),
+          aufloesung: istMa
+            ? `${nach.rein} ist Vergangenheit, darum ${ma}. Vor der Gegenwart stünde ${la}.`
+            : `${nach.rein} ist Gegenwart, darum ${la}. Vor der Vergangenheit stünde ${ma}.`
+        });
+      });
+      return out;
+    }
+  },
 
   /* ⭐⭐ ÜBERSETZEN — Elias' Auftrag vom 22.09.2026, 21:15, im Wortlaut:
 
@@ -2509,7 +2554,7 @@ const UEBUNGEN = [
     /* Seit v612 Nummer 16 (vorher 15): die Endungen-Übung ist eine Auswahl-Übung
        und steht in der Liste vor „Schreiben" — Elias: „ich möchte das die liste
        liniar von 1 bis 15 geht ohne das daraus salat gemacht wird". */
-    id:'uebersetzen', nr:20, name:'Übersetzen — Arabisch ins Deutsche', art:'schreiben',
+    id:'uebersetzen', nr:21, name:'Übersetzen — Arabisch ins Deutsche', art:'schreiben',
     hinweis:'Achte auf die Bestimmtheit (اَلْ oder Tanwīn) und darauf, wer in der إِضَافَة der Besitzer ist.',
     hinweisVerraet:false,
     deVerbergen:true,
@@ -2562,7 +2607,7 @@ const UEBUNGEN = [
      schon. Ein zweites Feld daneben könnte einer davon vergessen.
      Bewacht von test-satz-bauen.mjs. */
   {
-    id:'satz-bauen', nr:21, name:'Satzbau — den Satz selbst bilden', art:'bauen',
+    id:'satz-bauen', nr:22, name:'Satzbau — den Satz selbst bilden', art:'bauen',
     hinweis:'Tippe die Wörter in der Reihenfolge an, in der sie im Satz stehen. Ein Tipp auf ein Wort in deinem Satz nimmt es wieder heraus.',
     hinweisVerraet:false,
     deAlsAufgabe:true,
@@ -2594,7 +2639,7 @@ const UEBUNGEN = [
      (satzTeilAuswahl) — Elias, 09.11.2026: „in gemischt rein". Dort der Reihe nach, nicht
      gemischt (uebungGemischteListe). Bewacht von werkzeuge/pruefe-geschichten.mjs. */
   {
-    id:'geschichte', nr:22, name:'Geschichte — eine Lektion der Reihe nach, Lücke füllen', art:'geschichte',
+    id:'geschichte', nr:23, name:'Geschichte — eine Lektion der Reihe nach, Lücke füllen', art:'geschichte',
     hinweis:'Die Sätze darüber hast du schon gelesen. Welches Wort fehlt in diesem Satz?',
     hinweisVerraet:false,
     reihenfolge:true,
@@ -3987,7 +4032,9 @@ const UEBUNG_WARUM = {
   'mehrzahl-einsetzen': 'jam-salim-taksir-01',
   /* Mehrzahl von Dingen (Nr. 19, 15.11.2026): die Regel aus Kapitel 16, sein Lehrer in Folge 31 —
      die Mehrzahl ohne Verstand wird wie ein weibliches Wort in der Einzahl behandelt. */
-  'mehrzahl-dinge': 'jam-ghayr-aqil-01'
+  'mehrzahl-dinge': 'jam-ghayr-aqil-01',
+  /* Verneinung einsetzen (Nr. 20, 17.12.2026): die Regel aus Folge 40 (33:15) und dem Schlüssel 2. */
+  'verneinung': 'verb-verneinung-01'
 };
 
 /* ⭐⭐ UNSICHTBARE ENDUNG → DIE KARTE, DIE GENAU DAS ERKLÄRT (16.09.2026)
