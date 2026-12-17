@@ -37,9 +37,13 @@ const hashes = [...new Set([...text.matchAll(/`([0-9a-f]{7})`/g)].map(m => m[1])
    Vault nennt auch Commits aus Automation, Quran Trainer und der
    Parfüm-Website — und er sagt das an Ort und Stelle dazu („(Automation)").
    Der zweite Lauf hielt 46 davon für erfunden.
-   [[werkzeug_misst_kleineren_bestand]] */
+   [[werkzeug_misst_kleineren_bestand]]
+   Seit dem 17.12.2026 auch Talib (`Arabisch-App`): die Vokabeltrainer-Notiz
+   nennt Talib-Commits, wenn eine Änderung in beiden Apps landet (`98f279d`,
+   `b08e6aa`), und beide galten hier als „gibt es nicht". Englisch-App und
+   Deutsch-App haben kein `.git` und stehen deshalb nicht in der Liste. */
 const alleHashes = new Set();
-for (const r of ['Vokabeltrainer', 'Automation', 'Quran Trainer', 'Parfum-Website']){
+for (const r of ['Vokabeltrainer', 'Automation', 'Quran Trainer', 'Parfum-Website', 'Arabisch-App']){
   try {
     execSync('git log --format=%h --abbrev=7 --all',
       { cwd: 'G:/1. Workspace/' + r, maxBuffer: 64 * 1024 * 1024 })
