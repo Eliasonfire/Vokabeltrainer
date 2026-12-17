@@ -2880,6 +2880,36 @@ function renderVerses(id){
      zwar am Container und ueberleben den Neuaufbau - die Knopfzustaende im
      Ansicht-Menue aber nicht, wenn es zwischendurch geoeffnet wurde. */
   wendeQuranAnsichtAn();
+  leserNeuMalen();
+}
+
+/* ⛔ GEISTERTEXT AUF DEM iPHONE (17.12.2026). Elias, mit Bildschirmfoto von
+   Sure 99 im Fließtext: „ich habe diese sura gelesen, bin dann unten auf die
+   nächste sura gegangen, dann wieder zurück gegangen und dann hab ich das
+   gesehen, dieser bug muss in all meinen apps gelöst werden." Unter den Knöpfen
+   „Nächste/Vorherige" stand eine Zeile einer ANDEREN Sure und überdeckte die
+   Knöpfe halb. Im DOM stand dort nichts: weder in Chromium noch in WebKit
+   (iPhone 13 nachgestellt) ließ es sich nachbauen. Gemessen ist also nur, dass
+   es kein Inhalt ist; die Erklärung (Safari malt beim Austausch der Versliste
+   alte Kacheln des Rollbereichs nicht neu) ist eine Vermutung von Claude.
+   Abhilfe: nach jedem Neuaufbau den Bildschirm für zwei Bilder auf eine eigene
+   Ebene heben. Eine neue Ebene wird vollständig frisch gemalt.
+   ⚠️ `transform` macht das Element zum Bezugsrahmen für `position:fixed` darin
+   (Rezitationsleiste, Ansicht-Menü). Deshalb nur, solange keines davon offen
+   ist — sonst spränge es für zwei Bilder. Ob es wirkt, zeigt nur sein iPhone. */
+function leserNeuMalen(){
+  const schirm = document.getElementById('screen-quranfull');
+  if (!schirm || !schirm.classList.contains('active')) return;
+  const offen = [...schirm.querySelectorAll('.quran-spieler, .quran-ansicht, .ayah-popover')]
+    .some(e => !e.classList.contains('hidden'));
+  if (offen) return;
+  schirm.style.transform = 'translateZ(0)';
+  /* ⚠️ Nicht nur über requestAnimationFrame zurücknehmen: in einem verdeckten
+     Fenster feuert es nicht, und die Ebene bliebe für immer (gemessen im
+     verdeckten Browser-Pane, 17.12.2026). Die Zeitschranke räumt sicher ab. */
+  const weg = () => { schirm.style.transform = ''; };
+  requestAnimationFrame(() => requestAnimationFrame(weg));
+  setTimeout(weg, 120);
 }
 
 function aktualisiereHifzLeiste(id, surah){
