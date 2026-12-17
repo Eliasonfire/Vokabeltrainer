@@ -180,8 +180,10 @@ const ueb = fs.readFileSync(REPO + '/js/uebung.js', 'utf8');
 /* 09.11.2026 (v735): 20 → 21 und 18 → 19, Übung 21 „Geschichte" mit Hinweis. */
 /* 15.11.2026: 21 → 22 und 19 → 20, Übung 19 „Mehrzahl von Dingen" mit Hinweis (Übersetzen 20,
    Satzbau 21, Geschichte 22). */
-pruefe('a2: 22 Uebungsarten', 22, (ueb.match(/^\s*id\s*:\s*'[^']+',\s*nr\s*:/gm) || []).length);
-pruefe('a2: 20 mit Hinweis', 20, (ueb.match(/^\s*hinweis\s*:/gm) || []).length);
+/* 17.12.2026 (v819, 21230bc): 22 → 23 und 20 → 21, Übung 20 „Verneinung einsetzen“ mit Hinweis
+   (Übersetzen 21, Satzbau 22, Geschichte 23). Elias: „Ja, bauen“. */
+pruefe('a2: 23 Uebungsarten', 23, (ueb.match(/^\s*id\s*:\s*'[^']+',\s*nr\s*:/gm) || []).length);
+pruefe('a2: 21 mit Hinweis', 21, (ueb.match(/^\s*hinweis\s*:/gm) || []).length);
 
 /* Fachbegriffe (Oberflaechenpruefung) */
 const fach = fs.readFileSync(REPO + '/data/fachbegriffe.js', 'utf8');
