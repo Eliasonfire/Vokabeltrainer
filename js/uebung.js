@@ -3434,6 +3434,9 @@ function uebungStarten(modusId){
   /* Übung 22 (Geschichte) bleibt in Buchreihenfolge — Begründung an ihrem Eintrag. */
   UEB = { modus:modusId, liste: gemischt ? liste : (mod && mod.reihenfolge ? liste.slice() : uebungMischen(mod, liste)), idx:0, gewaehlt:new Set(),
           beantwortet:false, richtig:0, gestellt:0,
+          /* Ohne das stünde der Text der letzten Übersetzung noch im Feld, und ein
+             leeres „Prüfen" würde ihn werten (18.12.2026). */
+          eingabeLeeren:true,
           /* v618: für welchen Teil „Gemischt" gebaut ist (uebungWeiter() baut um). */
           teil: gemischt ? satzTeilStand().jetzt : null };
   document.getElementById('gramPopover').classList.remove('show');
@@ -3934,9 +3937,13 @@ function renderUebung(){
             + '</span>').join('')
         + '</span>'
       : '';
+    const imSatz = (!warum && !UEB.zuletztRichtig) ? uebungRegelnImSatz(a) : [];
     rueck.innerHTML = arabischHervor(teile.join(' '))
       + loesungSatz
       + paket
+      + (imSatz.length ? '<div class="ueb-regeln"><span>' + (imSatz.length > 1 ? 'Regeln' : 'Regel') + ' in diesem Satz:</span>'
+        + imSatz.map(r => `<button class="ueb-warum" type="button" data-regelkarte="${escapeHtml(r.id)}">${arabischHervor(r.name)}</button>`).join('')
+        + '</div>' : '')
       + (warum ?`<button class="ueb-warum" type="button" data-regelkarte="${escapeHtml(warum.id)}">Warum? → ${arabischHervor(warum.name)}</button>` : '');
   }
 }
@@ -4007,19 +4014,20 @@ const UEBUNG_WARUM = {
      BEFUND der Prüfung — sie hängt ihn als `a.warum` an die Aufgabe, und
      uebungWarum() liest ihn von dort. Eine Vorgaberegel würde bei jedem
      anderen Fehler die falsche Karte öffnen, und das wäre schlimmer als gar
-     keine. Erkennt die Prüfung nichts, bleibt der Knopf weg — so wie bei
-     „Welche Regel?" (die zweite Übung mit null) auch.
+     keine. Erkennt die Prüfung nichts, steht nach einer falschen Antwort
+     „Regeln in diesem Satz:" da (uebungRegelnImSatz, seit 18.12.2026).
      ⚠️ Der Eintrag steht trotzdem da: pruefe-regelsammlung.mjs verlangt, dass
      JEDE Übung genannt ist. Genau deshalb fiel er beim Bauen auf.
      [[vorgabewert_sieht_aus_wie_befund]] */
   'uebersetzen': null,
   /* Auch hier ist `null` die richtige Antwort: beim Satzbau (Übung 18) steht
-     keine einzelne Regel hinter einer falschen Reihenfolge, und welche es im
-     einzelnen Satz wäre, sagt die Aufgabe nicht. Lieber kein Knopf als die
-     falsche Karte. */
+     keine einzelne Regel hinter einer falschen Reihenfolge. Statt „Warum?"
+     kommt nach einer falschen Antwort „Regeln in diesem Satz:"
+     (uebungRegelnImSatz, seit 18.12.2026). */
   'satz-bauen': null,
-  /* Geschichte (Übung 22, 09.11.2026): `null` — welche Regel hinter der Lücke steht, hängt am
-     einzelnen Satz; die Auflösung nennt sie schon („im Satz: …", aus SENTENCE_TAGS). */
+  /* Geschichte (Übung 23, 09.11.2026): `null` — welche Regel hinter der Lücke steht, hängt am
+     einzelnen Satz. Trägt die Lücke genau eine Markierung, nimmt uebungWarum() diese;
+     sonst „Regeln in diesem Satz:" (uebungRegelnImSatz, seit 18.12.2026). */
   'geschichte': null,
   /* Die Plural-Übung (Nr. 16): die Regel mit der Einteilung und der Erkennungsprobe
      des Lehrers aus Folge 25 — von dort führen die drei Einzelregeln weiter. */
@@ -4089,6 +4097,10 @@ function uebungWarum(a){
   if (!a || !a.modus || typeof regelArt !== 'function') return null;
   let id = UEBUNG_WARUM[a.modus.id];
   if (a.modus.id === 'regel') id = a.regelId || null;
+  if (a.modus.id === 'geschichte'){
+    id = uebungRegelVon(a);
+    if (!uebungRegelZeigbar(id)) id = null;
+  }
   /* Eine Aufgabe kann ihre Karte selbst mitbringen (seit 19.09.2026: die
      Iḍāfa-Aufgaben mit einer Orts- oder Zeitangabe). */
   if (a.warum) id = a.warum;
@@ -4104,6 +4116,56 @@ function uebungWarum(a){
   if (!id || !regelArt(id)) return null;
   const t = (typeof regelText === 'function') ? regelText(id) : null;
   return { id, name: t ? t.name : id };
+}
+
+/* ⭐ „REGELN IN DIESEM SATZ:" NACH EINER FALSCHEN ANTWORT (18.12.2026)
+
+   Elias am 18.12.2026, zuerst für Student, dann „mach das im vokabeltrainer
+   auch": es soll „geguckt werden ob dann auch die regeln angezeigt werden
+   damit man sich korrigieren kann". Gemessen: bei Satzbau, Geschichte und
+   Übersetzen stand nach einer falschen Antwort oft keine (110 von 110,
+   113 von 113, 45 von 121).
+
+   Bei diesen drei steht nicht fest, welche Regel den Fehler gemacht hat.
+   Deshalb nicht „Warum?", sondern höchstens drei Regeln, die in diesem Satz
+   vorkommen. Nichts davon ist neu:
+     · die Markierungen am Satz (SENTENCE_TAGS)
+     · die Rolle jedes Wortes (warumNachRolle)
+     · beginnt der Satz mit einem Verb: die Regel zum Verbalsatz
+   Beim Satzbau zuerst die Rollen, denn sie bestimmen die Reihenfolge; sonst
+   zuerst die Markierungen. Bei der Geschichte steht die Rolle der Lücke vorn.
+   Je Thema (SATZ_THEMEN) nur eine, sonst stünden drei Regeln zur Iḍāfa da.
+   Weg bleibt, was er ausgeblendet hat, und was keine Regel ist
+   (uebungKeineRegel: das ganze Thema „Schrift"). Wird eine Übung ohne eigene
+   Regel dazugebaut, gilt das für sie mit.
+   Bewacht von werkzeuge/satzmodus-durchspielen.mjs. */
+function uebungRegelZeigbar(id){
+  if (!id || !regelArt(id)) return false;
+  const r = grammatikRegel(id);
+  return !r || (!regelAusgeblendet(r) && !uebungKeineRegel(r));
+}
+function uebungRegelnImSatz(a){
+  if (!a || !a.modus || !a.satz || typeof regelArt !== 'function') return [];
+  const marken = ((typeof SENTENCE_TAGS !== 'undefined' && SENTENCE_TAGS[a.satz.id]) || []).map(t => t.ruleId);
+  const zeilen = a.zeilen || [];
+  const rollen = zeilen.map(z => warumNachRolle(z && z.rolle));
+  if (zeilen[0] && zeilen[0].rolle === 'فِعْل') rollen.push('jumla-ismiya-filiya-01');
+  const luecke = (a.wortIdx != null && zeilen[a.wortIdx]) ? [rollen[a.wortIdx]] : [];
+  const reihe = a.modus.id === 'satz-bauen' ? rollen.concat(marken) : luecke.concat(marken, rollen);
+  const thema = id => {
+    const kurz = id.replace(/^f19-jarr/, 'harf-jarr').replace(/^f19-/, '');
+    const t = (typeof SATZ_THEMEN !== 'undefined') && SATZ_THEMEN.find(x => x.muster && x.muster.test(kurz));
+    return t ? t.id : id;
+  };
+  const schon = new Set(), out = [];
+  for (const id of reihe){
+    if (out.length === 3) break;
+    if (!uebungRegelZeigbar(id) || schon.has(thema(id))) continue;
+    schon.add(thema(id));
+    const t = (typeof regelText === 'function') ? regelText(id) : null;
+    out.push({ id, name: t ? t.name : id });
+  }
+  return out;
 }
 
 /* Nachschlagen: erst im gepflegten Bestand, dann in den Fachbegriffen.
@@ -4645,6 +4707,7 @@ function uebungAuswerten(richtig){
      Aufrufstelle in js/lernen.js. ⛔ Nicht „nachruesten". */
 
   renderUebung();
+  requestAnimationFrame(() => uebungInsBild('uebRueckmeldung'));
   /* Haken fuer die Feier-Effekte (Nachtplan Punkt 8). Solange es js/feier.js
      nicht gibt, passiert hier nichts - der Aufruf ist bewusst wegoptional. */
   if (typeof feiereUebung === 'function') feiereUebung(richtig, UEB);
@@ -4728,6 +4791,13 @@ function uebungMehrfachPruefen(){
      Knopf sind zwei Wahrheiten darüber, was er tut. */
   if (uebungArtVon(a) === 'schreiben'){ uebungSchreibenPruefen(); return; }
   if (uebungArtVon(a) === 'bauen'){ uebungBauPruefen(); return; }
+  /* Nichts angetippt ist keine falsche Antwort, sondern gar keine, wie beim Übersetzen und beim
+     Satzbau. Elias am 18.12.2026 auf die Frage, ob leeres „Prüfen“ überall nicht zählen soll:
+     „ja, mach das in allen apps so“. */
+  if (!UEB.gewaehlt.size){
+    if (typeof toast === 'function') toast('Tipp erst ein Wort an.');
+    return;
+  }
   const soll = new Set(a.ziele);
   const richtig = soll.size === UEB.gewaehlt.size && [...soll].every(i=>UEB.gewaehlt.has(i));
   uebungAuswerten(richtig);
@@ -4811,6 +4881,26 @@ function uebungWeiter(){
      vorigen Satzes in der nächsten Aufgabe. */
   UEB.eingabeLeeren = true;
   renderUebung();
+  requestAnimationFrame(() => uebungInsBild('uebFrage'));
+}
+
+/* Rollt das Element zwischen die Kopfleiste und die festen Knöpfe, aber nur,
+   wenn es dort nicht schon ganz steht. Ohne das lag die Rückmeldung samt Regel
+   nach einer falschen Antwort oft unter „Weiter": wer nicht rollte, sah weder
+   Lösung noch Regel. Ebenso die neue Frage nach „Weiter". Ist das Element
+   höher als der Platz, zählt sein Anfang. Aus Talib übernommen (18.12.2026),
+   bewacht von werkzeuge/pruefe-satzmodus-knoepfe.mjs. */
+function uebungInsBild(id){
+  const el = document.getElementById(id), kasten = document.getElementById('main');   /* #main rollt, nicht das Fenster */
+  const fuss = document.querySelector('.ueb-fuss'), kopf = document.querySelector('header.topbar');
+  if (!el || !kasten || !fuss || el.classList.contains('hidden')) return;
+  const r = el.getBoundingClientRect();
+  const oben = (kopf ? Math.max(0, kopf.getBoundingClientRect().bottom) : 0) + 8, unten = fuss.getBoundingClientRect().top - 4;
+  let weg = 0;
+  if (r.top < oben) weg = r.top - oben;
+  else if (r.bottom > unten) weg = Math.min(r.bottom - unten, r.top - oben);
+  if (!weg) return;
+  kasten.scrollBy({ top: weg, behavior: REDUCED_MOTION ? 'instant' : 'smooth' });
 }
 
 /* ---------- Verdrahtung ---------- */

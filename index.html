@@ -39,6 +39,12 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
+<!-- Die Schriften der Kopfleiste zuerst, damit sie beim Start nicht nachrückt (18.12.2026). -->
+<link rel="preload" as="font" type="font/woff2" href="./fonts/scheherazade-new-400-ar.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/inter-700-lat.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/inter-800-lat.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/inter-400-lat.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/inter-600-lat.woff2" crossorigin>
 <style>
 /* ═══ SCHRIFTEN, ab dem 18.08.2026 aus der App statt von Google (C7) ═══
    Freigegeben von Elias: "c7 passt, ich habs aber so verstanden das die
@@ -879,7 +885,7 @@ main{
 #screen-home,
 #screen-learn{padding-top:var(--sp-1);}
 .screen{display:none;}
-.screen.active{display:block;animation:screenIn var(--dur-3) var(--ease-out);}
+.screen.active{display:block;animation:screenIn var(--dur-3) var(--ease-out) backwards;}
 /* ⭐ Nach dem Neuladen auf einem anderen Bildschirm bleibt die Startseite
    unsichtbar, bis der alte Bildschirm wieder steht (js/init.js, 25.09.2026).
    Elias: „ich möchte aber gar nciht die startseite sehen". */
@@ -1852,7 +1858,7 @@ html.neuladen-wartet #screen-home{visibility:hidden;}
 .cat-tab:active{transform:scale(.96);}
 .cat-tab.active{background:var(--surface-3);color:#fff;box-shadow:var(--sh-1);}
 .cat-pane.hidden{display:none;}
-.cat-pane{animation:fadeIn var(--dur-2) var(--ease-out);}
+.cat-pane{animation:fadeIn var(--dur-2) var(--ease-out) backwards;}
 
 .list-row{
   display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);
@@ -1904,7 +1910,7 @@ html.neuladen-wartet #screen-home{visibility:hidden;}
   position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);
   text-align:center;color:#fff;
   text-shadow:0 2px 18px rgba(0,0,0,.75);
-  animation:feierAuf 1.7s var(--ease-out) forwards;
+  animation:feierAuf 1.7s var(--ease-out) both;
 }
 .feier-banner .fb-text{font-weight:800;letter-spacing:-.01em;line-height:1.15;}
 .feier-banner .fb-sub{margin-top:var(--sp-2);color:var(--text-dim);font-size:var(--fs-sm);}
@@ -1928,7 +1934,7 @@ html.neuladen-wartet #screen-home{visibility:hidden;}
   color:var(--text);font-family:var(--font-ui);font-size:var(--fs-sm);font-weight:700;
   padding:var(--sp-1) var(--sp-3);border-radius:var(--r-full);
   white-space:nowrap;
-  animation:feierChipAuf 1.2s var(--ease-out) forwards;
+  animation:feierChipAuf 1.2s var(--ease-out) both;
 }
 .feier-chip-gut{border-color:var(--green);color:var(--green);}
 .feier-chip-schlecht{border-color:var(--red-bright);color:var(--red-bright);}
@@ -2174,7 +2180,7 @@ html.neuladen-wartet #screen-home{visibility:hidden;}
   background:var(--surface-3);border:1px solid var(--border-strong);border-radius:var(--r-4);
   padding:var(--sp-4);box-shadow:var(--sh-3);
   display:flex;flex-direction:column;gap:var(--sp-3);
-  animation:popIn var(--dur-3) var(--ease-spring);
+  animation:popIn var(--dur-3) var(--ease-spring) backwards;
 }
 .wk-kopfzeile{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);}
 .wk-marken{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;min-width:0;}
@@ -2357,6 +2363,9 @@ html.neuladen-wartet #screen-home{visibility:hidden;}
 /* Die drei Wege IN die Sammlung (Goal, Punkte 8–10). */
 .gp-sammlung{display:block;margin-top:var(--sp-2);background:none;border:none;padding:0;color:var(--red-soft);font:inherit;font-size:var(--fs-sm);font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px;}
 .ueb-warum{display:inline-flex;align-items:center;gap:6px;margin-top:var(--sp-2);background:var(--surface-3);border:1px solid var(--border-strong);border-radius:var(--r-full);color:var(--text);padding:6px 12px;font:inherit;font-size:var(--fs-sm);font-weight:700;cursor:pointer;line-height:1.8;max-width:100%;flex-wrap:wrap;}
+/* „Regeln in diesem Satz:" nach einer falschen Antwort (uebungRegelnImSatz). */
+.ueb-regeln{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-2);margin-top:var(--sp-3);font-size:var(--fs-sm);}
+.ueb-regeln .ueb-warum{margin-top:0;text-align:start;}
 .rz[data-regelkarte]{cursor:pointer;}
 /* Die Suche vom Start (11.09.2026 abends): oben die Wörter, darunter die
    Regeln — je ein Block mit Kopfzeile. Bis dahin stand hier `.such-regeln`,
@@ -2971,7 +2980,13 @@ html.neuladen-wartet #screen-home{visibility:hidden;}
   padding:var(--sp-3) 0;
   background:linear-gradient(to top, var(--bg) 74%, transparent);
 }
-.ueb-knoepfe{display:flex;gap:var(--sp-2);margin-left:auto;}
+.ueb-knoepfe{display:flex;gap:var(--sp-2);margin-left:auto;flex:0 0 auto;}
+/* Das Schild mit der Herkunft steht NEBEN den Knöpfen, nie darüber. `.chip` ist
+   sonst frei gesetzt (position:absolute) und lag mit einem langen Namen über
+   „Weiter": der Tipp traf das Schild. Elias, 18.12.2026: „manchmal kommt kein
+   weiter knopf". Bewacht von werkzeuge/pruefe-satzmodus-knoepfe.mjs. */
+.ueb-fuss .chip{position:static;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.ueb-fuss .chip:empty{visibility:hidden;}
 /* Platz für den festen Fuß, damit der Hinweis nicht darunter verschwindet. */
 .ueb-box{padding-bottom:calc(var(--sp-5) + 56px);}
 
@@ -3184,7 +3199,7 @@ html.neuladen-wartet #screen-home{visibility:hidden;}
 .qfp-backdrop{
   position:fixed;inset:0;background:rgba(0,0,0,.66);z-index:650;
   backdrop-filter:blur(3px);
-  animation:fadeIn var(--dur-2) ease;
+  animation:fadeIn var(--dur-2) ease backwards;
 }
 
 /* =====================================================================
@@ -3425,7 +3440,7 @@ html.neuladen-wartet #screen-home{visibility:hidden;}
   background:var(--surface-3);border:1px solid var(--border-strong);border-radius:var(--r-4);
   padding:var(--sp-4);box-shadow:var(--sh-3);
   display:flex;flex-direction:column;gap:var(--sp-3);
-  animation:popIn var(--dur-3) var(--ease-spring);
+  animation:popIn var(--dur-3) var(--ease-spring) backwards;
 }
 .note-editor textarea{
   width:100%;min-height:120px;resize:vertical;
@@ -3528,7 +3543,7 @@ html.neuladen-wartet #screen-home{visibility:hidden;}
      mit popIn fuhr sie „von mittig links" ins Bild (Elias 20.09.2026: „das
      sieht sehr komisch aus … direkt einfach mittig auftaucht ohne das es
      davor versetzt ist"). Hier nur ein kurzes Aufblenden von unten. */
-  animation:kartenAuf var(--dur-2) ease-out;
+  animation:kartenAuf var(--dur-2) ease-out backwards;
 }
 @keyframes kartenAuf{
   from{opacity:0;transform:translateY(14px);}
@@ -4282,7 +4297,7 @@ button:disabled{cursor:default;}
   background:var(--surface-3);border:1px solid var(--border-strong);border-radius:var(--r-4);
   padding:var(--sp-4);box-shadow:var(--sh-3);
   display:flex;flex-direction:column;gap:var(--sp-3);
-  animation:popIn var(--dur-3) var(--ease-spring);
+  animation:popIn var(--dur-3) var(--ease-spring) backwards;
 }
 .ap-header{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);}
 /* Übersicht der markierten Stellen (09.11.2026, js/quran-markierung.js): breiter als die
@@ -4682,7 +4697,7 @@ button:disabled{cursor:default;}
   padding:var(--sp-3) var(--sp-4);box-shadow:var(--sh-3);
   display:flex;flex-direction:column;gap:var(--sp-3);
   transform-origin:top center;
-  animation:klappAuf var(--dur-2) var(--ease-out);
+  animation:klappAuf var(--dur-2) var(--ease-out) backwards;
 }
 .qa-zeile{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);}
 .qa-titel{font-size:var(--fs-sm);font-weight:700;color:var(--text-dim);}
@@ -6900,14 +6915,8 @@ body[data-wurzelfarbe="aus"]    .wz-ar .fm{color:var(--text);text-shadow:none;}
           <span class="qa-titel">Anzeigen</span>
           <div class="qa-modi" id="quranModi">
             <button class="qa-modus" data-quranmodus="beide">Beides</button>
-            <button class="qa-modus" data-quranmodus="ar" lang="ar">عَرَبِيّ</button>
-            <!-- ⭐ Die Beschriftung folgt der GEWÄHLTEN Übersetzung. Elias am
-                 08.09.2026: „ich glaube da sollte bei deutsch so
-                 deutsch/englisch stehen" — der Knopf hieß fest „Deutsch" und
-                 zeigte trotzdem Englisch, wenn er Englisch gewählt hatte.
-                 Gesetzt wird der Text in wendeQuranAnsichtAn().
-                 [[widerspruch_liegt_in_der_beschriftung]] -->
-            <button class="qa-modus" id="qaModusUeb" data-quranmodus="de">Deutsch</button>
+            <button class="qa-modus" id="qaModusDe" data-quranmodus="nurde" data-nicht-uebersetzen>Deutsch</button>
+            <button class="qa-modus" id="qaModusUeb" data-quranmodus="nuren">Englisch</button>
           </div>
         </div>
         <!-- Elias am 08.09.2026: „ich will auch die englische übersetzung
@@ -6945,9 +6954,9 @@ body[data-wurzelfarbe="aus"]    .wz-ar .fm{color:var(--text);text-shadow:none;}
         <div class="qa-zeile" id="qaZeileUeb">
           <span class="qa-titel">Übersetzung</span>
           <div class="qa-modi" id="quranUeb">
+            <button class="qa-modus" data-quranueb="beide">Beide</button>
             <button class="qa-modus" data-quranueb="de">Deutsch</button>
             <button class="qa-modus" data-quranueb="en">Englisch</button>
-            <button class="qa-modus" data-quranueb="beide">Beide</button>
           </div>
         </div>
         <!-- ⛔ AUSGEBAUT am 08.09.2026: „auch bei dem punkt englische ausgabe, das
@@ -6967,6 +6976,16 @@ body[data-wurzelfarbe="aus"]    .wz-ar .fm{color:var(--text);text-shadow:none;}
         <p class="qa-hinweis hidden" id="qaHinweisEn">Die englische Übersetzung
           kommt von api.quran.com und braucht beim ersten Mal Internet.
           Danach steht sie auch offline.</p>
+        <!-- Tajweed-Farben (18.12.2026, js/quran-farben.js). Elias: „Ich möchte in all meinen apps in den Koran
+             Einstellungen haben, dass man dort tajweed Hilfe (also nur die Farben) an und ausschalten kann.“
+             Über der Rezitation: „mache die tajweed farben einstellung über dem rezitator in allen meinen apps“ -->
+        <div class="qa-zeile" id="qaZeileTajweed">
+          <span class="qa-titel">Tajweed-Farben</span>
+          <div class="qa-modi" id="quranTajweed">
+            <button class="qa-modus" data-qurantajweed="aus" aria-label="Tajweed-Farben: aus">Aus</button>
+            <button class="qa-modus" data-qurantajweed="an" aria-label="Tajweed-Farben: an">An</button>
+          </div>
+        </div>
         <!-- Elias am 08.09.2026: „was ist mit den rezitatoren, können wir die
              auch nehmen und auch die funktion einbauen die diese seite hat mit
              dem mitlesen (wenn dan aber in den quran einstellungen aktivieren
@@ -7027,15 +7046,6 @@ body[data-wurzelfarbe="aus"]    .wz-ar .fm{color:var(--text);text-shadow:none;}
           <div class="qa-modi" id="quranVerfolgen">
             <button class="qa-modus" data-quranverfolgen="an" aria-label="Verfolgen: an">An</button>
             <button class="qa-modus" data-quranverfolgen="aus" aria-label="Verfolgen: aus">Aus</button>
-          </div>
-        </div>
-        <!-- Tajweed-Farben (18.12.2026, js/quran-farben.js). Elias: „Ich möchte in all meinen apps in den Koran
-             Einstellungen haben, dass man dort tajweed Hilfe (also nur die Farben) an und ausschalten kann.“ -->
-        <div class="qa-zeile" id="qaZeileTajweed">
-          <span class="qa-titel">Tajweed-Farben</span>
-          <div class="qa-modi" id="quranTajweed">
-            <button class="qa-modus" data-qurantajweed="aus" aria-label="Tajweed-Farben: aus">Aus</button>
-            <button class="qa-modus" data-qurantajweed="an" aria-label="Tajweed-Farben: an">An</button>
           </div>
         </div>
         <div class="qa-zeile" id="qaZeileAr">

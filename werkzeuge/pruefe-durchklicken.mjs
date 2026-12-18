@@ -101,6 +101,10 @@ const DURCHGANG = (stoerung) => `(async () => {
       const eingabe = document.getElementById('uebEingabe');
       if (option) { option.click(); await warte(300); }
       else if (sichtbar(eingabe)) { eingabe.value = 'Probe'; eingabe.dispatchEvent(new Event('input', { bubbles: true })); }
+      else {   /* Antipp-Übung: erst ein Wort, denn ein leeres „Prüfen“ zählt seit 18.12.2026 nicht mehr */
+        const wort = [...box.querySelectorAll('#uebSatz [data-uebidx]')].find(sichtbar);
+        if (wort) { wort.click(); await warte(200); }
+      }
       const pruefen = document.getElementById('btnUebPruefen');
       if (sichtbar(pruefen) && !pruefen.disabled) { pruefen.click(); await warte(300); }
       geantwortet = sichtbar(document.getElementById('btnUebWeiter')) || !!box.querySelector('.richtig, .falsch');

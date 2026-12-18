@@ -224,6 +224,10 @@ function quranFarbenWort(el, stuecke) {
   let ab = 0;
   for (const k of knoten) {
     const text = k.nodeValue, ende = ab + text.length;
+    if (k.parentElement.closest(".tj-buchstabe")) {
+      ab = ende;
+      continue;
+    }
     const teile = document.createDocumentFragment();
     let bis = ab;
     for (const s of stuecke) {

@@ -1274,6 +1274,12 @@ function renderFavListe(suchend){
   document.getElementById('surahFavList').innerHTML = favs.map(surahZeile).join('');
 }
 
+/* Korantext und Übersetzung kurz nach dem Start laden (18.12.2026), damit die erste Sure nicht erst leer dasteht
+   und dann springt. Elias: „gucke in allen apps obs sonst noch sowas gibt und das soll dann gefixt werden“. */
+if (typeof addEventListener === 'function') addEventListener('load', ()=> setTimeout(()=>{
+  Promise.resolve(ladeQuranText()).catch(e => stillerFehler('Korantext vorladen', e));
+}, 1500), { once:true });
+
 function renderSurahList(filter){
   const q = (filter||'').trim().toLowerCase();
   /* Vor dem Aufbau festhalten, ob wir aus einer offenen Sure kommen - nur dann
@@ -1522,18 +1528,12 @@ async function zeigeQuranEn(sureId){
  *  einschalten, sonst findet er seinen Leser nach dem Update nicht wieder.
  *  Dieselbe Ueberlegung wie bei `darstellung` unten. */
 function quranUebersetzung(){
+  const nur = quranAnzeigen();
+  if (nur !== 'beide') return nur === 'nuren' ? 'en' : 'de';
   const u = SETTINGS.quranUeb;
   return (u === 'en' || u === 'beide') ? u : 'de';
 }
 
-/** Beschriftung des dritten „Anzeigen"-Knopfes, passend zur gewaehlten
- *  Uebersetzung. ⛔ Die Schluessel sind dieselben drei Werte, die
- *  quranUebersetzung() zurueckgibt — kommt dort einer dazu, faellt er hier auf
- *  „Deutsch" zurueck und ist damit sichtbar falsch, nicht still. */
-/* 24.11.2026, Elias in der Talib-Sitzung: „übrigens sollen die englischen und deutschen überstzungen
-   heißen und nicht beim namen nennen und bei englisch soll englisch/deutsch stehen“ und „das soll in
-   all meinen apps so sein“. Also „Englisch“, nicht „English“ (wie Talib, Commit 8ce24bf). */
-const QURAN_UEB_TITEL = { de: 'Deutsch', en: 'Englisch', beide: 'Deutsch/Englisch' };
 
 /* ⭐ Die Schriftart des Lesers (08.09.2026). Elias mit Bild von
    diegebetszeiten.de: „ich möchte unebdingt diese schriftart haben" — gemessen
@@ -1707,9 +1707,20 @@ function quranWortSpans(text){
     .join(' ');
 }
 
+/* „Anzeigen“: Beides · Deutsch · Englisch (18.12.2026). Elias, mit Bild: „in allen apps soll bei vers für vers
+   die option arabisch weg fallen, anstelle dessen soll dort deutsch stehen und englisch bei dem anderen
+   bleiben.“ 'nurde' und 'nuren' zeigen nur die Übersetzung in dieser Sprache, ohne Arabisch. Alte Werte:
+   'ar' gibt es nicht mehr und gilt als Beides, 'de' hieß „nur die gewählte Übersetzung“. */
+function quranAnzeigen(){
+  const m = SETTINGS.quranModus;
+  if (m === 'nurde' || m === 'nuren') return m;
+  if (m === 'de') return SETTINGS.quranUeb === 'en' ? 'nuren' : 'nurde';
+  return 'beide';
+}
 function quranAnsicht(){
   return {
-    modus: SETTINGS.quranModus || 'beide',
+    modus: quranAnzeigen() === 'beide' ? 'beide' : 'de',
+    anzeigen: quranAnzeigen(),
     uebersetzung: quranUebersetzung(),
     enAusgabe: quranEnAusgabe(),
     schrift: quranSchrift(),
@@ -1936,7 +1947,7 @@ function wendeQuranAnsichtAn(){
   passeBasmalaAn();
 
   document.querySelectorAll('[data-quranmodus]').forEach(b =>
-    b.classList.toggle('active', b.dataset.quranmodus === a.modus));
+    b.classList.toggle('active', b.dataset.quranmodus === a.anzeigen));
   document.querySelectorAll('[data-qurandarstellung]').forEach(b =>
     b.classList.toggle('active', b.dataset.qurandarstellung === a.darstellung));
   /* Der Satz unter „Vers für Vers / Fließtext“ (30.11.2026, aus Talib, Begründung am Markup in index.html). */
@@ -1946,12 +1957,6 @@ function wendeQuranAnsichtAn(){
   if (hinweisL) hinweisL.classList.toggle('hidden', a.darstellung !== 'liste');
   document.querySelectorAll('[data-quranueb]').forEach(b =>
     b.classList.toggle('active', b.dataset.quranueb === a.uebersetzung));
-  /* ⭐ Der dritte Knopf unter „Anzeigen" heisst nicht mehr fest „Deutsch".
-     Er schaltet die UEBERSETZUNGSzeile ein — welche das ist, entscheidet die
-     Zeile „Uebersetzung" darunter. Elias: „ich glaube da sollte bei deutsch so
-     deutsch/englisch stehen". [[widerspruch_liegt_in_der_beschriftung]] */
-  const knopfUeb = document.getElementById('qaModusUeb');
-  if (knopfUeb) knopfUeb.textContent = QURAN_UEB_TITEL[a.uebersetzung] || 'Deutsch';
   document.querySelectorAll('[data-quranschrift]').forEach(b =>
     b.classList.toggle('active', b.dataset.quranschrift === a.schrift));
   document.querySelectorAll('[data-quranenausgabe]').forEach(b =>
@@ -2008,7 +2013,11 @@ function wendeQuranAnsichtAn(){
      nicht einstellen. Die Wahl selbst bleibt gespeichert und gilt wieder,
      sobald er auf „Kästchen" wechselt. */
   const zeileUeb = document.getElementById('qaZeileUeb');
-  if (zeileUeb) zeileUeb.classList.toggle('hidden', nurListe);
+  /* Bei „Deutsch“ und „Englisch“ steht die Sprache schon fest. */
+  if (zeileUeb) zeileUeb.classList.toggle('hidden', nurListe || a.anzeigen !== 'beide');
+  /* Die Größe heißt nach der Sprache, die gerade dasteht. */
+  const groesseTitel = document.querySelector('#qaZeileDe .qa-titel');
+  if (groesseTitel) groesseTitel.textContent = a.uebersetzung === 'en' ? 'Englisch' : 'Deutsch';
   document.querySelectorAll('[data-qurangroesse]').forEach(b=>{
     const [feld, richtung] = b.dataset.qurangroesse.split(':');
     const wert = feld === 'ar' ? a.ar : a.de;
@@ -2065,6 +2074,8 @@ document.getElementById('quranModi').addEventListener('click', (e)=>{
   SETTINGS.quranModus = knopf.dataset.quranmodus;
   saveSettings();
   wendeQuranAnsichtAn();
+  /* Die andere Sprache steht erst in den Zeilen, wenn sie geholt ist. */
+  if (OFFENE_SURE) zeigeQuranEn(OFFENE_SURE);
 });
 
 document.getElementById('quranSchrift')?.addEventListener('click', async (e)=>{
@@ -2681,6 +2692,9 @@ async function openSurah(id, opt){
   try{
     const text = await ladeQuranText();
     if (!text || !text[id]) throw new Error('Sure nicht im lokalen Text');
+    /* Auch die zweite Übersetzung abwarten (höchstens 0,8 s): nachgetragen schöbe sie die Verse nach unten. */
+    if (quranUebersetzung() !== 'de') await Promise.race([Promise.resolve(holeQuranEn(id)).catch(e => stillerFehler('Zweite Übersetzung', e)), new Promise(f => setTimeout(f, 800))]);
+    if (OFFENE_SURE !== id) return;
     VERSE_CACHE[id] = text[id].map(([ar, de], i) => ({
       verse_key: `${id}:${i+1}`, text_uthmani: ar, translations: [{ text: de }]
     }));

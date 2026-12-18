@@ -267,8 +267,18 @@ function overlayAuf(id){
    ⚠️ history.back() wirkt erst im naechsten Zug. Fuer den Nutzer ist das
    unsichtbar, aber wer direkt danach den geschlossenen Zustand abfragt,
    bekommt noch den alten. */
+/* ⛔ Zweimal schnell auf Schließen getippt, ging es zwei Schritte zurück: der
+   zweite Tipp kam, bevor das erste Zurück wirkte. Aus dem Satzmodus flog man
+   so heraus, ohne „Weiter" (gefunden von der Sitzung der Deutsch-App,
+   18.12.2026). Solange ein Zurück unterwegs ist, zählt der zweite Tipp nicht;
+   nach 1 s gilt es als verloren. Bewacht von
+   werkzeuge/pruefe-satzmodus-knoepfe.mjs. */
+let OVERLAY_ZU_SEIT = 0;
+window.addEventListener('popstate', () => { OVERLAY_ZU_SEIT = 0; });
 function overlayZuUeberHistorie(id){
   if ((history.state || {}).overlay !== id) return false;
+  if (OVERLAY_ZU_SEIT && Date.now() - OVERLAY_ZU_SEIT < 1000) return true;
+  OVERLAY_ZU_SEIT = Date.now();
   history.back();
   return true;
 }

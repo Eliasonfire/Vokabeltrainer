@@ -187,6 +187,25 @@ function animateNumber(el, to, suffix, dur){
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(setzen);
 })();
 
+/* ⭐ Die Schriften gleich nach dem Start laden (18.12.2026). Der Browser holt eine Schrift erst, wenn ein
+   Text sie braucht; beim ersten Öffnen von „Lernen“ stand das Wort darum kurz in einer Ersatzschrift da und
+   sprang dann auf seine Breite. Elias: „wenn ich den lernmodus das erste mal auf mache dann verrückt das
+   immer ein kleines bisschen und dann wirds normal, fix das in allen apps“. Geladen werden alle Schnitte
+   der Schriften aus --font-ar, --font-lern und --font-ui; sie liegen im Offline-Vorrat. */
+(function schriftenVorladen(){
+  if (!document.fonts || !document.fonts.forEach) return;
+  const laden = ()=>{
+    const stil = getComputedStyle(document.documentElement);
+    const namen = new Set();
+    for (const feld of ['--font-ar', '--font-lern', '--font-ui'])
+      for (const n of stil.getPropertyValue(feld).split(',').slice(0, 2)) namen.add(n.replace(/["']/g, '').trim());
+    document.fonts.forEach(f => {
+      if (f.status === 'unloaded' && f.family.replace(/["']/g, '') !== 'Amiri' && (namen.has(f.family.replace(/["']/g, '')) || /Uthmanic/.test(f.family))) f.load().catch(e => stillerFehler('Schrift vorladen', e));
+    });
+  };
+  if (document.readyState === 'complete') laden(); else addEventListener('load', laden, { once:true });
+})();
+
 /* ===================== AKZENTFARBE (20.08.2026) =====================
 
    Elias, nachdem er die Vergleichsseite durchgesehen hatte: „die farben die

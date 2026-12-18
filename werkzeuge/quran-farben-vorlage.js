@@ -3,7 +3,9 @@
 
    Vorbild: faerbeAlles() in „Quran Trainer/web/js/koran.js“. Gefärbt wird NACH den markierten Stellen
    (tajweedZeichnen() in js/quran-markierung.js ruft quranFarbenZeichnen() als Letztes): deren Spannen
-   bleiben stehen, gefärbt wird der Text in ihnen. textContent bleibt Zeichen für Zeichen gleich, darum
+   bleiben stehen und behalten ihre Farbe, gefärbt wird nur der Text daneben. Elias am 18.12.2026 mit Bild
+   aus 18:46 (Tajweed-Farbe über der Markierung): „die markierung wird überhaupt nicht angezeigt obwohl
+   dort eine ist, das muss in allen apps gefixt werden“. textContent bleibt Zeichen für Zeichen gleich, darum
    zeigen gespeicherte Markierungen weiter auf ihren Buchstaben, ob die Farben an sind oder aus.
 
    Der Schalter heißt SETTINGS.quranTajweed. Das Präfix „quran“ ist Absicht: solche Einstellungen
@@ -44,6 +46,7 @@ function quranFarbenWort(el, stuecke){
   let ab = 0;
   for (const k of knoten){
     const text = k.nodeValue, ende = ab + text.length;
+    if (k.parentElement.closest('.tj-buchstabe')){ ab = ende; continue; }   // seine Markierung gewinnt
     const teile = document.createDocumentFragment();
     let bis = ab;
     for (const s of stuecke){

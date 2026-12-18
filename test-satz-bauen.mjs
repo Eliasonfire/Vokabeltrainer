@@ -76,6 +76,7 @@ function lade(uebungQuelle){
   ctx.todayStr = () => '2026-10-04';
   ctx.LS = { _d:{}, get(k, d){ return (k in this._d) ? this._d[k] : d; }, set(k, v){ this._d[k] = v; } };
   ctx.kapitelBeschriftung = () => '';   // herkunft() in js/saetze.js: die Zeile unter der Aufgabe, hier ohne Belang
+  ctx.requestAnimationFrame = () => 0;   // das Rollen nach der Antwort braucht ein echtes Bild
   vm.createContext(ctx);
   const DATEIEN = ['vocab-data.js', 'data/beispielsaetze.js', 'data/fachbegriffe.js', 'grammar-data.js', 'lehrbuch-saetze.js', 'regelsammlung-data.js',
     ...fs.readdirSync(path.join(W, 'data')).filter(f => /^vokabeln-.*\.js$/.test(f)).map(f => 'data/' + f),

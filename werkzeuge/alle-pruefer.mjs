@@ -388,6 +388,8 @@ const PRUEFER = [
   /* 18.12.2026: die Tajweed-Farben sind in allen vier Apps mit Quran-Leser dieselbe erzeugte Datei und
      färben jeden Vers wie der Korantrainer; ändert sich dort eine Regel, wird es hier rot. */
   ['werkzeuge/quran-farben-bauen.mjs', ['--pruefen']],
+  /* Und eine Markierung von ihm bleibt dabei sichtbar (18:46, 18.12.2026). */
+  ['werkzeuge/pruefe-markierung-farbe.mjs', []],
   /* ⭐⭐ Neu am 09.09.2026, die Schwesterpruefung zu pruefe-abgleich.mjs: dort
      zwei GERAETE, hier zwei ZEITPUNKTE. In js/einstellungen.js stand zweimal
      derselbe Satz („wer eine Sicherung einspielte, verlor X lautlos") — und
@@ -1015,6 +1017,23 @@ const PRUEFER = [
      keine zwei gleich aussehenden Knöpfe, Stelle im Satz vorhanden), auch mit „alle Karten
      bekannt" (nur im Probe-Browser). Elias: „mach prüfer 1 für arabisch". Rund 3 Sekunden. */
   ['werkzeuge/pruefe-aufgaben.mjs', []],
+  /* 18.12.2026 — spielt jede Satzmodus-Übung und „Gemischt“ durch, richtig und falsch: „Weiter“ kommt,
+     die Wertung stimmt, nach jeder falschen Antwort steht eine Regel. Elias: „alles durchgeklickt und
+     probiert werden sowohl richtige als auch falsche antworten und geguckt werden ob dann auch die
+     regeln angezeigt werden damit man sich korrigieren kann“. Hier eine Stichprobe von 8 Aufgaben je
+     Übung; alles zusammen steht im Kopf der Datei. Der Störtest nimmt die Regeln weg. */
+  ['werkzeuge/satzmodus-durchspielen.mjs', ['--teil', '1', '--je', '8', '--port', '8394']],
+  ['werkzeuge/satzmodus-durchspielen.mjs', ['--stoertest', '--teil', '1', '--je', '5', '--nur', 'satz-bauen,uebersetzen', '--port', '8395']],
+  /* 18.12.2026 — im Satzmodus liegt nach einer falschen Antwort nichts unter oder über den festen Knöpfen,
+     und ein Doppeltipp auf Schließen schließt nur die Regelkarte. Vorher: 269 von 269 Regeln bei 375 × 667
+     unter den Knöpfen, 114 Schilder über „Beenden“ oder „Weiter“. Elias: „manchmal kommt kein weiter knopf“. */
+  ['werkzeuge/pruefe-satzmodus-knoepfe.mjs', []],
+  ['werkzeuge/pruefe-satzmodus-knoepfe.mjs', ['--stoertest', '--je', '4', '--port', '8398']],
+  /* 18.12.2026 — beim ersten Öffnen rückt nichts nach, und kein Fenster flackert. Elias: „hier wenn ich den
+     lernmodus das erste mal auf mache dann verrückt das immer ein kleines bisschen“. */
+  ['werkzeuge/pruefe-spruenge.mjs', []],
+  ['werkzeuge/pruefe-spruenge.mjs', ['--stoertest', '--port', '8407']],
+  ['test-einblenden-ohne-flackern.mjs', []],
   /* 13.11.2026 — das Übungs-Nachschlagewerk (uebungLexikon) führt jede Mehrzahl zur Einzahlkarte, nie
      zu einer Mehrzahlkarte. Vorher hatte Übung 18 dadurch 0 Aufgaben. Elias: „ja prüfe, vielleicht
      einen prüfer dafür mcahen aber idk". Rund 10 Sekunden. */

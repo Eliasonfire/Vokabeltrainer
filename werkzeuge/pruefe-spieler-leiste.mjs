@@ -218,7 +218,7 @@ console.log('4. Koran-Einstellungen: im Listenmodus keine Zeile „Übersetzung"
   pruefe('… und niemand greift mehr nach dem entfernten Element', false, /getElementById\('qaHinweis(Liste|Geraet)'\)/.test(quranNackt));
   pruefe('die Zeile hat eine Kennung im Markup', true, /id="qaZeileUeb"/.test(htmlNackt));
   pruefe('… und verschwindet, wenn die Darstellung „Liste" ist', true,
-    /const nurListe = a\.darstellung === 'liste';[\s\S]{0,900}zeileUeb\.classList\.toggle\('hidden', nurListe\)/.test(quranNackt));
+    /const nurListe = a\.darstellung === 'liste';[\s\S]{0,900}zeileUeb\.classList\.toggle\('hidden', nurListe(?: \|\| [^)]+)?\)/.test(quranNackt));
 }
 
 /* ============================ 5. Störtests ================================ */

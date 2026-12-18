@@ -83,6 +83,7 @@ function lade(uebungQuelle){
   ctx.LS = { get: (k, d) => d, set(){} };
   ctx.shuffle = a => a.slice();
   ctx.toast = () => {};
+  ctx.requestAnimationFrame = () => 0;   // das Rollen nach der Antwort braucht ein echtes Bild
   ctx.kapitelBeschriftung = () => '';
   ctx.escapeHtml = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   vm.createContext(ctx);

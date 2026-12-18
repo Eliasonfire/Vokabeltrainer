@@ -430,7 +430,7 @@ function tajweedZeichnen(){
       tajweedWortFaerben(span, text, farbig);
     });
   });
-  /* Die Tajweed-Farben (js/quran-farben.js) zuletzt: sie färben den Text IN den Spannen der Markierungen. */
+  /* Die Tajweed-Farben (js/quran-farben.js) zuletzt: sie färben alles außer den markierten Buchstaben. */
   if (typeof quranFarbenZeichnen === 'function') quranFarbenZeichnen();
 }
 

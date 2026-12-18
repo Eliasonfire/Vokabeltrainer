@@ -108,7 +108,7 @@ function kontext(quelltext, uebungen){
   /* Für uebungWeiter(): je Übung drei Aufgaben, „Gemischt" hängt sie aneinander. */
   k.uebungenAufbauen = () => Object.fromEntries(k.UEBUNGEN.map(m => [m.id, [1, 2, 3].map(i => ({ modus: m, i }))]));
   k.uebungGemischteListe = nachModus => Object.values(nachModus).flat();
-  for (const f of ['uebungAnsicht', 'renderUebungsLeiste', 'renderSentence', 'toast', 'renderUebung']) k[f] = () => {};
+  for (const f of ['uebungAnsicht', 'renderUebungsLeiste', 'renderSentence', 'toast', 'renderUebung', 'requestAnimationFrame']) k[f] = () => {};
   vm.createContext(k);
   vm.runInContext('const UEB_ZEIT_SCHAETZUNG = ' + mSchaetzung[1] + ';\n' + quelltext, k);
   k.lauf = (ausdruck) => vm.runInContext(ausdruck, k);

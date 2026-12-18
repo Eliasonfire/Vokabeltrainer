@@ -1117,6 +1117,11 @@ export const PFLEGEPLAN = [
     veralten: [
       { routine: W, schritt: '1c.8c', beleg: 'node werkzeuge/regelpruefung-seite.mjs', werkzeug: 'werkzeuge/regelpruefung-seite.mjs',
         wie: 'die Regelprüfungs-Seite wird mit jeder neuen Regel neu gebaut' },
+      /* 18.12.2026 (v822): „Regeln in diesem Satz:“ nach einer falschen Antwort ohne eigene Regel
+         (uebungRegelnImSatz in js/uebung.js). Neue Sätze und Regeln wirken von selbst mit: gelesen
+         werden die Markierungen am Satz und die Rolle jedes Wortes. */
+      { routine: W, schritt: '1b.6', beleg: 'node werkzeuge/alle-pruefer.mjs',
+        wie: 'satzmodus-durchspielen.mjs spielt im Sammellauf jede Übung und „Gemischt“ richtig und falsch durch: rot ohne Weiter-Knopf, bei falscher Wertung und wenn nach einer falschen Antwort keine Regel steht; pruefe-satzmodus-knoepfe.mjs wird rot, wenn Rückmeldung, Regel oder Schild mit den festen Knöpfen zusammenstoßen; die Störtests laufen mit' },
       /* ⭐ 11.10.2026: die Seite wird geteilt veröffentlicht (kleine Seite +
          Inhaltsdatei, werkzeuge/seite-teilen.mjs), weil eine Sitzung die große
          Datei vor jedem Neuveröffentlichen ganz lesen müsste. Der Erzeuger
