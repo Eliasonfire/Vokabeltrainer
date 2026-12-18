@@ -7029,6 +7029,15 @@ body[data-wurzelfarbe="aus"]    .wz-ar .fm{color:var(--text);text-shadow:none;}
             <button class="qa-modus" data-quranverfolgen="aus" aria-label="Verfolgen: aus">Aus</button>
           </div>
         </div>
+        <!-- Tajweed-Farben (18.12.2026, js/quran-farben.js). Elias: „Ich möchte in all meinen apps in den Koran
+             Einstellungen haben, dass man dort tajweed Hilfe (also nur die Farben) an und ausschalten kann.“ -->
+        <div class="qa-zeile" id="qaZeileTajweed">
+          <span class="qa-titel">Tajweed-Farben</span>
+          <div class="qa-modi" id="quranTajweed">
+            <button class="qa-modus" data-qurantajweed="aus" aria-label="Tajweed-Farben: aus">Aus</button>
+            <button class="qa-modus" data-qurantajweed="an" aria-label="Tajweed-Farben: an">An</button>
+          </div>
+        </div>
         <div class="qa-zeile" id="qaZeileAr">
           <span class="qa-titel">Arabisch</span>
           <div class="qa-stufen">
@@ -8375,6 +8384,7 @@ Teil 3</span>
 <script src="js/uebung.js"></script>
 <script src="js/quran.js"></script>
 <script src="js/quran-audio.js"></script>
+<script src="js/quran-farben.js"></script>
 <script src="js/quran-markierung.js"></script>
 <script src="js/hoeren.js"></script>
 <script src="js/wurzel.js"></script>

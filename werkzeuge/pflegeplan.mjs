@@ -1274,7 +1274,7 @@ export const PFLEGEPLAN = [
      erst sein Handy; der Punkt steht in der To-Do. */
   {
     funktion: 'Quran-Leser und Quranbezug der Vokabeln',
-    dateien: ['js/quran.js', 'js/quran-audio.js', 'js/quran-markierung.js', 'surah-data.js', 'quran-seiten.js', 'quran-verszeichen.js', 'quran-text.js'],
+    dateien: ['js/quran.js', 'js/quran-audio.js', 'js/quran-markierung.js', 'js/quran-farben.js', 'surah-data.js', 'quran-seiten.js', 'quran-verszeichen.js', 'quran-text.js'],
     bildschirme: ['screen-quran', 'screen-quranfull'],
     neuerInhalt: { routine: W, schritt: '6', beleg: 'node pruefe-quran.js',
       wie: 'Quranbezüge neuer Vokabeln werden gegen den Qurantext gehalten' },
@@ -1287,6 +1287,9 @@ export const PFLEGEPLAN = [
        data/auswendig.json; vt_suraGelesen wertet die App selbst aus (Ringe). */
     eingaben: { routine: W, schritt: '1c.1b', beleg: 'node werkzeuge/tajweed-markierungen.mjs', werkzeug: 'werkzeuge/tajweed-markierungen.mjs',
       wie: 'seine Tajweed-Markierungen (vt_tajweed) wandern aus dem Abgleich in data/tajweed-archiv.json, das nur wächst — auch ausgeblendete bleiben dort' },
+    /* 18.12.2026: Tajweed-Farben (js/quran-farben.js, Schalter quranTajweed). Kein neuer Inhalt, keine Eingabe.
+       Veralten kann die Datei nur, wenn der Korantrainer eine Regel ändert: das meldet der Sammellauf mit
+       `quran-farben-bauen.mjs --pruefen`, gebaut wird dann mit demselben Werkzeug ohne Schalter. */
     /* 09.11.2026: die Übersicht der markierten Stellen (Knopf „Markierte Stellen" in der
        Surenliste, Fenster tjUebersicht; js/quran-markierung.js, tajweedUebersicht…). Elias:
        „Ja, Seite bauen". Kein neuer Inhalt und keine neue Eingabe: sie LIEST vt_tajweed, das

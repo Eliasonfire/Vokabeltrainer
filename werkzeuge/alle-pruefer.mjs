@@ -385,6 +385,9 @@ const PRUEFER = [
      WIRKUNG auf die Pfade, die wirklich im Ordner liegen. [[daten_ohne_zugang]] */
   ['werkzeuge/pruefe-auslieferliste.mjs', []],
   ['werkzeuge/pruefe-auslieferform.mjs', []],
+  /* 18.12.2026: die Tajweed-Farben sind in allen vier Apps mit Quran-Leser dieselbe erzeugte Datei und
+     färben jeden Vers wie der Korantrainer; ändert sich dort eine Regel, wird es hier rot. */
+  ['werkzeuge/quran-farben-bauen.mjs', ['--pruefen']],
   /* ⭐⭐ Neu am 09.09.2026, die Schwesterpruefung zu pruefe-abgleich.mjs: dort
      zwei GERAETE, hier zwei ZEITPUNKTE. In js/einstellungen.js stand zweimal
      derselbe Satz („wer eine Sicherung einspielte, verlor X lautlos") — und
