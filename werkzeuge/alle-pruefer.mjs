@@ -1066,6 +1066,7 @@ const PRUEFER = [
   ['werkzeuge/pruefe-hoer-doppelt.mjs', []],
   /* 19.12.2026, aus Talib — jede Karte lässt sich freischalten; Übung 3 erklärt Besitz-Ketten. Mit Störproben. */
   ['test-satz-ohne-lesemodus.mjs', []],
+  ['werkzeuge/pruefe-abgleich-luecke.mjs', []],
   ['werkzeuge/pruefe-wort-antippen.mjs', []],
   ['werkzeuge/pruefe-freischalten.mjs', []],
   ['werkzeuge/pruefe-besitz-kette.mjs', []],

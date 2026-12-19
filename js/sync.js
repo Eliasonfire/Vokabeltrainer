@@ -1398,6 +1398,11 @@ async function gleicheAb(still){
        darunter in diesem Lauf mit ab. */
     if (fern && fern.daten && fern.daten.vt_progress != null
         && typeof neuStellenEinmalig === 'function' && neuStellenEinmalig()) geaendert = true;
+    /* ⛔⛔ SOFORT EINLESEN, VOR DEM WARTEN AUF DEN SERVER (19.12.2026, Fund der Englisch-Sitzung). Die App hält PROGRESS
+       und SETTINGS im Speicher. Bis v829 stand dieser Aufruf erst hinter schickeZumServer(): speicherte die App in der
+       Wartezeit, überschrieb sie das gerade Geholte mit ihrem alten Stand. Kein await zwischen hier und
+       fuehreZusammen(). Bewacht von werkzeuge/pruefe-abgleich-luecke.mjs. */
+    if (geaendert && typeof ladeStandNeu === 'function') ladeStandNeu();
     /* ⭐ Nur schreiben, wenn sich wirklich etwas unterscheidet (05.09.2026).
        KV erlaubt im Gratistarif 1.000 Schreibvorgaenge am Tag, aber 100.000
        Lesevorgaenge — ein Abruf ist also fast gratis, ein Ablegen nicht. Vorher
@@ -1436,10 +1441,6 @@ async function gleicheAb(still){
          Geraeten. Den Takt wach halten, damit die naechste Aenderung nicht
          90 Sekunden braucht. */
       if (typeof syncRegung === 'function') syncRegung();
-      /* Die App haelt PROGRESS und SETTINGS im Speicher - nach einer Aenderung
-         von aussen muessen sie neu eingelesen werden, sonst ueberschreibt der
-         naechste lokale Schreibvorgang das gerade Geholte wieder. */
-      if (typeof ladeStandNeu === 'function') ladeStandNeu();
       if (!still && typeof toast === 'function') toast('Lernstand abgeglichen.');
     }
     /* ⭐ v654 (05.10.2026): seit wann welches Kapitel freigeschaltet ist —
