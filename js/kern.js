@@ -1066,6 +1066,12 @@ function pluralBereit(w){
      wirft schon `typeof PROGRESS` (zeitliche Totzone, derselbe Fallstrick wie bei
      SETTINGS in wendePluralKartenAn). Bis dahin ist eine Mehrzahl nicht bereit. */
   try {
+    /* ⭐ Von Hand freigeschaltet gilt auch hier (19.12.2026, aus Talib 56897c8). Elias, 12.12.2026: „In all meinen
+       Vokabel-Apps muss nochmals wegen dem Freischalten-Knopf geguckt werden, weil manche haben das irgendwie nicht.
+       Man muss sie so direkt in Box 2 packen, obwohl man das Wort noch gar nicht kennt.“ Mehrzahl- und
+       Gegenwartskarten hatten den Knopf gar nicht (baueWortKarte), bei Dualkarten sagte er „freigeschaltet“ und diese
+       Sperre hielt die Karte trotzdem zurück. Bewacht von werkzeuge/pruefe-freischalten.mjs. */
+    if (typeof istEinzelnFrei === 'function' && istEinzelnFrei(w)) return true;
     const eigen = PROGRESS[w.id];
     if (eigen && (eigen.gruppe || (eigen.box || 1) > 1 || (eigen.correct || 0) + (eigen.wrong || 0) > 0)) return true;
     const sgId = String(w.plVon || w.dualVon || w.gwVon || w.id.slice(0, -marke.length));
@@ -2784,7 +2790,8 @@ const ZURUECKNEHMEN_AUF_WUNSCH = [{ id: '50486', gesetztAb: Date.parse('2026-11-
     if (e && e.an && Number(e.zeit) >= r.gesetztAb && Number(e.zeit) < r.gesetztBis){ EINZELN[r.id] = { an: false, zeit: Date.now() }; neu = true; }
   }
   for (const id of FREISCHALTEN_AUF_WUNSCH)
-    if (!EINZELN[id]){ EINZELN[id] = { an: true, zeit: Date.now() }; neu = true; }
+    /* liste: kam aus dieser Liste, nicht von seinem Knopf; zählt darum nicht als vorgeholt() (unten). */
+    if (!EINZELN[id]){ EINZELN[id] = { an: true, zeit: Date.now(), liste: true }; neu = true; }
   if (neu) LS.set(EINZELN_SCHLUESSEL, EINZELN);
 }
 
@@ -2799,6 +2806,33 @@ function setzeEinzelnFrei(id, an){
   LS.set(EINZELN_SCHLUESSEL, EINZELN);
 }
 
+/* ⭐ JEDES NEUE WORT LÄSST SICH FREISCHALTEN, auch wenn sein Kapitel offen ist (19.12.2026, wie Talib 5024409).
+   Elias, 12.12.2026: „In all meinen Vokabel-Apps muss nochmals wegen dem Freischalten-Knopf geguckt werden, weil
+   manche haben das irgendwie nicht. Man muss sie so direkt in Box 2 packen, obwohl man das Wort noch gar nicht
+   kennt.“ Neu heißt: nie beantwortet, Box 1. Das Wort bleibt in Box 1 und kommt als nächstes neues Wort dran
+   (neueZuerst(), ankunftMs(), lerngruppeHeute()). Bewacht von werkzeuge/pruefe-freischalten.mjs.
+   VORHOLEN_AB: erst seit diesem Tag heißt der Knopf auch „als Nächstes“. Was er vorher freigeschaltet hat, behält
+   seinen Platz in der Reihe — sonst stünden alte Freischaltungen auf einmal vor den Wörtern aus seinem Unterricht. */
+const VORHOLEN_AB = Date.parse('2026-12-19T00:00:00+01:00');
+function nochNeu(w){
+  const p = w && PROGRESS[w.id];
+  return !!w && (!p || (nieAbgefragt(w) && (Number(p.box) || 1) < 2));
+}
+function vorgeholt(w){
+  const e = w && EINZELN[w.id];
+  return !!(e && e.an && !e.liste && Number(e.zeit) >= VORHOLEN_AB) && nochNeu(w);
+}
+/* Wäre das Wort ohne seine Einzel-Freischaltung zu? istBekannt() sagt dann schon Ja. */
+function kapitelIstZu(w){
+  const e = w && EINZELN[w.id];
+  if (!e || !e.an) return !istBekannt(w);
+  EINZELN[w.id] = { an: false, zeit: e.zeit };
+  try { return !istBekannt(w); } finally { EINZELN[w.id] = e; }
+}
+function brauchtFreischalten(w){
+  return !!w && (!istBekannt(w) || (nochNeu(w) && !vorgeholt(w) && !kapitelIstZu(w)));
+}
+
 /* Für die Liste in den Einstellungen — wie bei bekannteMarkierungen() über
    VOCAB_DATA und nicht über buchVokabeln(), sonst wäre ein Wort aus einem
    abgewählten Buch unsichtbar UND weiterhin freigeschaltet. */
@@ -2806,7 +2840,7 @@ function einzelnFreigeschaltete(){
   return Object.keys(EINZELN)
     .filter(id => EINZELN[id] && EINZELN[id].an)
     .map(id => VOCAB_DATA.find(w => String(w.id) === String(id)))
-    .filter(Boolean)
+    .filter(w => w && kapitelIstZu(w))   /* nur vorgeholt (Kapitel offen): gehört nicht unter „obwohl das Kapitel noch zu ist“ */
     .sort((a,b) => (EINZELN[b.id].zeit || 0) - (EINZELN[a.id].zeit || 0));
 }
 /* ⛔⛔ DIE GEGENRICHTUNG — und der Grund, warum es sie geben MUSS (07.09.2026)
@@ -2829,7 +2863,7 @@ function einzelnZugemachte(){
   return Object.keys(EINZELN)
     .filter(id => EINZELN[id] && !EINZELN[id].an)
     .map(id => VOCAB_DATA.find(w => String(w.id) === String(id)))
-    .filter(Boolean)
+    .filter(w => w && !istBekannt(w))   /* Kapitel offen: es ist gar nicht zu */
     .sort((a,b) => (EINZELN[b.id].zeit || 0) - (EINZELN[a.id].zeit || 0));
 }
 
@@ -4216,6 +4250,8 @@ function schonGesehen(w){
    nur auf seinen Wunsch erweitert. Kommen die drei am Ende doch dran, zählen sie nicht als
    Gruppenwort und können dann täglich kommen statt jeden 2. Tag. Bewacht von test-ganz-hinten.mjs. */
 function ganzHinten(w){
+  /* Holt er eine davon selbst mit „Freischalten“ nach vorn, gilt das (19.12.2026). */
+  if (typeof vorgeholt === 'function' && vorgeholt(w)) return false;
   return !!w && ['45929', '45930', '45931'].includes(String(w.id));
 }
 function neueZuerst(liste){
@@ -4259,8 +4295,13 @@ function neueZuerst(liste){
      die Warnung zum Buch darüber). Der Buchname steht hier als Text, weil
      Prüfstände nur diese Funktion aus dem Quelltext schneiden (KORAN_BUCH steht
      in js/buecher.js). */
+  /* Was er mit „Freischalten“ vorgeholt hat, steht vor allen anderen neuen Wörtern (vorgeholt() oben, 19.12.2026). */
+  const vor = (typeof vorgeholt === 'function') ? vorgeholt : (() => false);
   const koran = w => !!w && w.book === 'koran-haeufig';
   neu.sort((a, b) => {
+    const va = vor(a), vb = vor(b);
+    if (va !== vb) return va ? -1 : 1;
+    if (va) return (Number(EINZELN[b.id].zeit) || 0) - (Number(EINZELN[a.id].zeit) || 0);
     const ka = koran(a), kb = koran(b);
     if (ka !== kb) return ka ? 1 : -1;
     if (ka) return (Number(a.koranRang) || 0) - (Number(b.koranRang) || 0);
@@ -4719,10 +4760,12 @@ function lerngruppeHeute(pool, neu, gruppe, platz1, beitritt){
     /* Der Mehrzahl-Platz (Begründung über der Funktion): Mehrzahlen nur hier, die
        sicherste Einzahl zuerst, eine am Tag. */
     const sgBox = w => (PROGRESS[String(w.plVon || w.dualVon || w.gwVon || '')] || {}).box || 1;
-    const plW = kand.filter(w => pluralwort(w) && !p(w).zurueck).sort((a, b) => (sgBox(b) - sgBox(a))
+    /* Mit „Freischalten“ vorgeholt: vor allen anderen neuen Wörtern, auch eine Mehrzahl (19.12.2026, vorgeholt()). */
+    const gewollt = w => typeof vorgeholt === 'function' && vorgeholt(w);
+    const plW = kand.filter(w => pluralwort(w) && !p(w).zurueck && !gewollt(w)).sort((a, b) => (sgBox(b) - sgBox(a))
       || ((Number(a.chapter) || 0) - (Number(b.chapter) || 0))
       || String(a.id).localeCompare(String(b.id), 'de', { numeric: true }));
-    let neuW = kand.filter(w => !p(w).zurueck && nieAbgefragt(w) && !pluralwort(w));
+    let neuW = kand.filter(w => !p(w).zurueck && nieAbgefragt(w) && (!pluralwort(w) || gewollt(w)));
     if (plW.length && !faellig.some(pluralwort) && mitglieder.filter(pluralwort).length < PLURAL_PLAETZE)
       neuW = [plW[0]].concat(neuW);
     /* Der Koran-Platz (Begründung über der Funktion): heute kein fälliges
@@ -4732,6 +4775,7 @@ function lerngruppeHeute(pool, neu, gruppe, platz1, beitritt){
       const k = neuW.find(koranwort);
       if (k) neuW = [k].concat(neuW.filter(w => w !== k));
     }
+    neuW = neuW.filter(gewollt).concat(neuW.filter(w => !gewollt(w)));
     const frW = kand.filter(w => !p(w).zurueck && !nieAbgefragt(w) && !pluralwort(w));
     const neuPl = Math.round(G * 2 / 3);
     const alsNeu = mitglieder.filter(w => p(w).gruppeArt === 'neu').length;

@@ -89,6 +89,8 @@ function laufe(quelle, still){
   const teile = [
     schneideFunktion(quelle, 'uebungSammel'),
     schneideFunktion(quelle, 'uebungZarfMitGenitiv'),
+    schneideBis(quelle, 'const UEB_ZARF_ZEIT =', ';'),
+    schneideFunktion(quelle, 'uebBesitzErklaerung'),
     schneideBis(quelle, 'const UEBUNG_WARUM_UNSICHTBAR =', ';'),
     schneideFunktion(quelle, 'uebungUnsichtbarerFall'),
     schneideBis(quelle, 'const UEBUNG_WARUM = {', '};'),
@@ -99,7 +101,7 @@ function laufe(quelle, still){
   pruefe('alle Bausteine sind in js/uebung.js zu finden', teile.every(Boolean),
     teile.map((t, i) => t ? null : i).filter(i => i !== null).join(','));
   if (!teile.every(Boolean)) return schlecht;
-  const c = { console, endungUnsichtbar: irab.endungUnsichtbar,
+  const c = { console, endungUnsichtbar: irab.endungUnsichtbar, istDhu: irab.istDhu, dhuKasus: irab.dhuKasus, DHU_VOLL: irab.DHU_VOLL,
     regelArt: id => BEKANNT.has(id) ? 'regel' : null, regelText: id => ({ name: id }) };
   vm.createContext(c);
   try {

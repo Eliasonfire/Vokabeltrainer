@@ -18,6 +18,8 @@ const { chromium } = createRequire('G:/1. Workspace/Quran Trainer/package.json')
 const warte = (ms) => new Promise((r) => setTimeout(r, ms));
 const srv = spawn('node', [path.join(APP, 'werkzeuge/server.mjs'), PORT], { cwd: APP, stdio: 'ignore' });
 await warte(900);
+/* Auf einem ausgelasteten Rechner braucht der Server länger (19.12.2026 brach der Test in der Kette ab): warten, bis er antwortet. */
+for (let i = 0; i < 100 && srv.exitCode === null; i++){ try { if ((await fetch(`http://localhost:${PORT}/sw.js`)).ok) break; } catch { /* noch nicht da */ } await new Promise(r => setTimeout(r, 100)); }
 if (srv.exitCode !== null) { console.error(`Port ${PORT} ist belegt, bitte --port ändern.`); process.exit(3); }
 const b = await chromium.launch({ channel: 'msedge', args: ['--mute-audio'] });
 

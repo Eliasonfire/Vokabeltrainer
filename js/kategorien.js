@@ -355,7 +355,7 @@ function zeichneBoxAuswahl(){
   /* ⭐ Wie viele der markierten Wörter sind noch gar nicht dran? */
   const zu = [...BOX_AUSWAHL].filter(id => {
     const w = byId(id);
-    return w && typeof istBekannt === 'function' && !istBekannt(w);
+    return w && brauchtFreischalten(w);   /* auch neue Wörter in offenen Kapiteln (js/kern.js) */
   });
   const freiKnopf = document.getElementById('btnBoxFreischalten');
   if (freiKnopf){
@@ -389,14 +389,15 @@ document.getElementById('wordList').addEventListener('click', (e)=>{
 });
 
 document.getElementById('btnBoxFreischalten').addEventListener('click', ()=>{
-  const zu = [...BOX_AUSWAHL].filter(id => { const w = byId(id); return w && !istBekannt(w); });
+  const zu = [...BOX_AUSWAHL].filter(id => { const w = byId(id); return w && brauchtFreischalten(w); });
   if (!zu.length) return;
+  const nurNeu = zu.every(id => istBekannt(byId(id)));   /* vor dem Freischalten fragen */
   zu.forEach(id => setzeEinzelnFrei(id, true));
   /* ⚠️ Lernvorrat, Kategorien, Wortfelder und Statistik hängen alle an
      derselben Prüfung — ohne diesen Aufruf stünden sie mit der alten Liste da. */
   if (typeof nachAuswahlwechsel === 'function') nachAuswahlwechsel();
   zeichneBoxAuswahl();
-  toast(`${zu.length} ${zu.length===1?'Wort ist':'Wörter sind'} freigeschaltet — der Rest des Kapitels bleibt zu.`);
+  toast(`${zu.length} ${zu.length===1?'Wort ist':'Wörter sind'} freigeschaltet — ${nurNeu ? 'als Nächstes dran, in Box 1' : 'der Rest des Kapitels bleibt zu'}.`);
 });
 
 document.getElementById('boxZiele').addEventListener('click', (e)=>{
@@ -597,6 +598,9 @@ function baueWortKarte(w){
   const wkEinzeln   = (typeof istEinzelnFrei === 'function') && istEinzelnFrei(w);
   const wkNochNicht = (typeof istBekannt === 'function') && !istBekannt(w);
   const wkEigen     = w.chapter === 'personal';
+  const wkZu        = kapitelIstZu(w);   /* ohne die Einzel-Freischaltung noch nicht dran (js/kern.js) */
+  const wkVor       = vorgeholt(w);      /* kommt als nächstes neues Wort */
+  const wkNimmtZurueck = wkEinzeln && (wkZu || wkVor);
 
   /* ⭐ KOPF DER KARTE, FASSUNG A (24.11.2026), wie Talib (Arabisch-App, Commit aac7a15).
      Elias in der Talib-Sitzung zu drei gezeichneten Fassungen: „ich finde a am besten aber das
@@ -621,8 +625,8 @@ function baueWortKarte(w){
       <span class="wk-meta-teil">${escapeHtml(kapitelBeschriftung(w))}</span>
       <span class="wk-meta-teil">Box ${box}</span>
     </div>
-    ${(wkEinzeln || wkNochNicht) ? `<div class="wk-meta wk-meta-hinweis">
-      ${wkEinzeln ? `<span class="wk-meta-teil">einzeln freigeschaltet</span>` : ''}
+    ${(wkNimmtZurueck || wkNochNicht) ? `<div class="wk-meta wk-meta-hinweis">
+      ${wkNimmtZurueck ? `<span class="wk-meta-teil">einzeln freigeschaltet</span>` : ''}
       ${wkNochNicht ? `<span class="wk-meta-teil">noch nicht dran</span>` : ''}
     </div>` : ''}
     <div class="wk-ton">
@@ -844,11 +848,20 @@ function baueWortKarte(w){
      Bestand geht — auch über zugesperrte Kapitel. Wer نَعْت sucht, findet es
      heute schon; bis jetzt konnte er es nur ansehen und nicht mitnehmen.
 
-     ⛔ Nicht bei eigenen Vokabeln und Fachbegriffen: die sind ohnehin immer
-     bekannt, ein Knopf dort wäre eine Scheinfunktion. */
-  const wkFreiKnopf = wkEigen ? '' : (wkEinzeln
+     ⭐ Seit dem 19.12.2026 auch bei neuen Wörtern in offenen Kapiteln und bei eigenen Vokabeln: dort holt er das
+     Wort nach vorn (brauchtFreischalten() und vorgeholt() in js/kern.js). */
+  /* Formkarten (Mehrzahl, Dual, Gegenwart) warten auf ihr Grundwort, auch bei eigenen Vokabeln: sie brauchen den
+     Knopf genauso (19.12.2026, siehe pluralBereit in js/kern.js). */
+  const wkFormKarte = !!(w.istPlural || w.istDual || w.istGegenwart);
+  const wkFreiKnopf = (wkNimmtZurueck
     ? `<button class="btn btn-secondary btn-klein" data-wkeinzeln="0">Freischaltung zurücknehmen</button>`
-    : (wkNochNicht ? `<button class="btn btn-primary btn-klein" data-wkeinzeln="1">${icon('check')}Nur dieses Wort freischalten</button>` : ''));
+    : (brauchtFreischalten(w) ? `<button class="btn btn-primary btn-klein" data-wkeinzeln="1">${icon('check')}${!wkNochNicht ? 'Freischalten' : wkFormKarte ? 'Diese Karte freischalten' : 'Nur dieses Wort freischalten'}</button>` : ''));
+  /* Kapitel offen, Wort noch neu: es käme irgendwann von selbst, der Knopf holt es nach vorn. */
+  const wkNeuHinweis = wkZu ? '' : wkVor ? '<div class="wk-hinweis">Kommt als nächstes neues Wort dran, in Box 1.</div>'
+    : (!wkNochNicht && brauchtFreischalten(w)) ? '<div class="wk-hinweis">Neu für dich. Freischalten holt es nach vorn: Es kommt als nächstes neues Wort dran, in Box 1.</div>' : '';
+  const wkFormHinweis = !wkFormKarte ? '' : wkNeuHinweis ? wkNeuHinweis
+    : wkNochNicht ? '<div class="wk-hinweis">Diese Karte kommt von selbst, sobald ihr Grundwort in Box 2 ist. Freischalten holt sie schon jetzt, sie beginnt dann in Box 1.</div>'
+    : wkNimmtZurueck ? '<div class="wk-hinweis">Diese Karte hast du einzeln freigeschaltet.</div>' : '';
 
   /* ⭐⭐ BOX VON HAND WÄHLEN — Elias am 20.08.2026: „ich will auch, dass wenn
      ich auf einer infokarte von einem wort bin, dass ich sie auch beliebig in
@@ -883,11 +896,12 @@ function baueWortKarte(w){
      (Plural)", 7 auf „Feld"). */
   if (w.istPlural){
     t.push(`<div class="wk-aktionen">
+      ${wkFreiKnopf}
       <button class="btn btn-secondary btn-klein" data-wkbearbeiten>${icon('note')}Bearbeiten</button>
       <button class="btn btn-secondary btn-klein" data-wkgrundwort="${escapeHtml(w.plVon)}">Zur Grundvokabel</button>
       ${geaendert ? `<button class="btn btn-secondary btn-klein" data-wkzuruecksetzen>Auf Original zurück</button>` : ''}
     </div>
-    <div class="wk-hinweis">Diese Karte hängt am Singular: Änderst du dort die Bedeutung, ändert sie sich hier mit.</div>`);
+    <div class="wk-hinweis">Diese Karte hängt am Singular: Änderst du dort die Bedeutung, ändert sie sich hier mit.</div>${wkFormHinweis}`);
     t.push(wkHinten);
     return t.join('');
   }
@@ -895,8 +909,9 @@ function baueWortKarte(w){
      (speichereWortAenderung lehnt '#pr' ab) — darum nur der Weg zum Verb. */
   if (w.istGegenwart){
     t.push(`<div class="wk-aktionen">
+      ${wkFreiKnopf}
       <button class="btn btn-secondary btn-klein" data-wkgrundwort="${escapeHtml(w.gwVon)}">Zur Grundvokabel</button>
-    </div>`);
+    </div>${wkFormHinweis}`);
     t.push(wkHinten);
     return t.join('');
   }
@@ -930,9 +945,11 @@ function baueWortKarte(w){
      App auf, und der Bereich heisst seit dem Tag „Vokabeln" (Begruendung an der
      Kachel in index.html). Ein alter Name in einem Hinweistext schickt ihn
      suchen. */
-  if (wkNochNicht && !wkEigen)
+  if (wkFormKarte) t.push(wkFormHinweis);
+  else if (wkNeuHinweis) t.push(wkNeuHinweis);
+  else if (wkNochNicht && !wkEigen)
     t.push(`<div class="wk-hinweis">Steht in einem Kapitel, das du noch nicht hast. Freischalten holt <b>nur dieses eine Wort</b> in deine Karteikarten, Vokabeln, Sätze und Statistik — der Rest des Kapitels bleibt zu.</div>`);
-  else if (wkEinzeln)
+  else if (wkNimmtZurueck)
     t.push(`<div class="wk-hinweis">Dieses Wort hast du einzeln freigeschaltet, obwohl sein Kapitel noch zu ist.</div>`);
 
   t.push(wkHinten);
@@ -1251,9 +1268,16 @@ document.getElementById('wortKarte').addEventListener('click', (e)=>{
   const boxKnopf = e.target.closest('[data-wkbox]');
   if (boxKnopf && WK_WORT){
     const ziel = Number(boxKnopf.getAttribute('data-wkbox'));
+    /* ⭐ In eine Box legen heißt lernen: eine Karte, die noch nicht dran ist, wird dabei freigeschaltet. Vorher blieb
+       sie zu, und Box 1 sagte bei einer neuen Karte nur „Steht schon in Box 1“, also ging nur Box 2 (Elias,
+       12.12.2026, siehe pluralBereit in js/kern.js). */
+    const warZu = typeof istBekannt === 'function' && !istBekannt(WK_WORT);
+    if (warZu) setzeEinzelnFrei(WK_WORT.id, true);
     const bewegt = verschiebeInBox(WK_WORT.id, ziel);
     karte.innerHTML = baueWortKarte(WK_WORT);
     if (typeof renderHome === 'function') renderHome();
+    if (warZu && typeof nachAuswahlwechsel === 'function') nachAuswahlwechsel();
+    if (warZu && !bewegt){ toast('Freigeschaltet. Die Karte lernst du ab jetzt mit.'); return; }
     toast(bewegt ? `In Box ${ziel} gelegt — ${ziel === 1 ? 'sofort wieder dran' : 'wieder dran ' + (INTERVALS[ziel] === 1 ? 'morgen' : 'in ' + INTERVALS[ziel] + ' Tagen')}.`
                  : `Steht schon in Box ${ziel}.`);
     return;
@@ -1274,6 +1298,7 @@ document.getElementById('wortKarte').addEventListener('click', (e)=>{
   const einzelnKnopf = e.target.closest('[data-wkeinzeln]');
   if (einzelnKnopf && WK_WORT){
     const an = einzelnKnopf.getAttribute('data-wkeinzeln') === '1';
+    const warZu = kapitelIstZu(WK_WORT), warNeu = nochNeu(WK_WORT);
     setzeEinzelnFrei(WK_WORT.id, an);
     karte.innerHTML = baueWortKarte(WK_WORT);
     karte.scrollTop = 0;
@@ -1287,8 +1312,8 @@ document.getElementById('wortKarte').addEventListener('click', (e)=>{
        nach Absicherung aus und ist eine Attrappe. */
     if (typeof nachAuswahlwechsel === 'function') nachAuswahlwechsel();
     if (typeof zeichneSuche === 'function') zeichneSuche();
-    toast(an ? 'Freigeschaltet — das Wort lernst du ab jetzt mit.'
-             : 'Zurückgenommen — das Wort ist wieder außer Reichweite.');
+    toast(an ? (warNeu && !warZu ? 'Freigeschaltet — kommt als nächstes neues Wort dran.' : 'Freigeschaltet — das Wort lernst du ab jetzt mit.')
+             : (warZu ? 'Zurückgenommen — das Wort ist wieder außer Reichweite.' : 'Zurückgenommen — das Wort kommt, wenn es an der Reihe ist.'));
     return;
   }
   if (e.target.closest('[data-wkbearbeiten]') && WK_WORT){

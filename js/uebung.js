@@ -1346,6 +1346,43 @@ function uebMehrzahlAufloesung(st){
   return teile.join(' ');
 }
 
+/* ⭐ Übung 3: was in DIESEM Satz zusammengehört (19.12.2026). Elias, 12.12.2026, zum Satz „Muharram kommt nach
+   Dhul-Hijja“: „Ich verstehe es nicht und glaube, es ist falsch, aber ich bin mir nicht sicher.“ Die Lösung war
+   richtig, aber niemand sagte, dass dhī zugleich Besitzer und Besessenes ist, und „nach“ hieß dort Ortsangabe.
+   Ein Satz je Beziehung; eine Kette steht zusätzlich als eigene Zeile da. Wortlaut von Claude.
+   Aus Talib (56897c8). Bewacht von werkzeuge/pruefe-besitz-kette.mjs. */
+const UEB_ZARF_ZEIT = ['بعد', 'قبل'], UEB_ZARF_ORT = ['تحت', 'فوق', 'خلف', 'وراء', 'أمام', 'امام'];
+function uebBesitzErklaerung(z){
+  const rein = i => String(z[i].rein || z[i].wort).replace(/[.،؟!«»:؛]/g, '');
+  const roh = i => rein(i).normalize('NFC').replace(/[\u064B-\u0652\u0670]/g, '');
+  const paare = [];
+  z.forEach((t, i) => {
+    if (uebungZarfMitGenitiv(z, i)) paare.push({ i, j: i + 1, zarf: true });
+    else if (t.rolle.includes('(مُضَاف)')){
+      let j = i + 1;
+      while (j < z.length && /^unveränderlich/.test(z[j].rolle)) j++;
+      if (z[j] && z[j].rolle.startsWith('مُضَاف إِلَيْه')) paare.push({ i, j });
+    }
+  });
+  const teile = [], kette = [];
+  paare.forEach(p => {
+    const davor = paare.find(q => q.j === p.i);
+    if (davor){
+      if (!kette.length) kette.push(davor.i);
+      kette.push(p.i, p.j);
+      teile.push('„' + rein(p.i) + '“ zählt doppelt: Es ist der Besitzer von „' + rein(davor.i) + '“ und zugleich das Besessene von „' + rein(p.j) + '“.');
+    } else if (p.zarf){
+      teile.push(UEB_ZARF_ZEIT.includes(roh(p.i)) ? '„' + rein(p.i) + '“ ist eine Zeitangabe. „' + rein(p.j) + '“ steht dahinter wie ein Besitzer, also im Genitiv.'
+        : UEB_ZARF_ORT.includes(roh(p.i)) ? '„' + rein(p.i) + '“ ist eine Ortsangabe. „' + rein(p.j) + '“ steht dahinter wie ein Besitzer, also im Genitiv.'
+        : '„' + rein(p.i) + '“ ist eine Orts- oder Zeitangabe. „' + rein(p.j) + '“ steht dahinter wie ein Besitzer, also im Genitiv.');
+    } else teile.push('„' + rein(p.j) + '“ ist der Besitzer von „' + rein(p.i) + '“.');
+    if (istDhu(z[p.i].wort) && dhuKasus(z[p.i].wort) !== 'raf')
+      teile.push('„' + rein(p.i) + '“ ist der Genitiv von „' + DHU_VOLL[0] + '“: Das lange ī zeigt den Fall, darum steht dort kein Kasra als Endung.');
+  });
+  const glieder = [...new Set(kette)].sort((a, b) => a - b);
+  return { aufloesung: teile.join(' '), ...(glieder.length ? { kette: true, paket: glieder.map(i => ({ ar: rein(i) })) } : {}) };
+}
+
 const UEBUNGEN = [
   {
     id:'mubtada-khabar', nr:1, name:'مُبْتَدَأٌ / خَبَرٌ — Satzteile', art:'mehrfach',
@@ -1502,7 +1539,7 @@ const UEBUNGEN = [
         zu.length > 1 ? uebungSammel(zu, 'Tippe alle مُضَافٌ إِلَيْهِ (der Besitzer) an.') : null
         /* Reihum nach der Art der Frage (25.09.2026) — uebungSchluessel. */
       ].map((a, k) => a && { ...a, reihum: [k ? 'mudaf-ilayhi' : 'mudaf'] })
-       .filter(Boolean).map(a => mitZarf ? { ...a, warum: 'zarf-als-mudaf-01' } : a);
+       .filter(Boolean).map(a => ({ ...a, ...uebBesitzErklaerung(z), ...(mitZarf ? { warum: 'zarf-als-mudaf-01' } : {}) }));
     }
   },
   {
@@ -3578,6 +3615,10 @@ function uebungSatzHtml(a){
     if (gewaehlt) klassen += ' gewaehlt';
     if (UEB.beantwortet && ziel) klassen += ' richtig';
     if (UEB.beantwortet && gewaehlt && !ziel) klassen += ' falsch';
+    /* ⭐ Antippen: richtig getippt ist grün, übersehen ist umrandet und beschriftet (Elias' Auftrag vom 12.12.2026,
+       „Idafa-Kette“: vorher waren beide gleich grün). */
+    const uebersehen = !!(UEB.beantwortet && a.ziele && ziel && !gewaehlt);
+    if (uebersehen) klassen += ' uebersehen';
     let text = t.wort;
     if (a.verdeckt && a.wortIdx === i && !UEB.beantwortet) text = '____';
     else if (a.ohneEndung && a.wortIdx === i && !UEB.beantwortet) text = uebungOhneEndung(t.wort);
@@ -3585,7 +3626,7 @@ function uebungSatzHtml(a){
        daneben ebenso, sonst verriete es die Lösung. Der Text kommt fertig aus
        baue(): dort ist nur weggenommen, nichts gesetzt. */
     else if (a.ohneSuffix && a.ohneSuffix[i] != null && !UEB.beantwortet) text = a.ohneSuffix[i];
-    return `<span class="${klassen}" data-uebidx="${i}">${escapeHtml(text)}</span>`;
+    return `<span class="${klassen}" data-uebidx="${i}">${escapeHtml(text)}${uebersehen ? '<small class="ueb-marke" dir="ltr">übersehen</small>' : ''}</span>`;
   }).join(' ');
 }
 

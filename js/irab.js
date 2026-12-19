@@ -1179,6 +1179,21 @@ function gegenwartNachLa(woerter, i){
   return /[^ُ]ُ$/.test(w) || /ُونَ$/.test(w);
 }
 
+/* ⭐ Verb vor einem Nominativ (19.12.2026): Endet ein Wort ohne Artikel auf Fatḥa ohne Tanwīn und das nächste auf
+   Ḍamma, ist es die „er“-Form der Vergangenheit (darasa al-ṭālibu), auch wenn die Karte des Verbs nicht geladen ist
+   oder ein Nomen gleich geschrieben wird. Ebenso qabila („annehmen“) und baʿuda („sich entfernen“), die ohne
+   Vokalzeichen wie qabla und baʿda aussehen: ein Ẓarf hat dahinter nie einen Nominativ. */
+function verbVorNominativ(woerter, i){
+  const w = String(woerter[i] || ''), n = String(woerter[i + 1] || '');
+  if (!n || /[.،؟!«»:؛]$/.test(w) || i > 0 && /[^.،؟!«»:؛]$/.test(String(woerter[i - 1]))) return false;
+  const rein = w.replace(/[.،؟!«»:؛]/g, '').normalize('NFC');
+  const g = endung(w), h = endung(n);
+  if (!g || g.kasus !== 'nasb' || g.tanwin || !h || h.kasus !== 'raf') return false;
+  if (istBestimmt(w) || istIndeklinabel(w) || istHarfJarr(w) || istSchwesterVonInna(w) || istLaysa(rein)) return false;
+  if (istZarf(w) && !/[\u0650\u064F]/.test(rein.slice(2, -1))) return false;      /* echtes Ẓarf: kein i oder u in der Mitte */
+  return ohneVokale(rein).length >= 3;
+}
+
 /* لَيْسَ / لَيْسَتْ, auch mit وَ/فَ davor (Regel jumla-laysa-01, Schlüssel 2, L2, S. 7). */
 function istLaysa(rein){
   return /^[وف]?ليست?$/.test(ohneVokale(rein));
@@ -1792,7 +1807,7 @@ function analysiereSatz(satz){
                  stimmt: erwartet && gelesen && gelesen.kasus ? gelesen.kasus === erwartet : null });
       if (satzende){ neuerSatz(); }
       return;
-    } else if (!nachNida && !kannNurNameSein() && !istFragePronomen(wort) && (giltAlsVerb(wort) || gegenwartNachLa(woerter, i))){
+    } else if (!nachNida && !kannNurNameSein() && !istFragePronomen(wort) && (giltAlsVerb(wort) || gegenwartNachLa(woerter, i) || verbVorNominativ(woerter, i))){
       /* ⛔ !istFragePronomen (04.10.2026): أَ + Personalpronomen ist nie ein Verb.
          Gefunden vom LEXIKON-VERGLEICH am ersten Satz mit هُمْ hinter der
          Fragepartikel, «أَهُمْ مُجْتَهِدُونَ؟» (mb1-68-2, Madina 1, S. 68): mit
@@ -2253,7 +2268,7 @@ function analysiereSatz(satz){
         /* Entweder eine lesbare Endung ohne Tanwin - oder eines der fuenf
            Nomen, deren Endung ein Buchstabe ist und die `endung()` deshalb
            gar nicht sieht. */
-        && ((gelesen && !gelesen.tanwin) || istFuenfNomen(wort) || istDhu(wort))
+        && ((gelesen && !gelesen.tanwin) || (istFuenfNomen(wort) && !(gelesen && gelesen.tanwin)) || istDhu(wort))
         /* ⛔ Trägt das folgende Wort Tanwīn im Nominativ oder Akkusativ, kann
            es kein مُضَاف إِلَيْه sein — dann war auch das Wort davor kein مُضَاف,
            sondern ein مَمْنُوع مِنَ الصَّرْف (20.08.2026). */
@@ -2366,5 +2381,5 @@ if (typeof module !== 'undefined' && module.exports){
      statt an einer nachgebauten Kopie. [[handliste_neben_echter_quelle]] */
   module.exports = { analysiereSatz, irabZeilen, endung, setzeLexikon, wortart, KASUS,
                      endungUnsichtbar, istJarrLamVoll, giltAlsVerb, rolleAnzeige,
-                     dhuKasus, DHU_VOLL };
+                     istDhu, dhuKasus, DHU_VOLL };
 }

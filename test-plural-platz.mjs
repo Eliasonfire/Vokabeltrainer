@@ -280,7 +280,7 @@ const ersetze = (t, alt, neu) => { const n = t.split(alt).length - 1; if (n !== 
 const STOER = [
   ['kein Mehrzahl-Platz', /^P1:/, q => ({ ...q, kern: ersetze(q.kern, PLATZ_ZEILE, '') })],
   ['beliebig viele Mehrzahlen in der Gruppe', /^P3:/, q => ({ ...q, kern: ersetze(q.kern, '  const PLURAL_PLAETZE = 2;', '  const PLURAL_PLAETZE = 99;') })],
-  ['Mehrzahlen auch auf den Plätzen des Unterrichts', /^P5:/, q => ({ ...q, kern: ersetze(q.kern, '    let neuW = kand.filter(w => !p(w).zurueck && nieAbgefragt(w) && !pluralwort(w));', '    let neuW = kand.filter(w => !p(w).zurueck && nieAbgefragt(w));') })],
+  ['Mehrzahlen auch auf den Plätzen des Unterrichts', /^P5:/, q => ({ ...q, kern: ersetze(q.kern, '    let neuW = kand.filter(w => !p(w).zurueck && nieAbgefragt(w) && (!pluralwort(w) || gewollt(w)));', '    let neuW = kand.filter(w => !p(w).zurueck && nieAbgefragt(w));') })],
   ['die schwächste Einzahl zuerst', /^P1:/, q => ({ ...q, kern: ersetze(q.kern, '.sort((a, b) => (sgBox(b) - sgBox(a))', '.sort((a, b) => (sgBox(a) - sgBox(b))') })],
   ['bei Gleichstand entscheidet die Mischung des Pools', /^P9:/, q => ({ ...q, kern: ersetze(q.kern, "      || ((Number(a.chapter) || 0) - (Number(b.chapter) || 0))\n", '') })],
   ['auch wenn heute schon eine fällig ist', /^P2:/, q => ({ ...q, kern: ersetze(q.kern, 'if (plW.length && !faellig.some(pluralwort) && ', 'if (plW.length && ') })],

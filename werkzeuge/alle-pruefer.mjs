@@ -1064,6 +1064,9 @@ const PRUEFER = [
   ['werkzeuge/pruefe-hoer-langsam.mjs', []],
   /* 19.12.2026 — keine Karte zweimal in einem Hörlauf. Elias: „fix das auch bei allen apps“. Mit Störtest. */
   ['werkzeuge/pruefe-hoer-doppelt.mjs', []],
+  /* 19.12.2026, aus Talib — jede Karte lässt sich freischalten; Übung 3 erklärt Besitz-Ketten. Mit Störproben. */
+  ['werkzeuge/pruefe-freischalten.mjs', []],
+  ['werkzeuge/pruefe-besitz-kette.mjs', []],
   /* 17.11.2026 — Box-Rechnung: Box 1–7 × fällig/vorgezogen × 4 Knöpfe + Lerngruppe, 64 Fälle, mit
      Störtest (gebaut von der Sitzung „Russisch Vokabeltrainer App"). Elias (Eingang 16.11.): „Den
      Arabisch-Trainer auf dieselbe Schwachstelle prüfen und denselben Test dort einsetzen." */

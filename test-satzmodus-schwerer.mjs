@@ -120,7 +120,7 @@ function laufe(quelle, still){
     [!sammel && 'uebungSammel', !liste && 'UEBUNGEN', !fall && 'uebungUnsichtbarerFall', !konst && 'UEBUNG_WARUM_UNSICHTBAR'].filter(Boolean).join(', '));
   if (!sammel || !liste) return schlecht;
 
-  const c = { console, endungUnsichtbar: irab.endungUnsichtbar };
+  const c = { console, endungUnsichtbar: irab.endungUnsichtbar, istDhu: irab.istDhu, dhuKasus: irab.dhuKasus, DHU_VOLL: irab.DHU_VOLL };
   vm.createContext(c);
   try {
     /* uebungZarfMitGenitiv: seit 19.09.2026 ruft die Iḍāfa-Übung sie auf — ohne
@@ -132,6 +132,9 @@ function laufe(quelle, still){
     const genitivHilfen = [
       (quelle.match(/const UEB_ZEICHEN = [^\n]+/) || [''])[0],
       (quelle.match(/const UEB_PRAEP_KERNE = [^\n]+/) || [''])[0],
+      /* Seit v827 erklärt Übung 3 die Besitz-Kette (uebBesitzErklaerung); ohne sie starb ihr baue() hier still. */
+      (quelle.match(/const UEB_ZARF_ZEIT = [^;]+;/) || [''])[0],
+      schneideFunktion(quelle, 'uebBesitzErklaerung') || '',
       schneideFunktion(quelle, 'uebPraepKern') || '',
       schneideFunktion(quelle, 'uebGenitivGruende') || '',
       /* Seit 30.09.2026 (v638) braucht Übung 1 die Zeile zu هَذَا
