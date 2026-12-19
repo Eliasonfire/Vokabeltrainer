@@ -4259,6 +4259,40 @@ function uebungRegelnImSatz(a){
    der Satzmodus seine Wörter findet. Zwei verschiedene Normalisierungen für
    dieselbe Frage wären genau die Sorte Fehler, die niemand meldet.
    [[entscheidung_gilt_fuer_das_zweite_werkzeug]] */
+/* Wörter ohne Karte: die Orts- und Zeitangaben aus seiner Regel „Orts- oder Zeitangabe“ und die Namen aus den Sätzen
+   (19.12.2026). Nur ganze Wörter, mit Vokalen verglichen. */
+const UEB_FEST = { 'بَعْدَ': 'nach (zeitlich)', 'قَبْلَ': 'vor (zeitlich)', 'أَمَامَ': 'vor (örtlich)', 'خَلْفَ': 'hinter' };
+const UEB_NAMEN = { 'حَامِد': 'Hamid', 'خَالِد': 'Khalid', 'آمِنَة': 'Amina', 'مُحَمَّد': 'Muhammad', 'عَمَّار': 'Ammar', 'مَحْمُود': 'Mahmud', 'سَعِيد': 'Said',
+  'عِيسَى': 'Isa', 'مُوسَى': 'Musa', 'أُسَامَة': 'Usama', 'سُعَاد': 'Suad', 'بِلَال': 'Bilal', 'طَارِق': 'Tariq', 'فَاطِمَة': 'Fatima', 'أَحْمَد': 'Ahmad', 'حَمْزَة': 'Hamza',
+  'سَعْد': 'Sad', 'رُقَيَّة': 'Ruqayya', 'زَيْنَب': 'Zaynab', 'عَدْنَان': 'Adnan', 'عَلِيّ': 'Ali', 'يَاسِر': 'Yasir', 'زَكَرِيَّا': 'Zakariyya', 'مَرْيَم': 'Maryam', 'لَيْلَى': 'Layla', 'جِبْرِيل': 'Dschibril' };
+function uebFestesWort(form){
+  const gleich = (a, b) => { const x = uebZeichenJeBuchstabe(a), y = uebZeichenJeBuchstabe(b);
+    return x.length === y.length && x.every((z, i) => z.b === y[i].b && (i === x.length - 1 || !z.z || !y[i].z || z.z === y[i].z)); };
+  for (const [a, de] of Object.entries(UEB_FEST)) if (gleich(form, a.normalize('NFC'))) return de;
+  for (const [a, de] of Object.entries(UEB_NAMEN)) if (gleich(form, a.normalize('NFC'))) return 'ein Name: ' + de;
+  return null;
+}
+/* Nachschlage-Verzeichnis über den ganzen Bestand, auch über Bücher, die er gerade nicht gewählt hat. Höchstens eine
+   Minute alt: Änderungen an einer Karte kommen so von selbst an. */
+let UEB_REIHE = null;
+function uebNachschlageReihe(sauber, kahl, ohneAl){
+  if (UEB_REIHE && Date.now() - UEB_REIHE.ms < 60000) return UEB_REIHE;
+  const worte = new Map(), teile = new Map();
+  const merke = (m, form, x, f) => { const k = kahl(form); if (k.length < 2) return; if (!m.has(k)) m.set(k, []); m.get(k).push({ form, x, f }); };
+  const alle = ((typeof VOCAB_DATA !== 'undefined') ? VOCAB_DATA : []).concat(...Object.values((typeof window !== 'undefined' && window.VOKABELN) || {}).filter(Array.isArray),
+    (typeof FACHBEGRIFF_VOKABELN !== 'undefined') ? FACHBEGRIFF_VOKABELN : []);
+  for (const x of alle){
+    if (!x || !x.de) continue;
+    for (const f of ['ar', 'sg', 'pl', 'femSg', 'femPl', 'past', 'present', 'imperative']){
+      const s = String(x[f] || '').trim();
+      if (!s) continue;
+      const stuecke = s.split(/\s+/);
+      if (stuecke.length === 1){ const form = sauber(s), pur = ohneAl(form); merke(worte, form, x, f); if (pur !== form) merke(worte, pur, x, f); }
+      else if (f === 'ar' && stuecke.length <= 3) for (const st of stuecke){ const form = sauber(st), pur = ohneAl(form); merke(teile, form, x, f); if (pur !== form) merke(teile, pur, x, f); }
+    }
+  }
+  return (UEB_REIHE = { ms: Date.now(), worte, teile });
+}
 function uebersetzungFuer(stueck){
   if (typeof wortKern !== 'function') return null;
   const quelle = [];
@@ -4289,30 +4323,114 @@ function uebersetzungFuer(stueck){
     const a = uebZeichenJeBuchstabe(wort).slice(-n), b = uebZeichenJeBuchstabe(form).slice(-n);
     for (let i = 0; i < Math.min(a.length, b.length) - 1; i++){
       if (a[i].b !== b[i].b) continue;
-      const va = a[i].z.replace(/[ّٰ]/g, ''), vb = b[i].z.replace(/[ّٰ]/g, '');
+      const va = a[i].z.replace(/[\u0651\u0670]/g, '').replace(/\u064B/g, '\u064E'), vb = b[i].z.replace(/[\u0651\u0670]/g, '').replace(/\u064B/g, '\u064E');
       if (va && vb && va !== vb) return true;
     }
     return false;
   };
-  const bedeutung = (k, wort) => {
-    const passt = f => !!f && wortKern(f) === k && !widerspricht(wort, f, k.length);
-    const v = quelle.find(x => x && x.de && (passt(x.ar) || passt(x.sg) || passt(x.pl) || passt(x.femSg)));
-    if (v) return v.de;
-    const g = karten.find(x => x && x.de && passt(x.form));
-    return g ? g.de : null;
+  /* ⭐ NICHTS ABSCHNEIDEN, WAS ZUM WORT GEHÖRT (19.12.2026). Elias, 24.11.2026 (Eingang unterwegs): „Wort antippen im
+     Satz-Modus zeigt ‚dazu habe ich keine Vokabel‘, obwohl die Übersetzung existiert“. Ursache: wortKern() nimmt JEDES
+     Wāw oder Fāʾ am Anfang weg. Aus فِي wurde ein einzelner Buchstabe, und وَلَدٌ und الْوَلَدُ wurden verschieden.
+     Dazu galt das Tanwīn im Wort (مُسْتَشْفًى) als anderer Vokal. Jetzt zuerst das Wort, wie es dasteht, dann ohne
+     Artikel, dann ohne vorangestelltes وَ/فَ, بِ, لِ, كَ, أَ und zuletzt ohne angehängtes Fürwort, immer mit den
+     Vokalen verglichen. Was weggenommen wurde, steht dabei. Bewacht von werkzeuge/pruefe-wort-antippen.mjs. */
+  const M = '[\u064B-\u0652\u0670]*';
+  const sauber = s => String(s || '').normalize('NFC').replace(/[^\u0621-\u0652\u0670\u0671]/g, '').replace(/\u0640/g, '').replace(/\u0671/g, 'ا');
+  const kahl = s => ohneTaschkil(s);
+  const ohneAl = s => s.replace(new RegExp('^ا' + M + 'ل' + M + '(?=[\u0621-\u064A]' + M + '[\u0621-\u064A])'), '');
+  const VORN = [['و\u064E', ''], ['ف\u064E', ''], ['ب\u0650', 'vorn بِ: mit, in'], ['ل\u0650', 'vorn لِ: für, gehört'], ['ك\u064E', 'vorn كَ: wie'], ['أ\u064E', 'vorn أَ: Frage']];
+  const HINTEN = [['ه' + M + 'ا', 'ihr'], ['ن\u064Eا', 'unser'], ['ك\u064Fم' + M, 'euer'], ['ه[\u064F\u0650]م' + M, 'ihr (mehrere)'],
+    ['ه[\u064F\u0650]ن\u0651?\u064E\u0651?', 'ihr, Frauen'], ['ك[\u064E\u0650]', 'dein'], ['ه[\u064F\u0650]', 'sein'], ['(?<=\u0650)ي\u0652?', 'mein']];
+  const ENDEN = [['\u064E?ان\u0650', 'zwei'], ['\u064Eي\u0652ن\u0650', 'zwei'], ['\u064Fون\u064E', 'mehrere'], ['\u0650ين\u064E', 'mehrere']];
+  const PERSON = [['\u0652ت\u064F', 'ich'], ['\u0652ت\u064E', 'du'], ['\u0652ت\u0650', 'du, weiblich'], ['\u064Eت[\u0652\u0650]', 'sie'], ['\u0652ن\u064Eا', 'wir'],
+    ['\u064Fو\u0652?ا', 'sie, mehrere'], ['\u0652ن\u064E', 'sie, mehrere Frauen'], ['\u0652ت\u064Fم[\u0652\u064F]?', 'ihr'], ['\u0652ت\u064Fن\u0651?\u064E\u0651?', 'ihr, Frauen'],
+    ['\u0652ت\u064Fم\u064Eا', 'ihr zwei'], ['\u064Eت\u064Eا', 'sie zwei, weiblich'], ['\u064Eا', 'sie zwei']];
+  const formen = wort => {
+    const w = sauber(wort), raus = [[w, ''], [ohneAl(w), '']];
+    for (const [v, h] of VORN){
+      const r = w.replace(new RegExp('^' + v), '');
+      if (r === w) continue;
+      raus.push([r, h], [ohneAl(r), h]);
+      /* لِلْوَلَدِ: nach لِ fällt das Alif des Artikels weg. */
+      if (v[0] === 'ل') raus.push([r.replace(new RegExp('^ل' + M), ''), h]);
+      /* وَبِـ, فَلِـ: zwei vorn */
+      if (!h) for (const [v2, h2] of VORN.slice(2, 5)){ const r2 = r.replace(new RegExp('^' + v2), ''); if (r2 !== r) raus.push([r2, h2], [ohneAl(r2), h2], [r2.replace(new RegExp('^ل' + M), ''), h2]); }
+    }
+    /* Mit Artikel hängt nie ein Fürwort hinten (الْمَكَاوِي sind die Bügeleisen, nicht „mein …“). */
+    if (!/^([وفبكأ][\u064E\u0650])?ا\u0652?ل\u0652/.test(w)) for (const [s, h] of raus.slice()) for (const [e, fuer] of HINTEN){
+      const r = s.replace(new RegExp(e + '$'), '');
+      if (r === s || kahl(r).length < 2) continue;
+      const dazu = [h, 'hinten „' + fuer + '“'].filter(Boolean).join(', ');
+      raus.push([r, dazu]);
+      /* إِلَيْهِ gehört zu إِلَى, أَبْنَاؤُكَ zu أَبْنَاء, أَبُوكَ zu أَبٌ. */
+      if (/\u064Eي\u0652$/.test(r)) raus.push([r.replace(/ي\u0652$/, 'ى'), dazu]);
+      if (/ا[ؤئ][\u064B-\u0652]*$/.test(r)) raus.push([r.replace(/[ؤئ]([\u064B-\u0652]*)$/, 'ء$1'), dazu]);
+      if (/^(أب|أخ)[ويا]$/.test(kahl(r))) raus.push([r.replace(/[\u064B-\u0652]*[ويا]$/, ''), dazu]);
+      if (/ت[\u064B-\u0652]*$/.test(r)) raus.push([r.replace(/ت([\u064B-\u0652]*)$/, 'ة$1'), dazu]);
+    }
+    /* Endungen: Akkusativ mit Alif, zwei, mehrere; Verben in der Vergangenheit (nur bei Verben gesucht). */
+    for (const [s, h] of raus.slice()){
+      const dazu = (form, was, verb) => { if (form !== s && kahl(form).length >= 2) raus.push([form, [h, was].filter(Boolean).join(', '), verb]); };
+      dazu(s.replace(/\u064Bا$|ا\u064B$/, ''), '');
+      for (const [end, was] of ENDEN){
+        const r = s.replace(new RegExp(end + '$'), '');
+        dazu(r, was);
+        if (r !== s && /ت[\u064B-\u0652]*$/.test(r)) dazu(r.replace(/ت([\u064B-\u0652]*)$/, 'ة$1'), was);
+      }
+      if (!/^ا\u0652?ل/.test(w) && !/hinten/.test(h)) for (const [end, was] of PERSON) dazu(s.replace(new RegExp(end + '$'), ''), was, 'past');
+    }
+    /* Gegenwart: die Karte steht bei „er“, hier mit anderer Person und vielleicht mit سَـ (Zukunft). */
+    for (const [s, zukunft] of [[w, ''], [w.replace(/^[وف]\u064E/, ''), ''], [w.replace(/^س\u064E/, ''), 'vorn سَـ: Zukunft']]){
+      const p = { 'أ': 'ich', 'ت': 'du oder sie', 'ن': 'wir', 'ي': '' }[s[0]];
+      if (p === undefined || (s === w && zukunft)) continue;
+      const er = 'ي' + s.slice(1);
+      for (const [end, was] of [['', p], ['\u0650ين\u064E$', 'du, weiblich'], ['\u064Fون\u064E$', s[0] === 'ت' ? 'ihr' : 'sie, mehrere'], ['\u064Eان\u0650$', 'zwei']]){
+        const r = end ? er.replace(new RegExp(end), '') : er;
+        if (!end || r !== er) raus.push([r, [zukunft, was].filter(Boolean).join(', '), 'present']);
+      }
+    }
+    /* Weibliche Form eines Adjektivs ohne eigenes Feld. */
+    for (const [s, h] of raus.slice()) if (/\u064Eة[\u064B-\u0652]*$/.test(s)) raus.push([s.replace(/\u064Eة[\u064B-\u0652]*$/, ''), [h, 'weibliche Form'].filter(Boolean).join(', '), 'adjective']);
+    return raus.filter(([s]) => kahl(s).length >= 2);
+  };
+  const reihe = uebNachschlageReihe(sauber, kahl, ohneAl);
+  const meine = new Set(quelle.filter(Boolean).map(x => String(x.id)));
+  /* الْيَوْمَ ist „heute“, الْيَوْمُ ist „der Tag“: eine Karte mit Artikel gilt nur mit derselben Endung. */
+  const ende = s => (String(s).match(/[\u064B-\u0650]+(?=[\u0651\u0652]*$)/) || [''])[0];
+  const andereEndung = (wort, form) => /^ا\u0652?ل/.test(form) && /^ا\u0652?ل/.test(wort) && ende(form) && ende(wort) && ende(form) !== ende(wort);
+  const suche = (wort, art, nurMeine) => {
+    const k = kahl(wort);
+    const passend = (reihe.worte.get(k) || []).filter(e => (!art
+      || (art === 'adjective' ? e.x.type === 'adjective' : (e.f === art || (art === 'past' && e.f === 'ar' && e.x.type === 'verb'))))
+      && (!nurMeine || meine.has(String(e.x.id))) && !andereEndung(wort, e.form) && !widerspricht(wort, e.form, k.length));
+    /* Seine Wörter vor denen aus Kapiteln, die noch zu sind; die Grundform vor der weiblichen (أُخْت ist die Schwester, nicht der Bruder). */
+    const rang = e => (/^fem/.test(e.f) ? 2 : 0) + (meine.has(String(e.x.id)) ? 0 : 1);
+    return passend.sort((a, b) => rang(a) - rang(b))[0] || null;
   };
   for (const w of woerter){
-    const k = wortKern(w);
-    if (k.length < 2) continue;
-    const de = bedeutung(k, w);
-    if (de){ gefunden.push(`${w} — ${de}`); continue; }
-    /* Die Frage-Partikel أَ hängt vorn am Wort (أَذَلِكَ, أَهَذَا). Dann ohne
-       sie nachschlagen und es dazusagen. */
-    const ohneFrage = String(w).replace(/^أَ?/, '');
-    if (ohneFrage !== String(w) && wortKern(ohneFrage).length >= 2){
-      const de2 = bedeutung(wortKern(ohneFrage), ohneFrage);
-      if (de2) gefunden.push(`${w} — ${de2} (vorn أَ: Frage)`);
+    let treffer = null;
+    const roh = sauber(w);
+    const ausKarten = form => karten.find(x => x && x.de && kahl(sauber(x.form)) === kahl(form) && !widerspricht(form, sauber(x.form), kahl(form).length));
+    /* Erst seine eigenen Wörter und Regelkarten, auch mit etwas davor (وَلِي ist „und mir“, nicht das Verb waliya aus
+       einem späteren Buch), dann alles andere. */
+    for (const nurMeine of [true, false]){
+      for (const [form, h, art] of formen(roh)){
+        if (nurMeine && (art || /hinten/.test(h))) continue;
+        const x = suche(form, art, nurMeine);
+        const de = x ? x.x.de : art ? '' : (ausKarten(form) || {}).de || uebFestesWort(form);
+        if (!de) continue;
+        treffer = [de, [h, x && /^fem/.test(x.f) && !/weiblich/.test(h) ? 'weibliche Form' : ''].filter(Boolean).join(', ')];
+        break;
+      }
+      if (treffer) break;
     }
+    /* Teil eines festen Ausdrucks: الْخَمِيسِ steht nur als يَوْمُ الْخَمِيسِ im Bestand. */
+    if (!treffer) for (const [form, h, art] of formen(w)){
+      if (art || h) continue;
+      const a = (reihe.teile.get(kahl(form)) || []).find(e => !widerspricht(form, e.form, kahl(form).length));
+      if (a){ treffer = ['Teil von ' + a.x.ar + ': ' + a.x.de, '']; break; }
+    }
+    if (treffer) gefunden.push(`${w} — ${treffer[0]}${treffer[1] ? ' (' + treffer[1] + ')' : ''}`);
   }
   return gefunden.length ? gefunden.join(' · ') : null;
 }

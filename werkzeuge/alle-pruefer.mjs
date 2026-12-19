@@ -1065,6 +1065,7 @@ const PRUEFER = [
   /* 19.12.2026 — keine Karte zweimal in einem Hörlauf. Elias: „fix das auch bei allen apps“. Mit Störtest. */
   ['werkzeuge/pruefe-hoer-doppelt.mjs', []],
   /* 19.12.2026, aus Talib — jede Karte lässt sich freischalten; Übung 3 erklärt Besitz-Ketten. Mit Störproben. */
+  ['werkzeuge/pruefe-wort-antippen.mjs', []],
   ['werkzeuge/pruefe-freischalten.mjs', []],
   ['werkzeuge/pruefe-besitz-kette.mjs', []],
   /* 17.11.2026 — Box-Rechnung: Box 1–7 × fällig/vorgezogen × 4 Knöpfe + Lerngruppe, 64 Fälle, mit
