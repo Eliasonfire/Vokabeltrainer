@@ -2701,8 +2701,6 @@ html.neuladen-wartet #screen-home{visibility:hidden;}
    `max-height` mit eigenem Rollbereich: das Blatt rollt in sich, die Seite
    nicht.
    ===================================================================== */
-.waehler-block{margin-bottom:var(--sp-4);}
-.waehler-block .ueb-label{margin-bottom:var(--sp-2);}
 
 .waehler{
   display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);
@@ -3144,6 +3142,15 @@ html.neuladen-wartet #screen-home{visibility:hidden;}
   color:var(--red-bright);font-family:var(--font-ui);
   font-size:var(--fs-xs);font-weight:700;
   text-decoration:underline;text-underline-offset:3px;
+}
+/* Derselbe Knopf auf der Regelkarte (19.12.2026): die Gestaltung oben gilt nur in der .gram-popover, hier stand er als
+   grauer Balken des Browsers. Elias: „mache das in all meinen apps“. Wie in Talib, 44 px hoch zum Antippen. */
+#regelKarte .gp-mehr{
+  background:none;border:none;padding:0;cursor:pointer;
+  color:var(--red-bright);font-family:var(--font-ui);
+  font-size:var(--fs-sm);font-weight:700;text-align:left;
+  text-decoration:underline;text-underline-offset:3px;
+  min-height:44px;justify-self:start;align-self:flex-start;
 }
 /* white-space:pre-line — Zeilenumbrueche im Regeltext bleiben stehen.
    Gebraucht fuer verb-madi-endungen-01, wo vierzehn Verbformen als Zeilen
@@ -6743,17 +6750,6 @@ body[data-wurzelfarbe="aus"]    .wz-ar .fm{color:var(--text);text-shadow:none;}
         <div class="blatt ueben hidden" id="uebBlatt"></div>
       </div>
 
-      <!-- Themenfilter. Die Zahl an jedem Reiter kommt aus den Daten und sagt
-           vorher, wie groß das Thema ist — siehe SATZ_THEMEN in grammar-data.js. -->
-      <div class="waehler-block">
-        <div class="ueb-label">Lesemodus</div>
-        <button class="waehler" id="themenWaehler" type="button" aria-expanded="false" aria-controls="themenBlatt">
-          <span class="wert"><b id="themenWert">Alle</b><i id="themenZahl"></i></span>
-          <span class="pfeil">▾</span>
-        </button>
-        <div class="blatt hidden" id="themenBlatt"></div>
-      </div>
-
       <div class="ueb-box hidden" id="uebBox">
         <div class="ueb-kopf">
           <span class="ueb-name" id="uebName"></span>
@@ -6797,7 +6793,8 @@ body[data-wurzelfarbe="aus"]    .wz-ar .fm{color:var(--text);text-shadow:none;}
         </div>
       </div>
 
-      <div class="sentence-card" id="sentenceCard">
+      <!-- Die alte Satzansicht („Lesemodus“) bleibt seit 19.12.2026 immer verborgen, siehe uebungAnsicht() in js/uebung.js. -->
+      <div class="sentence-card hidden" id="sentenceCard">
         <div class="chip chip-chapter" id="sentChapter">Kap. 1</div>
         <div class="arabic-sentence" id="sentAr" lang="ar" dir="rtl"></div>
         <div class="german-sentence" id="sentDe"></div>
@@ -6846,7 +6843,10 @@ body[data-wurzelfarbe="aus"]    .wz-ar .fm{color:var(--text);text-shadow:none;}
         </div>
       </div>
 
-      <div class="sent-nav">
+      <!-- Ohne laufende Übung: nur, wenn es noch gar keine Aufgabe gibt. -->
+      <div class="empty-state hidden" id="satzLeer">Hier gibt es noch keine Aufgaben. Lerne zuerst ein paar Karten, dann kommen hier Sätze dazu.</div>
+
+      <div class="sent-nav hidden">
         <button class="btn btn-secondary" id="btnSentPrev"><svg class="ic"><use href="#ic-left"/></svg>Zurück</button>
         <span id="sentPos">1 / 149</span>
         <button class="btn btn-secondary" id="btnSentNext">Weiter<svg class="ic"><use href="#ic-right"/></svg></button>

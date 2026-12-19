@@ -835,7 +835,7 @@ function nachAuswahlwechsel(){
   if (typeof passeRundeAnAuswahlAn === 'function') passeRundeAnAuswahlAn();
   if (typeof renderCategories === 'function') renderCategories();
   /* ⛔ EINE LAUFENDE UEBUNG MUSS ENDEN — dieselbe Begruendung, die in
-     setzeThema() (js/saetze.js) schon steht, nur fuer die andere Ursache:
+     der fruehere Themenwechsel (bis 19.12.2026) sie hatte, nur fuer die andere Ursache:
      "Der Themenwechsel tauscht den Vorrat aus, aus dem die Uebungsaufgaben
      gebaut werden. Eine laufende Uebung waere danach eine Aufgabe zu einem
      Satz, der nicht mehr im Thema steht."

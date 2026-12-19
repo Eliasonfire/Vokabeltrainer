@@ -3296,6 +3296,8 @@ function renderUebungsLeiste(){
   if (zahl) zahl.textContent = jetzt ? `${uebungAnzahl(alle[jetzt.id])} Fragen`
                              : (UEB.modus===UEB_GEMISCHT ? `${gesamt} Fragen`
                                                          : `${UEBUNGEN.filter(uebungAktiv).length} Modi`);
+  /* „im Satzmodus üben“ von einer Regelkarte: hier steht, woraus die Aufgaben gebaut sind (bis 19.12.2026 stand es am Lesemodus). */
+  if (zahl && UEB.modus && SATZ_REGELFILTER) zahl.textContent = `Regel: ${SATZ_REGELFILTER.name} · ${SENT.list.length} ${SENT.list.length === 1 ? 'Satz' : 'Sätze'}`;
 
 }
 
@@ -3479,10 +3481,6 @@ function uebungStarten(modusId){
   document.getElementById('gramPopover').classList.remove('show');
   uebungAnsicht(true);
   renderUebungsLeiste();
-  /* ⛔ Auch den Lesemodus-Knopf: er zeigt jetzt „Modus wählen", weil geuebt
-     wird. Ohne diese Zeile bliebe er auf dem Thema stehen und beide Waehler
-     saehen gleich aktiv aus. */
-  if (typeof renderThemenLeiste === "function") renderThemenLeiste();
   renderUebung();
 }
 
@@ -3491,19 +3489,27 @@ function uebungBeenden(){
   UEB.modus = null;
   uebungAnsicht(false);
   renderUebungsLeiste();
-  if (typeof renderThemenLeiste === "function") renderThemenLeiste();
   renderSentence();
   if (stand) toast(stand);
 }
 
-/* Waehrend einer Uebung tritt der Blaetter-Modus zurueck: der Satz wird von der
-   Aufgabe gestellt, nicht von Elias ausgewaehlt. Der Themenfilter bleibt
-   sichtbar, damit er den Vorrat wechseln kann. */
+/* ⛔ Die alte Satzansicht (#sentenceCard, .sent-nav) bleibt immer verborgen (19.12.2026, wie Talib 36562b9). Elias,
+   26.11.2026, dort nach „Beenden“: „Das ist der alte Lesemodus und der sollte eigentlich komplett verschwinden. […] ich
+   sollte darauf nicht kommen“; hier am 19.12.2026 zum Lesemodus: „Ja, rausnehmen“. Ohne Übung steht nur der Hinweis
+   #satzLeer da, „Beenden“ und das Ende einer Übung führen zurück. Bewacht von test-satz-ohne-lesemodus.mjs. */
 function uebungAnsicht(an){
-  document.getElementById('sentenceCard').classList.toggle('hidden', an);
-  document.getElementById('uebBox').classList.toggle('hidden', !an);
+  document.getElementById('sentenceCard').classList.add('hidden');
   const nav = document.querySelector('.sent-nav');
-  if (nav) nav.classList.toggle('hidden', an);
+  if (nav) nav.classList.add('hidden');
+  document.getElementById('uebBox').classList.toggle('hidden', !an);
+  const leer = document.getElementById('satzLeer');
+  if (leer) leer.classList.toggle('hidden', an);
+}
+
+/* „Beenden“ führt dahin zurück, wo man vorher war (wie die Zurück-Taste). */
+function uebungBeendenUndZurueck(){
+  uebungBeenden();
+  if (typeof geheZurueck === 'function') geheZurueck();
 }
 
 function uebungAktuell(){ return UEB.liste[UEB.idx] || null; }
@@ -5086,6 +5092,7 @@ function uebungWeiter(){
     renderUebungsLeiste();
     renderSentence();
     toast(stand);
+    if (typeof geheZurueck === 'function') geheZurueck();   // nicht in die alte Satzansicht (uebungAnsicht)
     return;
   }
   UEB.idx++;
@@ -5128,7 +5135,8 @@ document.getElementById('uebBlatt').addEventListener('click', (e)=>{
   const knopf = e.target.closest('[data-uebmodus]');
   if (!knopf) return;
   const id = knopf.dataset.uebmodus;
-  if (UEB.modus === id) uebungBeenden(); else uebungStarten(id);
+  /* Dieselbe Übung noch einmal gewählt: sie läuft weiter. Früher beendete das die Übung und zeigte die alte Satzansicht. */
+  if (UEB.modus !== id) uebungStarten(id);
   /* Zu — sonst steht das Blatt ueber der Aufgabe, die es gerade gestartet hat. */
   blattUmschalten('uebWaehler', 'uebBlatt', false);
 });
@@ -5246,7 +5254,7 @@ document.getElementById('uebDe').addEventListener('click', ()=>{
 });
 document.getElementById('btnUebPruefen').addEventListener('click', uebungMehrfachPruefen);
 document.getElementById('btnUebWeiter').addEventListener('click', uebungWeiter);
-document.getElementById('btnUebBeenden').addEventListener('click', uebungBeenden);
+document.getElementById('btnUebBeenden').addEventListener('click', uebungBeendenUndZurueck);
 
 if (typeof module !== 'undefined' && module.exports){
   module.exports = { UEBUNGEN, uebungOhneEndung, uebungKandidaten, uebungWortart };

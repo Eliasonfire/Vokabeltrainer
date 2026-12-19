@@ -395,49 +395,6 @@ function themenNachAktualitaet(){
   return [...alle, ...echte];
 }
 
-function renderThemenLeiste(){
-  const blatt = document.getElementById('themenBlatt');
-  if (!blatt || typeof SATZ_THEMEN === 'undefined') return;
-  blatt.innerHTML = themenNachAktualitaet().map(t=>{
-    const n = saetzeZumThema(t.id).length;
-    /* Die Zahl steht dran, weil sie die Erwartung setzt: "Iḍāfa 16" sagt
-       vorher, dass es ein kleines Thema ist, statt es hinterher zu zeigen. */
-    return `<button class="zeile${t.id===SATZ_THEMA?' aktiv':''}${n?'':' leer'}" type="button" data-thema="${t.id}">`
-         + `<span class="links"><span class="ar">${escapeHtml(t.name)}</span></span>`
-         + `<span class="n">${n}</span></button>`;
-  }).join('');
-  /* Der Knopf muss ohne Aufklappen sagen, was gerade gilt — sonst hat man
-     eine Ebene gewonnen und eine Auskunft verloren.
-
-     ⭐ Elias am 19.08.2026: „wenn bei einem modus etwas gewählt ist sollte beim
-     jeweils anderem modus stehen ‚Modus wählen'." Die beiden Wähler zeigen
-     damit, WO er gerade ist: der aktive trägt seinen Wert, der andere die
-     Aufforderung. Vorher standen beide auf einem Wert und keiner sagte, welcher
-     davon gerade zählt.
-
-     Läuft eine Übung, ist der Lesemodus nicht aktiv — das Thema filtert zwar
-     weiter den Vorrat, aber gelesen wird gerade nicht. */
-  const uebtGerade = (typeof UEB !== 'undefined') && !!UEB.modus;
-  const jetzt = SATZ_THEMEN.find(t=>t.id===SATZ_THEMA);
-  const wert = document.getElementById('themenWert');
-  const zahl = document.getElementById('themenZahl');
-  if (wert) wert.textContent = uebtGerade ? 'Modus wählen' : (jetzt ? jetzt.name : 'Modus wählen');
-  if (zahl) zahl.textContent = uebtGerade ? `${SATZ_THEMEN.length} Themen`
-                                          : (jetzt ? `${saetzeZumThema(jetzt.id).length} Sätze` : '');
-  /* Der Regelfilter aus der Sammlung steht über allem, solange er gilt — auch
-     während geübt wird: dann trägt der Knopf weiter „Modus wählen" (seine
-     Vorgabe vom 19.08.), und die Zeile darunter sagt, woraus die Aufgaben
-     gerade gebaut sind. */
-  if (SATZ_REGELFILTER){
-    if (uebtGerade){
-      if (zahl) zahl.textContent = `Regel: ${SATZ_REGELFILTER.name} · ${SENT.list.length} Sätze`;
-    } else {
-      if (wert) wert.textContent = 'Regel: ' + SATZ_REGELFILTER.name;
-      if (zahl) zahl.textContent = `${SENT.list.length} Sätze · Thema wählen hebt es auf`;
-    }
-  }
-}
-
 /* Auf- und zuklappen. `aria-expanded` traegt zugleich den Pfeil (CSS) — ein
    Zustand an einer Stelle, nicht zwei, die auseinanderlaufen koennen. */
 function blattUmschalten(knopfId, blattId, offen){
@@ -508,51 +465,15 @@ function navLeisteAnpassen(){
     .forEach(el=>el.classList.toggle('blatt-verdeckt', offen));
 }
 
-function setzeThema(themaId){
-  SATZ_THEMA = themaId;
-  /* ⛔ Gemerkt seit dem 07.09.2026. Bis dahin vergass die App bei JEDEM Start,
-     welches Thema zuletzt offen war — auf jedem Geraet einzeln, und beim
-     Geraetewechsel erst recht. Elias' Ziel: „komplett identische daten […]
-     einfach alles".
-
-     ⭐ Ueber SETTINGS und nicht ueber einen eigenen Schluessel: `vt_settings`
-     wird feldweise zusammengefuehrt (je Feld ein eigener Zeitstempel), also
-     verteidigt eine alte Themenwahl nicht die neuere Lernrichtung vom anderen
-     Geraet. Ein neuer Schluessel haette das nicht. */
-  if (typeof SETTINGS !== 'undefined'){
-    SETTINGS.satzThema = themaId;
-    if (typeof saveSettings === 'function') saveSettings();
-  }
-  if (LUECKE.aktiv) beendeLuecke();
-  /* Ein gewähltes Thema beendet den Regelfilter aus der Sammlung. */
-  regelfilterLoesen();
-  SENT.list = satzListe(themaId);
-  SENT.idx = 0;
-  renderThemenLeiste();
-  /* Der Themenwechsel tauscht den Vorrat aus, aus dem die Uebungsaufgaben
-     gebaut werden. Eine laufende Uebung waere danach eine Aufgabe zu einem
-     Satz, der nicht mehr im Thema steht - deshalb wird sie beendet und die
-     Fragenzahlen an den Reitern neu gezaehlt (js/uebung.js). */
-  if (typeof uebungBeenden === 'function' && UEB.modus) uebungBeenden();
-  else if (typeof renderUebungsLeiste === 'function') renderUebungsLeiste();
-  renderSentence();
-}
-
 let SENT = { list: alleSaetze(), idx:0 };
 
 function openSentences(){
-  /* ⛔ Das gemerkte Thema zurueckholen — aber NUR, wenn es es noch gibt.
-     Eine Themen-id kann verschwinden (SATZ_THEMEN aendert sich), und ein
-     Thema, das keine Saetze mehr hat, zeigte einen leeren Satzmodus, ohne
-     dass irgendetwas meldet. [[ausfall_ist_unsichtbar_gebaut]] */
-  if (typeof SETTINGS !== 'undefined' && SETTINGS.satzThema && SETTINGS.satzThema !== SATZ_THEMA){
-    const gibtEs = SETTINGS.satzThema === 'alle'
-      || (typeof SATZ_THEMEN !== 'undefined' && SATZ_THEMEN.some(t => t.id === SETTINGS.satzThema));
-    if (gibtEs && saetzeZumThema(SETTINGS.satzThema).length) SATZ_THEMA = SETTINGS.satzThema;
-  }
+  /* ⛔ Keine Themenwahl mehr (19.12.2026). Die Auswahl „Lesemodus“ stand unter „Übungsmodus“; Elias, 24.11.2026: raus aus
+     dem Satz-Modus, und am 19.12.2026 auf die Frage, ob sie rausgehen soll: „Ja, rausnehmen“. Ein früher gewähltes Thema
+     (SETTINGS.satzThema) würde sonst unsichtbar weiter filtern, darum gilt immer „alle“. Wie in Talib (b36a8ee). */
+  SATZ_THEMA = 'alle';
   SENT.list = satzListe(SATZ_THEMA);
   if (SENT.idx >= SENT.list.length) SENT.idx = 0;
-  renderThemenLeiste();
   if (typeof renderUebungsLeiste === 'function') renderUebungsLeiste();
   renderSentence();
   /* ⭐ Elias am 07.09.2026: „ich will … einfach das ich schon direkt drinnen bin
@@ -568,19 +489,6 @@ function openSentences(){
      würde die Beendigung sofort rückgängig machen. */
   if (typeof starteGemischtFallsFrei === 'function') starteGemischtFallsFrei();
 }
-
-document.getElementById('themenWaehler').addEventListener('click', ()=>{
-  blattUmschalten('themenWaehler', 'themenBlatt');
-});
-
-document.getElementById('themenBlatt').addEventListener('click', (e)=>{
-  const knopf = e.target.closest('[data-thema]');
-  if (!knopf) return;
-  setzeThema(knopf.dataset.thema);
-  /* Nach der Wahl zu. Ein Blatt, das offen bleibt, verdeckt genau den Satz,
-     den man gerade sehen wollte. */
-  blattUmschalten('themenWaehler', 'themenBlatt', false);
-});
 
 /* Woher stammt der Satz? Bei Lehrbuchsaetzen ist die Seite die eigentliche
    Auskunft - danach kann Elias im Buch nachschlagen. */

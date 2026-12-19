@@ -3536,7 +3536,6 @@ function ladeStandNeu(){
   /* Der Satzmodus: die Themenleiste haengt an den Markierungen, der Satz
      selbst an den Wortdaten. */
   if (sichtbar('screen-sentences')){
-    if (typeof renderThemenLeiste === 'function') renderThemenLeiste();
     if (typeof renderSentence === 'function') renderSentence();
   }
   /* Die Regelsammlung (11.09.2026): Schalter, Notizen und Papierkorb kommen

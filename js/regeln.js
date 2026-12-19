@@ -941,7 +941,6 @@ function regelnNachziehen(){
   const sichtbar = id => { const el = document.getElementById(id); return el && el.classList.contains('active'); };
   if (sichtbar('screen-regeln')) renderRegeln();
   if (sichtbar('screen-sentences')){
-    if (typeof renderThemenLeiste === 'function') renderThemenLeiste();
     if (typeof renderSentence === 'function') renderSentence();
   }
 }
