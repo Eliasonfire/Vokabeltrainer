@@ -57,7 +57,7 @@ async function baue() {
   const erkennen = lies(QT + 'tajweed-erkennen.js');
   const kodierung = lies(QT + 'kodierung.js');
   const { ERKANNTE_REGELN } = await modul(QT + 'tajweed-erkennen.js');
-  const { MUSHAF_FARBEN } = await modul(QT + 'daten-tajweed-farben.js');
+  const { ALLE_FARBEN } = await modul(QT + 'daten-tajweed-farben.js');
   const { STOPPZEICHEN } = await modul(QT + 'daten-stoppzeichen.js');
 
   const ohneModul = (t) => t.replace(/^import [\s\S]*?;$/gm, '').replace(/^export /gm, '');
@@ -71,7 +71,7 @@ async function baue() {
 
   const regelFarbe = Object.fromEntries(ERKANNTE_REGELN.map((r) => [r.id, r.farbe]));
   const benutzt = new Set(Object.values(regelFarbe));
-  const farben = MUSHAF_FARBEN.filter((f) => benutzt.has(f.id));
+  const farben = ALLE_FARBEN.filter((f) => benutzt.has(f.id));
   if (farben.length !== benutzt.size) throw new Error('Eine Regel zeigt auf eine Farbe, die es nicht gibt.');
   const zeilen = (feld) => farben.map((f) => `--qf-${f.id}:${f[feld] || f.farbe}`).join(';');
   /* Grundwert ist dunkel; hell gilt dort, wo die App ihr helles Bild zeigt (der Vokabeltrainer hat keins). */
