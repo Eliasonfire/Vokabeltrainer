@@ -617,7 +617,42 @@ function waehleAblenker(ziel, pool, anzahl){
    ⚠️ Ein Satz hat keine Karteikarte: er zaehlt fuers Tagesziel und die Tagesquote, aber nicht
    in der Quote je Wort, und „Kenne ich schon" gibt es fuer ihn nicht. */
 let HOER_ZUG = 0;
-let HOER_LETZTER_SATZ = '';
+
+/* ⭐ KEINE KARTE ZWEIMAL IN EINEM LAUF (19.12.2026, aus der Russisch-App). Elias dort, mit einem Bild bei 8/10:
+   „Ich hatte das jetzt zweimal in diesem Lauf, das soll so nicht sein.“ Am 19.12.2026 für alle: „fix das auch bei
+   allen apps“. Vorher wurde jede Frage neu aus allen Wörtern gezogen: 32 von 150 Läufen zu zehn Fragen mit einer
+   Doppelten. Jetzt kommt heute Gefragtes erst wieder, wenn alles andere dran war, und auch dann nie etwas aus den
+   letzten Fragen eines Laufs (Tagesziel).
+   Verglichen wird der arabische Text mit Vokalzeichen, nicht die Kennung: dasselbe Wort steht in mehreren Büchern.
+   ⛔ Die Liste hat einen eigenen Schlüssel und steht bewusst nicht im Abgleich (anders als in Russisch): sie ändert
+   sich bei jeder Frage, und jede Änderung an vt_hoerTag wäre ein Schreibvorgang auf dem Server mehr.
+   Bewacht von werkzeuge/pruefe-hoer-doppelt.mjs. */
+const HOER_GEFRAGT = 'vt_hoerGefragt';
+function hoerTextSchluessel(w){
+  return String((w && w.ar) || '').normalize('NFC').replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
+}
+function hoerGefragt(){
+  const g = LS.get(HOER_GEFRAGT, null);
+  return (g && g.tag === todayStr(0) && Array.isArray(g.liste)) ? g.liste : [];
+}
+function hoerFrisch(liste){
+  const war = hoerGefragt();
+  const ohne = weg => { const s = new Set(weg); return liste.filter(w => !s.has(hoerTextSchluessel(w))); };
+  const heuteNeu = ohne(war);
+  return heuteNeu.length ? heuteNeu : ohne(war.slice(-Math.max(1, hoerTagesziel() - 1)));
+}
+/* Zieht die nächste Karte für beide Wege, Antippen und Geh-Modus: jedes zweite Mal einen Satz (ab `mindestens`
+   Sätzen im Vorrat), sonst ein Wort. „Kenne ich schon“ gilt nur für die Frage, nicht für die Ablenker: ein Wort, das
+   Elias sicher kann, ist als falsche Antwort besonders brauchbar, denn er erkennt es und schließt es aus. */
+function hoerZiehen(pool, mindestens){
+  const fragbar = pool.filter(w => !(typeof kennErSchon === 'function' && kennErSchon(w)));
+  const woerter = fragbar.length ? fragbar : pool;
+  const saetze = hoerSatzDran() ? hoerSatzVorrat(pool) : [];
+  const satz = saetze.length >= mindestens ? shuffle(hoerFrisch(saetze))[0] : null;   /* keiner mehr frisch: ein Wort */
+  const w = satz || shuffle(hoerFrisch(woerter))[0] || shuffle(woerter)[0];
+  LS.set(HOER_GEFRAGT, { tag: todayStr(0), liste: hoerGefragt().concat(hoerTextSchluessel(w)).slice(-300) });
+  return { w, saetze };
+}
 const HOER_SATZ_KARTE = new Map();
 function hoerSatzKarte(s){
   if (!HOER_SATZ_KARTE.has(s.k))
@@ -633,12 +668,6 @@ function hoerSatzVorrat(pool){
 }
 /* Ist an dieser Stelle ein Satz dran? Zaehlt den Zug weiter — einmal je neuer Frage aufrufen. */
 function hoerSatzDran(){ HOER_ZUG++; return HOER_ZUG % 2 === 0; }
-function hoerSatzWahl(saetze){
-  const ohneLetzten = saetze.filter(s => s.id !== HOER_LETZTER_SATZ);
-  const s = shuffle(ohneLetzten.length ? ohneLetzten : saetze)[0];
-  HOER_LETZTER_SATZ = s.id;
-  return s;
-}
 /* Ablenker: zuerst Saetze, die moeglichst viele Woerter mit dem gefragten teilen („Wo ist die
    Toilette?" neben „Wo ist das Badezimmer?") — sonst waere die Antwort per Ausschluss zu finden,
    wie bei den Woertern vor dem 11.09.2026. Gleichstand wird gewuerfelt. */
@@ -677,20 +706,10 @@ function naechsteHoerfrage(){
   karte.classList.remove('hidden');
   leer.classList.add('hidden');
 
-  /* „Kenne ich schon" gilt auch hier - aber nur fuer die FRAGE, nicht fuer die
-     Ablenker. Ein Wort, das Elias sicher kann, ist als falsche Antwort sogar
-     besonders brauchbar: er erkennt es und schliesst es aus. Wuerde man es aus
-     dem ganzen Pool nehmen, verloere der Modus die besten Ablenker und
-     schrumpfte womoeglich unter die noetigen Antworten. */
-  const fragbar = pool.filter(w => !(typeof kennErSchon === 'function' && kennErSchon(w)));
-  const saetze = hoerSatzDran() ? hoerSatzVorrat(pool) : [];
-  if (saetze.length >= HOER_ANTWORTEN){
-    HOER.wort = hoerSatzWahl(saetze);
-    HOER.optionen = shuffle([HOER.wort, ...waehleSatzAblenker(HOER.wort, saetze, HOER_ANTWORTEN - 1)]);
-  } else {
-    HOER.wort = shuffle(fragbar.length ? fragbar : pool)[0];
-    HOER.optionen = shuffle([HOER.wort, ...waehleAblenker(HOER.wort, pool, HOER_ANTWORTEN - 1)]);
-  }
+  const { w: gezogen, saetze } = hoerZiehen(pool, HOER_ANTWORTEN);
+  HOER.wort = gezogen;
+  HOER.optionen = shuffle([gezogen, ...(gezogen.satz ? waehleSatzAblenker(gezogen, saetze, HOER_ANTWORTEN - 1)
+                                                     : waehleAblenker(gezogen, pool, HOER_ANTWORTEN - 1))]);
   HOER.beantwortet = false;
   HOER.fertig = false;
   HOER.sperreBis = 0;
@@ -1239,11 +1258,9 @@ async function gehSchleife(){
       gehModusSetzen(false);
       return;
     }
-    const fragbar = pool.filter(w => !(typeof kennErSchon === 'function' && kennErSchon(w)));
     /* Jede zweite Ansage ein Hoersatz, wie beim Antippen (Block HOERSAETZE). Hier braucht es
        keine fuenf Saetze — es gibt keine Antworten, nur Ansage und Loesung. */
-    const saetze = hoerSatzDran() ? hoerSatzVorrat(pool) : [];
-    const w = saetze.length ? hoerSatzWahl(saetze) : shuffle(fragbar.length ? fragbar : pool)[0];
+    const { w } = hoerZiehen(pool, 1);
     HOER.wort = w;                     /* damit der Lautsprecherknopf weiterhin dieses Wort spricht */
     HOER.beantwortet = false;
 

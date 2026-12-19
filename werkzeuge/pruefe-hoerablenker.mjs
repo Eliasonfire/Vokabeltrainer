@@ -116,7 +116,7 @@ function pruefeZahl(quelle){
   const muss = [
     ['if (pool.length < HOER_ANTWORTEN)', 'die Vorratspruefung in naechsteHoerfrage()'],
     ['if (eng.length >= HOER_ANTWORTEN) pool = eng;', 'die Kapitelauswahl in hoerbareVokabeln()'],
-    ['waehleAblenker(HOER.wort, pool, HOER_ANTWORTEN - 1)', 'die Ablenkerzahl in naechsteHoerfrage()'],
+    ['waehleAblenker(gezogen, pool, HOER_ANTWORTEN - 1)', 'die Ablenkerzahl in naechsteHoerfrage()'],
     ['um ${HOER_ANTWORTEN} Antworten anzubieten', 'die Leermeldung'],
   ];
   for (const [stelle, was] of muss) if (!leer.includes(stelle)) befunde.push(`${was} liest HOER_ANTWORTEN nicht mehr`);

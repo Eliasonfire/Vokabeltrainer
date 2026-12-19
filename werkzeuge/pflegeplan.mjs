@@ -1483,7 +1483,7 @@ export const PFLEGEPLAN = [
     dateien: ['js/hoeren.js'],
     bildschirme: ['screen-hoeren'],
     neuerInhalt: { nein: 'Der Vorrat sind seine gelernten Wörter; ein neu gelerntes Wort ist ohne Zutun dabei, die Ablenker sucht die App selbst.' },
-    eingaben: { nein: 'Er wählt nur Antworten; der Tageszähler vt_hoerTag ist reiner App-Zustand.' },
+    eingaben: { nein: 'Er wählt nur Antworten; der Tageszähler vt_hoerTag und die Liste vt_hoerGefragt (heute schon Gefragtes) sind reiner App-Zustand.' },
     veralten: { nein: 'Nichts Gespeichertes; ob fünf Antworten und die Ähnlichkeit wirken, misst pruefe-hoerablenker.mjs im Sammellauf; '
       + 'dass der Lautsprecher nach der Antwort dasselbe Wort spielt (Elias, 24.09.2026), pruefe-hoer-ton.mjs.' },
   },
