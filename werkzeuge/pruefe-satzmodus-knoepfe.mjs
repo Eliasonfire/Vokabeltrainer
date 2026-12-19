@@ -48,6 +48,8 @@ try {
     await p.addStyleTag({ content: '.ueb-fuss .chip{position:absolute!important;min-width:auto!important;overflow:visible!important}' });
     await p.evaluate(() => { window.uebungInsBild = () => {}; });
   }
+  /* Die Karte einer neuen Regel läge sonst über den Knöpfen; sie prüft pruefe-erst-regel.mjs. */
+  await p.evaluate(() => { window.uebungErstRegel = () => false; });
   await p.evaluate(() => { for (const w of bekannteVokabeln()) PROGRESS[w.id] = { ...(PROGRESS[w.id] || {}), box: 2, correct: 1, wrong: 0 }; showScreen('sentences'); });
   await warte(700);
   e = await p.evaluate(async ({ je, stoer }) => {

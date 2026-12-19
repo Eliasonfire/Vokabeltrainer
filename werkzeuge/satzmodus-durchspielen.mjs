@@ -218,6 +218,9 @@ await p.context().close();
 let echt = 0;
 if (TEIL.includes('2')) for (const br of BREITEN) {
   const q = await seite(br, br < 600 ? 667 : 1024);
+  /* Die Karte einer neuen Regel ginge sonst über die Aufgabe; sie prüft pruefe-erst-regel.mjs. */
+  await q.evaluate(() => { window.uebungErstRegel = () => false; if (!document.getElementById('regelKarte').classList.contains('hidden')) schliesseRegelKarte(); });
+  await warte(400);
   const arten = (await q.evaluate(() => { const a = uebungenAufbauen(); return UEBUNGEN.filter((m) => (a[m.id] || []).length).map((m) => m.id).concat('gemischt'); })).filter((x) => !NUR || NUR.split(',').includes(x));
   for (const id of arten) for (const richtig of [false, true]) {
     const wo = `${br} px, ${richtig ? 'richtig' : 'falsch'}`;

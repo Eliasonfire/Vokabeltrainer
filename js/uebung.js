@@ -3716,6 +3716,8 @@ function renderUebung(){
   const a = uebungAktuell();
   const m = uebungModusVon(a);
   if (!a || !m){ uebungBeenden(); return; }
+  /* Einmal je Aufgabe (am Objekt, nicht am Index: eine neue Runde beginnt wieder bei 0). */
+  if (UEB.erstRegelAufgabe !== a){ UEB.erstRegelAufgabe = a; uebungErstRegel(a); }
 
   /* ⛔ ARABISCH GEHÖRT ÜBERALL HERVORGEHOBEN, NICHT NUR IM ANTWORTKNOPF.
 
@@ -4116,6 +4118,49 @@ function uebungWarum(a){
   if (!id || !regelArt(id)) return null;
   const t = (typeof regelText === 'function') ? regelText(id) : null;
   return { id, name: t ? t.name : id };
+}
+
+/* ⭐ Vor jeder neuen Regel einmal ihre Karte. Elias, 17.12.2026 (in der Talib-Sitzung): „wenn man das erste mal im
+   satzmodus eine übung  macht das man zu erst die übersicht jener regel lesen kann und man auch wirklich weiß was da
+   eigentlich abgeht“. Am 19.12.2026 hat er zwischen drei Wegen gewählt („Vor jeder neuen Regel: Man bekommt jede Regel
+   einmal erklärt, bevor man sie zum ersten Mal braucht.“) und geschrieben: „mach so bei allen apps“.
+   Die Regel einer Aufgabe ist die von „Warum?“ (uebungWarum), sonst die eine Markierung an der gefragten Stelle
+   (uebungRegelVon). Aufgaben ohne eindeutige Regel bleiben ohne Karte.
+   Nicht bei „Welche Regel?“: dort wäre die Karte die Lösung. Nicht bei einer Regel, die schon geübt wurde (REGEL_STAND,
+   oder eine Übung mit genau dieser Regel steht in UEBUNG_STAND). Gemerkt in vt_uebungVorgestellt.
+   Diese Ausnahmen sind Festlegungen von Claude, nicht von Elias. Bewacht von werkzeuge/pruefe-erst-regel.mjs. */
+const UEBUNG_VORGESTELLT = 'vt_uebungVorgestellt';
+function uebungErstRegelId(a){
+  if (!a || !a.modus || a.modus.id === 'regel') return null;
+  const w = uebungWarum(a);
+  if (w) return w.id;
+  const id = uebungRegelVon(a);
+  return uebungRegelZeigbar(id) ? id : null;
+}
+function uebungRegelGeuebt(id){
+  const r = (typeof REGEL_STAND === 'object' && REGEL_STAND) ? REGEL_STAND[id] : null;
+  if (r && r.gestellt) return true;
+  const u = (typeof UEBUNG_STAND === 'object' && UEBUNG_STAND) ? UEBUNG_STAND : {};
+  return Object.keys(UEBUNG_WARUM).some(m => UEBUNG_WARUM[m] === id && u[m] && u[m].gestellt);
+}
+function uebungErstRegel(a, jetzt){
+  const id = uebungErstRegelId(a);
+  if (!id || typeof oeffneRegelKarte !== 'function') return false;
+  const vorgestellt = LS.get(UEBUNG_VORGESTELLT, {}) || {};
+  if (vorgestellt[id]) return false;
+  /* ⛔ Beim Betreten des Satzmodus startet „Gemischt“ noch während showScreen() läuft; der Eintrag des Satzmodus im
+     Verlauf fehlt dann noch. Sofort geöffnet, hinge die Karte am Eintrag von „Üben“, und Zurück verließe den Satzmodus
+     (gefunden in der Deutsch-App, 18.12.2026). Darum dann erst im nächsten Schritt, mit der Aufgabe, die DANN dasteht. */
+  const schirm = (typeof history === 'object' && history && history.state) ? history.state.screen : null;
+  if (!jetzt && schirm && schirm !== 'sentences'){
+    setTimeout(() => { if (UEB.modus && !UEB.beantwortet) uebungErstRegel(uebungAktuell(), true); }, 0);
+    return false;
+  }
+  vorgestellt[id] = todayStr(0);
+  LS.set(UEBUNG_VORGESTELLT, vorgestellt);
+  if (uebungRegelGeuebt(id)) return false;
+  oeffneRegelKarte(id);
+  return true;
 }
 
 /* ⭐ „REGELN IN DIESEM SATZ:" NACH EINER FALSCHEN ANTWORT (18.12.2026)

@@ -190,6 +190,9 @@ const SYNC_SCHLUESSEL = [
      wann ein Meilenstein erreicht wurde, aendert sich durch einen zweiten
      Blick nicht. */
   'vt_feiern',
+  /* Welche Regel im Satzmodus schon ihre Karte gezeigt hat (19.12.2026, uebungErstRegel): sonst käme jede Karte
+     auf dem zweiten Gerät noch einmal. Gleiche Form wie vt_feiern, darum derselbe Zweig. */
+  'vt_uebungVorgestellt',
   /* ⭐ Die Regelsammlung (11.09.2026, js/regeln.js): seine Schalter „im
      Satzmodus", bearbeiteten Fassungen, Notizen, der Papierkorb und seine
      eigenen Regeln. Elias im Goal dazu: „Alles synchron Handy ↔ Tablet …
@@ -1036,7 +1039,7 @@ function fuehreZusammen(fern){
     }
 
     /* Meilensteine: Vereinigung je Marke, der FRUEHERE Zeitpunkt gewinnt. */
-    if (k === 'vt_feiern'){
+    if (k === 'vt_feiern' || k === 'vt_uebungVorgestellt'){
       try {
         const a = JSON.parse(hierRoh) || {}, b = JSON.parse(dortRoh) || {};
         const raus = Object.assign({}, a);

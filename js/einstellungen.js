@@ -882,6 +882,7 @@ const SICHERUNGS_SCHLUESSEL = [
   'vt_feiern',        /* welche Feier heute schon lief — der `einmalig`-Riegel */
   'vt_regelStand',    /* Fortschritt in den Grammatikregeln */
   'vt_uebungStand',   /* laufende Uebung */
+  'vt_uebungVorgestellt', /* welche Regel im Satzmodus schon ihre Karte gezeigt hat (uebungErstRegel) */
   'vt_quoteTage',     /* Tage der Tagesquote */
   'vt_wortQuote',     /* Wortquote */
   'vt_einzeln_frei',  /* einzeln freigeschaltete Woerter — steht nirgends sonst */

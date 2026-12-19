@@ -257,6 +257,7 @@ function pruefe(quelle){
     app.ctx.__liste = liste;
     run(`UEB = { modus:'verb-einsetzen', liste: __liste, idx:0, gewaehlt:new Set(), beantwortet:false, richtig:0, gestellt:0, teil:null };`);
     const erste = liste[0], falschWert = erste.optionen.find(o => o.wert !== erste.loesung).wert;
+    run(`uebungErstRegel = () => false`);   /* die Karte einer neuen Regel prüft werkzeuge/pruefe-erst-regel.mjs */
     run(`renderUebung()`);
     if (N(el.get('uebSatz').innerHTML).includes(N('ذَهَبُوا')) || !/____/.test(el.get('uebSatz').innerHTML)) f.push('9: vor der Antwort steht die Form im Satz statt der Lücke');
     if (/opt-kuerzel/.test(el.get('uebWahl').innerHTML)) f.push('9: unter den Antworten steht ein Kürzel — das ist hier die Lösung');
