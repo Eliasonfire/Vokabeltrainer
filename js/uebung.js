@@ -4650,6 +4650,15 @@ function uebungRegelVon(a){
   return regelAn(a.wortIdx, bis);
 }
 
+/* Die Stelle hinter der letzten Aufgabe desselben Textes in derselben Übung, auch hinter schon eingereihten
+   Wiederholungen (Geschichte, siehe uebungAuswerten). */
+function uebungTextEnde(liste, idx){
+  const a = liste[idx], art = x => x && x.modus && x.modus.id;
+  let ende = idx;
+  for (let i = idx + 1; i < liste.length; i++) if (liste[i].geschichte === a.geschichte && art(liste[i]) === art(a)) ende = i;
+  return ende + 1;
+}
+
 /* Auswertung. Ein Aufruf, drei Arten - und die Zaehlung passiert genau hier,
    damit kein Modus sie vergessen kann. */
 function uebungAuswerten(richtig){
@@ -4672,11 +4681,15 @@ function uebungAuswerten(richtig){
      hinge er an einer Aufgabe fest. Am Ende der Liste kommt sie als letzte.
      ⚠️ Nur in dieser Runde: gespeichert wird nichts. Wechselt „Gemischt"
      danach den Teil (uebungWeiter), fällt eine noch ausstehende Wiederholung
-     mit dem Rest der alten Liste weg. */
+     mit dem Rest der alten Liste weg.
+     Die Geschichte (reihenfolge, aF.geschichte) wiederholt am Ende ihres Textes, bevor der nächste beginnt;
+     nach drei anderen sprünge man mitten im Text zurück. Elias, 19.12.2026, auf diesen Vorschlag: „Ja, am
+     Textende“, dann „mach das bei allen apps“. Bewacht von werkzeuge/pruefe-falsch-textende.mjs. */
   if (!richtig){
     const aF = uebungAktuell(), mF = uebungModusVon(aF);
-    if (aF && mF && mF.falschNochmal > 0 && (aF.nochmal || 0) < 2){
-      const stelle = Math.min(UEB.idx + 1 + mF.falschNochmal, UEB.liste.length);
+    const amEnde = !!(aF && mF && mF.reihenfolge && aF.geschichte);
+    if (aF && mF && (amEnde || mF.falschNochmal > 0) && (aF.nochmal || 0) < 2){
+      const stelle = amEnde ? uebungTextEnde(UEB.liste, UEB.idx) : Math.min(UEB.idx + 1 + mF.falschNochmal, UEB.liste.length);
       UEB.liste.splice(stelle, 0, { ...aF, nochmal: (aF.nochmal || 0) + 1 });
     }
   }

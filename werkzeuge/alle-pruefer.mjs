@@ -1026,6 +1026,8 @@ const PRUEFER = [
      probiert werden sowohl richtige als auch falsche antworten und geguckt werden ob dann auch die
      regeln angezeigt werden damit man sich korrigieren kann“. Hier eine Stichprobe von 8 Aufgaben je
      Übung; alles zusammen steht im Kopf der Datei. Der Störtest nimmt die Regeln weg. */
+  /* 19.12.2026 — in der Geschichte kommt Falsches am Ende des Textes wieder. Elias: „Ja, am Textende“. */
+  ['werkzeuge/pruefe-falsch-textende.mjs', []],
   /* 19.12.2026 — vor jeder neuen Regel kommt einmal ihre Karte (uebungErstRegel). Elias: „mach so bei allen
      apps“. Alle Aufgaben durch renderUebung(), dazu der Weg über die Zurück-Taste; vier Störproben. */
   ['werkzeuge/pruefe-erst-regel.mjs', []],
