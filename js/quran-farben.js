@@ -183,7 +183,7 @@ const QURAN_FARBEN = (() => {
   }
   return {
     regelFarbe: { "ghunnah-schadda": "ghunnah", "nicht-gesprochen": "nicht-gesprochen", "madd-lang": "madd-lazim", "madd-mittel": "madd-wadschib", "ikhfa": "ghunnah", "idgham-gunnah": "ghunnah", "idgham-ohne": "nicht-gesprochen", "iqlab": "ghunnah", "qalqalah": "qalqalah", "madd-normal": "madd-tabii" },
-    css: ':root{--qf-madd-lazim:#bf857e;--qf-madd-wadschib:#f36a5f;--qf-madd-tabii:#b79357;--qf-ghunnah:#618d6b;--qf-nicht-gesprochen:#908976;--qf-qalqalah:#5792c2}\n:root[data-erscheinung="hell"]{--qf-madd-lazim:#a75c53;--qf-madd-wadschib:#bd524a;--qf-madd-tabii:#8b7042;--qf-ghunnah:#567d5f;--qf-nicht-gesprochen:#797464;--qf-qalqalah:#4878a0}\n#verseList .qf-madd-lazim{color:var(--qf-madd-lazim)}\n#verseList .qf-madd-wadschib{color:var(--qf-madd-wadschib)}\n#verseList .qf-madd-tabii{color:var(--qf-madd-tabii)}\n#verseList .qf-ghunnah{color:var(--qf-ghunnah)}\n#verseList .qf-nicht-gesprochen{color:var(--qf-nicht-gesprochen)}\n#verseList .qf-qalqalah{color:var(--qf-qalqalah)}\n#verseList .qw.laeuft .qf{color:inherit}',
+    css: ':root{--qf-madd-lazim:#bf857e;--qf-madd-wadschib:#f36a5f;--qf-madd-tabii:#b79357;--qf-ghunnah:#618d6b;--qf-nicht-gesprochen:#908976;--qf-qalqalah:#5792c2}\n:root[data-erscheinung="hell"]{--qf-madd-lazim:#a75c53;--qf-madd-wadschib:#bd524a;--qf-madd-tabii:#8b7042;--qf-ghunnah:#567d5f;--qf-nicht-gesprochen:#797464;--qf-qalqalah:#4878a0}\n#verseList .qf-madd-lazim{color:var(--qf-madd-lazim)}\n#verseList .qf-madd-wadschib{color:var(--qf-madd-wadschib)}\n#verseList .qf-madd-tabii{color:var(--qf-madd-tabii)}\n#verseList .qf-ghunnah{color:var(--qf-ghunnah)}\n#verseList .qf-nicht-gesprochen{color:var(--qf-nicht-gesprochen)}\n#verseList .qf-qalqalah{color:var(--qf-qalqalah)}\n#verseList.mit-farben .tj-buchstabe{color:inherit;border-radius:.16em}\n#verseList.mit-farben .tj-buchstabe.tj-rot{background:color-mix(in srgb,var(--tj-rot) 30%,transparent)}\n#verseList.mit-farben .tj-buchstabe.tj-orange{background:color-mix(in srgb,var(--tj-orange) 32%,transparent)}\n#verseList.mit-farben .tj-buchstabe.tj-blau{background:color-mix(in srgb,var(--tj-blau) 30%,transparent)}\n#verseList.mit-farben .tj-buchstabe.tj-lila{background:color-mix(in srgb,var(--tj-lila) 30%,transparent)}\n.qla{position:relative}\n.qla-lam::before,.qla-alif::after{content:attr(data-qla);position:absolute;left:0;top:0;line-height:normal;white-space:pre;pointer-events:none}\n.qla-lam::before{color:var(--qla-lam);clip-path:polygon(evenodd,-1em -1em,2em -1em,2em 3em,-1em 3em,-1em -1em,-0.4em -0.4em,0.31em -0.4em,0.31em 0.43em,0.42em 0.445em,0.435em 0.6em,0.44em 0.8em,0.418em 0.94em,0.442em 0.975em,0.53em 1em,0.53em 1.11em,0.45em 1.11em,0.418em 1.027em,0.403em 0.99em,0.3em 1.09em,0.24em 1.12em,0.24em 1.23em,0.36em 1.23em,0.36em 1.9em,-0.4em 1.9em,-1em -1em)}\n.qla-alif::after{color:var(--qla-alif);clip-path:polygon(-0.4em -0.4em,0.31em -0.4em,0.31em 0.43em,0.42em 0.445em,0.435em 0.6em,0.44em 0.8em,0.418em 0.94em,0.442em 0.975em,0.53em 1em,0.53em 1.11em,0.45em 1.11em,0.418em 1.027em,0.403em 0.99em,0.3em 1.09em,0.24em 1.12em,0.24em 1.23em,0.36em 1.23em,0.36em 1.9em,-0.4em 1.9em)}\n.qla-v.qla-lam::before{clip-path:polygon(evenodd,-1em -1em,.695em -1em,.695em 3em,-1em 3em,-1em -1em,-0.4em -0.4em,0.27em -0.4em,0.27em 0.47em,0.45em 0.47em,0.47em 0.75em,0.45em 0.9em,0.43em 0.985em,0.41em 1.012em,0.28em 1.11em,0.08em 1.2em,0.08em 1.27em,0.35em 1.27em,0.35em 1.9em,-0.4em 1.9em,-1em -1em)}\n.qla-v.qla-alif::after{clip-path:polygon(-0.4em -0.4em,0.27em -0.4em,0.27em 0.47em,0.45em 0.47em,0.47em 0.75em,0.45em 0.9em,0.43em 0.985em,0.41em 1.012em,0.28em 1.11em,0.08em 1.2em,0.08em 1.27em,0.35em 1.27em,0.35em 1.9em,-0.4em 1.9em)}\n.qla-feld{--x:.36em;border-radius:.16em;background:linear-gradient(to right,color-mix(in srgb,var(--qla-feld-alif,transparent) 30%,transparent) var(--x),color-mix(in srgb,var(--qla-feld-lam,transparent) 30%,transparent) var(--x))}\n.qla-v.qla-feld{--x:.44em}\n#verseList .qw.laeuft .qf,#verseList .qw.laeuft .qla::before,#verseList .qw.laeuft .qla::after{color:inherit}',
     zerlege: zerlegeVers
   };
 })();
@@ -216,36 +216,87 @@ function quranFarbenStuecke(text) {
   QF_VERSE.set(text, raus);
   return raus;
 }
-function quranFarbenWort(el, stuecke) {
-  if (!stuecke.length || el.querySelector(".qf")) return;
-  const knoten = [];
-  const lauf = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-  for (let k = lauf.nextNode(); k; k = lauf.nextNode()) knoten.push(k);
-  let ab = 0;
-  for (const k of knoten) {
-    const text = k.nodeValue, ende = ab + text.length;
-    if (k.parentElement.closest(".tj-buchstabe")) {
-      ab = ende;
-      continue;
-    }
-    const teile = document.createDocumentFragment();
-    let bis = ab;
-    for (const s of stuecke) {
-      const a = Math.max(s.von, bis), b = Math.min(s.bis, ende);
-      if (a >= b) continue;
-      if (a > bis) teile.append(text.slice(bis - ab, a - ab));
-      const span = document.createElement("span");
-      span.className = "qf qf-" + s.farbe;
-      span.textContent = text.slice(a - ab, b - ab);
-      teile.append(span);
-      bis = b;
-    }
-    if (bis > ab) {
-      if (bis < ende) teile.append(text.slice(bis - ab));
-      k.replaceWith(teile);
-    }
-    ab = ende;
+const QF_LAMALIF = /ل[\u064B-\u065F\u0670\u06D6-\u06DC\u06DF-\u06E8\u06EA-\u06ED]*[اآأإٱ][\u064B-\u065F\u0670\u06D6-\u06DC\u06DF-\u06E8\u06EA-\u06ED]*/g;
+const QF_VERBINDET_NICHT = /[اآأإٱدذرزوؤءةى\s]/;
+function quranLamAlifStellen(text) {
+  const raus = [];
+  for (const m of text.matchAll(QF_LAMALIF)) {
+    let k = m.index - 1;
+    while (k >= 0 && /\p{M}/u.test(text[k])) k--;
+    raus.push({
+      von: m.index,
+      alif: m.index + m[0].search(/[اآأإٱ]/),
+      bis: m.index + m[0].length,
+      verbunden: k >= 0 && !QF_VERBINDET_NICHT.test(text[k])
+    });
   }
+  return raus;
+}
+const QF_MARKEN = /* @__PURE__ */ new WeakMap();
+function quranWortMalen(el, text, marken, stuecke) {
+  quranFarbenStil();
+  QF_MARKEN.set(el, marken);
+  if (!marken.length && !stuecke.length) {
+    if (el.childElementCount) el.textContent = text;
+    return;
+  }
+  const felder = quranFarbenAn() && !!el.closest("#verseList");
+  const marke = new Array(text.length).fill(null), regel = new Array(text.length).fill(null);
+  for (const m of marken) for (let i = m.i; i < m.i + m.len && i < text.length; i++) marke[i] = m;
+  for (const s of stuecke) for (let i = s.von; i < s.bis; i++) regel[i] = s;
+  const raus = document.createDocumentFragment();
+  const spanne = (klasse, inhalt) => {
+    const s = document.createElement("span");
+    s.className = klasse;
+    s.append(inhalt);
+    return s;
+  };
+  const gewoehnlich = (a, b) => {
+    for (let i = a; i < b; ) {
+      let e = i;
+      while (e < b && marke[e] === marke[i]) e++;
+      const teil = document.createDocumentFragment();
+      for (let j = i; j < e; ) {
+        let f = j;
+        while (f < e && regel[f] === regel[j]) f++;
+        teil.append(regel[j] ? spanne("qf qf-" + regel[j].farbe, text.slice(j, f)) : text.slice(j, f));
+        j = f;
+      }
+      raus.append(marke[i] ? spanne("tj-buchstabe " + marke[i].klasse, teil) : teil);
+      i = e;
+    }
+  };
+  let ab = 0;
+  for (const l of quranLamAlifStellen(text)) {
+    const seite = (a, b) => {
+      let m = null, r = null;
+      for (let i = a; i < b; i++) {
+        m = m || marke[i];
+        r = r || regel[i];
+      }
+      const ton = m && "var(--" + m.klasse + ")";
+      return { farbe: felder || !ton ? r && "var(--qf-" + r.farbe + ")" : ton, feld: felder && ton };
+    };
+    const lam = seite(l.von, l.alif), alif = seite(l.alif, l.bis);
+    if (!lam.farbe && !alif.farbe && !lam.feld && !alif.feld) continue;
+    gewoehnlich(ab, l.von);
+    const s = spanne("qla" + (l.verbunden ? " qla-v" : "") + (lam.farbe ? " qla-lam" : "") + (alif.farbe ? " qla-alif" : "") + (lam.feld || alif.feld ? " qla-feld" : ""), text.slice(l.von, l.bis));
+    s.dataset.qla = (l.verbunden ? "ـ" : "") + text.slice(l.von, l.bis);
+    for (const [name, wert] of [["--qla-lam", lam.farbe], ["--qla-alif", alif.farbe], ["--qla-feld-lam", lam.feld], ["--qla-feld-alif", alif.feld]])
+      if (wert) s.style.setProperty(name, wert);
+    raus.append(s);
+    ab = l.bis;
+  }
+  gewoehnlich(ab, text.length);
+  el.textContent = "";
+  el.append(raus);
+}
+function quranFarbenStil() {
+  if (document.getElementById("quranFarbenCss")) return;
+  const css = document.createElement("style");
+  css.id = "quranFarbenCss";
+  css.textContent = QURAN_FARBEN.css;
+  document.head.append(css);
 }
 function quranFarbenZeichnen() {
   const liste = document.getElementById("verseList");
@@ -253,29 +304,16 @@ function quranFarbenZeichnen() {
   const an = quranFarbenAn();
   liste.classList.toggle("mit-farben", an);
   document.querySelectorAll("[data-qurantajweed]").forEach((b) => b.classList.toggle("active", b.dataset.qurantajweed === "an" === an));
-  if (!an) {
-    liste.querySelectorAll(".qf").forEach((s) => {
-      const w = s.parentNode;
-      s.replaceWith(...s.childNodes);
-      w.normalize();
-    });
-    return;
-  }
-  if (!document.getElementById("quranFarbenCss")) {
-    const css = document.createElement("style");
-    css.id = "quranFarbenCss";
-    css.textContent = QURAN_FARBEN.css;
-    document.head.append(css);
-  }
   const verse = VERSE_CACHE[OFFENE_SURE];
-  if (!verse) return;
   liste.querySelectorAll(".verse-item[data-versnr]").forEach((karte) => {
-    const vers = verse[Number(karte.dataset.versnr) - 1];
-    if (!vers) return;
-    const { worte, jeWort } = quranFarbenStuecke(String(vers.text_uthmani || ""));
+    const vers = an && verse && verse[Number(karte.dataset.versnr) - 1];
+    const { worte, jeWort } = vers ? quranFarbenStuecke(String(vers.text_uthmani || "")) : { worte: [], jeWort: [] };
     karte.querySelectorAll(".verse-ar .qw").forEach((el) => {
       const i = Number(el.dataset.w) - 1;
-      if (jeWort[i] && el.textContent === worte[i]) quranFarbenWort(el, jeWort[i]);
+      const text = el.textContent;
+      const marken = el.classList.contains("tj-hat") ? QF_MARKEN.get(el) || [] : [];
+      const stuecke = jeWort[i] && text === worte[i] ? jeWort[i] : [];
+      if (stuecke.length || el.childElementCount) quranWortMalen(el, text, marken, stuecke);
     });
   });
 }

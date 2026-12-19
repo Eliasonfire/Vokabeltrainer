@@ -340,44 +340,17 @@ const TJ_FARBKLASSE = { rot:'tj-rot', orange:'tj-orange', blau:'tj-blau', lila:'
    als Markup durch. textContent bleibt Zeichen für Zeichen derselbe — Zettel,
    Karte und Mitlesen lesen weiter textContent. */
 function tajweedWortFaerben(el, text, farbig){
-  el.textContent = text;
-  if (!farbig.length) return;
-  const sortiert = farbig.slice().sort((a, b) => a.c.i - b.c.i);
-  const teile = document.createDocumentFragment();
+  const marken = [];
   let bis = 0;
-  for (const { c, farbe } of sortiert){
+  for (const { c, farbe } of farbig.slice().sort((a, b) => a.c.i - b.c.i)){
     const klasse = TJ_FARBKLASSE[farbe];
     if (!klasse || c.i < bis) continue;
-    if (c.i > bis) teile.appendChild(document.createTextNode(text.slice(bis, c.i)));
-    const b = document.createElement('span');
-    b.className = 'tj-buchstabe ' + klasse;
-    b.textContent = text.slice(c.i, c.i + c.len);
-    teile.appendChild(b);
+    marken.push({ i: c.i, len: c.len, klasse });
     bis = c.i + c.len;
   }
-  if (bis < text.length) teile.appendChild(document.createTextNode(text.slice(bis)));
-  el.textContent = '';
-  el.appendChild(teile);
-}
-
-/* ⛔⛔ EIN ALIF IM LĀM-ALIF WIRD MIT SEINEM LĀM GEFÄRBT (08.11.2026).
-   Elias, mit zwei Bildern von 93:4 (das Hamza-Alif in وَلَلۡأٓخِرَةُ, rot, Notiz „Nur 2
-   Harakat"): „hier wird das alif nicht markiert, das muss gefixt werden".
-   Lām + Alif ist in der Schrift EIN Zeichen (Ligatur). Chromium färbt dieses eine Zeichen
-   in der Farbe seines ersten Buchstabens, also des Lām — ein <span> nur um das Alif bleibt
-   weiß. Nachgestellt am 08.11.2026 mit „Uthmanic Hafs", 80 px: nur Alif im Span = weiß,
-   Lām und Alif im Span = rot.
-   MEINE Lösung, nicht seine Vorgabe: der Span beginnt dann beim Lām, die ganze Ligatur wird
-   farbig. Die Ligatur aufzubrechen, um nur das Alif zu färben, würde das Schriftbild ändern —
-   und das soll wie bei quran.com aussehen (Elias, 19.10.2026). Gespeichert bleibt die
-   Stelle des ALIF; nur das Zeichnen nimmt das Lām mit. Bewacht von test-quran-lamalif-farbe.mjs. */
-const TJ_ALIFE = /^[اآأإٱ]/;
-function tajweedLamAlifFlaeche(cluster, c){
-  if (!c || !TJ_ALIFE.test(c.text)) return c;
-  const k = cluster.indexOf(c);
-  const vor = k > 0 ? cluster[k - 1] : null;
-  if (!vor || vor.text[0] !== 'ل' || vor.i + vor.len !== c.i) return c;
-  return { i: vor.i, len: vor.len + c.len, text: vor.text + c.text };
+  /* Gemalt wird in js/quran-farben.js, zusammen mit den Tajweed-Farben: dort steht auch, wie im Lam-Alif nur
+     der gewählte Buchstabe Farbe bekommt. */
+  quranWortMalen(el, text, marken, []);
 }
 
 /* Baut alle Markierungen der offenen Sure neu auf.
@@ -425,7 +398,7 @@ function tajweedZeichnen(){
       for (const st of stellen){
         const c = tajweedClusterAn(cluster, st.pos);
         /* Position passt nicht mehr zum Text: still übergehen */
-        if (c) farbig.push({ c: tajweedLamAlifFlaeche(cluster, c), farbe: st.farbe });
+        if (c) farbig.push({ c, farbe: st.farbe });
       }
       tajweedWortFaerben(span, text, farbig);
     });
@@ -1041,7 +1014,7 @@ function tajweedUebersichtZeichnen(suren, text){
       if (wortText){
         const cluster = tajweedCluster(wortText);
         const farbig = w.stellen.map(st => ({ c: tajweedClusterAn(cluster, st.pos), farbe: st.farbe }))
-          .filter(x => x.c).map(x => ({ c: tajweedLamAlifFlaeche(cluster, x.c), farbe: x.farbe }));
+          .filter(x => x.c).map(x => ({ c: x.c, farbe: x.farbe }));
         tajweedWortFaerben(ar, wortText, farbig);
       } else ar.textContent = w.stellen.map(st => st.zeichen).join(' ');
       oben.append(wo, ar);

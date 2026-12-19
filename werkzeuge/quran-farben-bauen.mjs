@@ -29,6 +29,8 @@ const QT = WURZEL + 'Quran Trainer/web/js/';
 const APPS = ['Vokabeltrainer', 'Arabisch-App', 'Englisch-App', 'Deutsch-App'];
 const ZIEL = 'js/quran-farben.js';
 const PRUEFEN = process.argv.includes('--pruefen');
+/* --nur <App>: erst hier ausprobieren, dann in alle. */
+const NUR = process.argv.includes('--nur') ? process.argv[process.argv.indexOf('--nur') + 1] : null;
 
 const lies = (p) => fs.readFileSync(p, 'utf8').replace(/\r\n/g, '\n');
 const modul = (p) => import(pathToFileURL(p).href);
@@ -40,6 +42,16 @@ function zwischen(text, von, bis, datei) {
   if (a < 0 || b < 0) throw new Error(`Marke fehlt in ${datei}: ${a < 0 ? von : bis}`);
   return text.slice(a, b);
 }
+
+/* Der Arm des Alif im Lam-Alif, als Vieleck in em ab der linken oberen Ecke des Zeichens. Rechts davon bleibt das Lam
+   mit seinen Vokalzeichen, oben und unten links gehören Hamza, Madda und Vokal des Alif dazu. */
+const vieleck = (p) => p.map(([x, y]) => x + 'em ' + y + 'em').join(',');
+const LAMALIF = {
+  frei: vieleck([[-.4, -.4], [.31, -.4], [.31, .43], [.42, .445], [.435, .6], [.44, .8], [.418, .94], [.442, .975], [.53, 1], [.53, 1.11],
+    [.45, 1.11], [.418, 1.027], [.403, .99], [.3, 1.09], [.24, 1.12], [.24, 1.23], [.36, 1.23], [.36, 1.9], [-.4, 1.9]]),
+  verbunden: vieleck([[-.4, -.4], [.27, -.4], [.27, .47], [.45, .47], [.47, .75], [.45, .9], [.43, .985], [.41, 1.012],
+    [.28, 1.11], [.08, 1.2], [.08, 1.27], [.35, 1.27], [.35, 1.9], [-.4, 1.9]]),
+};
 
 async function baue() {
   const erkennen = lies(QT + 'tajweed-erkennen.js');
@@ -67,12 +79,23 @@ async function baue() {
     `:root{${zeilen('dunkel')}}`,
     `:root[data-erscheinung="hell"]{${zeilen('hell')}}`,
     ...farben.map((f) => `#verseList .qf-${f.id}{color:var(--qf-${f.id})}`),
-    /* Selbst markierte Buchstaben: die Tajweed-Farbe liegt darüber, wie im Korantrainer. Ohne Regel zeigt der
-       Buchstabe seine Markierungsfarbe. Elias, 18.12.2026, nach Bildern von Feld, Schein und kräftigerem
-       Druck: „machs lieber so wie es beim qurantrainer aktuell ist“. Die Markierung bleibt gespeichert und
-       das Wort antippbar; bei ausgeschalteten Farben ist sie zu sehen wie immer. Braucht keine eigene Regel. */
+    /* Selbst markierte Buchstaben, solange die Farben an sind: ein Feld dahinter, Werte wie im Korantrainer
+       (web/css/koran-zusatz.css). Elias, 18.12.2026: „nur mit tajweed farben sollen sie wie bei qurantrainer
+       diesen rahmen bekommen“. */
+    '#verseList.mit-farben .tj-buchstabe{color:inherit;border-radius:.16em}',
+    ...Object.entries({ rot: 30, orange: 32, blau: 30, lila: 30 }).map(([f, p]) =>
+      `#verseList.mit-farben .tj-buchstabe.tj-${f}{background:color-mix(in srgb,var(--tj-${f}) ${p}%,transparent)}`),
+    /* Lam-Alif: siehe quran-farben-vorlage.js. Die Umrisse in em, gemessen an „Uthmanic Hafs“ (Fassung 18). */
+    '.qla{position:relative}',
+    '.qla-lam::before,.qla-alif::after{content:attr(data-qla);position:absolute;left:0;top:0;line-height:normal;white-space:pre;pointer-events:none}',
+    '.qla-lam::before{color:var(--qla-lam);clip-path:polygon(evenodd,-1em -1em,2em -1em,2em 3em,-1em 3em,-1em -1em,' + LAMALIF.frei + ',-1em -1em)}',
+    '.qla-alif::after{color:var(--qla-alif);clip-path:polygon(' + LAMALIF.frei + ')}',
+    '.qla-v.qla-lam::before{clip-path:polygon(evenodd,-1em -1em,.695em -1em,.695em 3em,-1em 3em,-1em -1em,' + LAMALIF.verbunden + ',-1em -1em)}',
+    '.qla-v.qla-alif::after{clip-path:polygon(' + LAMALIF.verbunden + ')}',
+    '.qla-feld{--x:.36em;border-radius:.16em;background:linear-gradient(to right,color-mix(in srgb,var(--qla-feld-alif,transparent) 30%,transparent) var(--x),color-mix(in srgb,var(--qla-feld-lam,transparent) 30%,transparent) var(--x))}',
+    '.qla-v.qla-feld{--x:.44em}',
     /* Im vollen Balken des Mitlesens stünde Farbe auf Farbe: das laufende Wort bleibt einfarbig. */
-    '#verseList .qw.laeuft .qf{color:inherit}',
+    '#verseList .qw.laeuft .qf,#verseList .qw.laeuft .qla::before,#verseList .qw.laeuft .qla::after{color:inherit}',
   ].join('\n');
 
   const roh = `
@@ -105,7 +128,7 @@ function quranText(app) {
 const soll = await baue();
 let fehler = 0;
 if (!PRUEFEN) {
-  for (const app of APPS) {
+  for (const app of NUR ? [NUR] : APPS) {
     const ziel = path.join(WURZEL, app, ZIEL);
     if (fs.existsSync(ziel) && lies(ziel) === soll) { console.log('  gleich      ' + app); continue; }
     fs.writeFileSync(ziel + '.neu', soll, 'utf8');

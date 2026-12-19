@@ -388,8 +388,12 @@ const PRUEFER = [
   /* 18.12.2026: die Tajweed-Farben sind in allen vier Apps mit Quran-Leser dieselbe erzeugte Datei und
      färben jeden Vers wie der Korantrainer; ändert sich dort eine Regel, wird es hier rot. */
   ['werkzeuge/quran-farben-bauen.mjs', ['--pruefen']],
-  /* Und eine Markierung von ihm bleibt dabei sichtbar (18:46, 18.12.2026). */
+  /* Ohne Farben bleibt seine Markierung wie immer, mit Farben liegt sie als Feld dahinter, und im Lam-Alif trägt nur
+     der gewählte Buchstabe Farbe (19.12.2026). */
   ['werkzeuge/pruefe-markierung-farbe.mjs', []],
+  /* 19.12.2026 — beim Ändern im Koran-Menü bleibt er an seiner Lesestelle. Elias: „das ich immer da bleibe wo ich
+     auch war beim lesen“. */
+  ['test-lesestelle.mjs', []],
   /* ⭐⭐ Neu am 09.09.2026, die Schwesterpruefung zu pruefe-abgleich.mjs: dort
      zwei GERAETE, hier zwei ZEITPUNKTE. In js/einstellungen.js stand zweimal
      derselbe Satz („wer eine Sicherung einspielte, verlor X lautlos") — und

@@ -2073,7 +2073,7 @@ document.getElementById('quranModi').addEventListener('click', (e)=>{
   if (!knopf) return;
   SETTINGS.quranModus = knopf.dataset.quranmodus;
   saveSettings();
-  wendeQuranAnsichtAn();
+  ohneStellenverlust(wendeQuranAnsichtAn);
   /* Die andere Sprache steht erst in den Zeilen, wenn sie geholt ist. */
   if (OFFENE_SURE) zeigeQuranEn(OFFENE_SURE);
 });
@@ -2114,7 +2114,7 @@ document.getElementById('quranUeb').addEventListener('click', (e)=>{
   if (!knopf) return;
   SETTINGS.quranUeb = knopf.dataset.quranueb;
   saveSettings();
-  wendeQuranAnsichtAn();
+  ohneStellenverlust(wendeQuranAnsichtAn);
   /* ⛔ Beim EINSCHALTEN muss geholt werden — die Zeilen sind leer, solange
      niemand sie gefuellt hat. Ohne diesen Aufruf schaltet er um und sieht
      nichts, bis er die Sure neu oeffnet. [[werkzeug_ohne_aufrufer]] */
@@ -2152,7 +2152,7 @@ document.getElementById('quranAnsicht').addEventListener('click', (e)=>{
   if (neu === jetzt) return;
   SETTINGS[schluessel] = neu;
   saveSettings();
-  wendeQuranAnsichtAn();
+  ohneStellenverlust(wendeQuranAnsichtAn);
 });
 
 /* ---------- Der Quran-Leser hat Ebenen INNERHALB seines Bildschirms ----------
@@ -2434,7 +2434,7 @@ function zeigeVersNachAufbau(nr){
    VERS_HALT_MS. Ein neuer Sprung beendet den alten Halt. */
 const VERS_HALT_MS = 6000;
 let VERS_HALT_ENDE = null;
-function haltVersOben(nr){
+function haltVersOben(nr, fassen){
   if (VERS_HALT_ENDE) VERS_HALT_ENDE();
   const sure = OFFENE_SURE;
   const BERUEHRUNG = ['touchstart', 'wheel', 'mousedown', 'keydown'];
@@ -2450,6 +2450,7 @@ function haltVersOben(nr){
   const nachfassen = () => {
     if (aus) return;
     if (OFFENE_SURE !== sure){ ende(); return; }
+    if (fassen){ fassen(); return; }
     zeigeVers(nr);
     kopfBleibt();
   };
@@ -2468,9 +2469,48 @@ function haltVersOben(nr){
    wird VOR der Aenderung gelesen — danach kann der Beobachter schon andere
    Werte liefern, weil sich das Layout verschoben hat. */
 function ohneStellenverlust(aendern){
-  const vorher = sichtbarerVers();
+  const kasten = document.getElementById('main');
+  const gemerkt = LESE_ANKER && kasten && LESE_ANKER.el.isConnected && Math.abs(kasten.scrollTop - LESE_ANKER.stand) < 3;
+  if (!gemerkt) LESE_ANKER = leseAnker();
   aendern();
-  if (vorher) zeigeVers(vorher);
+  if (!LESE_ANKER) return;
+  const anker = LESE_ANKER;
+  const fassen = () => {
+    const ziel = anker.el.getClientRects().length ? anker.el : anker.vers;
+    const weg = ziel.getBoundingClientRect().top - anker.y;
+    if (Math.abs(weg) > 0.5) kasten.scrollTo({ top: Math.max(0, kasten.scrollTop + weg), behavior: 'instant' });
+    anker.stand = kasten.scrollTop;
+    kopfBleibt();
+  };
+  fassen();
+  haltVersOben(null, fassen);   /* die zweite Übersetzung kommt später und schiebt noch einmal */
+}
+
+/* Wo liest er gerade? Das oberste Wort, das unter der Kopfleiste ganz zu sehen ist, samt seiner Höhe auf dem
+   Schirm. Elias, 18.12.2026: „ich habe gerade von vers für vers zu fließtext gewechselt und war mitten in der
+   lesung … wurde ich direkt ganz nach oben zur ersten ayah gesprungen. fix das das das gegenseitig nicht passiert,
+   das ich immer da bleibe wo ich auch war beim lesen“. Vorher zählte der oberste Vers, von dem noch ein Rest zu
+   sehen war; kurz nach dem Anfang war das Vers 1. Wechselt er hin und zurück, ohne zu rollen, gilt das zuerst
+   gemerkte Wort weiter: im Fließtext passt sonst so viel auf den Schirm, dass oben wieder Vers 1 stünde.
+   Bewacht von test-lesestelle.mjs. */
+let LESE_ANKER = null;
+function leseAnker(){
+  const kasten = document.getElementById('main');
+  if (!kasten || kasten.scrollTop < 2) return null;
+  const kopf = document.querySelector('#screen-quranfull .quran-sticky');
+  const oben = (kopf ? kopf.getBoundingClientRect().bottom : 0) - 2, unten = window.innerHeight;
+  let vers = null;
+  for (const v of document.querySelectorAll('#verseList .verse-item[data-versnr]')){
+    const r = v.getBoundingClientRect();
+    if (r.bottom <= oben + 4) continue;
+    if (r.top >= unten) break;
+    if (!vers) vers = v;
+    for (const w of v.querySelectorAll('.verse-ar .qw')){
+      const q = w.getBoundingClientRect();
+      if (q.height && q.top >= oben && q.bottom <= unten) return { el: w, vers: v, y: q.top };
+    }
+  }
+  return vers ? { el: vers, vers, y: vers.getBoundingClientRect().top } : null;
 }
 
 function quranEbeneMerken(zusatz){
