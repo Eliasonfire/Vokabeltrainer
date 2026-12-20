@@ -1,12 +1,12 @@
 {
   "_hinweis": "Leitner-Box je Wort-Id aus vt_progress. box 1 = noch nie richtig beantwortet; `angefangen` = davon die, die er schon einmal beantwortet hat (Fortschritt nach seiner Grundregel). Nur ein Messwert fuer Pruefer — massgeblich ist die App.",
-  "stempel": 1797385187367,
-  "geholt": "16.12.2026",
+  "stempel": 1797701733252,
+  "geholt": "20.12.2026",
   "verteilung": {
-    "1": 5759,
-    "2": 5,
-    "3": 29,
-    "4": 20,
+    "1": 5760,
+    "2": 3,
+    "3": 30,
+    "4": 21,
     "5": 80,
     "6": 31,
     "7": 10
@@ -73,6 +73,7 @@
     "45895",
     "45925",
     "45930",
+    "45954",
     "45989",
     "45992",
     "46019",
@@ -149,6 +150,7 @@
     "gram-jam-taksir",
     "na-89",
     "isl-s34",
+    "45751#du",
     "isl-s48"
   ],
   "boxen": {
@@ -4685,7 +4687,7 @@
     "kh-017": 3,
     "kh-016": 3,
     "kh-018": 3,
-    "kh-021": 2,
+    "kh-021": 3,
     "kh-022": 2,
     "kh-023": 1,
     "kh-024": 1,
@@ -5419,7 +5421,6 @@
     "isl-s02": 1,
     "isl-s03": 1,
     "isl-s04": 1,
-    "isl-s05": 1,
     "isl-s06": 1,
     "isl-s07": 1,
     "isl-s08": 1,
@@ -5491,7 +5492,7 @@
     "isl-allah": 1,
     "isl-s34": 1,
     "45751#du": 1,
-    "45752#du": 3,
+    "45752#du": 4,
     "45753#du": 1,
     "45754#du": 1,
     "45755#du": 1,
@@ -5513,7 +5514,7 @@
     "45771#du": 1,
     "45772#du": 1,
     "45773#du": 1,
-    "45779#du": 2,
+    "45779#du": 3,
     "45780#du": 1,
     "45781#du": 1,
     "45782#du": 1,
@@ -6085,6 +6086,8 @@
     "kh-096#pr": 1,
     "kh-098#pr": 1,
     "46283#pr": 1,
-    "47718#pr": 1
+    "47718#pr": 1,
+    "isl-s05": 1,
+    "p_1787185012359#du": 1
   }
 }

@@ -778,6 +778,25 @@
       "entscheidung": "abgelehnt",
       "grund": "Beispielwort (kitābāni, zwei Bücher — Dual von kitāb) in muthanna-bildung-01, adad-3-10-idafa-01 und adad-1-2-nat-01, kein Fachbegriff",
       "am": "2026-11-25"
+    },
+    "اسم فاعل": {
+      "entscheidung": "frage",
+      "frage": "Soll „Partizip aktiv“ (ism al-fāʿil) eine Karteikarte werden? Dein Lehrer benennt damit in Folge 40 (27:15) eine Wortart; Schreibung اِسْمُ الْفَاعِلِ (2× belegt, ✓). Seit 23.09.2026 trägt die Wartung keinen Fachbegriff selbst ein.",
+      "form": "اِسْمُ الْفَاعِلِ",
+      "regeln": [
+        "wortarten-ism-fail-01"
+      ],
+      "am": "2026-12-20"
+    },
+    "فاعل": {
+      "entscheidung": "zurueckgestellt",
+      "grund": "Steht bisher nur als Teil von ism al-fāʿil in wortarten-ism-fail-01 (Folge 40, 27:15); als eigener Begriff (Subjekt des Verbalsatzes) hat der Lehrer ihn noch nicht erklärt — kommt wieder, sobald eine Regel ihn selbst nennt",
+      "am": "2026-12-20"
+    },
+    "ذهبت": {
+      "entscheidung": "abgelehnt",
+      "grund": "Beispielform (dhahabtu/dhahabta/dhahabat, ich ging/du gingst/sie ging) in verb-madi-endungen-01, iltiqa-sakinain-verb-01 und verb-verneinung-01, kein Fachbegriff",
+      "am": "2026-12-20"
     }
   }
 }
