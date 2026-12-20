@@ -14,7 +14,7 @@
  *       ta marbuta wird zum ta; die Schadda am Ende bleibt.
  *   D2  Kein Raten: ab/akh, Alif oder Hamza am Ende, Manqūṣ, Endung ā, Diptoton, Artikel, Verb,
  *       Zahlwort, Mehrzahlkarte und zwei Formen ergeben KEINE Form — mit dem richtigen Grund.
- *   D3  Die Karte: Kennung „<id>#du", deutsche Zeile „zwei …" beim Nomen, „… (Dual)" sonst.
+ *   D3  Die Karte: Kennung „<id>#du", deutsche Zeile „zwei …" immer (seit 20.12.2026, deDual).
  *   D4  AN (seit 20.11.2026, Elias: „ja"): dualKartenStufe() ist true, js/kern.js baut die Karten beim
  *       Start, js/buecher.js nach dem Bücherwechsel, und pluralBereit() lässt sie auf ihre Einzahl warten.
  * Jede Aussage hat einen Störtest am echten Quelltext (im Speicher verändert), der rot werden muss.
@@ -109,7 +109,7 @@ function pruefe(kern, aufrufer){
   /* D3 */
   const kb = D.baueDualKarte(GUT[0][0]), kj = D.baueDualKarte(GUT[4][0]);
   if (!kb || kb.id !== 'b1#du' || kb.de !== 'zwei Bücher' || kb.ar !== ar('kitAbaAni') || kb.arGen !== ar('kitAbayoni') || kb.dualVon !== 'b1' || !kb.istDual) f.push('D3: Karte „Buch" falsch gebaut: ' + JSON.stringify(kb));
-  if (!kj || kj.de !== 'neu (Dual)') f.push('D3: Karte „neu" heißt ' + (kj && kj.de));
+  if (!kj || !/^zwei neue?$/.test(kj.de)) f.push('D3: Karte „neu" heißt ' + (kj && kj.de));
   if (D.baueDualKarte(NEIN[0][0]) !== null) f.push('D3: unsichere Form ergibt eine Karte');
   if (!D.istDualKarte('b1#du') || D.istDualKarte('b1#pl')) f.push('D3: istDualKarte() trennt nicht');
   /* D4 — seit 20.11.2026 AN (Elias: „ja" auf „Dual-Karten … Einschalten?"). Die Karten müssen

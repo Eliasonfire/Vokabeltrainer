@@ -1068,6 +1068,9 @@ const PRUEFER = [
   ['test-satz-ohne-lesemodus.mjs', []],
   ['werkzeuge/pruefe-abgleich-luecke.mjs', []],
   ['werkzeuge/pruefe-reihenfolge.mjs', []],
+  /* 20.12.2026: jede Dualkarte „zwei …“, Wurzeln gegen den Corpus und die Berichtigungen */
+  ['werkzeuge/pruefe-dual-zwei.mjs', []],
+  ['werkzeuge/pruefe-wurzeln.mjs', []],
   ['werkzeuge/pruefe-wort-antippen.mjs', []],
   ['werkzeuge/pruefe-freischalten.mjs', []],
   ['werkzeuge/pruefe-besitz-kette.mjs', []],

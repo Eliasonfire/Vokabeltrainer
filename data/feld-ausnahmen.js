@@ -306,6 +306,202 @@ const FELD_ZWEIFEL = {
   'p_1787191371934': { type: 'von Elias bestritten am 15.9.2026 — كَسْلَانُ (Faul)' }
 };
 
+/* ---------- Ebene 5: berichtigte WURZELN (20.12.2026) ----------
+ *
+ * Elias, 20.12.2026 (Talib-Sitzung, für beide Arabisch-Apps): „jemand der arabisch kann hat mir gesagt das ka la la nicht
+ * die wurzel von diesem dual wort ist. guck alle wurzeln in beiden arabisch apps durch und fix das ins richtige.“
+ * Jede Wurzel aller Kartenquellen gegen fünf Quellen gehalten (Quranic Arabic Corpus, Lane, Buckwalter-Stammliste,
+ * en.wiktionary, Talib); was nicht von zwei unabhängigen Quellen eindeutig getragen war, einzeln gelesen.
+ * Geändert ist nur, was eine Fundstelle hat. Wo sich die Quellen widersprechen und die alte Wurzel eine davon auf ihrer
+ * Seite hat, ist sie geblieben (Liste in werkzeuge/pruefe-wurzeln.mjs).
+ *
+ * Aufbau: 'id': [Wurzel im Abzug, richtige Wurzel, Fundstelle]. Leer = das Wort hat keine Wurzel.
+ * ⛔ Ersetzt wird nur, solange im Abzug noch der ALTE Wert steht: berichtigt arabicroots ihn selbst, gilt deren Wert.
+ * Reihenfolge: nach FELD_ERGAENZUNGEN, vor seinen eigenen Änderungen (wendeWortAenderungenAn) — was er eintippt, gewinnt. */
+const WURZEL_FREMD = 'Name oder Lehnwort ohne arabische Wurzel — Elias, 12.10.2026: „ja wenns keine wurzel gibt dann leer lassen“';
+const WURZEL_PARTIKEL = 'Partikel, Fürwort oder Zusammensetzung daraus, keine Wurzel (Quranic Arabic Corpus nennt keine)';
+const WURZEL_SCHREIBUNG = 'nur Schreibung: Hamza statt bloßem Alif, wie bei den übrigen Karten — die App vergleicht Wurzeln buchstabengenau';
+const WURZELN_BERICHTIGT = {
+  '45773': ['م ن د ل', 'ن د ل', 'Lane ندل'],  /* مِنْدِيلٌ */
+  '45838': ['ب ن ت', 'ب ن ي', 'Quranic Arabic Corpus, Lane unter بنى'],  /* بِنْتٌ */
+  '45853': ['ف م', 'ف و ه', 'Lane فم verweist auf فوه, en.wiktionary'],  /* فَمٌ */
+  '45876': ['ع ص ف', 'ع ص ف ر', 'Lane عصفر, en.wiktionary'],  /* عُصْفُورٌ */
+  '45891': ['ا ن', 'أ و ن', 'Quranic Arabic Corpus'],  /* الآنَ */
+  '45986': ['أ خ ت', 'أ خ و', 'Quranic Arabic Corpus'],  /* أُخْتٌ */
+  '46000': ['ص ل ي', 'ص ل و', 'Quranic Arabic Corpus, en.wiktionary'],  /* صَلَّى */
+  '46042': ['م و د', 'م ي د', 'Quranic Arabic Corpus, Lane'],  /* مَائِدَةٌ */
+  '46072': ['ج د و ل', 'ج د ل', 'Lane جدل: جَدْوَلٌ, en.wiktionary'],  /* جَدْوَلٌ */
+  '46084': ['م ك ن', 'ك و ن', 'Quranic Arabic Corpus, en.wiktionary'],  /* مَكَانٌ */
+  '46183': ['ض ح ي', 'ض ح و', 'Lane, en.wiktionary'],  /* أُضْحِيَّةٌ */
+  '46200': ['م أ ة', 'م أ ي', 'Quranic Arabic Corpus'],  /* مِائَةٌ */
+  '46203': ['ج ي د', 'ج و د', 'Lane, en.wiktionary'],  /* جَيِّدٌ */
+  '46277': ['س ف ر', 'س و ف', 'Lane, en.wiktionary'],  /* مَسَافَةٌ */
+  '46440': ['ز و ل', 'ز ي ل', 'Quranic Arabic Corpus زالَت (يَزالُ), en.wiktionary'],  /* زَالَ */
+  '46451': ['غ و ب', 'غ ي ب', 'en.wiktionary, Buckwalter-Stammliste'],  /* غَابَةٌ */
+  '46491': ['ه ن ن', 'ه ن ه', 'Buckwalter-Stammliste'],  /* هُنَيْهَةٌ */
+  '46496': ['ت و أ', 'ت أ م', 'Lane تأم; en.wiktionary nennt وأم'],  /* تَوْأَمَانِ */
+  '46539': ['م ح ل', 'ح ل ل', 'Quranic Arabic Corpus مَحِلّ, Lane حل: مَحَلٌّ'],  /* مَحَلٌ */
+  '46713': ['ر ب ب', 'ر ب و', 'Quranic Arabic Corpus رَبَّيَ, en.wiktionary'],  /* رَبَّى */
+  '46770': ['ن و ل', 'ن ي ل', 'Lane, Quranic Arabic Corpus يَنالُ, en.wiktionary'],  /* نَالَ */
+  '46794': ['ح ي و', 'ح ي ي', 'Quranic Arabic Corpus, Buckwalter-Stammliste'],  /* حَيَوَانٌ */
+  '46820': ['ب ي أ', 'ب و أ', 'en.wiktionary'],  /* بِيئَةٌ */
+  '46911': ['س و ح', 'م س ح', 'en.wiktionary'],  /* مَسَاحَةٌ */
+  '46918': ['ط م ن', 'ط م أ ن', 'Quranic Arabic Corpus, en.wiktionary'],  /* اِطْمَأَنَّ */
+  '46944': ['ت أ ر خ', 'أ ر خ', 'Lane ارخ: تَأْرِيخٌ, en.wiktionary'],  /* تَارِيخٌ */
+  '46979': ['س ر ط ن', 'س ر ط', 'Lane, en.wiktionary'],  /* سَرَطَانٌ */
+  '46982': ['ر أ ة', 'ر أ ي', 'Lane رأى: رِئَةٌ'],  /* رِئَةٌ */
+  '47034': ['ف ئ ة', 'ف أ ي', 'Quranic Arabic Corpus'],  /* فِئَةٌ */
+  '47035': ['ف ع ي', 'ف ع و', 'Lane, en.wiktionary'],  /* أَفْعَى */
+  '47149': ['ذ ئ ب', 'ذ أ ب', 'Schreibung; Quranic Arabic Corpus ذِئْب'],  /* ذِئْبٌ */
+  '47185': ['أ ل ة', 'أ و ل', 'Lane اول, en.wiktionary'],  /* آلَةٌ */
+  '47222': ['ب ر ه', 'ب ر ه ن', 'Quranic Arabic Corpus, en.wiktionary'],  /* بُرْهَانٌ */
+  '47310': ['ب س م', 'ب س م ل', 'Lane بسمل: بَسْمَلَ'],  /* بَسْمَلَ */
+  '47367': ['ه ر و', 'ه ر و ل', 'en.wiktionary, Buckwalter-Stammliste'],  /* هَرْوَلَ */
+  '47420': ['ف ؤ د', 'ف أ د', 'Quranic Arabic Corpus'],  /* فُؤَادٌ */
+  '47442': ['ط م ن', 'ط م أ ن', 'en.wiktionary, Buckwalter-Stammliste'],  /* طَمْأَنَ */
+  '48628': ['ع ي د', 'ع و د', 'Quranic Arabic Corpus, Lane'],  /* عِيدٌ */
+  '48892': ['ر ض ي', 'ر ض و', 'Quranic Arabic Corpus'],  /* اِرْتَضَى */
+  '48911': ['ق ص ي', 'ق ص و', 'Quranic Arabic Corpus, Buckwalter-Stammliste'],  /* أَقْصَى | قُصْوَى */
+  '48936': ['غ ط ي', 'غ ط و', 'Quranic Arabic Corpus غِطاء, Lane, Buckwalter-Stammliste'],  /* غَطَّى */
+  '48939': ['ذ ح و', 'ح ذ و', 'Lane حذو; Buchstaben waren vertauscht'],  /* أَحْذَى */
+  '48962': ['ش ق ي', 'ش ق و', 'Quranic Arabic Corpus شَقِيّ, en.wiktionary'],  /* شَقَاء */
+  '48975': ['ع ل ي', 'ع ل و', 'Quranic Arabic Corpus, Lane'],  /* أَعْلَى */
+  '49010': ['ل ب ج', 'ب ل ج', 'Lane بلج: إِنْبَلَجَ; Buchstaben waren vertauscht'],  /* اِنْبَلَجَ */
+  '49046': ['ر و ع', 'و ر ع', 'Lane ورع, en.wiktionary zu وَرَع; Buchstaben waren vertauscht'],  /* أَوْرَع */
+  '49055': ['ع ر ي', 'ع و ر', 'Lane عور: عَارِيَّةٌ'],  /* عَارِيَّة */
+  '49145': ['ر ض ي', 'ر ض و', 'Quranic Arabic Corpus, Lane, en.wiktionary'],  /* رَضِيَ */
+  '49267': ['ك ت ت', 'ك ت ن', 'Buckwalter-Stammliste'],  /* كَتَّان */
+  '49314': ['ج ض ر', 'ض ج ر', 'Lane ضجر, Buckwalter-Stammliste; Buchstaben waren vertauscht'],  /* ضَجَر */
+  '49320': ['ك و ن', 'ك ي ن', 'Quranic Arabic Corpus اسْتَكانُ, Lane كين'],  /* اِسْتِكَانَة */
+  '49379': ['م ن س', 'ن م س', 'Lane, Buckwalter-Stammliste; Buchstaben waren vertauscht'],  /* نَامُوس */
+  '49428': ['ض و ا', 'ض و ء', 'Schreibung wie أَضَاءَ (47007)'],  /* ضَوْء */
+  '49442': ['ض و ا', 'ض و ء', 'Schreibung wie أَضَاءَ (47007)'],  /* ضِيَاء */
+  '49514': ['ع ل ي', 'ع ل و', 'Quranic Arabic Corpus اسْتَعْلَىٰ'],  /* اِسْتِعْلَاء */
+  '49527': ['خ و ض', 'م خ ض', 'Quranic Arabic Corpus, en.wiktionary'],  /* مَخَاض */
+  '49580': ['ص غ ي', 'ص غ و', 'en.wiktionary, Lane صغو'],  /* أَصْغَى */
+  '49586': ['خ ط ي', 'خ ط و', 'Lane خطو, Quranic Arabic Corpus خُطُوَة'],  /* مُتَخَطٍّ */
+  '49589': ['ل ق ص', 'ل ص ق', 'en.wiktionary, Lane لصق; Buchstaben waren vertauscht'],  /* اِلْتَصَقَ */
+  '49602': ['س ي غ', 'س و غ', 'Lane سوغ, Buckwalter-Stammliste'],  /* أَسَاغَ */
+  '49618': ['ح ل ي', 'ح ل و', 'Lane, en.wiktionary'],  /* أَحْلَى */
+  '49642': ['ا و ن', 'أ و ن', 'Quranic Arabic Corpus zu الآن'],  /* أَوَان */
+  '49713': ['م ن و', 'م ن ي', 'en.wiktionary'],  /* أُمْنِيَة */
+  '49722': ['س ج ي', 'س ج و', 'Lane سجو, Buckwalter-Stammliste'],  /* مُسَجًّى */
+  '49727': ['ذ و', 'ذ و ت', 'Buckwalter-Stammliste, en.wiktionary'],  /* ذَاتِيّ */
+  '49762': ['ه و م', 'ه ي م', 'Quranic Arabic Corpus يَهِيمُ, Buckwalter-Stammliste'],  /* هَائِم */
+  '50193': ['ض ح ي', 'ض ح و', 'wie 46183'],  /* أُضْحِيَةٌ */
+  '50227': ['س خ ي', 'س خ و', 'en.wiktionary, Buckwalter-Stammliste'],  /* سَخِيٌّ */
+  '50331': ['ص ب ي', 'ص ب و', 'Quranic Arabic Corpus, en.wiktionary'],  /* صَبِيٌّ */
+  'madina1-l6-ucht': ['أ خ ت', 'أ خ و', 'Quranic Arabic Corpus'],  /* أُخْتٌ */
+  /* ohne Wurzel: Namen und Lehnwörter */
+  '45813': ['ف ل ب', '', WURZEL_FREMD],  /* الْفِلِيبِّينُ */
+  '45814': ['ي ب ن', '', WURZEL_FREMD],  /* الْيَابَانُ */
+  '45815': ['ص ي ن', '', WURZEL_FREMD],  /* الصِّينُ */
+  '45849': ['ش ا ي', '', WURZEL_FREMD],  /* شَايٌ */
+  '45868': ['أ م ر', '', WURZEL_FREMD],  /* أَمْرِيكَا */
+  '45870': ['أ ل م', '', WURZEL_FREMD],  /* أَلْمَانِيَا */
+  '45871': ['ا ن ج', '', WURZEL_FREMD],  /* إِنْجِلْتَرَا */
+  '45873': ['س و س', '', WURZEL_FREMD],  /* سُوِيسْرَا */
+  '45883': ['ا ن ج', '', WURZEL_FREMD],  /* إِنْجِلِيزِيَّةٌ */
+  '45894': ['ك و ت', '', WURZEL_FREMD],  /* الْكُوَيْتُ */
+  '45898': ['د و ن', '', WURZEL_FREMD],  /* إِنْدُونِيسِيَا */
+  '46032': ['ت ل ف ز', '', WURZEL_FREMD],  /* تِلْفَازٌ */
+  '45907': ['س و ر', '', WURZEL_FREMD],  /* سُورِيَا */
+  '45911': ['م ل ز', '', WURZEL_FREMD],  /* مَالِيزِيَا */
+  '45918': ['أ س ت ذ', '', WURZEL_FREMD],  /* أُسْتَاذَةٌ */
+  '46119': ['أ س ت ذ', '', WURZEL_FREMD],  /* أُسْتَاذٌ */
+  '45927': ['ي و ن', '', WURZEL_FREMD],  /* اليُونَانُ */
+  '45946': ['أ و ر', '', WURZEL_FREMD],  /* أُورُوبَّا */
+  '45947': ['ي و غ', '', WURZEL_FREMD],  /* يُوغُوسْلَافِيَا */
+  '45957': ['أ س ي', '', WURZEL_FREMD],  /* آسِيَا */
+  '45964': ['ب غ د', '', WURZEL_FREMD],  /* بَغْدَادُ */
+  '45969': ['س ط ن', '', WURZEL_FREMD],  /* إِسْطَنْبُولُ */
+  '45970': ['و ش ن', '', WURZEL_FREMD],  /* وَاشِنْطُنُ */
+  '47069': ['أ ن د ل س', '', WURZEL_FREMD],  /* الأَنْدَلُس */
+  '46198': ['ر و ب', '', WURZEL_FREMD],  /* رُوبِيَّةٌ */
+  '46247': ['ب ر ت ق', '', WURZEL_FREMD],  /* بُرْتُقَالٌ */
+  '45966': ['ف ن ج', '', WURZEL_FREMD],  /* فِنْجَانٌ */
+  '46635': ['م ل ي', '', WURZEL_FREMD],  /* مِلْيُونٌ */
+  '46636': ['م ل ي', '', WURZEL_FREMD],  /* مِلْيَارٌ */
+  '47021': ['ف ت ر', '', WURZEL_FREMD],  /* فَاتُورَةٌ */
+  '49384': ['ت ب ع', '', WURZEL_FREMD],  /* تَبْغٌ */
+  /* ohne Wurzel: Partikeln */
+  '45808': ['م ن', '', WURZEL_PARTIKEL],  /* مِنْ */
+  '45809': ['ا ل ى', '', WURZEL_PARTIKEL],  /* إِلَى */
+  '45810': ['ا ي ن', '', WURZEL_PARTIKEL],  /* أَيْنَ */
+  '45811': ['ع ل و', '', WURZEL_PARTIKEL],  /* عَلَى */
+  '45812': ['ف ي', '', WURZEL_PARTIKEL],  /* فِي */
+  '45834': ['ه ن ا', '', WURZEL_PARTIKEL],  /* هُنَا */
+  '45836': ['ه ن ك', '', WURZEL_PARTIKEL],  /* هُنَاكَ */
+  '45888': ['ل م ذ', '', WURZEL_PARTIKEL],  /* لِمَاذَا */
+  '46228': ['ف ق ط', '', WURZEL_PARTIKEL],  /* فَقَطْ */
+  '47225': ['ت ي ن', '', WURZEL_PARTIKEL],  /* تَانِكَ */
+  '47278': ['ث م م', '', WURZEL_PARTIKEL],  /* ثَمَّ */
+  '48486': ['إ ي ي', '', WURZEL_PARTIKEL],  /* إِيَّاكَ وَ */
+  '48514': ['م و', '', WURZEL_PARTIKEL],  /* مَا الكَافَّةُ */
+  '48549': ['ل ي ت', '', WURZEL_PARTIKEL],  /* لَيْتَ */
+  '49400': ['ا ل و', '', WURZEL_PARTIKEL],  /* أَلَا */
+  '48518': ['ذ و ي', '', WURZEL_PARTIKEL],  /* ذُو */
+  /* nur die Schreibung */
+  '0e23a52d-e2f5-4a57-9082-58eb9f362d88': ['ء ي ض', 'أ ي ض', WURZEL_SCHREIBUNG],  /* أَيْضاً */
+  '49185': ['و ب ا', 'و ب أ', WURZEL_SCHREIBUNG],  /* وَبَاءٌ */
+  '49056': ['ا س و', 'أ س و', WURZEL_SCHREIBUNG],  /* أُسْوَةٌ */
+  '49249': ['ا و ل', 'أ و ل', WURZEL_SCHREIBUNG],  /* أَوْلِيَّة */
+  '49304': ['س ا ر', 'س أ ر', WURZEL_SCHREIBUNG],  /* سَائِر */
+  '49548': ['ا س و', 'أ س و', WURZEL_SCHREIBUNG],  /* وَاسَى */
+  '49112': ['م ل ا', 'م ل أ', WURZEL_SCHREIBUNG],  /* مُلَاءَة */
+  '49459': ['ا ص ل', 'أ ص ل', WURZEL_SCHREIBUNG],  /* اِسْتَأْصَلَ */
+  '49109': ['ج ر ا', 'ج ر أ', WURZEL_SCHREIBUNG],  /* اِجْتَرَأَ */
+  '49096': ['ر ا س', 'ر أ س', WURZEL_SCHREIBUNG],  /* رِئَاسَة */
+  '49375': ['ك ف ا', 'ك ف أ', WURZEL_SCHREIBUNG],  /* كَفَاءَة */
+  '48897': ['ا م ن', 'أ م ن', WURZEL_SCHREIBUNG],  /* مُؤْتَمَن */
+  '48950': ['ب و ا', 'ب و أ', WURZEL_SCHREIBUNG],  /* بَاءَ */
+  '49503': ['ا ن س', 'أ ن س', WURZEL_SCHREIBUNG],  /* أَنِسَ */
+  '49724': ['ه ز ا', 'ه ز أ', WURZEL_SCHREIBUNG],  /* اِسْتَهْزَأَ */
+  '49290': ['ا س و', 'أ س و', WURZEL_SCHREIBUNG],  /* أَسًى */
+  '49268': ['ر ا س', 'ر أ س', WURZEL_SCHREIBUNG],  /* رَأْسْمَالِيّ */
+  '49241': ['ن ا ي', 'ن أ ي', WURZEL_SCHREIBUNG],  /* نَأَى */
+  '49668': ['ب ر ا', 'ب ر أ', WURZEL_SCHREIBUNG],  /* أَبْرَأَ */
+  '49325': ['ك ف ا', 'ك ف أ', WURZEL_SCHREIBUNG],  /* اِنْكَفَأَ */
+  '49119': ['ج ر ا', 'ج ر أ', WURZEL_SCHREIBUNG],  /* جَرَأَ */
+  '49344': ['ا ب ط', 'أ ب ط', WURZEL_SCHREIBUNG],  /* اِبْط */
+  '49360': ['ا و ي', 'أ و ي', WURZEL_SCHREIBUNG],  /* أَوَى */
+  '49708': ['ر ز ا', 'ر ز أ', WURZEL_SCHREIBUNG],  /* رُزْء */
+  '49367': ['ا ن س', 'أ ن س', WURZEL_SCHREIBUNG],  /* آنَسَ */
+  '49624': ['ز ا ر', 'ز أ ر', WURZEL_SCHREIBUNG],  /* زَئِير */
+  '49048': ['ا س و', 'أ س و', WURZEL_SCHREIBUNG],  /* تَأَسَّى */
+  '49141': ['ب ر ا', 'ب ر أ', WURZEL_SCHREIBUNG],  /* بَرِيء */
+  '49710': ['ل ا ل ا', 'ل أ ل أ', WURZEL_SCHREIBUNG],  /* لَاْلَأَ */
+  '49485': ['ن ا ي', 'ن أ ي', WURZEL_SCHREIBUNG],  /* أَنْأَى */
+  '49026': ['ش ر ا ب', 'ش ر أ ب', WURZEL_SCHREIBUNG],  /* اِشْرَأَبَّ */
+  '49453': ['س ا ل', 'س أ ل', WURZEL_SCHREIBUNG],  /* مُتَسَائِل */
+  '48938': ['ا ص ل', 'أ ص ل', WURZEL_SCHREIBUNG],  /* أَصِيلَة */
+  '49243': ['ع ب ا', 'ع ب أ', WURZEL_SCHREIBUNG],  /* عِبْء */
+  '49307': ['ا ف ف', 'أ ف ف', WURZEL_SCHREIBUNG],  /* تَأَفُّف */
+  '49254': ['ا ن ق', 'أ ن ق', WURZEL_SCHREIBUNG],  /* أَنِيق */
+  '49197': ['ا ه ل', 'أ ه ل', WURZEL_SCHREIBUNG],  /* مُؤَهَّل */
+  '49078': ['ا ل ق', 'أ ل ق', WURZEL_SCHREIBUNG],  /* تَأَلَّقَ */
+  '49659': ['ف ج ا', 'ف ج أ', WURZEL_SCHREIBUNG],  /* مُفَاجَأَة */
+  '49431': ['ا ث ر', 'أ ث ر', WURZEL_SCHREIBUNG],  /* أَثِير */
+  '49672': ['ا ك د', 'أ ك د', WURZEL_SCHREIBUNG],  /* مُتَأَكِّد */
+  '49050': ['ق ي ا', 'ق ي أ', WURZEL_SCHREIBUNG],  /* تَقَيُّؤ */
+  '48978': ['ا ش ر', 'أ ش ر', WURZEL_SCHREIBUNG],  /* مُؤَشِّر */
+  '49697': ['ا ط ر', 'أ ط ر', WURZEL_SCHREIBUNG],  /* إِطَار */
+  '49216': ['ن ش ا', 'ن ش أ', WURZEL_SCHREIBUNG],  /* مُنْشَآت */
+  '49202': ['ا ث ث', 'أ ث ث', WURZEL_SCHREIBUNG],  /* أَثَاث */
+  '49088': ['ر ا ي', 'ر أ ي', WURZEL_SCHREIBUNG],  /* رَايَة */
+  '48937': ['ا ل م', 'أ ل م', WURZEL_SCHREIBUNG],  /* تَأَلَّمَ */
+  '49420': ['م ا ن', 'م أ ن', WURZEL_SCHREIBUNG],  /* مَؤُونَة */
+  '49464': ['ج ز ا', 'ج ز أ', WURZEL_SCHREIBUNG],  /* اِجْتَزَأَ */
+  '50176': ['ا م ر', 'أ م ر', WURZEL_SCHREIBUNG],  /* اِسْتِمَارَةٌ */
+  '50188': ['ا خ ر', 'أ خ ر', WURZEL_SCHREIBUNG],  /* تَأْخِيرٌ */
+  '50207': ['ه ي ا', 'ه ي أ', WURZEL_SCHREIBUNG],  /* تَهْيِئَةٌ */
+  '50226': ['ج ر ا', 'ج ر أ', WURZEL_SCHREIBUNG],  /* جَرِيءٌ */
+  '50231': ['ا ب ي', 'أ ب ي', WURZEL_SCHREIBUNG],  /* أَبِيٌّ */
+  '50232': ['ا م ن', 'أ م ن', WURZEL_SCHREIBUNG],  /* أَمَانَةٌ */
+  '50247': ['ل ج ا', 'ل ج أ', WURZEL_SCHREIBUNG],  /* مَلْجَأٌ */
+  'p_1787189287368': ['ء م م', 'أ م م', WURZEL_SCHREIBUNG],  /* أَمَامَ */
+};
+
 /* ---------- Prüffunktion ---------- */
 
 /**
@@ -318,6 +514,7 @@ const FELD_ZWEIFEL = {
 function feldAusnahme(w, feld, quelle){
   const id = String(w && w.id || '');
   if (FELD_AUSNAHMEN[id] && FELD_AUSNAHMEN[id][feld]) return FELD_AUSNAHMEN[id][feld];
+  if (feld === 'root' && WURZELN_BERICHTIGT[id] && !WURZELN_BERICHTIGT[id][1]) return WURZELN_BERICHTIGT[id][2];
 
   const r = FELD_REGELN[feld];
   if (!r) return null;
@@ -372,8 +569,7 @@ function wendeFeldErgaenzungenAn(liste){
   let n = 0;
   for (const w of liste){
     const e = FELD_ERGAENZUNGEN[String(w && w.id)];
-    if (!e) continue;
-    for (const f of Object.keys(e)){
+    if (e) for (const f of Object.keys(e)){
       /* ⛔⛔ LEER **ODER BESTRITTEN** — bis zum 20.08.2026 stand hier nur die
          erste Haelfte, und damit war Ebene 4 wirkungslos.
 
@@ -394,11 +590,20 @@ function wendeFeldErgaenzungenAn(liste){
          [[erfolgsmeldung_ohne_wirkung]] */
       if (feldGiltAlsLeer(f, w[f]) || feldBestritten(w, f)){ w[f] = e[f]; n++; }
     }
+    if (w && w.root){ const r = berichtigteWurzel(w.id, w.root); if (r !== w.root){ w.root = r; n++; } }
   }
   return n;
 }
 
+/** Die berichtigte Wurzel einer Karte (WURZELN_BERICHTIGT); ohne Eintrag die eigene. Auch für Werkzeuge, die den Abzug lesen. */
+function berichtigteWurzel(id, root){
+  const b = WURZELN_BERICHTIGT[String(id)];
+  return (b && String(root || '').trim() === b[0]) ? b[1] : root;
+}
+
 if (typeof window !== 'undefined'){
+  window.WURZELN_BERICHTIGT = WURZELN_BERICHTIGT;
+  window.berichtigteWurzel = berichtigteWurzel;
   window.FELD_REGELN = FELD_REGELN;
   window.FELD_AUSNAHMEN = FELD_AUSNAHMEN;
   window.FELD_ERGAENZUNGEN = FELD_ERGAENZUNGEN;
@@ -409,6 +614,6 @@ if (typeof window !== 'undefined'){
   window.feldGiltAlsLeer = feldGiltAlsLeer;
 }
 if (typeof module !== 'undefined' && module.exports){
-  module.exports = { FELD_REGELN, FELD_AUSNAHMEN, FELD_ERGAENZUNGEN, FELD_ZWEIFEL,
+  module.exports = { WURZELN_BERICHTIGT, berichtigteWurzel, FELD_REGELN, FELD_AUSNAHMEN, FELD_ERGAENZUNGEN, FELD_ZWEIFEL,
     feldAusnahme, wendeFeldErgaenzungenAn, feldGiltAlsLeer, feldBestritten };
 }

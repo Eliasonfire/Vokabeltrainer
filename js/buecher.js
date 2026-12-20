@@ -237,6 +237,8 @@ function koranKarten(){
     const k = { id: e.id, ar: e.ar, de: e.de, type: e.type,
                 chapter: e.kap, book: KORAN_BUCH, koranRang: e.rang };
     for (const f of FELDER) if (e[f]) k[f] = e[f];
+    /* Die Buchkarten, die dasselbe Wort sind: danach richtet sich, ob es den Dual gibt (dualPruefen, js/kern.js). */
+    if (Array.isArray(e.gleich) && e.gleich.length) k.gleich = e.gleich;
     /* Die Koranstelle (A11, 13.10.2026): nur aus seinem auswendigen Bereich, erzeugt aus
        werkzeuge/koran-vorlagen/stellen.json. Dieselbe Form wie an den Karten aus vocab-data.js —
        die Lernkarte zeigt sie hinter „Quran-Bezug anzeigen", die Kategorie „Wörter mit

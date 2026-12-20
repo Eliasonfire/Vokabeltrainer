@@ -1673,6 +1673,23 @@ function vorschlagsListe(w){
     }
   }
 
+  /* ---------- Die Koranwörter erben von ihrer Buchkarte (20.12.2026) ----------
+     Gemessen: 44 Karten der Gruppe „Koran häufigste“ zeigten keine Eselsbrücke, obwohl die Buchkarte DESSELBEN Wortes
+     (`gleich`) eine hat — die Vorschläge hängen an deren Kennung. Fund der Talib-Sitzung, dort genauso gelöst. Was er an
+     der Buchkarte verworfen hat, kommt auch hier nicht wieder. */
+  if (w && Array.isArray(w.gleich)){
+    for (const g of w.gleich.map(String)){
+      const buchkarte = (typeof VOCAB_DATA !== 'undefined') ? VOCAB_DATA.find(x => String(x.id) === g) : null;
+      const altG = (typeof ESELSBRUECKEN_ALT !== 'undefined') && ESELSBRUECKEN_ALT[g];
+      const texte = [buchkarte && buchkarte.mnemo, (typeof BUCH_ESELSBRUECKEN !== 'undefined') && BUCH_ESELSBRUECKEN[g]]
+        .concat(Array.isArray(altG) ? altG : []).map(t => String(t || '').trim()).filter((t, i, l) => t && l.indexOf(t) === i);
+      texte.forEach((t, i) => {
+        if (typeof istVorschlagVerworfen === 'function' && istVorschlagVerworfen(g, i, t)) return;
+        if (liste.indexOf(t) < 0) liste.push(t);
+      });
+    }
+  }
+
   /* ---------- Pluralkarten erben vom Singular (09.09.2026) ----------
 
      ⛔⛔ GEMESSEN, nicht vermutet: Die App kennt 521 Woerter. 192 davon hatten

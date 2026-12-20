@@ -1364,7 +1364,7 @@ function bauePluralKarte(w){
    rate ich nicht: Alif maqṣūra (Endung ā), Alif oder Hamza am Ende (mamdūda und Hamza-Schreibung),
    Manqūṣ (Tanwin Kasra), Diptota ohne Tanwin, ab und akh (abawāni, akhawāni) und die Zahlwörter.
    MEINE Entscheidungen: die Schadda am letzten Buchstaben bleibt (ḥaqqun → ḥaqqāni); die deutsche
-   Zeile heißt bei einem Nomen „zwei" + Mehrzahl (deMehrzahl), sonst „… (Dual)".
+   Zeile heißt immer „zwei …“ (deDual unten, seit 20.12.2026).
    Bewacht von test-dual.mjs. */
 const DUAL_MARKE = '#du';
 const DUAL_Z = c => String.fromCodePoint(c);
@@ -1382,7 +1382,27 @@ const DUAL_ABGESCHALTET = new Set([
   '46552', '50317', '47223',   /* nafs, ṣabāḥ, ilāh */
   /* 01.12.2026, aus Talib (Elias: „abschalten in beiden arabisch apps“), abgeglichen über die Grundform;
      am 01.12. keines in seinen Kapiteln. Golf, Karate, Software gibt es hier nicht. */
-  '47824', '50024', '47512', '47320', '47792', '48610', '50485', '50495'   /* Ewigkeit, gute Dinge, Eden, bāl, Nichts, Reitkunst, Afghanistan, Hadramaut */
+  '47824', '50024', '47512', '47320', '47792', '48610', '50485', '50495'   /* Ewigkeit, gute Dinge, Eden, bāl, Nichts, Reitkunst, Afghanistan, Hadramaut */,
+  /* 20.12.2026, beim Durchgehen aller Dualkarten („wenn dual ist dann muss immer ,,zwei Erden" oder so stehen“): Stoffe,
+     Sammelnamen, Zustände, Namen Allahs und Ordnungszahlen haben kein sinnvolles „zwei …“. Nach seiner Regel vom 30.11.,
+     Auswahl von Claude; keine davon hatte einen Dual-Satz. */
+  '46040', '48622', '48617', '48638', '48632', '46582', '46629', '46658', '46906', '48607', '48563', '48597', '48584', '48577',
+  '48593', '48590', '48009', '48135', '48241', '48589', '48619', '48616', '48600', '48618', '48561', '46221', '46222', '46242',
+  '46254', '46261', '46267', '46276', '46288', '46294', '46307', '46335', '46344', '46346', '46373', '46376', '46378', '46418',
+  '46419', '46425', '46445', '46446', '46450', '46463', '46468', '46470', '46471', '46486', '46491', '46497', '46502', '46506',
+  '50205', '50207', '50225', '50230', '50236', '50240', '50251', '47032', '47041', '47043', '47048', '47078', '47123', '47148',
+  '47150', '47181', '47182', '47193', '47204', '47206', '47211', '47212', '47220', '47221', '47228', '47233', '47245', '47248',
+  '47249', '47260', '47285', '47302', '47316', '47336', '47340', '47370', '47371', '47374', '47382', '48455', '47429', '47436',
+  '47439', '47457', '47464', '47468', '48490', '48509', '48512', '47492', '47493', '47494', '48522', '47531', '47540', '47546',
+  '47610', '47642', '47698', '47761', '47779', '47829', '47881', '47887', '47905', '47922', '47948', '50315', '50319', '50320',
+  '50322', '50351', '50352', '50393', '50394', '50395', '50396', '50399', '50400', '50401', '50402', '50403', '50414', '47656',
+  '46381', '46495', '46501', '50307', '50308', '50309', '47345', '47882', '48393', '50313', 'kh-028', 'kh-067', 'kh-070', 'kh-071',
+  'kh-085', 'kh-094', 'kh-124', 'kh-136', 'kh-143', 'kh-144', 'kh-147', 'kh-149', 'kh-168', 'kh-173', 'kh-203', 'kh-207', 'kh-212', 'kh-223',
+  'kh-227', 'kh-236', 'kh-266', 'kh-080', 'kh-095', 'kh-105', 'kh-123', 'kh-181', 'kh-186', 'kh-255', 'kh-265', 'kh-270', '46039', '46682',
+  '46538', '46815', '46859', '46960', '47988', '47989', '48010', '48015', '48016', '48063', '48064', '48071', '48112', '48149',
+  '48168', '48247', '48297', '48344', '48349', '48400', '49384', '49383', '48576', '48601', '48596', '47088', '47524', '47521',
+  '47823', '47837', '47875', '47934', '48212', '48219', '46786', '50314', '46223', '46309', '46466', '46351', '46371', '47287',
+  '47470', '47471', '46846', '46847', '46687', '46817', '50219', '47058', '47696', 'kh-101', 'kh-164', 'kh-264'
 ]);
 function istDualKarte(id){
   return typeof id === 'string' && id.endsWith(DUAL_MARKE);
@@ -1423,7 +1443,9 @@ function dualPruefen(w){
      „ja machen wir so, für beide arabisch apps“, und zu Sätzen dafür: „nein keine“. Gilt auch in Talib.
      Die Auswahl der 45 ist MEINE (Claude), ihm als Liste vorgelegt. Bewacht von
      werkzeuge/pruefe-karten-programm.mjs (Dualkarten ohne Satz müssen 0 sein). */
-  if (typeof DUAL_ABGESCHALTET !== 'undefined' && DUAL_ABGESCHALTET.has(id)) return { grund: 'Dual im Arabischen unnatürlich (Elias, 30.11.2026)' };
+  /* Die Karten der Gruppe „Koran häufigste“ folgen den Buchkarten, die dasselbe Wort sind (`gleich`): sonst lief der Dual von
+     kull dort weiter, obwohl er abgeschaltet ist (Elias, 20.12.2026, mit einem Bild genau dieser Karte). */
+  if (typeof DUAL_ABGESCHALTET !== 'undefined' && (DUAL_ABGESCHALTET.has(id) || (Array.isArray(w.gleich) && w.gleich.some(g => DUAL_ABGESCHALTET.has(String(g)))))) return { grund: 'Dual im Arabischen unnatürlich (Elias, 30.11.2026)' };
   if (!['noun', 'adjective'].includes(w.type)) return { grund: 'kein Nomen oder Adjektiv' };
   if (typeof istZahlwort === 'function' && istZahlwort(w)) return { grund: 'Zahlwort' };
   const sg = String(w.sg || w.ar || '').normalize('NFC').trim();
@@ -1451,18 +1473,23 @@ function dualFormen(w){
   const r = dualPruefen(w);
   return r && r.nom ? r : null;
 }
+/* Der deutsche Text der Dualkarte: immer „zwei …“ (Elias, 20.12.2026: „wenn dual ist dann muss immer ,,zwei Erden" oder so stehen“).
+   Zuerst der eigene Text (DE_DUAL, data/de-mehrzahl.js), sonst „zwei “ + Mehrzahl. Hat er die Bedeutung selbst geändert und
+   beides fehlt, steht „zwei “ vor seinem Text. */
+function deDual(w){
+  const de = String((w && w.de) || '').trim(), schluessel = de.normalize('NFC');
+  if (typeof DE_DUAL === 'object' && DE_DUAL && Object.prototype.hasOwnProperty.call(DE_DUAL, schluessel)) return DE_DUAL[schluessel];
+  const mehrzahl = (/^[A-ZÄÖÜ]/.test(de) && typeof deMehrzahl === 'function') ? deMehrzahl(w) : null;
+  return 'zwei ' + (mehrzahl || de);
+}
 function baueDualKarte(w){
   const f = dualFormen(w);
   if (!f) return null;
-  const de = String(w.de || '').trim();
-  /* ⚠️ Bewusst anders geschrieben als die gleichen Zeilen in bauePluralKarte(): Störtests in
-     pruefe-de-mehrzahl.mjs und pruefe-einzeln-fremdbuch.mjs suchen jene Zeilen als EINZIGE Stelle. */
-  const deutschPlural = (typeof deMehrzahl === 'function') ? deMehrzahl(w) : null;
   const karte = {
     id: w.id + DUAL_MARKE,
     ar: f.nom,
     arGen: f.gen,
-    de: (/^[A-ZÄÖÜ]/.test(de) && deutschPlural) ? 'zwei ' + deutschPlural : de + ' (Dual)',
+    de: deDual(w),
     book: w.book,
     chapter: w.chapter,
     type: w.type,

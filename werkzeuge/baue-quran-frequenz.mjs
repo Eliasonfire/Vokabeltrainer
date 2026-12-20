@@ -24,6 +24,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.join(HIER, '..');
@@ -40,8 +41,8 @@ if (!KORPUS || !fs.existsSync(KORPUS)) {
 /* Wurzeln beider Seiten auf dieselbe Form bringen. */
 const normRoot = r => String(r || '')
   .replace(/\s+/g, '')
-  .replace(/[أإآٱ]/g, 'ا')
-  .replace(/[ؤئ]/g, 'ء')
+  /* Jede Hamza gleich, auch die ohne Träger: sonst fand „ش ي ء“ das „شيأ“ des Korpus nie (bis 20.12.2026 ohne Vorkommen). */
+  .replace(/[أإآٱؤئء]/g, 'ا')
   .replace(/[ً-ْٰـ]/g, '');
 
 /* ---- Welche Wurzeln braucht die App ueberhaupt? ---- */
@@ -51,12 +52,21 @@ for (const f of fs.readdirSync(path.join(REPO, 'data'))) {
   (new Function('window', fs.readFileSync(path.join(REPO, 'data', f), 'utf8')))(fenster);
 }
 const wortschatz = Object.values(fenster.VOKABELN || {}).flat();
+/* Die berichtigten Wurzeln (20.12.2026), sonst sucht die App unter einem Schlüssel, den es hier nicht gibt. */
+const { berichtigteWurzel } = createRequire(import.meta.url)('../data/feld-ausnahmen.js');
+for (const v of wortschatz) v.root = berichtigteWurzel(v.id, v.root);
 /* Die Schreibweise, die in der App steht, bleibt der Schluessel - normalisiert
    wird nur zum Vergleichen. */
 const gesucht = new Map();               // normalisiert -> Schreibweise der App
 for (const v of wortschatz) {
   if (v.root) gesucht.set(normRoot(v.root), v.root.replace(/\s+/g, ''));
 }
+/* Auch die Wurzeln der Gruppe „Koran häufigste“: Sie haben eigene Karten. Bis 20.12.2026 fehlten sie hier; „Herr“ (r-b-b) hatte
+   seine Vorkommen nur, weil „erziehen“ fälschlich dieselbe Wurzel trug. */
+const koranWoerter = new Function('window', fs.readFileSync(path.join(REPO, 'koran-haeufig-data.js'), 'utf8') + '\n;return typeof KORAN_HAEUFIG !== "undefined" ? KORAN_HAEUFIG : window.KORAN_HAEUFIG;')({});
+/* … und die seiner Fachbegriffe und des Kalenders. */
+const ausDatei = (datei, name) => new Function('window', fs.readFileSync(path.join(REPO, datei), 'utf8') + '\n;return ' + name + ';')({});
+for (const v of [...koranWoerter, ...ausDatei('data/fachbegriffe.js', 'FACHBEGRIFF_VOKABELN'), ...ausDatei('data/kalender.js', 'KALENDER_VOKABELN')]) if (v.root && !gesucht.has(normRoot(v.root))) gesucht.set(normRoot(v.root), v.root.replace(/\s+/g, ''));
 console.log(`${wortschatz.length} Vokabeln, ${gesucht.size} verschiedene Wurzeln.`);
 
 /* ---- Welche Woerter selbst? ----
