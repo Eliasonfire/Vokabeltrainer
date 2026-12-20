@@ -828,7 +828,45 @@ function zeichneFormular(id){
        </div>`;
 }
 
+/* ⭐ Mehrere Karten hintereinander, „1 von x“ (Elias, 20.12.2026: „wenn es mehr als eine regel ist … dann sollte 1 von x
+   angezeigt werden“). Nur vor einer neuen Übung (uebungErstRegel, js/uebung.js): der ganze Text steht offen da, unten
+   bleiben „Zurück“ und „Weiter“ stehen, die letzte Karte führt zur Übung. Notiz, Schalter, Regelprüfung und „im Satzmodus
+   üben“ fehlen hier, sie gehören auf die Karte unter „Regeln“. Aus Talib (0c4db9e). */
+let RK_REIHE = null;   /* { ids, pos } */
+function rkReiheZeichnen(box){
+  if (!RK_REIHE || RK_MODUS !== 'ansehen' || !RK_ID) return;
+  const { ids, pos } = RK_REIHE, viele = ids.length > 1, letzte = pos === ids.length - 1;
+  const fremd = RK_ID !== ids[pos];   /* über einen Link in der Karte zu einer anderen Regel gegangen */
+  if (!fremd && typeof uebungKarteGezeigt === 'function') uebungKarteGezeigt(RK_ID);
+  box.querySelectorAll('[data-rknotiz], [data-rkueben], .wk-aktionen').forEach(x => (x.closest('.wk-abschnitt') || x).remove());
+  box.querySelectorAll('.wk-abschnitt').forEach(x => { const m = ((x.querySelector('.wk-marke') || {}).textContent || '').trim();
+    if (/^(Deine Regelprüfung|Satzmodus|Meine Notiz|Deine Notiz)/i.test(m) || (/^Beispielsatz/i.test(m) && !x.querySelector('[lang="ar"], .ar'))) x.remove(); });
+  box.querySelectorAll('.wk-quelle').forEach(x => x.remove());
+  box.querySelectorAll('[data-rkmehr]').forEach(k => { if (k.nextElementSibling) k.nextElementSibling.classList.remove('hidden'); k.remove(); });
+  const marken = box.querySelector('.wk-marken');
+  if (marken) marken.innerHTML = viele ? `<span class="chip rk-zaehler">${pos + 1} von ${ids.length}</span>` : '';
+  const kopf = box.querySelector('.wk-kopfzeile');
+  if (kopf) kopf.insertAdjacentHTML('afterend', `<div class="rk-klein">Neue Übung: Lies zuerst ${viele ? 'diese Regeln' : 'diese Regel'}.</div>`);
+  box.insertAdjacentHTML('beforeend', `<div class="rk-reihe">
+    ${pos > 0 || fremd ? '<button class="btn btn-secondary" type="button" data-rkreihe="-1">Zurück</button>' : ''}
+    <button class="btn btn-primary" type="button" data-rkreihe="1">${letzte ? 'Zur Übung' : 'Weiter'}</button></div>`);
+}
+function rkReiheWeiter(schritt){
+  if (!RK_REIHE) return;
+  const { ids, pos } = RK_REIHE;
+  const ziel = (schritt < 0 && RK_ID !== ids[pos]) ? pos : pos + schritt;
+  if (ziel >= ids.length){ schliesseRegelKarte(); return; }
+  RK_REIHE.pos = Math.max(0, ziel);
+  oeffneRegelKarte(ids[RK_REIHE.pos]);
+}
+
 function zeichneRegelKarte(){
+  const box = document.getElementById('regelKarte');
+  if (!box) return;
+  zeichneRegelKarteKern();
+  rkReiheZeichnen(box);
+}
+function zeichneRegelKarteKern(){
   const box = document.getElementById('regelKarte');
   if (!box) return;
   /* 15.11.2026: „kap-<n>" und „ueb-…" sind Kapitel-Überblick und Thementafel (js/uebersicht.js) —
@@ -845,12 +883,14 @@ function zeichneRegelKarte(){
   else box.innerHTML = zeichneEigeneKarte(RK_ID);
 }
 
-function oeffneRegelKarte(id, modus){
+function oeffneRegelKarte(id, modus, opt){
   const box = document.getElementById('regelKarte');
   const hinter = document.getElementById('regelKarteBackdrop');
   if (!box || !hinter) return;
   const warOffen = !box.classList.contains('hidden');
   if (warOffen) speichereOffeneRegelEingaben();
+  if (opt && opt.reihe) RK_REIHE = { ids: opt.reihe, pos: 0 };
+  else if (!warOffen) RK_REIHE = null;
   RK_ID = id || null;
   RK_MODUS = modus || 'ansehen';
   zeichneRegelKarte();
@@ -956,6 +996,7 @@ function regelnVerdrahten(){
     const ziel = e.target.closest('button');
     if (!ziel) return;
     if (ziel.hasAttribute('data-rkzu')){ schliesseRegelKarte(); return; }
+    if (ziel.dataset.rkreihe){ rkReiheWeiter(Number(ziel.dataset.rkreihe)); return; }
     if (ziel.hasAttribute('data-rkmehr')){
       const rest = ziel.nextElementSibling;
       if (rest){ const zu = rest.classList.toggle('hidden'); ziel.textContent = zu ? 'ausführlich' : 'weniger'; }

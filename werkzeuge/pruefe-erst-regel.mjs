@@ -1,106 +1,84 @@
 #!/usr/bin/env node
-/* pruefe-erst-regel.mjs — zeigt jede neue Regel im Satzmodus einmal vorher ihre Karte? (19.12.2026)
+/* pruefe-erst-regel.mjs — vor einer neuen Übung kommen die Regelkarten, die zu DIESER Übung gehören (neu 20.12.2026)
  *
- *   node werkzeuge/pruefe-erst-regel.mjs [--bild <datei.png>]
+ *   node werkzeuge/pruefe-erst-regel.mjs
  *
- * Elias, 19.12.2026, auf „Vor jeder neuen Regel: Man bekommt jede Regel einmal erklärt, bevor man sie zum
- * ersten Mal braucht.“: „mach so bei allen apps“. Dieselbe Datei in Vokabeltrainer und Vokabeltrainer-Russisch.
- *
- * Gemessen in der laufenden App (werkzeuge/browser.mjs, leeres Profil, nie Elias' Lernstand):
- *   A  ALLE Aufgaben der Reihe nach durch renderUebung(): vor der ersten Aufgabe jeder Regel geht genau ihre
- *      Karte auf, danach nie wieder, bei „Welche Regel?“ und ohne Regel keine.
- *   B  schon geübte Regeln (REGEL_STAND, UEBUNG_STAND) bekommen keine Karte.
- *   C  Satzmodus öffnen: die Karte kommt von selbst; Zurück schließt nur sie; das zweite Zurück führt hinaus.
- * Störproben: jede Regel nur einmal je Übung, ohne Merken, Karte bei „Welche Regel?“, sofort geöffnet.
+ * Elias, 20.12.2026 (Talib-Sitzung, für alle Apps): vor „Welche Endung?“ kam die Karte zum Adjektiv. „du musst wirklich
+ * prüfen das jede regelkarte zur passenden übung erstmal angezeigt wird. wenn es mehr als eine regel ist … dann sollte
+ * 1 von x angezeigt werden“. Vorher zählte die Regel des einzelnen Wortes, jetzt die Übung (UEBUNG_KARTEN, js/uebung.js).
+ * In der laufenden App (werkzeuge/browser.mjs, leeres Profil).
  */
-import fs from 'node:fs';
 import { oeffneApp } from './browser.mjs';
 
 const ABLAUF = stoer => `(async () => {
-  const warte = ms => new Promise(r => setTimeout(r, ms)), stoer = ${JSON.stringify(stoer)};
+  const warte = ms => new Promise(r => setTimeout(r, ms)), stoer = ${JSON.stringify(stoer)}, K = 'vt_uebungVorgestellt';
   if (typeof STARTBESTAND_BEREIT !== 'undefined') await STARTBESTAND_BEREIT;
-  const funde = [], zahlen = {}, K = 'vt_uebungVorgestellt';
-  const oeffnen = window.oeffneRegelKarte, erst = window.uebungErstRegel, idVon = window.uebungErstRegelId, setzen = LS.set;
-  const leer = () => { localStorage.removeItem(K); REGEL_STAND = {}; UEBUNG_STAND = {}; };
-  if (stoer === 'je Übung'){ const da = new Set(); window.uebungErstRegel = (a, j) => { if (!a || da.has(a.modus.id)) return false; const r = erst(a, j); if (r) da.add(a.modus.id); return r; }; }
+  const aus = { funde: [], uebungen: 0, aufgaben: 0 }, f = t => aus.funde.push(t);
+  const oeffnen = window.oeffneRegelKarte, setzen = LS.set, gemischt = window.uebungGemischteListe;
+  const leer = () => { localStorage.removeItem(K); UEBUNG_STAND = {}; REGEL_STAND = {}; };
+  if (stoer === 'Regel des Wortes') window.uebungKarten = a => { const w = uebungWarum(a); return w ? [w.id] : []; };
   if (stoer === 'ohne Merken') LS.set = (k, v) => k === K ? undefined : setzen.call(LS, k, v);
-  if (stoer === 'Lösung verraten') window.uebungErstRegelId = a => a.modus.id === 'regel' ? a.regelId : idVon(a);
-
-  /* A */
-  showScreen('sentences'); await warte(400);
-  if (typeof schliesseRegelKarte === 'function' && !document.getElementById('regelKarte').classList.contains('hidden')){ schliesseRegelKarte(); await warte(200); }
-  const alle = uebungenAufbauen(), auf = [], gesehen = new Set();
-  window.oeffneRegelKarte = id => auf.push(id);
-  leer();
-  for (const id of Object.keys(alle)){
-    if (!alle[id].length) continue;
-    const liste = alle[id].map(a => a.modus ? a : { ...a, modus: UEBUNGEN.find(u => u.id === id) });
-    const jeRegel = new Map(); let mit = 0;
-    for (const a of liste){ const r = idVon(a); if (r){ mit++; if (!jeRegel.has(r)) jeRegel.set(r, a); } }
-    uebungStarten(id); UEB.liste = [...jeRegel.values(), ...liste.filter(a => !idVon(a)).slice(0, 3), ...jeRegel.values()].map(a => ({ ...a }));
-    auf.length = 0; leer(); gesehen.clear();
+  if (stoer === 'ohne Zähler') window.rkReiheZeichnen = () => {};
+  const alle = uebungenAufbauen(), auf = [];
+  window.oeffneRegelKarte = (id, m, o) => auf.push((o && o.reihe) || [id]);
+  /* A: jede Übung hat einen Eintrag, jede Karte gibt es, und jede Aufgabe führt zu denselben Karten */
+  for (const m of UEBUNGEN){
+    if (!(m.id in UEBUNG_KARTEN)){ f('A ' + m.id + ': kein Eintrag in UEBUNG_KARTEN'); continue; }
+    const soll = UEBUNG_KARTEN[m.id] || [];
+    for (const id of soll) if (!uebungRegelZeigbar(id)) f('A ' + m.id + ': Karte ' + id + ' gibt es nicht oder sie ist ausgeblendet');
+    const liste = (alle[m.id] || []).map(a => ({ ...a, modus: m }));
+    if (liste.length) aus.uebungen++;
     let falsch = 0;
-    for (let i = 0; i < UEB.liste.length; i++){
-      const a = UEB.liste[i], r = idVon(a), vor = auf.length;
-      UEB.idx = i; UEB.beantwortet = false; UEB.gewaehlt = new Set(); renderUebung();
-      const soll = r && !gesehen.has(r) ? r : null, ist = auf.slice(vor);
-      if (r) gesehen.add(r);
-      if (ist.length !== (soll ? 1 : 0) || (soll && ist[0] !== soll)) falsch++;
+    for (const a of liste){ aus.aufgaben++; leer(); auf.length = 0; uebungErstRegel(a, true); if (JSON.stringify(auf[0] || []) !== JSON.stringify(soll)) falsch++; }
+    if (falsch) f('A ' + m.id + ': ' + falsch + ' von ' + liste.length + ' Aufgaben mit falscher Karte');
+    /* B: einmal, danach nie wieder; und nicht bei einer schon gemachten Übung */
+    if (liste.length && soll.length){
+      leer(); auf.length = 0; for (const a of liste.slice(0, 5)) uebungErstRegel(a, true); if (auf.length !== 1) f('B ' + m.id + ': ' + auf.length + '-mal statt einmal');
+      leer(); auf.length = 0; UEBUNG_STAND = { [m.id]: { gestellt: 2, richtig: 1 } }; uebungErstRegel(liste[0], true); if (auf.length) f('B ' + m.id + ': schon gemacht, trotzdem eine Karte');
     }
-    if (id === 'regel' && auf.length) funde.push('A regel: die Karte wäre die Lösung, ging aber auf');
-    zahlen[id] = mit + ' von ' + liste.length + ' Aufgaben, ' + jeRegel.size + ' Regeln';
-    if (falsch) funde.push('A ' + id + ': ' + falsch + ' Aufgabe(n) mit falscher oder fehlender Karte');
   }
-  /* B */
-  const probe = Object.keys(alle).flatMap(id => alle[id]).find(a => a.modus && idVon(a));
-  if (!probe) funde.push('B keine Aufgabe mit Regel gefunden');
+  const a6 = { ...alle.kasus[0], modus: UEBUNGEN.find(u => u.id === 'kasus') }, a5 = { ...alle['jarr-paar'][0], modus: UEBUNGEN.find(u => u.id === 'jarr-paar') };
+  leer(); auf.length = 0; setzen.call(LS, K, { 'f19-nat': '2026-12-19' }); UEBUNG_STAND = { kasus: { gestellt: 9, richtig: 5 } }; uebungErstRegel(a6, true);
+  if (!auf.length) f('B wer vorher die falsche Karte sah, bekommt die richtigen nicht');
+  leer(); auf.length = 0; setzen.call(LS, K, { 'regel:f19-jarr': '2026-12-20' }); uebungErstRegel(a5, true); if (auf.length) f('B schon gesehene Karte kommt vor einer anderen Übung noch einmal');
+  /* C: die echte Karte: 1 von x, Weiter, Zurück, Zur Übung */
+  window.oeffneRegelKarte = oeffnen; leer();
+  showScreen('ueben'); await warte(300); showScreen('sentences'); await warte(500);
+  if (!document.getElementById('regelKarte').classList.contains('hidden')){ schliesseRegelKarte(); await warte(300); }
+  leer(); uebungStarten('kasus'); await warte(300);
+  const box = document.getElementById('regelKarte'), n = UEBUNG_KARTEN.kasus.length, zaehler = () => (box.querySelector('.rk-zaehler') || {}).textContent || '';
+  const tipp = async s => { const k = box.querySelector('[data-rkreihe="' + s + '"]'); if (!k) return f('C Knopf fehlt bei ' + zaehler()); k.click(); await warte(250); };
+  if (zaehler() !== '1 von ' + n) f('C oben steht „' + zaehler() + '“ statt 1 von ' + n);
   else {
-    const r = idVon(probe);
-    auf.length = 0; leer(); REGEL_STAND = { [r]: { gestellt: 2, richtig: 1 } }; window.uebungErstRegel({ ...probe }, true);
-    if (auf.length) funde.push('B schon geübte Regel bekommt eine Karte');
-    const eigen = Object.keys(UEBUNG_WARUM).find(m => UEBUNG_WARUM[m] && regelArt(UEBUNG_WARUM[m]) && (alle[m] || []).some(a => a.modus && idVon(a) === UEBUNG_WARUM[m]));
-    if (eigen){
-      auf.length = 0; leer(); UEBUNG_STAND = { [eigen]: { gestellt: 2, richtig: 1 } };
-      window.uebungErstRegel({ ...alle[eigen].find(a => idVon(a) === UEBUNG_WARUM[eigen]) }, true);
-      if (auf.length) funde.push('B schon geübte Übung bekommt ihre Karte');
-    }
+    if (box.querySelector('[data-rknotiz], [data-rkueben], [data-rkmehr]')) f('C Notiz, Üben oder „ausführlich“ stehen auf der Karte');
+    await tipp(1); await tipp(1); if (zaehler() !== '3 von ' + n) f('C nach zweimal Weiter: ' + zaehler());
+    await tipp(-1); if (zaehler() !== '2 von ' + n) f('C nach Zurück: ' + zaehler());
+    for (let i = 2; i < n; i++) await tipp(1);
+    if (!/Zur Übung/.test(box.textContent)) f('C die letzte Karte führt nicht zur Übung');
+    await tipp(1); if (!box.classList.contains('hidden') || UEB.modus !== 'kasus') f('C nach der letzten Karte steht nicht die Übung da');
   }
-  /* C */
-  uebungBeenden(); leer(); LS.set = setzen; window.oeffneRegelKarte = oeffnen; window.uebungErstRegelId = idVon;
-  window.uebungErstRegel = stoer === 'sofort' ? a => erst(a, true) : erst;
-  const gemischt = window.uebungGemischteListe;
-  window.uebungGemischteListe = x => gemischt(x).filter(a => idVon(a)).slice(0, 20);
-  const lage = () => ({ schirm: document.querySelector('.screen.active').id, karte: !document.getElementById('regelKarte').classList.contains('hidden') });
+  oeffneRegelKarte('f19-nat'); await warte(200); if (zaehler() || box.querySelector('.rk-reihe')) f('C die gewöhnliche Regelkarte zeigt auch „1 von x“'); schliesseRegelKarte(); await warte(300);
+  /* D: von selbst beim Öffnen, Zurück schließt nur die Karte, das zweite Zurück führt hinaus */
+  uebungBeenden(); leer(); window.uebungGemischteListe = x => gemischt(x).filter(a => uebungKarten(a).length).slice(0, 20);
+  const lage = () => ({ schirm: document.querySelector('.screen.active').id, karte: !box.classList.contains('hidden') });
   showScreen('ueben'); await warte(400); showScreen('sentences'); await warte(600);
-  if (!UEB.modus){ uebungStarten('gemischt'); await warte(300); }
-  const c1 = lage(); history.back(); await warte(500); const c2 = lage(); history.back(); await warte(500); const c3 = lage();
-  window.uebungGemischteListe = gemischt;
-  if (!c1.karte || c1.schirm !== 'screen-sentences') funde.push('C die Karte kommt nicht von selbst ' + JSON.stringify(c1));
-  if (c2.karte || c2.schirm !== 'screen-sentences') funde.push('C Zurück schließt nicht nur die Karte ' + JSON.stringify(c2));
-  if (c3.karte || c3.schirm === 'screen-sentences') funde.push('C das zweite Zurück führt nicht hinaus ' + JSON.stringify(c3));
-  return { funde, zahlen };
+  const d1 = lage(); history.back(); await warte(500); const d2 = lage(); history.back(); await warte(500); const d3 = lage();
+  window.uebungGemischteListe = gemischt; LS.set = setzen;
+  if (!d1.karte || d1.schirm !== 'screen-sentences') f('D die Karte kommt nicht von selbst ' + JSON.stringify(d1));
+  if (d2.karte || d2.schirm !== 'screen-sentences') f('D Zurück schließt nicht nur die Karte ' + JSON.stringify(d2));
+  if (d3.karte || d3.schirm === 'screen-sentences') f('D das zweite Zurück führt nicht hinaus ' + JSON.stringify(d3));
+  return aus;
 })()`;
 
-let app;
-try { app = await oeffneApp(); }
-catch (e) { console.log('⛔ pruefe-erst-regel: die App ließ sich nicht im Browser öffnen — ' + e.message); process.exit(1); }
-const STOER = ['je Übung', 'ohne Merken', 'Lösung verraten', 'sofort'];
-let echt; const rot = [];
-try {
-  echt = await app.rechne(ABLAUF(''));
-  const bild = process.argv.indexOf('--bild');
-  if (bild > 0) {
-    await app.laden();
-    await app.rechne(`(async () => { localStorage.clear(); const g = window.uebungGemischteListe; window.uebungGemischteListe = x => g(x).filter(a => uebungErstRegelId(a)).slice(0, 20); showScreen('ueben'); await new Promise(r => setTimeout(r, 400)); showScreen('sentences'); await new Promise(r => setTimeout(r, 1500)); })()`);
-    fs.writeFileSync(process.argv[bild + 1], Buffer.from((await app.sende('Page.captureScreenshot', { format: 'png' })).data, 'base64'));
-  }
-  for (const s of STOER) { await app.laden(); rot.push([s, (await app.rechne(ABLAUF(s))).funde]); }
-} finally { await app.schliessen(); }
-
-const funde = echt.funde.concat(app.fehler.map(f => 'Fehler im Browser: ' + f));
-for (const [id, z] of Object.entries(echt.zahlen)) console.log('  ' + id + ': ' + z);
-for (const f of funde) console.log('   BEFUND — ' + f);
-for (const [s, f] of rot) console.log('  Störprobe „' + s + '“: ' + (f.length ? 'rot (' + f[0].slice(0, 90) + ')' : 'NICHT rot geworden'));
-const gut = !funde.length && rot.every(([, f]) => f.length);
-console.log('pruefe-erst-regel: ' + (gut ? 'grün' : 'ROT'));
-setTimeout(() => process.exit(gut ? 0 : 1), 200);
+const app = await oeffneApp(), r = {};
+try { for (const s of ['', 'Regel des Wortes', 'ohne Merken', 'ohne Zähler']){ await app.laden(); r[s] = await app.rechne(ABLAUF(s)); } } finally { await app.schliessen(); }
+let schlecht = 0;
+const fall = (was, b, dazu) => { if (!b) schlecht++; console.log((b ? '  ✔ ' : '  ✘ ') + was + (b ? '' : ' — ' + JSON.stringify(dazu))); };
+const e = r[''];
+fall(`${e.uebungen} Übungen mit ${e.aufgaben} Aufgaben: jede bekommt genau ihre Karten`, e.aufgaben > 3000 && !e.funde.length, e.funde.slice(0, 8));
+fall('keine Fehler im Browser', !app.fehler.length, app.fehler.slice(0, 2));
+fall('Störprobe: zählt wieder die Regel des Wortes, fällt es bei „Welcher Fall?“ und „Welche Endung?“ auf', ['kasus', 'haraka'].every(u => r['Regel des Wortes'].funde.some(x => x.startsWith('A ' + u))), r['Regel des Wortes'].funde.slice(0, 5));
+fall('Störprobe: merkt sich die App nichts, fällt es auf', r['ohne Merken'].funde.some(x => x.startsWith('B')), r['ohne Merken'].funde.slice(0, 5));
+fall('Störprobe: ohne „1 von x“ fällt es auf', r['ohne Zähler'].funde.some(x => x.startsWith('C')), r['ohne Zähler'].funde.slice(0, 5));
+console.log('pruefe-erst-regel: ' + (schlecht ? 'ROT' : 'grün'));
+setTimeout(() => process.exit(schlecht ? 1 : 0), 200);

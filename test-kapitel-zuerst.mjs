@@ -250,7 +250,7 @@ const STOER = [
   { name: 'S7 ohne die Reihenfolge des Anhakens bei unbekanntem Zeitpunkt', muss: ['R10'],
     kern: q => ersetze(q, "  const mitRang = typeof kapitelRang === 'function';", '  const mitRang = false;', 'S7') },
   { name: 'S8 der Vergleich entscheidet nur im selben Buch (die erste Fassung)', muss: ['R10'],
-    kern: q => ersetze(q, "(String(a.book).localeCompare(String(b.book)) || (kapitelRang(b) - kapitelRang(a)))", "((a.book === b.book) ? kapitelRang(b) - kapitelRang(a) : 0)", 'S8') },
+    kern: q => ersetze(q, "((buchRang(a) - buchRang(b)) || String(a.book).localeCompare(String(b.book)) || (kapitelRang(b) - kapitelRang(a)))", "((a.book === b.book) ? kapitelRang(b) - kapitelRang(a) : 0)", 'S8') },
   { name: 'S6 das Nachziehen vor dem Zusammenführen', muss: ['R9'],
     sync: q => ersetze(q, '    let geaendert = fuehreZusammen(fern);\n', "    if (typeof kapitelSeitNachziehen === 'function') kapitelSeitNachziehen();\n    let geaendert = fuehreZusammen(fern);\n", 'S6') }
 ];

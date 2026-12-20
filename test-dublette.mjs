@@ -369,7 +369,7 @@ console.log('\n=== Störtests zur Grundregel: jede Sicherung muss fehlen dürfen
     ['leerer Kopf der Bedeutung passt wieder auf alles',
       '(kopf.length > 0 && a.includes(kopf))', 'a.includes(kopf)'],
     ['keine Freischaltung der bleibenden Kapitelkarte',
-      'setzeEinzelnFrei(String(bleibt.id), true);', ';'],
+      'setzeEinzelnFrei(String(bleibt.id), true, true);', ';'],
   ];
   for (const [name, alt, neu] of stoerungen){
     const gestoert = quelle.split(alt).join(neu);

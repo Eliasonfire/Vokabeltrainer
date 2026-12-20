@@ -42,9 +42,18 @@
    Ein leeres Feld heisst "alle Kapitel dieses Buchs" - dieselbe Bedeutung, die
    die leere `selectedChapters`-Liste vorher hatte. */
 
+/* ⛔ Immer in der Reihenfolge der Knöpfe (Madina 1, 2, 3, dann die übrigen), nie in der Reihenfolge des Antippens: so
+   liegen die Schlüssel in SETTINGS.buecher. Elias, 20.12.2026 (Talib-Sitzung): „mache eine richtige reihenfolge überall“,
+   „überprüfe und fixe das bei all meinen apps“. Bewacht von werkzeuge/pruefe-reihenfolge.mjs. */
+function buchRaenge(){ return new Map((typeof alleBuecher === 'function' ? alleBuecher() : []).map((b, i) => [b.slug, i])); }
+function nachBuchRang(liste, slugVon){
+  const r = buchRaenge(), rang = x => { const n = r.get(slugVon ? slugVon(x) : x); return n === undefined ? r.size : n; };
+  return liste.sort((a, b) => rang(a) - rang(b));
+}
 function aktiveBuecher(){
   const karte = SETTINGS.buecher;
   const slugs = (karte && typeof karte === 'object') ? Object.keys(karte) : [];
+  if (slugs.length > 1 && typeof nachBuchRang === 'function') return nachBuchRang(slugs);
   /* Nie leer: ohne Buch zeigt die App gar nichts an und sieht kaputt aus. */
   return slugs.length ? slugs : ['madina-1'];
 }
@@ -831,6 +840,8 @@ function nachAuswahlwechsel(){
      ändert sich, welche Wörter er schon kennt — und davon hängt ab, ob für ein Wort
      die Karte der Gruppe steht oder seine Kapitelkarte (koranKartenEinordnen() oben). */
   koranKartenEinordnen();
+  /* Ein nachgeladenes Buch hängt hinten an der Liste: wieder in die Reihenfolge der Bücher (Suche, Wortfelder). */
+  if (typeof nachBuchRang === 'function') nachBuchRang(VOCAB_DATA, w => w.book);
   renderHome();
   if (typeof passeRundeAnAuswahlAn === 'function') passeRundeAnAuswahlAn();
   if (typeof renderCategories === 'function') renderCategories();

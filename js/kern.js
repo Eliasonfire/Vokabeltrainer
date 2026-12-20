@@ -2067,7 +2067,7 @@ function tauscheDublette(eigen){
 
   /* 1. Erst freischalten — vor allem anderen, damit ein Abbruch danach das
         Wort nicht aus der Reichweite nimmt. */
-  if (typeof setzeEinzelnFrei === 'function') setzeEinzelnFrei(nach, true);
+  if (typeof setzeEinzelnFrei === 'function') setzeEinzelnFrei(nach, true, true);
 
   /* 2. Mitnehmen, was an der eigenen Karte haengt. Der Fortschritt nach der
         Grundregel oben (uebertrageFortschritt); alles andere nur, wo das Ziel
@@ -2213,7 +2213,7 @@ function blendeKapitelDublettenAus(){
       const bleibt = g.find(v => String(v.id) !== String(w.id) && hatFortschritt(v.id) && gleichesWort(v, w));
       if (!bleibt) continue;
       if (typeof istBekannt === 'function' && istBekannt(w) && !istBekannt(bleibt) && typeof setzeEinzelnFrei === 'function')
-        setzeEinzelnFrei(String(bleibt.id), true);
+        setzeEinzelnFrei(String(bleibt.id), true, true);
       weg.add(String(w.id));
       bericht.push({ weg: String(w.id), bleibt: String(bleibt.id), wort: bleibt.ar });
     }
@@ -2801,8 +2801,9 @@ function istEinzelnFrei(w){
   return !!(e && e.an);
 }
 
-function setzeEinzelnFrei(id, an){
-  EINZELN[id] = { an: !!an, zeit: Date.now() };
+/* vonSelbst: die App schaltet frei, nicht sein Knopf; so ein Wort springt nicht vor (vorgeholt() unten). */
+function setzeEinzelnFrei(id, an, vonSelbst){
+  EINZELN[id] = vonSelbst ? { an: !!an, zeit: Date.now(), liste: true } : { an: !!an, zeit: Date.now() };
   LS.set(EINZELN_SCHLUESSEL, EINZELN);
 }
 
@@ -3234,7 +3235,7 @@ function fachbegriffeMitBuchkarte(){
 
     /* Erreichbar machen, auch wenn Kapitel 24 nicht freigeschaltet ist — sonst
        verschwände das Wort ganz, statt einmal statt zweimal dazustehen. */
-    if (typeof setzeEinzelnFrei === 'function') setzeEinzelnFrei(String(ziel.id), true);
+    if (typeof setzeEinzelnFrei === 'function') setzeEinzelnFrei(String(ziel.id), true, true);
     /* Die höhere Box gewinnt. uebertrageFortschritt() entscheidet das selbst —
        es überträgt nur, wenn die Quelle wirklich weiter ist. */
     if (eigen || (typeof PROGRESS !== 'undefined' && PROGRESS[String(f.id)])){
@@ -4297,6 +4298,9 @@ function neueZuerst(liste){
   /* Was er mit „Freischalten“ vorgeholt hat, steht vor allen anderen neuen Wörtern (vorgeholt() oben, 19.12.2026). */
   const vor = (typeof vorgeholt === 'function') ? vorgeholt : (() => false);
   const koran = w => !!w && w.book === 'koran-haeufig';
+  /* Gleiche Ankunft in zwei Büchern: in der Reihenfolge der Bücher (bis 20.12.2026 nach dem Alphabet der Kennungen). */
+  const raenge = (typeof buchRaenge === 'function') ? buchRaenge() : new Map();
+  const buchRang = w => { const n = raenge.get(w.book); return n === undefined ? 99 : n; };
   neu.sort((a, b) => {
     const va = vor(a), vb = vor(b);
     if (va !== vb) return va ? -1 : 1;
@@ -4305,7 +4309,7 @@ function neueZuerst(liste){
     if (ka !== kb) return ka ? 1 : -1;
     if (ka) return (Number(a.koranRang) || 0) - (Number(b.koranRang) || 0);
     return (an(b) - an(a))
-      || (mitRang ? (String(a.book).localeCompare(String(b.book)) || (kapitelRang(b) - kapitelRang(a))) : 0);
+      || (mitRang ? ((buchRang(a) - buchRang(b)) || String(a.book).localeCompare(String(b.book)) || (kapitelRang(b) - kapitelRang(a))) : 0);
   });
   /* ⭐ Ganz ans Ende (ganzHinten() oben): hinter alle neuen UND alle schon begonnenen
      Box-1-Karten. Der typeof-Test hält Prüfstände lauffähig, die nur diese Funktion schneiden. */

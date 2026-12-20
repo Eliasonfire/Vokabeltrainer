@@ -4167,34 +4167,62 @@ function uebungWarum(a){
   return { id, name: t ? t.name : id };
 }
 
-/* ⭐ Vor jeder neuen Regel einmal ihre Karte. Elias, 17.12.2026 (in der Talib-Sitzung): „wenn man das erste mal im
-   satzmodus eine übung  macht das man zu erst die übersicht jener regel lesen kann und man auch wirklich weiß was da
-   eigentlich abgeht“. Am 19.12.2026 hat er zwischen drei Wegen gewählt („Vor jeder neuen Regel: Man bekommt jede Regel
-   einmal erklärt, bevor man sie zum ersten Mal braucht.“) und geschrieben: „mach so bei allen apps“.
-   Die Regel einer Aufgabe ist die von „Warum?“ (uebungWarum), sonst die eine Markierung an der gefragten Stelle
-   (uebungRegelVon). Aufgaben ohne eindeutige Regel bleiben ohne Karte.
-   Nicht bei „Welche Regel?“: dort wäre die Karte die Lösung. Nicht bei einer Regel, die schon geübt wurde (REGEL_STAND,
-   oder eine Übung mit genau dieser Regel steht in UEBUNG_STAND). Gemerkt in vt_uebungVorgestellt.
-   Diese Ausnahmen sind Festlegungen von Claude, nicht von Elias. Bewacht von werkzeuge/pruefe-erst-regel.mjs. */
+/* ⭐ Vor einer neuen Übung die Regelkarten DIESER Übung. Elias, 17.12.2026: „wenn man das erste mal im satzmodus eine
+   übung  macht das man zu erst die übersicht jener regel lesen kann und man auch wirklich weiß was da eigentlich
+   abgeht“; 20.12.2026 (Talib-Sitzung), mit einem Bild von „Welche Endung?“: „hier wurde mir naat als regel angezeigt …
+   diese übung passt nicht zur regel. … du musst wirklich prüfen das jede regelkarte zur passenden übung erstmal angezeigt
+   wird. wenn es mehr als eine regel ist so wie bei genitiv potentiell zb dann sollte 1 von x angezeigt werden. fix das in
+   all meinen apps.“
+   ⛔ Darum zählt die ÜBUNG, nie die Regel des einzelnen Wortes (uebungWarum; die gehört nur nach der Antwort hin). Bis
+   v830 kam vor „Welcher Fall?“ und „Welche Endung?“ je nach Wort eine von sieben Karten.
+   Jede Karte der Liste beantwortet die Frage ihrer Übung; am 20.12.2026 jede Karte gegen die Frage gelesen. Zuerst seine
+   Karten aus Folge 19 und 37, weil sie eine Regel ganz zusammenfassen; keine, die er mit „streichen“ beurteilt hat. `null` = keine Karte: beim Übersetzen, beim Satzbau und
+   in der Geschichte gibt es keine einzelne Regel, bei „Welche Regel?“ wäre die Karte die Lösung.
+   Eine schon gesehene Karte kommt vor einer anderen Übung nicht noch einmal, bei einer schon gemachten Übung kommt keine.
+   Diese zwei Ausnahmen und die Auswahl der Karten sind von Claude. Bewacht von werkzeuge/pruefe-erst-regel.mjs.
+   Neue Übung → hier eine Zeile, sonst wird der Prüfer rot. */
+const UEBUNG_KARTEN = {
+  'mubtada-khabar': ['mubtada-khabar-01'],
+  'nat': ['f19-nat'],
+  'idafa': ['f19-idafa', 'zarf-als-mudaf-01'],
+  'jarr-paar': ['f19-jarr'],
+  'alle-majrur': ['f19-irab', 'f19-jarr', 'f19-idafa', 'zarf-als-mudaf-01'],
+  'kasus': ['f19-irab', 'f19-jarr', 'f19-idafa', 'zarf-als-mudaf-01'],
+  'haraka': ['f19-irab', 'f19-jarr', 'f19-idafa', 'zarf-als-mudaf-01'],
+  'wortart': ['f37-wortarten'],
+  'regel': null,
+  'genus': ['f19-tanith'],
+  'isara': ['f19-isara', 'f37-ghayr-aqil'],
+  'fem-form': ['f19-tanith'],
+  'fragewort': ['f19-fragen'],
+  'pronomen': ['f19-pronomen'],
+  'endungen': ['possessiv-endungen-01'],
+  'plural': ['f37-plural'],
+  'verb-einsetzen': ['verb-madi-endungen-01'],
+  'mehrzahl-einsetzen': ['f37-plural'],
+  'mehrzahl-dinge': ['f37-ghayr-aqil'],
+  'verneinung': ['verb-verneinung-01'],
+  'uebersetzen': null,
+  'satz-bauen': null,
+  'geschichte': null
+};
+/* { 'uebung:<id>': Tag, 'regel:<id>': Tag }. Schlüssel ohne Doppelpunkt stammen aus v824 bis v830 (Karte zum Wort). */
 const UEBUNG_VORGESTELLT = 'vt_uebungVorgestellt';
-function uebungErstRegelId(a){
-  if (!a || !a.modus || a.modus.id === 'regel') return null;
-  const w = uebungWarum(a);
-  if (w) return w.id;
-  const id = uebungRegelVon(a);
-  return uebungRegelZeigbar(id) ? id : null;
+function uebungKarten(a){
+  return ((a && a.modus && UEBUNG_KARTEN[a.modus.id]) || []).filter(uebungRegelZeigbar);
 }
-function uebungRegelGeuebt(id){
-  const r = (typeof REGEL_STAND === 'object' && REGEL_STAND) ? REGEL_STAND[id] : null;
-  if (r && r.gestellt) return true;
-  const u = (typeof UEBUNG_STAND === 'object' && UEBUNG_STAND) ? UEBUNG_STAND : {};
-  return Object.keys(UEBUNG_WARUM).some(m => UEBUNG_WARUM[m] === id && u[m] && u[m].gestellt);
+/* Gerufen von der Regelkarte, sobald eine Karte der Reihe wirklich dasteht. */
+function uebungKarteGezeigt(id){
+  const v = LS.get(UEBUNG_VORGESTELLT, {}) || {};
+  if (v['regel:' + id]) return;
+  v['regel:' + id] = todayStr(0);
+  LS.set(UEBUNG_VORGESTELLT, v);
 }
 function uebungErstRegel(a, jetzt){
-  const id = uebungErstRegelId(a);
-  if (!id || typeof oeffneRegelKarte !== 'function') return false;
-  const vorgestellt = LS.get(UEBUNG_VORGESTELLT, {}) || {};
-  if (vorgestellt[id]) return false;
+  const liste = uebungKarten(a);
+  if (!liste.length || typeof oeffneRegelKarte !== 'function') return false;
+  const v = LS.get(UEBUNG_VORGESTELLT, {}) || {}, id = a.modus.id;
+  if (v['uebung:' + id]) return false;
   /* ⛔ Beim Betreten des Satzmodus startet „Gemischt“ noch während showScreen() läuft; der Eintrag des Satzmodus im
      Verlauf fehlt dann noch. Sofort geöffnet, hinge die Karte am Eintrag von „Üben“, und Zurück verließe den Satzmodus
      (gefunden in der Deutsch-App, 18.12.2026). Darum dann erst im nächsten Schritt, mit der Aufgabe, die DANN dasteht. */
@@ -4203,10 +4231,16 @@ function uebungErstRegel(a, jetzt){
     setTimeout(() => { if (UEB.modus && !UEB.beantwortet) uebungErstRegel(uebungAktuell(), true); }, 0);
     return false;
   }
-  vorgestellt[id] = todayStr(0);
-  LS.set(UEBUNG_VORGESTELLT, vorgestellt);
-  if (uebungRegelGeuebt(id)) return false;
-  oeffneRegelKarte(id);
+  const stand = (typeof UEBUNG_STAND === 'object' && UEBUNG_STAND) ? UEBUNG_STAND[id] : null;
+  /* Wer vor „Welcher Fall?“ oder „Welche Endung?“ die Karte zum einzelnen Wort bekam, sieht einmal die richtigen, auch
+     wenn er die Übung schon gemacht hat. */
+  const alteKarte = (id === 'kasus' || id === 'haraka') && Object.keys(v).some(k => !k.includes(':'))
+    && !v['uebung:kasus'] && !v['uebung:haraka'];
+  const neu = alteKarte ? liste : liste.filter(r => !v['regel:' + r] && !v[r]);
+  v['uebung:' + id] = todayStr(0);
+  LS.set(UEBUNG_VORGESTELLT, v);
+  if ((stand && stand.gestellt && !alteKarte) || !neu.length) return false;
+  oeffneRegelKarte(neu[0], 'ansehen', { reihe: neu });
   return true;
 }
 
