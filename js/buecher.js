@@ -649,6 +649,7 @@ function schreibweisenErsetzen(){
       ['sg', 'past'].forEach(feld => { if (w[feld] === alt){ w[feld] = e.ar; n++; } });
       w.ar = e.ar; n++;
     }
+    if (e.present && w.present && w.present !== e.present){ w.present = e.present; n++; }   /* nur die Gegenwart (46637, 20.12.2026) */
     /* Der Satz wird nur an DER Stelle geaendert, die genannt ist — nie der
        ganze Satz ersetzt. Sonst traegt eine spaetere Satzaenderung von ihm
        die alte Fassung zurueck. */

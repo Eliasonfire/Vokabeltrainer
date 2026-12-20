@@ -34,7 +34,7 @@ const ids = Object.keys(S || {});
 ok(ids.length > 0, ids.length + ' Eintrag/Einträge');
 ok(ids.every(id => S[id].grund), 'jeder Eintrag nennt seinen Grund — die Liste wächst '
   + 'nur durch Elias\' Zustimmung, und der Grund ist der Beleg dafür');
-ok(ids.every(id => S[id].ar || S[id].sentArVon),
+ok(ids.every(id => S[id].ar || S[id].sentArVon || S[id].present),
   'jeder Eintrag ändert wenigstens ein Feld');
 
 console.log('\n=== Der Aufrufer ===\n');
@@ -96,6 +96,9 @@ console.log('\n=== Buchkarten, mit der echten Funktion (20.12.2026) ===\n');
   });
   const echt = buecher.slice(auf, zu);
   ok(messe(echt).length === 0, 'die vier Buchkarten tragen in jedem Feld die neue Schreibung' + (messe(echt).length ? ': ' + messe(echt).join(', ') : ''));
+  const gegenwart = quelle => { const k = { ...buch.find(w => String(w.id) === '46637') }, alt = k.present; wende(quelle, [k]); return !!alt && k.present === S['46637'].present && k.present !== alt && k.present === k.present.normalize('NFC') && wende(quelle, [k]) === 0; };
+  ok(gegenwart(echt), '„fortsetzen“ trägt in der Gegenwart die neue Schreibung');
+  ok(!gegenwart(echt.replace('e.present && w.present', 'false && w.present')), 'Störtest: ohne die Zeile für die Gegenwart fällt es auf');
   const ohne = echt.replace("['sg', 'past'].forEach", '[].forEach');
   ok(ohne !== echt && messe(ohne).length === 3, 'Störtest: ohne Einzahl und Vergangenheit fallen drei auf');
 }

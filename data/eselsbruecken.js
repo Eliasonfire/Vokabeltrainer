@@ -1230,4 +1230,10 @@ const SCHREIBWEISEN = {
     ar: 'لَزِجَة',
     grund: 'Elias 20.12.2026 („Ja, alle vier“): „klebrig“: Yāʾ statt Jīm; arabdict lazij, Wurzel der Karte l-z-j; weibliche Endung der Karte bleibt',
   },
+
+  /* Dieselbe Art Fehler in der Gegenwart. Elias, 20.12.2026, auf „Soll ich bei „fortsetzen“ die fehlende Schadda ergänzen?“: „Ja, ergänzen“. */
+  '46637': {
+    present: 'يَسْتَمِرُّ',
+    grund: 'Elias 20.12.2026 („Ja, ergänzen“): „fortsetzen“, Gegenwart ohne Schadda; arabdict yastamirru, Wurzel der Karte m-r-r',
+  },
 };
