@@ -202,6 +202,10 @@ const FACHBEGRIFF_AUFTRAG = {
   'gram-jam-mudhakkar-salim': '12.10.2026 — „den begriff für regelmässig männlicher und weiblicher und unregelmässig auf arabisch brauche ich als karteikarte zum lernen im vokabeltrainer“',
   'gram-jam-muannath-salim':  '12.10.2026 — „den begriff für regelmässig männlicher und weiblicher und unregelmässig auf arabisch brauche ich als karteikarte zum lernen im vokabeltrainer“',
   'gram-jam-taksir':          '12.10.2026 — „den begriff für regelmässig männlicher und weiblicher und unregelmässig auf arabisch brauche ich als karteikarte zum lernen im vokabeltrainer“',
+
+  /* „beide“. In der Talib-Sitzung gefragt, 20.12.2026: „Sollen ‚beide‘ (kilā und kiltā) eine eigene Karte in Talib
+     bekommen?“ — „Ja, Karte bauen“. Danach: „Soll die Karte ‚beide‘ auch in den Vokabeltrainer Arabisch?“ — Antwort rechts. */
+  'gram-kila': '20.12.2026 — „Ja, auch dort“ (auf die Frage, ob die Karte „beide“ auch in den Vokabeltrainer soll)',
 };
 
 /* ⛔ AUSDRÜCKLICH ABBESTELLT — diese fragt auch die Warteseite nicht mehr.
@@ -1469,5 +1473,28 @@ const FACHBEGRIFF_VOKABELN = [
     regel: "jam-taksir-01",
     belegt: 3,
     mnemo: "تَكْسِيرٌ heißt Brechen — dieselbe Wurzel wie die Kasra, der Strich unter dem Buchstaben. Hier wird das Wort aufgebrochen und neu gebaut: aus رَجُلٌ wird رِجَالٌ, aus طَالِبٌ wird طُلَّابٌ. Keine Endung zum Anhängen — diesen Plural lernst du bei jedem Wort mit."
+  },
+  {
+    /* „beide“, vor einem weiblichen Wort kiltā. Auftrag: FACHBEGRIFF_AUFTRAG oben.
+       SCHREIBUNG: en.wiktionary كلا (pron, Herkunft 1, „both“, Kopfzeile mit weiblicher Form); kiltā auch Quran 18:33.
+       WURZEL k-l-w: Quranic Arabic Corpus 17:23:15 und 18:33:1. ⛔ Nicht kallā („keineswegs“, 49818): gleiche Buchstaben.
+       Wortart Nomen: kilā steht als erstes Glied einer Genitivverbindung. Keine Mehrzahl und keine Dualkarte
+       (DUAL_ABGESCHALTET in js/kern.js), das Wort meint selbst schon zwei.
+       Verwandt, aber kein Doppel: Madina 3, Kapitel 9, kilāhumā (47209).
+       SATZ von Claude aus seinen Wörtern (45763 ṭālib, 45881 mujtahid), nicht gegengelesen; wie in Talib (w4502). */
+    id: "gram-kila",
+    ar: "كِلَا",
+    de: "beide",
+    type: 'noun',
+    gender: 'masculine',
+    sg: "كِلَا",
+    femSg: "كِلْتَا",
+    root: "ك ل و",
+    chapter: 'personal',
+    book: 'grammar',
+    belegt: 0,
+    sentAr: "كِلَا الطَّالِبَيْنِ مُجْتَهِدٌ.",
+    sentDe: "Beide Studenten sind fleißig.",
+    mnemo: "كِلَا klingt wie „Kilo“: Auf der Waage liegen zwei Gewichte, und beide wiegen ein Kilo. Dahinter kommt immer das Wort für zwei: كِلَا الطَّالِبَيْنِ, beide Studenten."
   }
 ];

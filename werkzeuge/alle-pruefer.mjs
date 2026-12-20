@@ -589,6 +589,8 @@ const PRUEFER = [
   ['test-tippen-umdrehen.mjs', []],
   ['test-gesehen-uebungen.mjs', []],
   ['test-dual.mjs', []],
+  /* 20.12.2026 — der Dual und kilā („beide“) in der Satzzerlegung, beim Bauen der Karte gram-kila gefunden. */
+  ['test-dual-satz.mjs', []],
   /* 11.10.2026 — die Eselsbrücken-Vorschläge bleiben neben seiner eigenen stehen.
      Elias: „sie sollen da bleiben auch wenn ich eine notiz mache". Fährt
      renderNotiz() und wkEselsbruecke() aus dem Quelltext; vier Störtests. */

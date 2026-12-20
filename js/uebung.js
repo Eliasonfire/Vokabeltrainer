@@ -164,6 +164,7 @@ function uebungWortart(wort){
      Im eigenen Tab gesehen: „هَذَا → حَرْف". Nur die Lösung wird berichtigt —
      gefragt wird wie bisher nur, wo das Lexikon das Wort kennt. */
   if (typeof HINWEISWOERTER !== 'undefined' && istInListe(wort, HINWEISWOERTER)) return 'اِسْم';
+  if (typeof DUAL_HINWEIS !== 'undefined' && istInListe(wort, DUAL_HINWEIS)) return 'اِسْم';   /* „diese beiden“ genauso (20.12.2026) */
   if (t === 'verb') return 'فِعْل';
   if (t === 'particle' || t === 'grammar') return 'حَرْف';
   return 'اِسْم';
@@ -1663,8 +1664,10 @@ const UEBUNGEN = [
            ـَانِ, und das sind bei ihm fast nur gewöhnliche Wörter im Genitiv
            (الْيَابَانِ), deren Kasra sehr wohl die Endung ist. Gemessen: die
            breite Fassung nahm 12 solche Aufgaben mit weg (955 → 941). Ein echter
-           Dual (اِثْنَانِ) wird damit weiter nach seinem Kasra gefragt — offen,
-           bis der Dual unterrichtet ist. */
+           Dual (اِثْنَانِ) wurde damit weiter nach seinem Kasra gefragt. Seit dem
+           20.12.2026 nicht mehr: der Dual ist unterrichtet (muthanna-bildung-01),
+           dualWortart() in js/irab.js trennt ihn von الْيَابَانِ. */
+        if (typeof dualWortart === 'function' && dualWortart(t.rein)) return null;
         if (/(ُونَ|ِينَ)$/.test(String(t.rein || ''))) return null;
         if (t.erwartet === 'nasb' && !uebNasbErlaubt(t)) return null;
         if (!HARAKA_WAHL.some(h=>h.wert === t.gelesen.zeichen)) return null;

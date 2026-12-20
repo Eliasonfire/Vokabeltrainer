@@ -5323,4 +5323,10 @@ const ESELSBRUECKEN_ALT = {
   '45933#pl': [
     'نَبِيٌّ → أَنْبِيَاءُ. Dein Aufhänger: Qiṣaṣ al-Anbiyāʾ, „die Geschichten der Propheten“. Dasselbe Muster wie أَطِبَّاءُ (Ärzte), أَصْدِقَاءُ (Freunde) und أَغْنِيَاءُ (reich): vorn أَ, hinten ـَاءُ, kein Tanwīn.'
   ],
+
+  /* kilā / kiltā — beide (20.12.2026) */
+  'gram-kila': [
+    'كِلَا und كُلٌّ teilen sich die ersten zwei Buchstaben. كُلٌّ kennst du aus Kapitel 19: alle, egal wie viele. Sind es genau zwei, sagt man كِلَا. Auf Deutsch ist es genauso: erst „alle“, bei zweien „beide“.',
+    'Das Paar كِلَا und كِلْتَا merkst du dir mit هَذَانِ und هَاتَانِ: Das ت steht jedes Mal beim weiblichen Wort. كِلَا الطَّالِبَيْنِ sind beide Studenten, كِلْتَا السَّيَّارَتَيْنِ sind beide Autos.'
+  ],
 };

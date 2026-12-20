@@ -1373,6 +1373,7 @@ const DUAL_ZEICHEN = new RegExp('[' + DUAL_Z(0x64B) + '-' + DUAL_Z(0x652) + DUAL
 const DUAL_UNSICHER = [[0x623, 0x628], [0x623, 0x62E], [0x627, 0x628], [0x627, 0x62E]].map(t => t.map(DUAL_Z).join(''));
 /* Kennungen der Grundkarten, deren Dualkarte abgeschaltet ist — Begründung in dualPruefen(). */
 const DUAL_ABGESCHALTET = new Set([
+  'gram-kila',   /* „beide“ meint selbst schon zwei (20.12.2026) */
   '45781', '45782', '45849', '59e30a8a-e400-4380-8adf-89e811852a1d', '45801', '45803',   /* Zucker, Milch, Tee, Fleisch, Papier, Apfel */
   '45833', '45850', '45861', '50181', '45878', '45883', 'a540cdfa-cbaf-4d63-8250-b0b664d3b2b9',   /* Kaaba, Westen, Osten, Süden, Arabisch, Englisch, Null */
   'kal-muharram', 'kal-safar', 'kal-shawwal', '45926',   /* Monatsnamen */

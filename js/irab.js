@@ -602,6 +602,14 @@ const SATZZEICHEN_RE = /[.،؟!«»:؛]/g;
 const istDhu = w => DHU_VOLL.includes(String(w == null ? '' : w).normalize('NFC')
   .replace(SATZZEICHEN_RE, '').trim().replace(/^[وف]َ/, ''));
 
+/* kilā / kiltā „beide“ (20.12.2026, Karte gram-kila). Beide stehen nie allein: dahinter folgt immer ein bestimmtes Wort im
+   Dual und im Genitiv, sie sind also immer مُضَاف. Ihr Alif trägt kein Zeichen, darum sah endung() nichts, und
+   „kilā ṭ-ṭālibayni mujtahidun“ wurde zu مُبْتَدَأ + خَبَر + خَبَر. Nur die volle Schreibung: kallā („keineswegs“) hat
+   dieselben Buchstaben. Vor angehängten Pronomen (kilāhumā) gilt das nicht, dort steht das zweite Glied schon am Wort.
+   Beleg: Quran 18:33 (kiltā l-jannatayni), en.wiktionary كلا (pron, „both“). */
+const KILA_VOLL = ['كِلَا', 'كِلْتَا'];
+const istKila = w => KILA_VOLL.includes(String(w == null ? '' : w).normalize('NFC').replace(SATZZEICHEN_RE, '').trim().replace(/^[وف]َ/, ''));
+
 /* Welcher Fall zu dhu / dhi gehoert. Die Endung ist der Buchstabe: Waw im Nominativ,
    Yaa im Genitiv (Madina-Schluessel 3, Lektion 1, S. 7 — dieselbe Regel steht in
    asma-khamsa-vollstaendig-01). Anders als bei abi („mein Vater") gibt es keine zweite
@@ -938,6 +946,9 @@ function funktionenVon(w){
     nenn('Das Wort danach steht im Genitiv — dieselbe Wirkung wie bei einer Genitivpräposition');
   else if (drin(HURUF_JARR) && !istFragewortMan)
     nenn('Das Wort danach steht im Genitiv');
+  /* kilā / kiltā „beide“ (20.12.2026). Über die volle Form, kallā hat dieselben Buchstaben. */
+  if (/^كِلْ?تَ?ا$|^كِلَا$/.test(wort.normalize('NFC')))
+    nenn('Das Wort danach steht im Dual und im Genitiv (-ayni)');
 
   /* 4. Unveränderlich (مَبْنِيّ): keine Endung nach der Satzrolle.
      ⭐ Ueber istIndeklinabel(), NICHT ueber drin(INDEKLINABEL): sonst gilt die
@@ -1359,9 +1370,10 @@ function fragepartikelMoeglich(w){
    Unterscheidungen - sie meldet dann "unklar" statt zu raten. */
 let LEXIKON = null;         // genau vokalisierte Form -> Wortart
 let LEXIKON_ROH = null;     // Form ohne Vokalzeichen -> Wortart oder "mehrdeutig"
+let LEXIKON_GRUND = null;   // Formen ohne Vokalzeichen, ohne die Dualkarten (dualWortart)
 let LEXIKON_MUDARI = null;  // Präsensformen der Verben ohne Vorsilbe und Endvokal (istMudariForm)
 function setzeLexikon(eintraege){
-  LEXIKON = new Map(); LEXIKON_ROH = new Map(); LEXIKON_MUDARI = new Set();
+  LEXIKON = new Map(); LEXIKON_ROH = new Map(); LEXIKON_MUDARI = new Set(); LEXIKON_GRUND = new Map();
   const putz = x => String(x).replace(/[.،؟!«»:؛]/g, '').trim();
   const merke = (form, typ, istGrundform) => {
     if (!form) return;
@@ -1384,6 +1396,10 @@ function setzeLexikon(eintraege){
     LEXIKON_ROH.set(roh, { typ: 'mehrdeutig', grund: true });
   };
   for (const v of eintraege || []){
+    if (!v.istDual) [v.ar, v.sg, v.pl, v.femSg, v.femPl].forEach(f => einzelformen(f).forEach(einzel => {
+      const roh = skelett(putz(einzel)).replace(/^ال/, '');
+      if (!LEXIKON_GRUND.has(roh)) LEXIKON_GRUND.set(roh, v.type);
+    }));
     merke(v.ar, v.type, true);
     /* Doppelformen einzeln merken - sonst steht "بُيُوتٌ / أَبْيَاتٌ" als EIN
        Eintrag im Lexikon und passt auf kein Wort im Satz. */
@@ -1405,6 +1421,28 @@ function setzeLexikon(eintraege){
       if (stamm) LEXIKON_MUDARI.add(stamm);
     });
   }
+}
+/* ⭐ IST DAS WORT EIN DUAL? (20.12.2026) Gibt die Wortart der Einzahl zurück, sonst null.
+   Ein Dual verliert als erstes Glied sein Nūn, er steht mit -āni / -ayni also nie als مُضَاف da. Und sein Fall steckt im
+   Alif oder Yāʾ, nicht in der Kasra am Ende (Regel muthanna-bildung-01). Bis heute galt beides nicht: „masjidāni
+   ṣaghīrāni“ (zwei kleine Moscheen) war eine Genitivverbindung, und Übung 7 verlangte „Kasra“.
+   ⛔ Die Endung allein reicht nicht: al-yābāni (Japan), dukkāni (Laden), ʿayni (Auge) enden genauso. Sie stehen selbst im
+   Wortschatz. Ein Dual steht dort nur mit seiner Einzahl (sayyāra → sayyāratāni), die Dualkarten zählen nicht. */
+const DUAL_OHNE_EINZAHL = ['اثنان', 'اثنين', 'اثنتان', 'اثنتين'];
+function dualWortart(w){
+  const genau = String(w == null ? '' : w).normalize('NFC').replace(/[.،؟!«»:؛]/g, '').trim();
+  if (!/َ(?:ا|يْ)نِ$/.test(genau) || !LEXIKON_GRUND) return null;
+  const roh = skelett(genau), formen = [...new Set([roh, roh.replace(/^[وف]/, ''), roh.replace(/^[وفبلك]?ال/, ''),
+    roh.replace(/^[وف]?لل/, ''), roh.replace(/^[وف]?[بلك]/, '')])];
+  if (formen.some(f => DUAL_OHNE_EINZAHL.includes(f))) return 'noun';
+  if (formen.some(f => LEXIKON_GRUND.has(f))) return null;
+  for (const f of formen){
+    const stamm = f.slice(0, -2);
+    if (stamm.length < 2) continue;
+    for (const einzahl of [stamm, stamm.replace(/ت$/, 'ة')])
+      if (LEXIKON_GRUND.has(einzahl) && LEXIKON_GRUND.get(einzahl) !== 'verb') return LEXIKON_GRUND.get(einzahl);
+  }
+  return null;
 }
 /* Steht das Wort als Ganzes im Wortschatz? Dann faengt es nicht mit einer
    angeschriebenen Praeposition an. */
@@ -1504,6 +1542,7 @@ function mudafFuerNat(out, wort, gelesen){
   let k = out.length - 2;
   while (k >= 0 && /^unveränderlich \(im /.test(out[k].rolle)) k--;
   const mudaf = out[k];
+  if (mudaf && istKila(mudaf.wort)) return null;   /* Das Wort hinter der Kette ist die Aussage: „beide Studenten sind fleißig“. */
   if (!mudaf || !mudaf.erwartet || !/\(مُضَاف\)$/.test(String(mudaf.rolle))) return null;
   if (gelesen.kasus !== mudaf.erwartet) return null;
   const endetTa = w => kernWort(w).charCodeAt(kernWort(w).length - 1) === 0x0629;
@@ -1517,6 +1556,8 @@ function schliesstIdafaAus(naechstes){
   /* Tanwin Dammatan (ٌ) oder Fathatan (ً) am Wortende = raf oder nasb.
      Beides kann kein مُضَاف إِلَيْه sein. Tanwin Kasratan (ٍ) darf stehen. */
   if (/[ًٌ]ا?$/.test(w)) return true;
+  /* Ein Dual auf -āni steht im Nominativ, als zweites Glied hieße er -ayni (20.12.2026). */
+  if (/َانِ$/.test(w) && dualWortart(w)) return true;
   /* ⛔ „NAME + وَ + NAME" (17.09.2026). In آمِنَةُ وَفَاطِمَةُ trägt keiner der
      beiden Namen Tanwīn — also galt آمِنَةُ als مُضَاف und وَفَاطِمَةُ als
      مُضَاف إِلَيْه mit erwartetem Genitiv. Deshalb steht auf der Karte هَاتَانِ
@@ -1575,7 +1616,7 @@ function wortart(w){
     if (t && t.typ !== 'mehrdeutig') return t.typ;
     if (t) return null;
   }
-  return null;
+  return dualWortart(genau);   /* „zwei kleine“ ist ein Adjektiv wie „klein“ */
 }
 
 /* ---------- Analyse eines Satzes ----------
@@ -1864,7 +1905,9 @@ function analysiereSatz(satz){
       /* Steht ein Pronomen am Anfang, ist es das Subjekt - dann wird das
          folgende Nomen zur Aussage darueber und nicht selbst zum Subjekt. */
       const istPronomen = istInListe(wort, PRONOMEN) || istInListe(wort, HINWEISWOERTER) || istFragePronomen(wort);
-      if (istPronomen && !ersteRolleVergeben){
+      /* ⛔ !vorherJarr (20.12.2026): in „fī hādhā l-bayti ghurfatāni“ steht hādhā nach fī, es kann nicht das Subjekt sein.
+         Das ist erst „zwei Zimmer“, bis dahin galt es als Aussage. */
+      if (istPronomen && !ersteRolleVergeben && !(vorherJarr && i > 0 && istHarfJarr(woerter[i-1]))){
         rolle = 'مُبْتَدَأ (unveränderlich)';
         ersteRolleVergeben = true;
         khabarDa = shibhVorher; shibhVorher = false;
@@ -2184,10 +2227,11 @@ function analysiereSatz(satz){
       erwartet = 'raf';
       khabarDa = false; shibhVorher = false;
     } else if (!imVerbalsatz && i > 0 && !nachKomma
-               && istInListe(woerter[i-1], HINWEISWOERTER)
                && /^ال/.test(ohneVokale(rein)) && !artikelWiderlegt(wort)
-               && !dualOderPlural
-               && !(gelesen && gelesen.kasus && gelesen.kasus !== 'raf')){
+               && ((istInListe(woerter[i-1], HINWEISWOERTER) && !dualOderPlural
+                    && !(gelesen && gelesen.kasus && gelesen.kasus !== 'raf'))
+                   /* „diese beiden Lineale“ genauso (20.12.2026) */
+                   || (istInListe(woerter[i-1], DUAL_HINWEIS) && dualOderPlural && dualWortart(wort)))){
       /* ⭐ HINWEISWORT + NOMEN MIT اَلْ IST NOCH KEIN SATZ (25.09.2026). In
          «هَذَا الرَّجُلُ فَقِيرٌ.» stand الرَّجُلُ als zweites خَبَر — und Übung 1
          („Tippe alle خَبَرٌ an") verlangte es in 22 Kartensätzen als Aussage.
@@ -2268,13 +2312,15 @@ function analysiereSatz(satz){
         /* Entweder eine lesbare Endung ohne Tanwin - oder eines der fuenf
            Nomen, deren Endung ein Buchstabe ist und die `endung()` deshalb
            gar nicht sieht. */
-        && ((gelesen && !gelesen.tanwin) || (istFuenfNomen(wort) && !(gelesen && gelesen.tanwin)) || istDhu(wort))
+        && ((gelesen && !gelesen.tanwin) || (istFuenfNomen(wort) && !(gelesen && gelesen.tanwin)) || istDhu(wort) || istKila(wort))
         /* ⛔ Trägt das folgende Wort Tanwīn im Nominativ oder Akkusativ, kann
            es kein مُضَاف إِلَيْه sein — dann war auch das Wort davor kein مُضَاف,
            sondern ein مَمْنُوع مِنَ الصَّرْف (20.08.2026). */
         && !schliesstIdafaAus(naechstes)
         /* Ein Monatsname ist ein Eigenname und nie mudaf (MONATSNAMEN oben). */
-        && !istBestimmt(wort) && !istMonatsname(wort)){
+        && !istBestimmt(wort) && !istMonatsname(wort)
+        /* Ein Dual mit seinem Nūn ist nie مُضَاف (dualWortart oben). */
+        && !dualWortart(wort)){
       /* Ein مُضَاف kann selbst im Genitiv stehen: عَلى مَكْتَبِ الْمُدَرِّسِ.
          Die Bedingung \"nicht im Genitiv\" hat genau diese Verkettung
          verworfen (harf-jarr-idafa-01). */
@@ -2381,5 +2427,5 @@ if (typeof module !== 'undefined' && module.exports){
      statt an einer nachgebauten Kopie. [[handliste_neben_echter_quelle]] */
   module.exports = { analysiereSatz, irabZeilen, endung, setzeLexikon, wortart, KASUS,
                      endungUnsichtbar, istJarrLamVoll, giltAlsVerb, rolleAnzeige,
-                     istDhu, dhuKasus, DHU_VOLL };
+                     istDhu, dhuKasus, DHU_VOLL, dualWortart, istKila };
 }
