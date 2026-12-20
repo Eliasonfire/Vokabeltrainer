@@ -79,6 +79,27 @@ for (const id of ids) {
 }
 ok(geprueft > 0, geprueft + ' Eintrag/Einträge am echten Abzug geprüft');
 
+console.log('\n=== Buchkarten, mit der echten Funktion (20.12.2026) ===\n');
+/* Vier Schreibfehler aus dem Abzug, Elias: „Ja, alle vier“. Einzahl und Vergangenheit tragen dort dieselbe Schreibung. */
+{
+  const win = {};
+  for (const d of fs.readdirSync(path.join(HIER, 'data')).filter(f => /^vokabeln-.*\.js$/.test(f)))
+    new Function('window', fs.readFileSync(path.join(HIER, 'data', d), 'utf8'))(win);
+  const buch = Object.values(win.VOKABELN || {}).flat();
+  const auf = buecher.indexOf('function schreibweisenErsetzen('), zu = buecher.indexOf('\n}', auf) + 2;
+  const wende = (quelle, liste) => new Function('VOCAB_DATA', 'SCHREIBWEISEN', quelle + '\nreturn schreibweisenErsetzen();')(liste, S);
+  const messe = quelle => ['46539', '47169', '49396', '49711'].filter(id => {
+    const roh = buch.find(w => String(w.id) === id);
+    if (!roh || !S[id]) return true;
+    const k = { ...roh }; wende(quelle, [k]);
+    return k.ar !== S[id].ar || k.ar !== k.ar.normalize('NFC') || ['ar', 'sg', 'past'].some(f => k[f] === roh.ar) || wende(quelle, [k]) !== 0;
+  });
+  const echt = buecher.slice(auf, zu);
+  ok(messe(echt).length === 0, 'die vier Buchkarten tragen in jedem Feld die neue Schreibung' + (messe(echt).length ? ': ' + messe(echt).join(', ') : ''));
+  const ohne = echt.replace("['sg', 'past'].forEach", '[].forEach');
+  ok(ohne !== echt && messe(ohne).length === 3, 'Störtest: ohne Einzahl und Vergangenheit fallen drei auf');
+}
+
 console.log('\n=== Störtest ===\n');
 /* ⛔ Kann dieser Test überhaupt scheitern? */
 const leer = {};

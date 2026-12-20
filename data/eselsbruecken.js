@@ -1211,4 +1211,23 @@ const SCHREIBWEISEN = {
     ar: String.fromCodePoint(0x627, 0x644, 0x652, 0x64A, 0x64E, 0x648, 0x652, 0x645, 0x64E),
     grund: 'Elias 27.10.2026 (Eingang unterwegs): „Standardform für „heute“ auf al-yawma setzen" — Satz der Karte und sein Lehrer (Folge 30, 9:28) mit Fatḥa',
   },
+
+  /* Vier Schreibfehler im arabicroots-Abzug, gefunden beim Durchsehen der Wurzeln. Elias, 20.12.2026, auf die Frage
+   * „Soll ich die vier arabischen Wörter so berichtigen?“, jede Schreibung alt und neu gezeigt: „Ja, alle vier“. */
+  '46539': {
+    ar: 'مَحَلٌّ',
+    grund: 'Elias 20.12.2026 („Ja, alle vier“): „Laden“: Schadda fehlte; arabdict, Mehrzahl der Karte maḥallāt, Wurzel ḥ-l-l',
+  },
+  '47169': {
+    ar: 'حَكَّ',
+    grund: 'Elias 20.12.2026 („Ja, alle vier“): „kratzen; reiben“: Schadda fehlte; arabdict, Gegenwart der Karte yaḥukku, Wurzel ḥ-k-k',
+  },
+  '49396': {
+    ar: 'جِدَارٌ',
+    grund: 'Elias 20.12.2026 („Ja, alle vier“): „Mauer / Wand“: letzter Buchstabe Hamza statt Rāʾ; arabdict, Wurzel der Karte j-d-r, Madina 3 (47301) schreibt es so',
+  },
+  '49711': {
+    ar: 'لَزِجَة',
+    grund: 'Elias 20.12.2026 („Ja, alle vier“): „klebrig“: Yāʾ statt Jīm; arabdict lazij, Wurzel der Karte l-z-j; weibliche Endung der Karte bleibt',
+  },
 };
