@@ -71,6 +71,7 @@ const SYNC_SCHLUESSEL = [
      ich hatte den Schluessel angelegt und den Abgleich vergessen. Das ist die
      Fehlerart, die sich nie von selbst meldet. [[daten_ohne_zugang]] */
   'vt_satzTag',
+  'vt_quizTag',   /* heute fertige Quiz (js/quiz.js, 21.12.2026), wie 'vt_hoerTag' */
   /* ⛔ Der Tageszaehler des WURZELMODUS (15.09.2026) — dritter Fall derselben
      Art, und wieder hat ihn `pruefe-kreislaeufe.mjs` gefunden und nicht ich:
      der Schluessel wurde in der Nacht der Ringe angelegt und der Abgleich

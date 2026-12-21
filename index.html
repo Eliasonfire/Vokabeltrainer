@@ -2844,6 +2844,16 @@ html.neuladen-wartet #screen-home{visibility:hidden;}
 .ueb-marke{display:block;font-family:var(--sans,inherit);font-size:var(--fs-xs);line-height:1.2;font-weight:600;text-align:center;color:#e8b84a;}
 .ueb-wort.falsch{background:var(--red-wash);border-color:var(--red-dim);color:var(--red-bright);}
 .ueb-de{color:var(--text-dim);font-size:var(--fs-sm);line-height:1.5;text-align:center;}
+/* Quiz (js/quiz.js, 21.12.2026) */
+#screen-quiz{padding-bottom:160px;}
+#quizInhalt .ueb-rueck{scroll-margin-bottom:104px;}   /* sonst liegt das Ende unter den schwebenden Knöpfen */
+.ueb-wahl.quiz-lang{grid-template-columns:1fr;}
+.quiz-gross{text-align:center;color:var(--text);font-size:var(--fs-lg);font-weight:700;line-height:1.5;}
+.quiz-gross .quiz-ar{font-size:2.6rem;font-weight:400;line-height:1.9;}
+.quiz-ar{display:block;font-family:var(--font-ar);font-size:1.75rem;line-height:1.9;unicode-bidi:isolate;}
+.quiz-de{display:block;}
+.quiz-loesung{margin-top:var(--sp-1);text-align:center;}
+.quiz-nochmal{display:block;width:100%;padding:var(--sp-3);border:1px solid var(--border);border-radius:var(--r-2);background:var(--surface-2);color:var(--text);font-family:inherit;font-size:var(--fs-sm);line-height:1.5;text-align:center;}
 /* ⭐ Satzbau (Übung 17, 04.10.2026): die deutsche Übersetzung ist die Aufgabe
    und steht deshalb an der Frage; oben sein Satz, darunter der Vorrat.
    ⚠️ .bau-platz und .bau-zeile liegen in DERSELBEN Gitterzelle: der Platzhalter
@@ -6068,6 +6078,7 @@ body[data-wurzelfarbe="aus"]    .wz-ar .fm{color:var(--text);text-shadow:none;}
   <symbol id="ic-irab" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h10"/><path d="M4 17h13"/><circle cx="19" cy="12" r="1.6"/></symbol>
   <symbol id="ic-auge" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
   <symbol id="ic-hantel" viewBox="0 0 24 24"><path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/></symbol>
+  <symbol id="ic-quiz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.8"/><path d="M12 16.6v.01"/></symbol>
   <symbol id="ic-ohr" viewBox="0 0 24 24"><path d="M7 8a5 5 0 0 1 10 0c0 3-2.5 4-3.5 5.5S12 17 12 18.5a2.5 2.5 0 0 1-5 0"/><path d="M10.5 8.2a1.6 1.6 0 0 1 3 .6"/></symbol>
   <symbol id="ic-luecke" viewBox="0 0 24 24"><path d="M3 12h4"/><path d="M17 12h4"/><rect x="8.5" y="7.5" width="7" height="9" rx="1.5" stroke-dasharray="3 2.4"/></symbol>
   <!-- Wiederholen: ein Kreis mit zwei Pfeilspitzen. -->
@@ -8145,6 +8156,14 @@ Teil 3</span>
          unten. Jede Karte öffnet ihre Übung, „Zurück“ führt wieder hierher. Reihenfolge von Elias:
          „lass wurzeln und sätze plätze tauschen“ (23.11.2026) und „ich möchte das sätze ganz unten sind in
          all meinen apps“ (24.11.2026). Talibs vierte Karte „Lesen“ gibt es hier nicht. -->
+    <section class="screen" id="screen-quiz" data-screen="quiz">
+      <div class="screen-header">
+        <button class="icon-btn" data-back aria-label="Zurück"><svg class="ic"><use href="#ic-left"/></svg></button>
+        <h2>Quiz</h2>
+      </div>
+      <div id="quizInhalt"></div>
+    </section>
+
     <section class="screen" id="screen-ueben" data-screen="ueben">
       <div class="screen-header">
         <button class="icon-btn" data-back aria-label="Zurück"><svg class="ic"><use href="#ic-left"/></svg></button>
@@ -8160,6 +8179,11 @@ Teil 3</span>
         <button type="button" class="uw-karte" data-nav="wurzeln">
           <span class="uw-bild"><svg class="ic"><use href="#ic-irab"/></svg></span>
           <span class="uw-text"><span class="uw-name">Wurzeln</span><span class="uw-sub">Wortfamilien üben</span></span>
+          <span class="uw-pfeil"><svg class="ic"><use href="#ic-right"/></svg></span>
+        </button>
+        <button type="button" class="uw-karte" data-nav="quiz">
+          <span class="uw-bild"><svg class="ic"><use href="#ic-quiz"/></svg></span>
+          <span class="uw-text"><span class="uw-name">Quiz</span><span class="uw-sub">12 Fragen, bunt gemischt</span></span>
           <span class="uw-pfeil"><svg class="ic"><use href="#ic-right"/></svg></span>
         </button>
         <button type="button" class="uw-karte" data-nav="sentences">
@@ -8404,6 +8428,7 @@ Teil 3</span>
 <script src="js/quran-farben.js"></script>
 <script src="js/quran-markierung.js"></script>
 <script src="js/hoeren.js"></script>
+<script src="js/quiz.js"></script>
 <script src="js/wurzel.js"></script>
 <script src="js/statistik.js"></script>
 <!-- ⚠️ NACH kern.js: braucht `LS` und `todayStr`. Der Takt startet beim Laden,

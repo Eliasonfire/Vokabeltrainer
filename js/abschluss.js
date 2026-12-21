@@ -50,7 +50,7 @@ function rundeNaechstes(karten, extra, vorrat){
   const rest = kartenOffen ? k.ziel - k.stand : 0;
   const kartenSatz = rest === 1 ? 'Noch 1 Karte bis zu deinem Tagesziel.' : `Noch ${rest} Karten bis zu deinem Tagesziel.`;
   if (x.ziel && x.stand !== null && x.stand < x.ziel && x.nav){
-    return { nav: x.nav, taste: x.nav === 'hoeren' ? 'Weiter mit Hören' : 'Weiter mit Sätzen',
+    return { nav: x.nav, taste: { hoeren: 'Weiter mit Hören', quiz: 'Weiter mit dem Quiz' }[x.nav] || 'Weiter mit Sätzen',
       satz: kartenOffen ? kartenSatz : 'Dein Tagesziel bei den Karten ist erreicht.' };
   }
   if (kartenOffen) return { nav: 'learn-entry', taste: 'Nächste Runde', satz: kartenSatz };

@@ -149,12 +149,14 @@ function renderHome(){
    dasteht, sieht aus wie eine Mahnung — und wird ab dem dritten Tag
    überlesen. */
 function heuteExtraModus(){
-  /* Tage seit dem 1.1.1970 aus dem Lerntag; gerade → Sätze, ungerade → Hören. */
+  /* Tage seit dem 1.1.1970 aus dem Lerntag; reihum Sätze, Hören, Quiz. Das Quiz seit 21.12.2026, Elias: „auch als tageziel
+     in abwechslung mit den anderen beiden“. ⛔ Der Russisch-Trainer nimmt dieselbe Liste und (tage + 1) % 3: beide Apps
+     haben nie am selben Tag dieselbe Übung (Elias, 20.11.2026). Wer hier etwas ändert, muss es dort mitändern. */
   const t = (typeof todayStr === 'function') ? todayStr(0) : '';
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(t);
   if (!m) return 'saetze';
   const tage = Math.floor(Date.UTC(+m[1], +m[2] - 1, +m[3]) / 86400000);
-  return (tage % 2 === 0) ? 'saetze' : 'hoeren';
+  return ['saetze', 'hoeren', 'quiz'][tage % 3];
 }
 
 /* ⭐⭐ DIE TAGESRINGE (15.09.2026) — sie ersetzen die Zeile „Heute zusätzlich".
@@ -290,6 +292,9 @@ function ringExtra(){
     if (typeof hoerTag === 'function' && typeof hoerTagesziel === 'function'){
       zStand = hoerTag().gesamt; zZiel = hoerTagesziel();
     }
+  } else if (modus === 'quiz'){
+    zName = 'Quiz'; zNav = 'quiz';          /* ein fertiges Quiz macht den Ring voll */
+    if (typeof quizTag === 'function'){ zStand = quizTag().gesamt; zZiel = quizTagesziel(); }
   } else {
     /* v606: Satz Teil 1 / Teil 2 (satzTeilHeute() in js/uebung.js). Seit v618
        der Teil, mit dem der Tag beginnt, und sein Ziel stellt sich selbst ein
@@ -346,7 +351,7 @@ function renderTagesringe(){
   /* ⭐ Still mitschreiben, was heute erreicht war — angezeigt wird davon
      nichts. Hier, weil alle Zahlen ohnehin gerade beisammen sind. */
   merkeZielstand('karten', kStand, kZiel);
-  merkeZielstand(modus === 'hoeren' ? 'hoeren' : 'saetze', zStand, zZiel);
+  merkeZielstand(modus, zStand, zZiel);
   /* ⚠️ „Neu lernen" kann seit 17.09.2026 MEHRERE Ringe haben (ein Ring je
      Favorit). Einzeln gemerkt, überschriebe der zweite den ersten — deshalb
      zusammengezählt: wie viele davon voll, von wie vielen. */
@@ -748,7 +753,7 @@ function zielverlaufBericht(tage){
   tage = Number(tage) || 30;
   let v;
   try { v = LS.get('vt_zielverlauf', {}) || {}; } catch (e){ v = {}; }
-  const namen = { karten:'Karteikarten', saetze:'Sätze', hoeren:'Hören',
+  const namen = { karten:'Karteikarten', saetze:'Sätze', hoeren:'Hören', quiz:'Quiz',
                   mulk:'al-Mulk', wiederholen:'Wiederholen', neulernen:'Neu lernen',
                   zufall:'Zufällig' };
   const tageListe = Object.keys(v).sort().slice(-tage);

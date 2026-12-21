@@ -118,6 +118,7 @@ const OHNE_LISTE = new Map([
   ['vt_syncStatus',  'Buchfuehrung des Abgleichs selbst; eingespielt wuerde sie ueber einen '
                    + 'Zustand luegen, den es auf diesem Geraet nie gab'],
   ['vt_syncStempel', 'dito — der Stempel gehoert zum Geraet, nicht zum Lernstand'],
+  ['vt_quizGefragt', 'welche Fragen das Quiz schon gestellt hat (21.12.2026), damit sie erst wiederkommen, wenn alles andere dran war — kein Lernstand; geht die Liste verloren, beginnt nur der Wechsel von vorn'],
   ['vt_hoerGefragt', 'was der Hörmodus heute schon gefragt hat (19.12.2026), damit nichts zweimal in einem Lauf kommt — gilt nur heute, kein Lernstand; ändert sich bei jeder Frage, abgeglichen wäre das je Frage ein Schreibvorgang'],
   ['vt_syncPuts',    'Tageszaehler der KV-Schreibvorgaenge, nur fuer die Diagnosekarte '
                    + '(js/sync.js:1175)'],

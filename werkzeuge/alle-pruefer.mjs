@@ -292,6 +292,7 @@ const PRUEFER = [
   /* 24.11.2026 — Startseite aufgeräumt: Auswahl und Fortschritt zugeklappt (aus Talib 41456dd). */
   ['test-startseite.mjs', []],
   ['test-ueben.mjs', []],
+  ['werkzeuge/pruefe-quiz.mjs', []],         // 21.12.2026: Übung „Quiz“
   ['test-abschluss.mjs', []],
   /* 24.11.2026 — kein Knopf „Lernfortschritt zurücksetzen" (alle Karten auf Box 1). Elias, in der Talib-Sitzung:
      „das brauchen wir nicht, in keinen meiner apps“ und „Ja, raus“. Drei Störtests. */

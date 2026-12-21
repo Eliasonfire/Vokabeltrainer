@@ -89,6 +89,7 @@ const AUSGENOMMEN = new Map([
      misst: jedes Übertragen wäre selbst ein Schreibvorgang.
      [[entscheidung_gilt_fuer_das_zweite_werkzeug]] */
   ['vt_feierLog',     'Feier-Protokoll — welche Feier auf WELCHEM Bildschirm lief. Eine Messung an diesem Gerät; die Feiern eines anderen Geräts hier zu sehen wäre eine falsche Fährte'],
+  ['vt_quizGefragt', 'welche Fragen das Quiz schon gestellt hat (21.12.2026), damit sie erst wiederkommen, wenn alles andere dran war — kein Lernstand; geht die Liste verloren, beginnt nur der Wechsel von vorn'],
   ['vt_hoerGefragt', 'was der Hörmodus heute schon gefragt hat (19.12.2026), damit nichts zweimal in einem Lauf kommt — gilt nur heute, kein Lernstand; ändert sich bei jeder Frage, abgeglichen wäre das je Frage ein Schreibvorgang'],
   ['vt_syncPuts',     'Tageszähler der KV-Schreibvorgänge dieses Geräts. Abgeglichen würde er sich gegenseitig überschreiben — und jedes Übertragen wäre selbst ein Schreibvorgang, also genau das, was er begrenzen soll'],
   /* ⭐ 23.09.2026 (v575), eingetragen im selben Zug wie gebaut. */

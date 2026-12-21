@@ -54,6 +54,7 @@ const SPEICHER_AUSNAHMEN = {
   'vt_geloescht':     'Grabsteine fuer den Abgleich',
   'vt_feiern':        'welche Meilensteine schon gefeiert wurden',
   'vt_hoerTag':       'Tageszaehler des Hoermodus',
+  'vt_quizTag':       'heute fertige Quiz (21.12.2026) — wie vt_hoerTag ein reiner App-Zustand',
   'vt_satzTag':       'Tageszaehler des Satzmodus (07.09.2026) — wie vt_hoerTag ein reiner App-Zustand',
   'vt_lautStand':     'welche Karte wann zuletzt „laut sagen“ trug — die Auswahl trifft die App beim Rundenaufbau',
   'vt_lautRunde':     'die laufende Rundennummer dazu; sie hat ausserhalb der App keine Bedeutung',

@@ -1514,9 +1514,18 @@ export const PFLEGEPLAN = [
     funktion: 'Seite „Üben“ (Leiste unten)',
     dateien: [],
     bildschirme: ['screen-ueben'],
-    neuerInhalt: { nein: 'Drei feste Karten (Hören, Wurzeln, Sätze), die auf vorhandene Übungen führen; deren Inhalt pflegen ihre eigenen Einträge.' },
+    neuerInhalt: { nein: 'Vier feste Karten (Hören, Wurzeln, Quiz, Sätze), die auf vorhandene Übungen führen; deren Inhalt pflegen ihre eigenen Einträge.' },
     eingaben: { nein: 'Er wählt nur eine Karte; nichts wird gespeichert.' },
     veralten: { nein: 'Nichts Gespeichertes; dass Leiste, Karten und navMap zusammenpassen, bewacht test-ueben.mjs im Sammellauf und validate.js (7c).' },
+  },
+  {
+    /* 21.12.2026, Elias: „wir können eigentlich auch in all meinen apps so quiz hinzufügen“. */
+    funktion: 'Übung „Quiz“',
+    dateien: ['js/quiz.js'],
+    bildschirme: ['screen-quiz'],
+    neuerInhalt: { nein: 'Fragen entstehen aus den gesehenen Karten und den Aufgaben des Satzmodus; ein neues Wort oder ein neuer Satz ist ohne Zutun dabei. Neue Karten mit fast gleicher Bedeutung, die sich kein deutsches Wort teilen, kommen in einer Sitzung von Hand in QUIZ_NAH.' },
+    eingaben: { nein: 'Er wählt nur Antworten; vt_quizTag (heute fertige Quiz) ist reiner App-Zustand.' },
+    veralten: { nein: 'Nichts Erzeugtes; dass nur eine Antwort passt, Falsches wiederkommt und die Boxen unberührt bleiben, misst werkzeuge/pruefe-quiz.mjs im Sammellauf.' },
   },
   {
     /* 24.11.2026, aus Talib d26eeba: die Seite nach jeder Lernrunde. */

@@ -56,7 +56,7 @@ function zeigeBildschirm(name){
      Elias zur Liste der Unterschiede: „startbildschirm, hören, hot bar, statistik und übung sollst du
      übernehmen“. Die Zeilen oben zu den fünf Knöpfen sind der Stand vom 21.08.2026. Bewacht von
      test-ueben.mjs und validate.js (7c). */
-  const navMap = {statistik:'statistik', home:'home', learn:'learn-entry', fertig:'learn-entry', categories:'home', ueben:'ueben', sentences:'ueben', wordlist:'home', quran:'home', quranfull:'quranfull', hoeren:'ueben', wurzeln:'ueben', regeln:'home', suche:'home', settings:'home'};
+  const navMap = {statistik:'statistik', home:'home', learn:'learn-entry', fertig:'learn-entry', categories:'home', ueben:'ueben', sentences:'ueben', wordlist:'home', quran:'home', quranfull:'quranfull', hoeren:'ueben', wurzeln:'ueben', quiz:'ueben', regeln:'home', suche:'home', settings:'home'};
   const navName = navMap[name] || name;
   document.querySelectorAll(`.nav-btn[data-nav="${navName}"]`).forEach(b=>b.classList.add('active'));
 
@@ -99,6 +99,7 @@ function zeigeBildschirm(name){
   if (name==='sentences') openSentences();
   if (name==='quran') renderQuranList();
   if (name==='hoeren') openHoeren();
+  if (name==='quiz') oeffneQuiz();
   if (name==='wurzeln') oeffneWurzeln();
   if (name==='regeln' && typeof renderRegeln === 'function') renderRegeln();
   if (name==='lehrerblatt' && typeof zeichneLehrerblatt === 'function') zeichneLehrerblatt();

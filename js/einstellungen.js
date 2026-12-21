@@ -891,6 +891,7 @@ const SICHERUNGS_SCHLUESSEL = [
   'vt_lautStand',     /* Aussprache: Stand */
   'vt_lautRunde',     /* Aussprache: laufende Runde */
   'vt_satzTag',       /* Tageszaehler Satzmodus */
+  'vt_quizTag',       /* heute fertige Quiz (js/quiz.js, 21.12.2026) */
   'vt_wurzelTag',     /* Tageszaehler Wurzelmodus (15.09.2026) */
   'vt_suraGelesen',   /* welche Sure wann gelesen wurde — speist die
                          Wiederholungsrunde und zwei der Quran-Ringe */

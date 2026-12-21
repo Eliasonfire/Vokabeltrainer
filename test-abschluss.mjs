@@ -110,6 +110,8 @@ function laufe(t, still){
       pruefe(c.nav === 'sentences' && c.taste === 'Weiter mit Sätzen' && c.satz === 'Dein Tagesziel bei den Karten ist erreicht.', 'Karten voll: weiter zum zweiten Ring (Sätze)', c);
       const d = f({ stand: 30, ziel: 30 }, voll, 100);
       pruefe(d.nav === 'home' && d.taste === 'Zur Startseite', 'beide Ringe voll: Zur Startseite', d);
+      const q = f({ stand: 3, ziel: 10 }, { nav: 'quiz', stand: 0, ziel: 1 }, 12);
+      pruefe(q.nav === 'quiz' && q.taste === 'Weiter mit dem Quiz', 'Quiz-Tag: zuerst „Weiter mit dem Quiz“', q);
       pruefe(f(null, null, 0).nav === 'home' && f({ stand: null, ziel: null }, { nav: 'hoeren', stand: null, ziel: null }, 3).nav === 'home', 'ohne Stand: Startseite, kein Fehler');
     } else pruefe(false, 'rundeNaechstes() lässt sich ausführen');
   }

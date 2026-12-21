@@ -8,7 +8,7 @@
 //
 // Geprüft wird:
 //   - die Leiste hat genau diese fünf Einträge in dieser Reihenfolge
-//   - die Seite „Üben“ steht im Hauptbereich, mit „Zurück“ und genau den Karten Hören, Wurzeln, Sätze
+//   - die Seite „Üben“ steht im Hauptbereich, mit „Zurück“ und genau den Karten Hören, Wurzeln, Quiz (21.12.2026), Sätze
 //   - jede Karte führt auf eine Seite, die es gibt; jedes Bild der Seite und der Leiste gibt es
 //   - in zeigeBildschirm() leuchtet bei „Üben“, Hören, Sätze und Wurzeln der Eintrag „Üben“
 //   - keine Seite lässt einen Eintrag leuchten, den die Leiste nicht hat
@@ -47,8 +47,8 @@ function laufe(seiteRoh, navRoh, still){
   pruefe(!!seiteTreffer && seite.indexOf('id="screen-ueben"') < seite.indexOf('</main>'), 'sie steht im Hauptbereich (vor </main>)');
   pruefe(/<button class="icon-btn" data-back/.test(ueben), 'sie hat eine Taste „Zurück“');
   const karten = alle(ueben, /<button type="button" class="uw-karte" data-nav="([^"]+)"/g);
-  pruefe(JSON.stringify(karten) === JSON.stringify(['hoeren', 'wurzeln', 'sentences']),
-    'sie hat genau drei Karten in dieser Reihenfolge: Hören, Wurzeln, Sätze (Sätze ganz unten)', karten);
+  pruefe(JSON.stringify(karten) === JSON.stringify(['hoeren', 'wurzeln', 'quiz', 'sentences']),
+    'sie hat genau vier Karten in dieser Reihenfolge: Hören, Wurzeln, Quiz, Sätze (Sätze ganz unten)', karten);
   const ohneSeite = karten.filter(k => !seite.includes('id="screen-' + k + '"'));
   pruefe(karten.length > 0 && ohneSeite.length === 0, 'jede Karte führt auf eine Seite, die es gibt', ohneSeite);
   const bilder = alle(ueben + leiste, /<use href="#([^"]+)"/g);
@@ -63,8 +63,8 @@ function laufe(seiteRoh, navRoh, still){
   try { navMap = mapTreffer ? new Function('return ' + mapTreffer[1])() : null; } catch (e) { navMap = null; }
   pruefe(!!navMap, 'die Zuordnung der Leiste (navMap) ist lesbar');
   if (navMap) {
-    const falsch = ['ueben', 'hoeren', 'sentences', 'wurzeln'].filter(s => navMap[s] !== 'ueben');
-    pruefe(falsch.length === 0, 'bei Üben, Hören, Sätze und Wurzeln leuchtet der Eintrag „Üben“', falsch);
+    const falsch = ['ueben', 'hoeren', 'sentences', 'wurzeln', 'quiz'].filter(s => navMap[s] !== 'ueben');
+    pruefe(falsch.length === 0, 'bei Üben, Hören, Sätze, Wurzeln und Quiz leuchtet der Eintrag „Üben“', falsch);
     const fremd = Object.entries(navMap).filter(([, ziel]) => !eintraege.includes(ziel)).map(([s, z]) => s + '→' + z);
     pruefe(fremd.length === 0, 'keine Seite lässt einen Eintrag leuchten, den die Leiste nicht hat', fremd);
     pruefe(/const navName = navMap\[name\] \|\| name;/.test(nav), 'es gibt keinen Sonderweg neben der Zuordnung');
