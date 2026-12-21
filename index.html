@@ -6354,72 +6354,6 @@ body[data-wurzelfarbe="aus"]    .wz-ar .fm{color:var(--text);text-shadow:none;}
       </div>
 
       <div class="box-overview" id="boxOverview"></div>
-
-      <!-- ⭐⭐ DIE STATISTIK STEHT SEIT DEM 21.08.2026 HIER, NICHT MEHR AUF
-           EINEM EIGENEN BILDSCHIRM. Elias: „und vielleicht kann man sogar die
-           statistik in den start packen unter den boxen, einfach das ganz
-           normale volle statistikfeld unter den boxen haben."
-
-           ⛔ Die Box-Balken des alten Bildschirms sind BEWUSST nicht mit
-           umgezogen: sie zeigten dieselben fünf Zahlen wie die Box-Übersicht
-           direkt darüber, nur als Balken. Auf seine Rückfrage hin ausdrücklich
-           weggelassen — zweimal dieselbe Zahl untereinander liest niemand als
-           zwei Auskünfte, sondern als Fehler.
-
-           ⚠️ `renderStats()` füllt `#statsGrid` und `#regelStand`. Beide IDs
-           dürfen nicht doppelt vorkommen — sonst füllt `getElementById` nur
-           die erste und die zweite bleibt leer, ohne Fehlermeldung. -->
-      <div class="stats-grid stagger" id="statsGrid"></div>
-
-      <!-- Tagesziel, Wochenquote und die langen Listen stehen hinter einer Zeile (24.11.2026, aus Talib 41456dd):
-           in Talib war die Startseite auf dem Handy fünf Bildschirme lang. -->
-      <details class="start-mehr" id="startFortschritt">
-      <summary class="sm-zeile">
-        <span class="sm-bild"><svg class="ic"><use href="#ic-chart"/></svg></span>
-        <span class="sm-name">Dein Fortschritt im Einzelnen</span>
-        <svg class="ic sm-pfeil"><use href="#ic-right"/></svg>
-      </summary>
-      <!-- ⭐ Der Kalender hinter der Serie (js/statistik.js, 21.08.2026).
-           Elias wollte bei der Streak-Zahl „so eine art kalender … an welchem
-           datum ich so geübt habe und wann nicht und wie lange das schon so
-           geht". Wird vollständig aus JS gefüllt; ohne den Kasten hier tut
-           `renderUebungskalender()` nichts und meldet das auch nicht — der
-           Kasten ist also Pflicht, nicht Zierde. -->
-      <h3 class="stats-titel">Tagesziel</h3>
-      <div class="uebungskalender" id="uebungskalender"></div>
-      <!-- ⭐ Trefferquote je Woche (07.09.2026). Elias hat sich entschieden,
-           den Rauschversuch zu machen — „du hast recht, dann sollte ich das
-           ausprobieren" —, und dafür müssen zwei Zeiträume nebeneinander
-           stehen können. Ein Gesamtstand taugt nicht: dort mischt sich der
-           Lernfortschritt in die Messung und überdeckt den Effekt.
-           ⚠️ Der Kasten steht unter dem Kalender, weil beide dasselbe zeigen:
-           die Zeitachse. Getrennte Orte hätten sie entkoppelt. -->
-      <h3 class="stats-titel">Trefferquote je Woche</h3>
-      <div class="wochenquote" id="wochenquote"></div>
-      <!-- ⛔ AUSGEBLENDET seit 20.10.2026. Elias um 02:13, mit einem Bild genau dieses
-           Abschnitts: „das brauche ich denke ich auch nicht" und gleich danach „also zu
-           sehen". Nur die ANZEIGE ist weg: der Stand je Regel (vt_regelStand) wird weiter
-           geführt und gezeichnet, die Übungen lesen ihn wie bisher. Zurück mit einem Wort
-           von ihm: die Klasse `hidden` an dieser Hülle entfernen. Bewacht von
-           werkzeuge/pruefe-regelsammlung.mjs (die Hülle trägt `hidden`). -->
-      <div class="hidden" id="regelStandAbschnitt">
-      <h3 class="stats-titel">Wie gut sitzen die Regeln?</h3>
-      <div class="regel-sortierung" id="regelSortierung" role="group" aria-label="Sortierung">
-        <button class="rs" data-sort="schwach" aria-pressed="true">schwächste zuerst</button>
-        <button class="rs" data-sort="neu" aria-pressed="false">zuletzt geübt</button>
-        <button class="rs" data-sort="nie" aria-pressed="false">nie geübt</button>
-      </div>
-      <div class="regel-stand" id="regelStand"></div>
-      </div>
-      <!-- ⛔ Fortschritt je Übungsmodus (06.09.2026). Bis dahin hielten zwölf
-           der dreizehn Modi ihr Ergebnis gar nicht fest — nur „Welche Regel?“
-           trägt eine regelId und füllte den Kasten darüber. 4367 von 4682
-           Aufgaben hinterließen keinerlei Spur, und das widersprach Elias' Ziel
-           „inklusive allen funktionen und aufgaben und lösungen usw“.
-           `renderUebungStand()` in js/statistik.js füllt ihn. -->
-      <h3 class="stats-titel">Wie gut sitzen die Übungsarten?</h3>
-      <div class="regel-stand" id="uebungStand"></div>
-      </details>
     </section>
 
     <!-- ============ LEARN (Leitner Flashcards) ============ -->
@@ -7478,17 +7412,67 @@ body[data-wurzelfarbe="aus"]    .wz-ar .fm{color:var(--text);text-shadow:none;}
       </div>
     </section>
 
-    <!-- ============ STATS ============ -->
-    <!-- ⛔ HIER STAND BIS ZUM 21.08.2026 DER BILDSCHIRM „STATISTIK".
-         Sein Inhalt sitzt jetzt auf dem Startbildschirm unter der
-         Box-Übersicht (dort steht die Begründung). Der Bildschirm ist
-         ersatzlos entfallen, weil beides zusammen bedeutet hätte: dieselben
-         IDs zweimal im Dokument — `getElementById` füllt dann nur die erste,
-         und die zweite bliebe leer, ohne dass irgendwo etwas meldet.
+    <!-- ============ STATISTIK (21.12.2026) ============
+         Elias: „füge bei russisch, vokabeltrainer arabisch und chechenisch auch so statistik hinzu wie bei talib“.
+         Vom 21.08. bis 21.12.2026 stand alles unten auf dem Start. Reihenfolge wie in Talib, Elias am 26.11.2026:
+         „Ich finde, Tagesziel sollte ganz oben bei der Statistik sein, darunter Trefferquote und Tage am Stück“.
+         `renderStats()` (js/statistik.js) füllt die Kästen; jede ID nur einmal im Dokument. -->
+    <section class="screen" id="screen-statistik" data-screen="statistik">
+      <div class="screen-header">
+        <button class="icon-btn" data-back aria-label="Zurück"><svg class="ic"><use href="#ic-left"/></svg></button>
+        <h2>Statistik</h2>
+      </div>
+      <!-- ⭐ Der Kalender hinter der Serie (js/statistik.js, 21.08.2026).
+           Elias wollte bei der Streak-Zahl „so eine art kalender … an welchem
+           datum ich so geübt habe und wann nicht und wie lange das schon so
+           geht". Wird vollständig aus JS gefüllt; ohne den Kasten hier tut
+           `renderUebungskalender()` nichts und meldet das auch nicht — der
+           Kasten ist also Pflicht, nicht Zierde. -->
+      <h3 class="stats-titel">Tagesziel</h3>
+      <div class="uebungskalender" id="uebungskalender"></div>
+      <div class="stats-grid stagger" id="statsGrid"></div>
 
-         Der Regelfortschritt kam aus Nachtplan 9: gemessen wird er seit v209
-         (`vt_regelStand`), sichtbar war er vorher NIRGENDS. Gemessen und
-         unsichtbar ist so gut wie nicht gemessen. -->
+      <!-- Der Rest bleibt zugeklappt, wie in Talib. -->
+      <details class="start-mehr" id="statistikMehr">
+      <summary class="sm-zeile">
+        <span class="sm-bild"><svg class="ic"><use href="#ic-chart"/></svg></span>
+        <span class="sm-name">Dein Fortschritt im Einzelnen</span>
+        <svg class="ic sm-pfeil"><use href="#ic-right"/></svg>
+      </summary>
+      <!-- ⭐ Trefferquote je Woche (07.09.2026). Elias hat sich entschieden,
+           den Rauschversuch zu machen — „du hast recht, dann sollte ich das
+           ausprobieren" —, und dafür müssen zwei Zeiträume nebeneinander
+           stehen können. Ein Gesamtstand taugt nicht: dort mischt sich der
+           Lernfortschritt in die Messung und überdeckt den Effekt.
+           ⚠️ Der Kasten steht unter dem Kalender, weil beide dasselbe zeigen:
+           die Zeitachse. Getrennte Orte hätten sie entkoppelt. -->
+      <h3 class="stats-titel">Trefferquote je Woche</h3>
+      <div class="wochenquote" id="wochenquote"></div>
+      <!-- ⛔ AUSGEBLENDET seit 20.10.2026. Elias um 02:13, mit einem Bild genau dieses
+           Abschnitts: „das brauche ich denke ich auch nicht" und gleich danach „also zu
+           sehen". Nur die ANZEIGE ist weg: der Stand je Regel (vt_regelStand) wird weiter
+           geführt und gezeichnet, die Übungen lesen ihn wie bisher. Zurück mit einem Wort
+           von ihm: die Klasse `hidden` an dieser Hülle entfernen. Bewacht von
+           werkzeuge/pruefe-regelsammlung.mjs (die Hülle trägt `hidden`). -->
+      <div class="hidden" id="regelStandAbschnitt">
+      <h3 class="stats-titel">Wie gut sitzen die Regeln?</h3>
+      <div class="regel-sortierung" id="regelSortierung" role="group" aria-label="Sortierung">
+        <button class="rs" data-sort="schwach" aria-pressed="true">schwächste zuerst</button>
+        <button class="rs" data-sort="neu" aria-pressed="false">zuletzt geübt</button>
+        <button class="rs" data-sort="nie" aria-pressed="false">nie geübt</button>
+      </div>
+      <div class="regel-stand" id="regelStand"></div>
+      </div>
+      <!-- ⛔ Fortschritt je Übungsmodus (06.09.2026). Bis dahin hielten zwölf
+           der dreizehn Modi ihr Ergebnis gar nicht fest — nur „Welche Regel?“
+           trägt eine regelId und füllte den Kasten darüber. 4367 von 4682
+           Aufgaben hinterließen keinerlei Spur, und das widersprach Elias' Ziel
+           „inklusive allen funktionen und aufgaben und lösungen usw“.
+           `renderUebungStand()` in js/statistik.js füllt ihn. -->
+      <h3 class="stats-titel">Wie gut sitzen die Übungsarten?</h3>
+      <div class="regel-stand" id="uebungStand"></div>
+      </details>
+    </section>
 
     <!-- ============ SETTINGS ============ -->
     <section class="screen" id="screen-settings" data-screen="settings">
@@ -8190,6 +8174,9 @@ Teil 3</span>
     <!-- „Üben“ (24.11.2026, aus Talib e286fd6): Hören, Wurzeln und Sätze stehen als Karten auf der Seite
          „Üben“, nicht mehr als eigene Einträge. Elias zur Liste der Unterschiede: „startbildschirm, hören,
          hot bar, statistik und übung sollst du übernehmen“. Üben ganz rechts wie in Talib. -->
+    <button class="nav-btn" data-nav="statistik">
+      <span class="nav-icon"><svg class="ic"><use href="#ic-chart"/></svg></span><span>Statistik</span>
+    </button>
     <button class="nav-btn" data-nav="ueben">
       <span class="nav-icon"><svg class="ic"><use href="#ic-hantel"/></svg></span><span>Üben</span>
     </button>

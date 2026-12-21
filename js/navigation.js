@@ -56,7 +56,7 @@ function zeigeBildschirm(name){
      Elias zur Liste der Unterschiede: „startbildschirm, hören, hot bar, statistik und übung sollst du
      übernehmen“. Die Zeilen oben zu den fünf Knöpfen sind der Stand vom 21.08.2026. Bewacht von
      test-ueben.mjs und validate.js (7c). */
-  const navMap = {home:'home', learn:'learn-entry', fertig:'learn-entry', categories:'home', ueben:'ueben', sentences:'ueben', wordlist:'home', quran:'home', quranfull:'quranfull', hoeren:'ueben', wurzeln:'ueben', regeln:'home', suche:'home', settings:'home'};
+  const navMap = {statistik:'statistik', home:'home', learn:'learn-entry', fertig:'learn-entry', categories:'home', ueben:'ueben', sentences:'ueben', wordlist:'home', quran:'home', quranfull:'quranfull', hoeren:'ueben', wurzeln:'ueben', regeln:'home', suche:'home', settings:'home'};
   const navName = navMap[name] || name;
   document.querySelectorAll(`.nav-btn[data-nav="${navName}"]`).forEach(b=>b.classList.add('active'));
 
@@ -111,6 +111,7 @@ function zeigeBildschirm(name){
      wieder sein Thema stehen, nicht still die drei Sätze von damals. */
   if (name !== 'sentences' && typeof regelfilterLoesen === 'function') regelfilterLoesen();
   if (name==='quranfull') renderSurahList(document.getElementById('surahSearch').value);
+  if (name==='statistik' && typeof renderStats === 'function') renderStats();
   if (name==='settings') renderSettings();
   /* Hier stand `window.scrollTo(0,0)`. Ersatzlos gestrichen: das Fenster rollt
      in dieser App nicht, die Zeile war ohne Wirkung. Der wirksame Sprung steht

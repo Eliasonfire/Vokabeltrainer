@@ -1538,7 +1538,7 @@ export const PFLEGEPLAN = [
   {
     funktion: 'Startseite, Statistik, Feiern und Zeitmessung',
     dateien: ['js/start.js', 'js/statistik.js', 'js/feier.js', 'js/zeitmessung.js'],
-    bildschirme: ['screen-home'],
+    bildschirme: ['screen-home', 'screen-statistik'],
     neuerInhalt: { nein: 'Sie zeigen seine eigenen Übungsdaten; neuer Inhalt entsteht durch sein Üben, nicht durch Nachtragen.' },
     eingaben: { nein: 'Die stille Zeitmessung ist bewusst nur auf Abruf (zeitBericht()) — Elias: „am besten mir nicht sagen aber wenn ich es bei dir wissen will".' },
     veralten: { nein: 'Alles wird beim Öffnen aus seinem aktuellen Stand berechnet.' },

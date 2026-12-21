@@ -7,7 +7,7 @@
 // (Elias: „die tour durch die app brauche ich natürlich nciht“).
 //
 // Geprüft wird:
-//   - die Leiste hat genau diese vier Einträge in dieser Reihenfolge
+//   - die Leiste hat genau diese fünf Einträge in dieser Reihenfolge
 //   - die Seite „Üben“ steht im Hauptbereich, mit „Zurück“ und genau den Karten Hören, Wurzeln, Sätze
 //   - jede Karte führt auf eine Seite, die es gibt; jedes Bild der Seite und der Leiste gibt es
 //   - in zeigeBildschirm() leuchtet bei „Üben“, Hören, Sätze und Wurzeln der Eintrag „Üben“
@@ -37,8 +37,8 @@ function laufe(seiteRoh, navRoh, still){
   const leisteTreffer = seite.match(/<nav class="bottombar">([\s\S]*?)<\/nav>/);
   const leiste = leisteTreffer ? leisteTreffer[1] : '';
   const eintraege = alle(leiste, /<button class="nav-btn[^"]*" data-nav="([^"]+)"/g);
-  pruefe(JSON.stringify(eintraege) === JSON.stringify(['home', 'learn-entry', 'quranfull', 'ueben']),
-    'die Leiste hat genau vier Einträge: Start, Lernen, Quran, Üben', eintraege);
+  pruefe(JSON.stringify(eintraege) === JSON.stringify(['home', 'learn-entry', 'quranfull', 'statistik', 'ueben']),
+    'die Leiste hat genau fünf Einträge: Start, Lernen, Quran, Statistik, Üben', eintraege);
 
   // 2. Die Seite „Üben“
   const seiteTreffer = seite.match(/<section class="screen" id="screen-ueben" data-screen="ueben">([\s\S]*?)<\/section>/);

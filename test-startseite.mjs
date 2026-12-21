@@ -1,8 +1,8 @@
 /* test-startseite.mjs — Startseite aufgeräumt (24.11.2026, aus Talib 41456dd; dessen Prüfer hängt an der Tour,
    die es hier nicht gibt, darum ein eigener). Elias zur Liste der Unterschiede: „startbildschirm … sollst du
    übernehmen“.
-   Geprüft: die Auswahl steht zugeklappt hinter „Du lernst … Ändern“, Tagesziel und Listen hinter „Dein
-   Fortschritt im Einzelnen“; renderStartWahl() wird aus js/start.js GESCHNITTEN und ausgeführt; sie wird von
+   Geprüft: die Auswahl steht zugeklappt hinter „Du lernst … Ändern“, die
+   Statistik auf ihrer eigenen Seite (21.12.2026, wie Talib), Tagesziel oben, die Listen zugeklappt; renderStartWahl() wird aus js/start.js GESCHNITTEN und ausgeführt; sie wird von
    renderHome(), renderBuchChips() und renderChapterFilterChips() gerufen. Mit Störtest. */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -32,12 +32,16 @@ function laufe(html, start, buecher, still){
     wahl > 0 && home.indexOf('id="bookFilterChips"') > wahl && home.indexOf('id="chapterFilterChips"') < wahlZu, wahl + '/' + wahlZu);
   pruefe('die Zeile hat „Du lernst“, den Wert und „Ändern“/„Fertig“',
     /<span class="sw-kopf">Du lernst<\/span>\s*<span class="sw-wert" id="startWahlText"><\/span>/.test(home) && /<span class="sw-zu">Ändern<\/span><span class="sw-auf">Fertig<\/span>/.test(home), 'fehlt');
-  const mehr = home.indexOf('<details class="start-mehr" id="startFortschritt">');
-  pruefe('Tagesziel, Wochenquote und Listen stehen hinter „Dein Fortschritt im Einzelnen“',
-    mehr > home.indexOf('id="statsGrid"') && ['uebungskalender', 'wochenquote', 'regelStand', 'uebungStand'].every(id => home.indexOf('id="' + id + '"') > mehr)
-    && home.includes('<span class="sm-name">Dein Fortschritt im Einzelnen</span>'), mehr);
-  pruefe('Kacheln, Boxen und Kennzahlen bleiben offen sichtbar',
-    ['home-grid', 'boxOverview', 'statsGrid'].every(n => { const i = home.indexOf(n); return i > wahlZu && i < mehr; }), 'verschoben');
+  const sa = html.indexOf('id="screen-statistik"'), stat = sa < 0 ? '' : html.slice(sa, html.indexOf('</section>', sa));
+  const KAESTEN = ['uebungskalender', 'statsGrid', 'wochenquote', 'regelStand', 'uebungStand'], an = x => stat.indexOf('id="' + x + '"');
+  pruefe('die Statistik steht auf ihrer eigenen Seite, nichts davon auf dem Start',
+    KAESTEN.every(x => an(x) > 0 && !home.includes('id="' + x + '"')), KAESTEN.map(x => x + ' ' + an(x)).join(', '));
+  const mehr = stat.indexOf('<details class="start-mehr" id="statistikMehr">');
+  pruefe('dort oben das Tagesziel, dann die Zahlen, der Rest hinter „Dein Fortschritt im Einzelnen“',
+    an('uebungskalender') < an('statsGrid') && an('statsGrid') < mehr && ['wochenquote', 'regelStand', 'uebungStand'].every(x => an(x) > mehr)
+    && stat.includes('<span class="sm-name">Dein Fortschritt im Einzelnen</span>'), mehr);
+  pruefe('die Leiste unten führt hin', /<nav class="bottombar">[\s\S]*data-nav="statistik"[\s\S]*<\/nav>/.test(html), 'fehlt');
+  pruefe('Kacheln und Boxen bleiben offen auf dem Start', ['home-grid', 'boxOverview'].every(n => home.indexOf(n) > wahlZu), 'verschoben');
   pruefe('Stil-Schicht „Startseite aufgeräumt“ steht im Stylesheet', html.includes('Stil-Schicht · Startseite aufgeräumt'), 'fehlt');
 
   const fn = schneide(start, 'renderStartWahl');
@@ -69,7 +73,8 @@ console.log('\nStörtest:');
 let alleRot = true;
 for (const [name, h, s, b] of [
   ['Auswahl nicht mehr zugeklappt', HTML.replace('<details class="start-wahl" id="startWahl">', '<div class="start-wahl" id="startWahl">'), START, BUECHER],
-  ['Tagesziel vor der Klappe', HTML.replace('<details class="start-mehr" id="startFortschritt">', '<div id="x"></div>').replace('</section>\n\n    <!-- ============ LEARN', '<details class="start-mehr" id="startFortschritt"></details></section>\n\n    <!-- ============ LEARN'), START, BUECHER],
+  ['Zahlen wieder auf dem Start', HTML.replace(' id="statsGrid"', '').replace('id="boxOverview"></div>', 'id="boxOverview"></div><div id="statsGrid"></div>'), START, BUECHER],
+  ['Listen nicht zugeklappt', HTML.replace('<details class="start-mehr" id="statistikMehr">', '<div>'), START, BUECHER],
   ['Grenze drei Bücher weg', HTML, START.replace('if (buecher.length > 2)', 'if (buecher.length > 9)'), BUECHER],
   ['renderHome ruft nicht', HTML, START.replace('  zeigeSerie(getStreak().count);\n  renderStartWahl();', '  zeigeSerie(getStreak().count);'), BUECHER]
 ]){
