@@ -77,5 +77,24 @@ const style = [...seite.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(m => m
 pruefe(/\.streak\.leer #streakCount\{[^}]*display:none/.test(style), 'bei „leer“ ist die Zahl ausgeblendet');
 pruefe(/\.streak\.leer \.streak-flame\{[^}]*grayscale/.test(style), 'bei „leer“ ist die Flamme grau');
 
+// 5. Schon vor dem ersten Bild richtig (21.12.2026). Elias: „auch wenn man es neu lädt dann wird die flamme kurz grau und dann
+//    taucht die 1 auf, sorge dafür das sie immer farbig bei 1 bleibt … bei allen apps“. Das Skript direkt hinter der Leiste
+//    (erzeugt von G:\\1. Workspace\\Werkzeuge\\kopfleiste-sofort.py) wird hier mit einem gespeicherten Stand ausgeführt.
+const sofort = (seite.match(/<\/header>\s*(?:<!--[^>]*-->\s*)?<script>([\s\S]*?)<\/script>/) || [])[1] || '';
+const beimLaden = (serie, punkte) => {
+  const klassen = new Set(['streak', 'leer']), zahl = { textContent: '' }, stern = { textContent: '0' };
+  const badge = { classList: { remove: k => klassen.delete(k) } }, sonst = { className: '', classList: { remove() {}, contains: () => false } };
+  const d = { getElementById: id => id === 'streakCount' ? zahl : id === 'streakBadge' ? badge : sonst, querySelector: s => /po-zahl/.test(s) ? stern : sonst };
+  const ls = { getItem: k => k === 'vt_streak' ? serie : k === 'tb_punkte' ? punkte : null, setItem() {} };
+  new Function('document', 'localStorage', 'MutationObserver', sofort)(d, ls, class { observe() {} });
+  return zahl.textContent + '|' + (klassen.has('leer') ? 'leer' : 'an') + '|' + stern.textContent;
+};
+const mitPunkten = /id="punkteOben"/.test(seite), nichts = mitPunkten ? '1|an|0' : '|leer|0';
+pruefe(!!sofort, 'ein Skript direkt hinter der Leiste setzt die Flamme vor dem ersten Bild');
+pruefe(beimLaden('{"count":1}', null) === '1|an|0', 'neu geladen mit Serie 1: sofort „1“ und farbig', beimLaden('{"count":1}', null));
+pruefe(beimLaden('{"count":12}', '{"stand":340}') === '12|an|' + (mitPunkten ? 340 : 0), 'neu geladen mit Serie 12: sofort „12“', beimLaden('{"count":12}', '{"stand":340}'));
+pruefe(beimLaden(null, null) === nichts && beimLaden('kaputt', 'kaputt') === nichts, 'ohne oder mit kaputtem Speicher kein Fehler', [beimLaden(null, null), beimLaden('kaputt', 'kaputt')]);
+pruefe(/font-family:'Kopf'[^}]*src:url\(data:font\/woff2/.test(style) && /\.brand-de,\.topbar \.streak\{font-family:'Kopf'/.test(style), 'Logo und Zahl benutzen die eingebettete Schrift (nichts rückt nach)');
+
 console.log(fehler ? '\n' + fehler + ' FEHLER' : '\nalles in Ordnung');
 process.exit(fehler ? 1 : 0);
