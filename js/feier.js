@@ -140,13 +140,13 @@ function feierChip(text, ton){
   setTimeout(()=>chip.remove(), 1200);
 }
 
-/* Konfetti, selbst gezeichnet. Kein Fremdcode - Auflage aus dem Nachtplan und
-   ausserdem die Hausregel "kein Backend, keine Abhaengigkeiten".
+/* Konfetti wie am Ende einer Lektion in eshkola. Elias, 21.12.2026: „ich will das konfetti in allen apps wie bei bawzi haben“
+   (Bawzi selbst hat keins, gefilmt am selben Tag; seins ist das von eshkola).
 
-   Die Teilchen fallen mit Schwerkraft und drehen sich; die Farben kommen aus den
-   CSS-Variablen der App, damit das Konfetti nicht wie aus einer anderen Welt
-   aussieht. Nach `DAUER` ist Schluss, und das Canvas wird entfernt - ein
-   endloses rAF haelt sonst das Geraet wach. */
+   Ein Schwung Papierstreifen platzt oben in der Mitte auf, breitet sich in einer halben Sekunde über die Breite aus und
+   segelt dann langsam herunter, in Grün, Rot, Gold und Weiß, ohne zu verblassen. Selbst gezeichnet, kein Fremdcode.
+   Der Ort eines Streifens hängt nur an der Zeit, nicht an der Bildrate: auf einem 120-Hz-Handy fällt er gleich schnell. */
+const KONFETTI_FARBEN = ['#4b7a50', '#b8121f', '#f5b900', '#ffffff'];
 function feierKonfetti(anzahl){
   if (REDUCED_MOTION) return;
   const buehne = feierBuehne();
@@ -158,64 +158,49 @@ function feierKonfetti(anzahl){
   cv.style.width = B + 'px'; cv.style.height = H + 'px';
   buehne.appendChild(cv);
   const ctx = cv.getContext('2d');
-  ctx.scale(dpr, dpr);
 
-  const stil = getComputedStyle(document.documentElement);
-  /* Die Farben kommen aus den CSS-Variablen der App, damit das Konfetti nicht
-     wie aus einer anderen Welt aussieht. An index.html nachgesehen, nicht
-     geraten: --gold und --blue gibt es dort NICHT, die bunten Toene heissen
-     --gram-*. Ein Fehlgriff waere hier stumm - getPropertyValue gibt fuer
-     einen unbekannten Namen einen leeren String, und das Teilchen bliebe
-     unsichtbar. */
-  const farben = ['--red-bright','--green','--gram-mubtada','--gram-nasab','--gram-idafa','--text']
-    .map(v => stil.getPropertyValue(v).trim()).filter(Boolean);
-  if (farben.length < 3) farben.push('#ff4d6a', '#2ee6a6', '#ffffff');
+  const zufall = (a, b) => a + Math.random() * (b - a);
+  const teile = Array.from({ length: anzahl || 100 }, (_, i) => {
+    const winkel = zufall(0, 2 * Math.PI), kraft = Math.sqrt(Math.random());
+    return {
+      wx: Math.cos(winkel) * kraft * B * 0.62,             // so weit trägt ihn der Stoß
+      wy: Math.sin(winkel) * kraft * H * 0.13 + H * 0.02,
+      fall: H * zufall(0.17, 0.33),                        // danach sinkt er gleichmäßig, je Sekunde
+      pendel: zufall(3, 12), takt: zufall(1.5, 3.5), phase: zufall(0, 6.3),
+      w: zufall(11, 19), h: zufall(7, 12),
+      dreh: zufall(0, 6.3), dreht: zufall(-2.5, 2.5),      // in der Ebene
+      kipp: zufall(0, 6.3), kippt: zufall(4, 9) * (Math.random() < 0.5 ? -1 : 1),   // um die eigene Achse, darum mal breit, mal schmal
+      farbe: KONFETTI_FARBEN[i % KONFETTI_FARBEN.length]
+    };
+  });
 
-  const N = anzahl || 90;
-  const teile = [];
-  for (let i = 0; i < N; i++){
-    teile.push({
-      x: B * (0.15 + Math.random() * 0.7),
-      y: -20 - Math.random() * H * 0.3,
-      vx: (Math.random() - 0.5) * 2.4,
-      vy: 2 + Math.random() * 3.2,
-      w: 5 + Math.random() * 6,
-      h: 3 + Math.random() * 5,
-      dreh: Math.random() * Math.PI,
-      dv: (Math.random() - 0.5) * 0.22,
-      farbe: farben[(Math.random() * farben.length) | 0]
-    });
-  }
-
-  const DAUER = 2600;
+  const DAUER = 6000, BREMSE = 3.2;
   let t0 = null;
-  function schritt(t){
-    if (t0 === null) t0 = t;
-    const vergangen = t - t0;
-    ctx.clearRect(0, 0, B, H);
-    teile.forEach(p => {
-      p.vy += 0.045;                       // Schwerkraft
-      p.x += p.vx; p.y += p.vy; p.dreh += p.dv;
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.dreh);
-      ctx.globalAlpha = Math.max(0, 1 - vergangen / DAUER);
+  function schritt(jetzt){
+    if (t0 === null) t0 = jetzt;
+    const t = (jetzt - t0) / 1000, stoss = 1 - Math.exp(-BREMSE * t);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    let zuSehen = false;
+    for (const p of teile){
+      const x = B / 2 + p.wx * stoss + p.pendel * Math.sin(p.phase + p.takt * t) * stoss;
+      const y = -8 + p.wy * stoss + p.fall * (t - stoss / BREMSE);
+      if (y > H + 20) continue;
+      zuSehen = true;
+      ctx.setTransform(dpr, 0, 0, dpr, x * dpr, y * dpr);
+      ctx.rotate(p.dreh + p.dreht * t);
+      ctx.scale(1, Math.cos(p.kipp + p.kippt * t));
+      ctx.rotate(p.phase);
       ctx.fillStyle = p.farbe;
       ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-      ctx.restore();
-    });
-    if (vergangen < DAUER) requestAnimationFrame(schritt);
+    }
+    if (zuSehen && t * 1000 < DAUER) requestAnimationFrame(schritt);
     else cv.remove();
   }
   requestAnimationFrame(schritt);
-  /* ⚠️ Zweiter Weg zum Aufraeumen, und er ist nicht nur Vorsicht. Auf einer
-     unsichtbaren Seite feuert `requestAnimationFrame` GAR NICHT - dann laeuft
-     `schritt` nie, und das Canvas bliebe fuer immer im Baum stehen. Im Browser
-     nachgemessen: nach sieben Aufrufen in einem verborgenen Tab lagen sieben
-     Canvasse uebereinander. Dieselbe Falle, an der die Statistik einmal
-     dauerhaft 0 gezeigt hat - nur sind hier die Folgen milder.
-     `setTimeout` wird in verborgenen Tabs gebremst, aber es feuert. */
-  setTimeout(()=>cv.remove(), DAUER + 400);
+  /* ⚠️ Zweiter Weg zum Aufräumen: auf einer unsichtbaren Seite feuert `requestAnimationFrame` gar nicht, das Canvas bliebe
+     sonst für immer im Baum (gemessen: sieben Aufrufe in einem verborgenen Tab, sieben Canvasse übereinander). */
+  setTimeout(() => cv.remove(), DAUER + 400);
 }
 
 /* Ein Element kurz eine Klasse tragen lassen. Das `void offsetWidth` erzwingt
@@ -329,7 +314,7 @@ const FEIER_ANLAESSE = {
      aktuell sinds 20 karten die ich uebe pro sitzung". */
   'runde-fertig': {
     effekt: d => {
-      feierKonfetti(55);
+      feierKonfetti(100);
       feierBanner('Runde geschafft', `${d.karten} Karten durch.`, 'mittel');
     }
   },

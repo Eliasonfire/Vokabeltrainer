@@ -2624,7 +2624,7 @@ function answer(stufe){
       const mitSeite = typeof rundeAbschlussMerken === 'function' && rundeAbschlussMerken();
       if (typeof feiere === 'function'){
         /* Mit Seite nur das Konfetti: „Runde geschafft“ steht dann groß auf der Seite, nicht doppelt im Banner. */
-        if (mitSeite){ if (typeof feierKonfetti === 'function' && !REDUCED_MOTION) feierKonfetti(55); }
+        if (mitSeite){ if (typeof feierKonfetti === 'function' && !REDUCED_MOTION) feierKonfetti(100); }
         else feiere('runde-fertig', { karten: rundeGezaehlt() });
         if (!restVorrat) feiere('alles-faellig', { zahl: rundeGezaehlt() });
         /* ⭐ Und danach: war das der dritte von drei? */
