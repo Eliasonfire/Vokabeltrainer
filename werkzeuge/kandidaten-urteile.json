@@ -1217,9 +1217,9 @@
       "grund": "Vokabelliste und Schluss: Aufgabe 1 bleibt als Hausaufgabe, Kapitel 17 ist beendet, der Lehrer ist bis zum 12. auf Umrah (Projektarbeit oder aufgenommene Videos), Kapitel 18 handelt von den Zahlen. Keine Regel."
     },
     "f33-145": {
-      "urteil": "unbelegt",
-      "grund": "Zwei Punkte. (1) kam macht den Ism danach mansub, und ein unbestimmtes mansub-Nomen bekommt hinten ein Alif (kam akhan) — steht als mansub-nach-kam-01 und tanwin-fath-alif-01 (v779). (2) Neu: 'Die Zahl 1 kommt als Na't und kommt dementsprechend natuerlich danach dem Wort. qalamun wahidun, akhun wahidun, baytun wahidun, masjidun wahidun.' Das Buch zeigt es zweimal (mb1-61-2 und mb1-100-1: li akhun wahidun ... li ukhtun wahidatun), sagt es aber nicht als Regel; der Madina-Schluessel 1 nennt zu Lektion 18 nur Dual, Adjektiv im Dual, kam und das Alif der Akkusativendung (Vault-Notiz Schluessel-Regeln, Abschnitt Lektion 18), nichts zu wahid. Im Bestand steht keine Regel dazu (grammar-data.js: kein Treffer fuer wahid). Gedruckt ist also nur das Beispiel, nicht der Lehrsatz.",
-      "quelle": "Unterricht Folge 33 @ 1:45–2:30 · Beispiel im Buch mb1-61-2, mb1-100-1 · Schluessel 1 L18 ohne Aussage dazu",
+      "urteil": "schon-regel",
+      "grund": "Zwei Punkte. (1) kam macht den Ism danach mansub, und ein unbestimmtes mansub-Nomen bekommt hinten ein Alif (kam akhan) — steht als mansub-nach-kam-01 und tanwin-fath-alif-01 (v779). (2) Neu: 'Die Zahl 1 kommt als Na't und kommt dementsprechend natuerlich danach dem Wort. qalamun wahidun, akhun wahidun, baytun wahidun, masjidun wahidun.' Das Buch zeigt es zweimal (mb1-61-2 und mb1-100-1: li akhun wahidun ... li ukhtun wahidatun), sagt es aber nicht als Regel; der Madina-Schluessel 1 nennt zu Lektion 18 nur Dual, Adjektiv im Dual, kam und das Alif der Akkusativendung (Vault-Notiz Schluessel-Regeln, Abschnitt Lektion 18), nichts zu wahid. Im Bestand steht keine Regel dazu (grammar-data.js: kein Treffer fuer wahid). Gedruckt ist also nur das Beispiel, nicht der Lehrsatz. NACHTRAG 22.12.2026: Der Beleg fehlte nur in Lektion 18. In Lektion 19 (S. 64) sagt der Schluessel 1 zu wahid: 'und es steht als Adjektiv nach dem Substantiv.' Seit dem 24.11.2026 steht das als adad-1-2-nat-01 in der App (aus f34-1415). Die Frage an Elias ist damit erledigt.",
+      "quelle": "adad-1-2-nat-01 · mansub-nach-kam-01 · tanwin-fath-alif-01 · Schluessel 1, Lektion 19 (S. 64)",
       "frage": "Dein Lehrer sagt in Folge 33: die Zahl 1 (wahid) steht als Adjektiv HINTER dem Wort — akhun wahidun, ukhtun wahidatun. Dein Buch zeigt genau das zweimal (Seite 61 und 100), sagt es aber nicht als Regel, und der Schluessel schweigt dazu. Eigene Regel daraus machen, oder reicht die Adjektivregel (vier Bedingungen)?"
     },
     "f33-415": {
@@ -1772,6 +1772,51 @@
     "f40-4315": {
       "urteil": "weg",
       "grund": "Kursorganisation: Bayna Yadayk nur fuer Dialoge und Vokabeln, 16 Kapitel, Madina war das Grammatikbuch. Keine Regel."
+    },
+    "f41-215": {
+      "urteil": "schon-regel",
+      "quelle": "adad-3-10-idafa-01",
+      "grund": "Der Lehrer beim Text ueber die Mahlzeiten: 'die Regel von ... die Zahl von drei bis zehn. Mudaf, Mudaf ilayhi.' Genau diese Regel steht im Bestand. Der Rest ist die Loesung der Hausaufgabe."
+    },
+    "f41-745": {
+      "urteil": "schon-regel",
+      "quelle": "mudari-sa-zukunft-01",
+      "grund": "Frage eines Schuelers zu 'ma dha satashrabu': 'dieses se macht man noch vor dem Verb' — 'ja, das ist fuer Zukunft'. Steht im Bestand (aus Folge 22, Schluessel Band 2 S. 54)."
+    },
+    "f41-1045": {
+      "urteil": "schon-regel",
+      "quelle": "harf-jarr-idafa-01",
+      "grund": "usalli ... fi masjidi Bilal: 'Harf Jarr, Ism majrur, plus Mudaf und Mudaf ilayhi.' Wendet die Regel an. Dazu Wortschatz: salla, sami'a."
+    },
+    "f41-1215": {
+      "urteil": "weg",
+      "grund": "Wortschatz aus dem Dialog (istayqaza aufwachen, istata'a koennen, 'amila arbeiten, wada'a stellen, munabbih Wecker). Zu istayqiz sagt der Lehrer nur 'ein Befehl', wie die Befehlsform gebildet wird, sagt er nicht."
+    },
+    "f41-1645": {
+      "urteil": "schon-regel",
+      "quelle": "mamnu-min-as-sarf-genitiv-01",
+      "grund": "Neue Woerter, dann 'ana musafirun ila Makkata': der Lehrer fragt, warum Makka hinter ila mit Fatha steht. Die Klasse antwortet: mamnu min as-sarf. Steht als eigene Regel im Bestand."
+    },
+    "f41-1815": {
+      "urteil": "schon-regel",
+      "quelle": "mamnu-min-as-sarf-genitiv-01",
+      "grund": "Schluss derselben Frage zu Makka, danach nur Uebersetzung des Dialogs (Gebet in Mekka und Medina) und das Verb rakiba."
+    },
+    "f41-1945": {
+      "urteil": "schon-regel",
+      "quelle": "adjektive-steigerung-akbar-01",
+      "grund": "as-salatu fi l-masjidi afdal: 'afdal ... wie akbar ... Superlativ'. Dieselbe Form wie akbar, sie bleibt auch hinter dem weiblichen as-salatu gleich; beides steht in der Regel. Dazu Wortschatz (rakiba, asif, intazara)."
+    },
+    "f41-2315": {
+      "urteil": "unbelegt",
+      "quelle": "Unterricht Folge 41 @ 22:35–23:33 · im Buch nur als Druckbild (Madina 1, S. 24, und Bayna Yadayk 1, S. 22: letztes Wort ohne Endung) · Schluessel Band 1 bis 3 ohne Aussage dazu",
+      "grund": "Der Lehrer (22:35): wenn man im Arabischen spricht und auf einem Wort aufhoert, hoert man mit Sukun auf, auch beim Lesen des Korans — hadha adhanu l-'asr, hayya bina ila l-masjid. Nur zur Uebung spricht die Klasse die Endung mit (l-'asri, l-masjidi), damit man den Fall sieht. Gesucht in Schluessel 1 (Vault-Notiz, alle 23 Lektionen), Band 2 und Band 3 nach Pause, Satzende, sukun, 'nicht ausgesprochen': kein Lehrsatz dazu. Im Bestand steht keine Regel. Der Rest der Stelle wendet harf jarr und Idafa an.",
+      "frage": "Dein Lehrer sagt in Folge 41: Hoerst du beim Sprechen auf einem Wort auf, faellt seine Endung weg — man sagt hayya bina ila l-masjid, nicht l-masjidi. Nur zum Ueben sprecht ihr die Endung mit. Deine Buecher drucken es am Satzende so, erklaeren es aber nicht, und die Schluesselbuecher schweigen dazu. Als Regel in die App?"
+    },
+    "f41-2445": {
+      "urteil": "schon-regel",
+      "quelle": "mamnu-min-as-sarf-genitiv-01",
+      "grund": "Frage eines Schuelers, warum die Woerter mit Fatha statt Kasra in Madina 1 so selten vorkamen; der Lehrer erklaert den Aufbau des Buches. Die Regel selbst steht im Bestand."
     }
   }
 }
