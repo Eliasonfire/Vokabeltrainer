@@ -293,6 +293,7 @@ const PRUEFER = [
   ['test-startseite.mjs', []],
   ['test-ueben.mjs', []],
   ['werkzeuge/pruefe-quiz.mjs', []],         // 21.12.2026: Übung „Quiz“
+  ['test-start-ohne-netz.mjs', []],         // 22.12.2026: die installierte App startet ohne Internet
   ['test-abschluss.mjs', []],
   /* 24.11.2026 — kein Knopf „Lernfortschritt zurücksetzen" (alle Karten auf Box 1). Elias, in der Talib-Sitzung:
      „das brauchen wir nicht, in keinen meiner apps“ und „Ja, raus“. Drei Störtests. */

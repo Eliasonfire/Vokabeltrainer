@@ -1172,7 +1172,7 @@ try {
          Diese eine Zeile ist bewusst „Vorrat zuerst“ und zählt hier nicht mit;
          für jeden ANDEREN Abruf gilt weiter: Netz zuerst. */
       const ohneVorratsZweig = fetchBlock.replace(/^.*AUS_DEM_VORRAT\.has[\s\S]*?\n\s*return;\n\s*\}\n/m, '');
-      const netzStellen = [ohneVorratsZweig.indexOf('fetch(new Request'), ohneVorratsZweig.indexOf('ausDemNetz(e.request, lauf)')].filter(i => i !== -1);
+      const netzStellen = [ohneVorratsZweig.indexOf('fetch(new Request'), ohneVorratsZweig.search(/ausDemNetz\(e\.request, lauf[,)]/)].filter(i => i !== -1);
       const iNetz  = netzStellen.length ? Math.min(...netzStellen) : -1;
       const iCache = ohneVorratsZweig.indexOf('caches.match');
       if (!/ZEITGRENZE_MS\s*=\s*\d+/.test(fetchBlock) || !/zuSpaet/.test(fetchBlock))

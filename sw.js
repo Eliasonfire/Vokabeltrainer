@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vokabeltrainer-v839';
+const CACHE_NAME = 'vokabeltrainer-v840';
 
 /* ⚠️ In diese Liste gehoeren KEINE Kommentare zwischen die Eintraege.
    validate.js liest sie zeilenweise und hat am 18.08.2026 einen erklaerenden
@@ -41,7 +41,6 @@ const CACHE_NAME = 'vokabeltrainer-v839';
    mehr. */
 const ASSETS = [
   './',
-  './index.html',
   './js/kern.js',
   './js/vokabelpaket.js',
   './js/buecher.js',
@@ -298,18 +297,26 @@ self.addEventListener('fetch', (e)=>{
   if (wirt === 'verses.quran.com' || wirt === 'mirrors.quranicaudio.com') return;
   const istSeite = e.request.mode === 'navigate';
   const fenster = istSeite ? e.resultingClientId : e.clientId;
+  const adresse = new URL(e.request.url);
+  /* Die Startseite liegt nur EINMAL im Vorrat, unter „./“ (22.12.2026, Claude; Elias: „Ja, in allen“). Die installierte App
+     öffnet ./index.html (start_url im Manifest), und Cloudflare leitet das auf „/“ weiter. Unter ./index.html lag darum
+     eine weitergeleitete Antwort im Vorrat; die nimmt der Browser beim Öffnen einer Seite nicht an, und ohne
+     Internet ging die App gar nicht auf (net::ERR_FAILED). Bewacht von test-start-ohne-netz.mjs. */
+  const eigen = adresse.origin === self.location.origin;
+  const vorratsSchluessel = (eigen && adresse.pathname.endsWith('/index.html'))
+    ? adresse.origin + adresse.pathname.slice(0, -'index.html'.length) : e.request;
 
   /* Dieses Fenster startet schon aus dem Vorrat (siehe ZEITGRENZE unten):
      alles Weitere auch von dort, ohne noch einmal zu warten. Nur wenn eine
      Datei im Vorrat fehlt, geht es doch ins Netz. */
   if (!istSeite && fenster && AUS_DEM_VORRAT.has(fenster)){
-    e.respondWith(caches.match(e.request).then(cached=> cached || ausDemNetz(e.request, { zuSpaet: false })));
+    e.respondWith(caches.match(vorratsSchluessel).then(cached=> cached || ausDemNetz(e.request, { zuSpaet: false }, vorratsSchluessel)));
     return;
   }
 
   const lauf = { zuSpaet: false, abbruch: new AbortController() };
-  const netz = ausDemNetz(e.request, lauf);
-  const ersatz = ()=> caches.match(e.request).then(cached=>{
+  const netz = ausDemNetz(e.request, lauf, vorratsSchluessel);
+  const ersatz = ()=> caches.match(vorratsSchluessel).then(cached=>{
     if (cached){
       if (fenster){
         if (AUS_DEM_VORRAT.size > 50) AUS_DEM_VORRAT.clear();
@@ -325,7 +332,7 @@ self.addEventListener('fetch', (e)=>{
     /* Nichts im Vorrat: dann bleibt nur das Netz, auch wenn es langsam ist.
        Bei einem Seitenaufruf ohne Netz und ohne Treffer wenigstens die
        Startseite zeigen statt des Browser-Fehlers. */
-    return netz.catch(()=> istSeite ? caches.match('./index.html') : Response.error());
+    return netz.catch(()=> istSeite ? caches.match('./') : Response.error());
   });
   e.respondWith(new Promise(fertig=>{
     const uhr = setTimeout(()=>{ lauf.zuSpaet = true; fertig(ersatz()); }, ZEITGRENZE_MS);
@@ -365,7 +372,7 @@ self.addEventListener('fetch', (e)=>{
 const ZEITGRENZE_MS = 3000;
 const AUS_DEM_VORRAT = new Set();
 
-function ausDemNetz(anfrage, lauf){
+function ausDemNetz(anfrage, lauf, schluessel){
   const signal = lauf.abbruch ? lauf.abbruch.signal : undefined;
   return fetch(new Request(anfrage, { cache: 'reload', signal })).then(resp=>{
     if (istAnmeldeAntwort(resp)){
@@ -373,14 +380,14 @@ function ausDemNetz(anfrage, lauf){
          Elias sich nie wieder anmelden. Bei allem anderen (Skripte, Daten)
          lieber die gecachte Fassung als HTML an einer JS-Adresse. */
       if (anfrage.mode === 'navigate') return resp;
-      return caches.match(anfrage).then(cached=> cached || resp);
+      return caches.match(schluessel).then(cached=> cached || resp);
     }
     if (!(resp && resp.status===200 && resp.type !== 'opaque')) return resp;
     return resp.arrayBuffer().then(inhalt=>{
       const ganz = new Response(inhalt, { status: resp.status, statusText: resp.statusText, headers: resp.headers });
       if (!lauf.zuSpaet){
         const clone = ganz.clone();
-        caches.open(CACHE_NAME).then(cache=>cache.put(anfrage, clone));
+        caches.open(CACHE_NAME).then(cache=>cache.put(schluessel, clone));
       }
       return ganz;
     });
