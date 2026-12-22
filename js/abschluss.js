@@ -74,7 +74,9 @@ function renderRundeFertig(){
   setze('rfGewusst', String(e.gewusst));
   setze('rfNeu', String(e.neu));
 
-  const serie = (typeof getStreak === 'function') ? (Number(getStreak().count) || 0) : 0;
+  const gespeichert = (typeof getStreak === 'function') ? (Number(getStreak().count) || 0) : 0;
+  /* Ist die Serie abgelaufen und der heutige Tag noch nicht geschafft, steht hier wie an der Flamme 1. */
+  const serie = (gespeichert > 0 && typeof serieAnzeigeZahl === 'function') ? serieAnzeigeZahl() : gespeichert;
   const zeile = document.getElementById('rfSerieZeile');
   if (zeile) zeile.hidden = serie < 1;
   setze('rfSerie', serie === 1 ? 'Erster Tag deiner Serie' : `${serie} Tage in Folge`);

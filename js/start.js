@@ -47,7 +47,7 @@ function renderHome(){
        : wartet > 0 ? zeile('Heute dran', `${wartet} warten noch`)
        : zeile('Heute dran'))
     : 'Alles erledigt für heute – super gemacht.';
-  zeigeSerie(getStreak().count);
+  zeigeSerie(serieAnzeigeZahl());
   renderStartWahl();
 
   /* ⚠️ `bekannteVokabeln()` statt `buchVokabeln()` seit dem 17.08.2026: die

@@ -26,7 +26,7 @@ function renderStats(){
      Erst die Ursache, dann die Kosmetik. [[erst_ursache_dann_zweite_massnahme]] */
   document.getElementById('statsGrid').innerHTML = `
     <div class="stat-card"><div class="v" data-count="${acc}" data-suffix="%">0%</div><div class="l">Trefferquote (in dieser App)</div></div>
-    <div class="stat-card"><div class="v" data-count="${getStreak().count}">0</div><div class="l">Tage am Stück <span aria-hidden="true">🔥</span></div></div>
+    <div class="stat-card"><div class="v" data-count="${serieAnzeigeZahl()}">0</div><div class="l">Tage am Stück <span aria-hidden="true">🔥</span></div></div>
   `;
   document.querySelectorAll('#statsGrid .v[data-count]').forEach(el=>{
     animateNumber(el, Number(el.dataset.count), el.dataset.suffix || '');
@@ -483,8 +483,9 @@ function renderUebungskalender(){
     if (lauf > laengste) laengste = lauf;
     vorher = t;
   }
-  const serie = Number(getStreak().count) || 0;
-  const rekord = Math.max(laengste, serie);
+  /* Dieselbe Zahl wie die Flamme oben; der Rekord behält die gespeicherte Serie, auch wenn sie abgelaufen ist. */
+  const serie = serieAnzeigeZahl();
+  const rekord = Math.max(laengste, serie, Number(getStreak().count) || 0);
   const heuteN = Number(tage[heute]) || 0;
 
   const saeule = t => {

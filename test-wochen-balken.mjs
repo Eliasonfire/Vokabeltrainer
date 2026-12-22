@@ -40,7 +40,7 @@ function lauf(tage, { ziel = 10, serie = 0 } = {}){
   const kasten = { innerHTML: '' };
   const c = { document: { getElementById: id => id === 'uebungskalender' ? kasten : null },
     getUebungstage: () => tage, todayStr: off => tagVon(off || 0), tagesDeckel: () => ziel,
-    getStreak: () => ({ count: serie }), Math, Number, Date, Object };
+    getStreak: () => ({ count: serie }), serieAnzeigeZahl: () => serie, Math, Number, Date, Object };
   vm.createContext(c);
   vm.runInContext(quelle + '\nrenderUebungskalender();', c);
   const h = kasten.innerHTML;

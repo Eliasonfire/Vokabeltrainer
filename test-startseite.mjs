@@ -76,7 +76,7 @@ for (const [name, h, s, b] of [
   ['Zahlen wieder auf dem Start', HTML.replace(' id="statsGrid"', '').replace('id="boxOverview"></div>', 'id="boxOverview"></div><div id="statsGrid"></div>'), START, BUECHER],
   ['Listen nicht zugeklappt', HTML.replace('<details class="start-mehr" id="statistikMehr">', '<div>'), START, BUECHER],
   ['Grenze drei Bücher weg', HTML, START.replace('if (buecher.length > 2)', 'if (buecher.length > 9)'), BUECHER],
-  ['renderHome ruft nicht', HTML, START.replace('  zeigeSerie(getStreak().count);\n  renderStartWahl();', '  zeigeSerie(getStreak().count);'), BUECHER]
+  ['renderHome ruft nicht', HTML, START.replace('  zeigeSerie(serieAnzeigeZahl());\n  renderStartWahl();', '  zeigeSerie(serieAnzeigeZahl());'), BUECHER]
 ]){
   if (h === HTML && s === START && b === BUECHER){ alleRot = false; console.log('  ✘ ' + name + ' — Störung griff nicht'); continue; }
   const n = laufe(h, s, b, true);

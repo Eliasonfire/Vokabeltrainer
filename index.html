@@ -5898,9 +5898,8 @@ body[data-wurzelfarbe="aus"]    .wz-ar .fm{color:var(--text);text-shadow:none;}
 /* Ohne die Talib-Namen, die es hier nicht gibt (Farbmischer, Stimmen-Anleitung, Suchbild); gemeldet von
    klassen-ohne-fundstelle.mjs. */
 
-/* ----- Stil-Schicht · Flamme ohne Null (24.11.2026, aus Talib f6a843c): bei Serie 0 steht keine Zahl neben der
-   Flamme, und die Flamme ist grau, bis der erste Lerntag sie anzündet (zeigeSerie() in js/kern.js). Elias zur
-   Liste der Unterschiede: „übernimm das in allen apps“. ----- */
+/* ----- Stil-Schicht · Flamme, bevor die Zahl da ist: grau und ohne Zahl. Das Skript hinter der Leiste und zeigeSerie()
+   (js/kern.js) nehmen „leer“ sofort weg; die Flamme zeigt immer mindestens 1 (Elias, 22.12.2026). ----- */
 .streak.leer #streakCount{display:none;}
 .streak.leer .streak-flame{filter:grayscale(1);opacity:.6;}
 
@@ -6122,7 +6121,7 @@ body[data-wurzelfarbe="aus"]    .wz-ar .fm{color:var(--text);text-shadow:none;}
     </button>
   </header>
   <!-- KOPFLEISTE SOFORT: Anfang (erzeugt von Werkzeuge/kopfleiste-sofort.py) -->
-<script>(function(){try{var d=document,h=function(k){try{return JSON.parse(localStorage.getItem(k)||'null')||{};}catch(e){return {};}},n=Math.max(0,Math.floor(Number(h('vt_streak').count)||0));if(n>0){d.getElementById('streakCount').textContent=n;d.getElementById('streakBadge').classList.remove('leer');}}catch(e){}})();</script>
+<script>(function(){try{var d=document,h=function(k){try{return JSON.parse(localStorage.getItem(k)||'null')||{};}catch(e){return {};}},s=h('vt_streak'),n=Math.max(1,Math.floor(Number(s.count)||0)),t=new Date();t.setHours(t.getHours()-8);if((Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())-Date.parse(s.last))/864e5-1>=2)n=1;d.getElementById('streakCount').textContent=n;d.getElementById('streakBadge').classList.remove('leer');}catch(e){}})();</script>
 <!-- KOPFLEISTE SOFORT: Ende -->
 
   <main id="main">

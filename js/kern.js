@@ -3761,17 +3761,33 @@ function touchStreak(){
   }
   return s;
 }
-/* Die Flamme oben in der Leiste (24.11.2026, aus Talib f6a843c). Bei Serie 0 steht KEINE Zahl daneben, und die
-   Flamme ist grau, bis der erste Lerntag sie anzündet. Elias zur Liste der Unterschiede (Punkt 14, Flamme ohne
-   0): „übernimm das in allen apps“. Die EINE Stelle, die Zahl und Aussehen setzt — touchStreak() und
-   renderHome() rufen sie. Bewacht von test-serie-flamme.mjs. */
+/* Die Flamme oben in der Leiste. Die EINE Stelle, die Zahl und Aussehen setzt — touchStreak() und renderHome() rufen
+   sie. Sie brennt immer und zeigt mindestens 1; „leer“ (grau, ohne Zahl) steht nur in der Seite, bis das Skript hinter
+   der Leiste die Zahl einträgt. Bis 22.12.2026 war sie bei Serie 0 grau und ohne Zahl. Bewacht von
+   test-serie-flamme.mjs. */
 function zeigeSerie(anzahl){
   const badge = document.getElementById('streakBadge');
   const zahl = document.getElementById('streakCount');
-  const n = Math.max(0, Math.floor(Number(anzahl) || 0));
-  if (zahl) zahl.textContent = n > 0 ? String(n) : '';
-  if (badge) badge.classList.toggle('leer', n < 1);
+  const n = Math.max(1, Math.floor(Number(anzahl) || 0));
+  if (zahl) zahl.textContent = String(n);
+  if (badge) badge.classList.remove('leer');
 }
+/* Die Zahl, die die Flamme zeigt: die Serie, aber mindestens 1. Elias, 22.12.2026: „ich will das in all meinen apps die flamme immer mindestens auf 1 ist auch wenn ich nichts
+   geübt habe und das wenn meine zeit abgelaufen ist und ich nichts gelernt habe das die flamme wieder runter geht beim
+   nächsten mal öffenen all meiner apps“.
+   Abgelaufen ist die Zeit genau dann, wenn touchStreak() neu bei 1 anfinge: ein ausgelassener Tag ist verziehen (Elias,
+   14.09.2026), ab zwei steht 1 da. Am Speicher ändert die Anzeige nichts. Dieselbe Grenze steht im Skript hinter der
+   Leiste (Werkzeuge/kopfleiste-sofort.py). */
+const SERIE_AUS_AB = 2;
+function serieAnzeigeZahl(){
+  const s = getStreak() || {};
+  const n = Math.max(1, Math.floor(Number(s.count) || 0));
+  const tagNr = t => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(t)); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) / 864e5 : NaN; };
+  const fehlend = tagNr(todayStr(0)) - tagNr(s.last) - 1;
+  return fehlend >= SERIE_AUS_AB ? 1 : n;
+}
+/* Eine installierte App wird beim Öffnen oft nur wieder nach vorn geholt, nicht neu geladen. */
+document.addEventListener('visibilitychange', () => { if (!document.hidden) zeigeSerie(serieAnzeigeZahl()); });
 /* ⛔ Hier stand bis zum 14.09.2026 `gnadeVerfuegbar(s, heute)` — die Pruefung
    auf sieben Tage Abstand zum letzten Gnadentag. Sie ist ersatzlos entfallen,
    weil Elias die Sperrfrist aufgehoben hat (Begruendung oben bei
