@@ -1035,6 +1035,7 @@ const PRUEFER = [
   /* 19.12.2026 — vor jeder neuen Regel kommt einmal ihre Karte (uebungErstRegel). Elias: „mach so bei allen
      apps“. Alle Aufgaben durch renderUebung(), dazu der Weg über die Zurück-Taste; vier Störproben. */
   ['werkzeuge/pruefe-erst-regel.mjs', []],
+  ['werkzeuge/pruefe-regelkarte-zahl.mjs', []], // 23.12.2026: wie oft die Regelkarte kommt (Elias)
   ['werkzeuge/satzmodus-durchspielen.mjs', ['--teil', '1', '--je', '8', '--port', '8394']],
   ['werkzeuge/satzmodus-durchspielen.mjs', ['--stoertest', '--teil', '1', '--je', '5', '--nur', 'satz-bauen,uebersetzen', '--port', '8395']],
   /* 18.12.2026 — im Satzmodus liegt nach einer falschen Antwort nichts unter oder über den festen Knöpfen,

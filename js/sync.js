@@ -36,6 +36,8 @@ const SYNC_SCHLUESSEL = [
      'vt_streak': Elias uebt auf Handy UND Tablet, und ein Kalender, der nur
      die Tage EINES Geraets kennt, zeigt Luecken, die es nie gab. */
   'vt_uebungstage',
+  /* Wie oft jede Regel im Satzmodus drankam (23.12.2026, Regelkarte jedes n-te Mal): je Regel die größere Zahl. */
+  'vt_regelkarteZahl',
   /* ⭐ Q3 (08.09.2026): die Trefferquote je Wort. Sie gehoert hierher aus
      genau demselben Grund wie vt_uebungstage darueber — er uebt auf Handy UND
      Tablet, und die Interferenzfrage ist nur an der SUMME beider beantwortbar.
@@ -1052,7 +1054,7 @@ function fuehreZusammen(fern){
       return;
     }
 
-    if (k === 'vt_uebungstage'){
+    if (k === 'vt_uebungstage' || k === 'vt_regelkarteZahl'){
       try {
         const a = JSON.parse(hierRoh) || {}, b = JSON.parse(dortRoh) || {};
         const raus = Object.assign({}, a);

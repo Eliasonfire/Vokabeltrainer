@@ -4221,11 +4221,37 @@ function uebungKarteGezeigt(id){
   v['regel:' + id] = todayStr(0);
   LS.set(UEBUNG_VORGESTELLT, v);
 }
+/* ⭐⭐ WIE OFT DIE REGELKARTE KOMMT (23.12.2026)
+   Elias: „dass vor jeder Übung, beziehungsweise vor jeder Aufgabe im Satzmodus, dass mir jedes Mal die Regel davor angezeigt
+   werden soll“, einstellbar in allen Apps: „immer nur die Regelkarte jedes zweite Mal … jedes dritte Mal oder auch Benutzer
+   definiert. Oder dass wir sagen, die ersten 10 Mal zeigen wir immer und danach nicht mehr.“ An in jeder App, „die einzige
+   Ausnahme … ist der Vokabeltrainer“. „Aus“ heißt, von ihm gewählt: „Jede Regel einmal“, also wie vor dem 23.12.2026.
+   Gezählt wird je Regel (er fragte „welche findest du besser?“, das hat Claude entschieden).
+   SETTINGS.regelKarte: Zahl n = jedes n-te Mal, 'erste10', 'aus'. Einstellung: zeigeRegelKarteWahl(), js/einstellungen.js. */
+const REGELKARTE_VORGABE = 'aus';
+const REGELKARTE_ZAHL = 'vt_regelkarteZahl';   /* { <Regel>: wie oft eine Aufgabe zu ihr drankam } */
+let REGELKARTE_ZULETZT = null;
+function regelKarteWahl(){
+  const w = String((typeof SETTINGS === 'object' && SETTINGS && SETTINGS.regelKarte) || REGELKARTE_VORGABE);
+  return /^(aus|erste10|[1-9]\d?)$/.test(w) ? w : REGELKARTE_VORGABE;
+}
+function regelKarteNachZahl(a, liste, wahl){
+  if (REGELKARTE_ZULETZT === a) return false;       /* dieselbe Aufgabe, nur neu gezeichnet */
+  REGELKARTE_ZULETZT = a;
+  const zahl = LS.get(REGELKARTE_ZAHL, {}) || {}, mal = id => Number(zahl[id]) || 0;
+  const zeig = liste.filter(id => wahl === 'erste10' ? mal(id) < 10 : mal(id) % Number(wahl) === 0);
+  for (const id of liste) zahl[id] = mal(id) + 1;
+  LS.set(REGELKARTE_ZAHL, zahl);
+  if (!zeig.length) return false;
+  oeffneRegelKarte(zeig[0], 'ansehen', { reihe: zeig });
+  return true;
+}
 function uebungErstRegel(a, jetzt){
   const liste = uebungKarten(a);
   if (!liste.length || typeof oeffneRegelKarte !== 'function') return false;
   const v = LS.get(UEBUNG_VORGESTELLT, {}) || {}, id = a.modus.id;
-  if (v['uebung:' + id]) return false;
+  const wahl = regelKarteWahl();
+  if (wahl === 'aus' && v['uebung:' + id]) return false;
   /* ⛔ Beim Betreten des Satzmodus startet „Gemischt“ noch während showScreen() läuft; der Eintrag des Satzmodus im
      Verlauf fehlt dann noch. Sofort geöffnet, hinge die Karte am Eintrag von „Üben“, und Zurück verließe den Satzmodus
      (gefunden in der Deutsch-App, 18.12.2026). Darum dann erst im nächsten Schritt, mit der Aufgabe, die DANN dasteht. */
@@ -4233,6 +4259,11 @@ function uebungErstRegel(a, jetzt){
   if (!jetzt && schirm && schirm !== 'sentences'){
     setTimeout(() => { if (UEB.modus && !UEB.beantwortet) uebungErstRegel(uebungAktuell(), true); }, 0);
     return false;
+  }
+  if (wahl !== 'aus'){
+    v['uebung:' + id] = todayStr(0);
+    LS.set(UEBUNG_VORGESTELLT, v);
+    return regelKarteNachZahl(a, liste, wahl);
   }
   const stand = (typeof UEBUNG_STAND === 'object' && UEBUNG_STAND) ? UEBUNG_STAND[id] : null;
   /* Wer vor „Welcher Fall?“ oder „Welche Endung?“ die Karte zum einzelnen Wort bekam, sieht einmal die richtigen, auch

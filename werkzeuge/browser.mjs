@@ -104,6 +104,8 @@ export async function oeffneApp({ breite = 375, hoehe = 812, pfad = '/' } = {}) 
     await sende('Page.navigate', { url: 'http://localhost:' + PORT + p });
     await bisDa(() => ereignisse.includes('geladen'), 20000, 'Seite lädt');
     await bisDa(() => rechne(`typeof showScreen === 'function' && document.readyState === 'complete'`).catch(() => false), 20000, 'App bereit');
+    /* Regelkarte vor jeder Aufgabe (23.12.2026) hier aus, wie es vorher war; pruefe-regelkarte-zahl.mjs prüft die Vorgabe. */
+    await rechne(`(typeof regelKarteWahl === 'function' && (SETTINGS.regelKarte = 'aus'), 1)`);
   }
   async function schliessen() {
     try { await sende('Browser.close'); } catch (e) { /* Browser schon zu: dann gibt es nichts mehr zu schließen */ }

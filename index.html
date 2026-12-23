@@ -7811,6 +7811,27 @@ Teil 3</span>
           <option value="box">Nach Box</option>
         </select>
       </div>
+
+      <!-- 23.12.2026, Elias: Regelkarte vor jeder Aufgabe im Satzmodus, Häufigkeit wählbar (regelKarteWahl in js/uebung.js). -->
+      <div class="setting-row">
+        <div>
+          <div class="setting-title">Regel vor der Aufgabe</div>
+          <div class="setting-sub">Im Satzmodus kommt zuerst die Karte mit der Regel. Eigene Zahl 5: jedes fünfte Mal. Aus: jede Regel nur einmal.</div>
+        </div>
+        <div class="sitzung-wahl">
+          <select id="regelKarteSelect" class="select-input" aria-label="Wie oft die Regel vor der Aufgabe kommt">
+            <option value="1">Jedes Mal</option>
+            <option value="2">Jedes zweite Mal</option>
+            <option value="3">Jedes dritte Mal</option>
+            <option value="eigen">Eigene Zahl …</option>
+            <option value="erste10">Die ersten 10 Mal</option>
+            <option value="aus">Aus</option>
+          </select>
+          <input id="regelKarteEigen" class="select-input sitzung-eigen" type="number"
+                 inputmode="numeric" min="1" max="99" step="1" hidden
+                 aria-label="Jedes wievielte Mal die Regel kommt">
+        </div>
+      </div>
       <!-- ⭐ Der Tagesdeckel (07.09.2026). Elias: „das ist gut" — und sein
            Argument: „wenn die runden durchschnittlich 15 min dauern und ich
            dann weiß das sie wirklich ewig dauern dann ist doch auch nicht gut

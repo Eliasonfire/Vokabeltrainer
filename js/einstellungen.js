@@ -15,6 +15,7 @@ function renderSettings(){
   if (typeof zeigeHoerZiel === 'function') zeigeHoerZiel();
   if (typeof zeigeSatzZielAutomatisch === 'function') zeigeSatzZielAutomatisch();
   document.getElementById('directionSelect').value = SETTINGS.direction || 'ar-de';
+  zeigeRegelKarteWahl();
   zeigeRichtungHinweis();
   document.getElementById('toggleTippen').classList.toggle('on', !!SETTINGS.tippenAbBox4);
   /* An ist er nur nach SEINEM Klick (=== true): ein fehlender Eintrag heißt aus. */
@@ -809,6 +810,34 @@ if (hoerZielFeld){
 /* ⛔ Hier hingen die drei Horcher der Sitzungsgröße (Auswahl, Zahlenfeld,
    Verlassen). Sie sind am 22.09.2026 mit der Einstellung selbst entfernt
    worden; die Begründung steht oben, wo die Funktionen standen. */
+/* Regel vor der Aufgabe im Satzmodus (23.12.2026, regelKarteWahl() in js/uebung.js). */
+function zeigeRegelKarteWahl(){
+  const wahl = document.getElementById('regelKarteSelect'), feld = document.getElementById('regelKarteEigen');
+  if (!wahl || !feld || typeof regelKarteWahl !== 'function') return;
+  const wert = regelKarteWahl(), fest = [...wahl.options].some(o => o.value === wert);
+  wahl.value = fest ? wert : 'eigen';
+  feld.hidden = fest;
+  if (!fest) feld.value = wert;
+}
+function setzeRegelKarteWahl(wert){
+  if (!/^(aus|erste10|[1-9]\d?)$/.test(String(wert))) return;
+  SETTINGS.regelKarte = String(wert);
+  saveSettings();
+}
+(function(){
+  const wahl = document.getElementById('regelKarteSelect'), feld = document.getElementById('regelKarteEigen');
+  if (!wahl || !feld) return;
+  wahl.addEventListener('change', () => {
+    feld.hidden = wahl.value !== 'eigen';
+    if (wahl.value !== 'eigen'){ setzeRegelKarteWahl(wahl.value); return; }
+    if (!feld.value) feld.value = '5';
+    setzeRegelKarteWahl(feld.value);
+    feld.focus(); feld.select();
+  });
+  feld.addEventListener('input', () => setzeRegelKarteWahl(Math.round(Number(feld.value))));
+  feld.addEventListener('blur', zeigeRegelKarteWahl);
+})();
+
 document.getElementById('directionSelect').addEventListener('change', (e)=>{
   SETTINGS.direction = e.target.value;
   saveSettings();
@@ -883,6 +912,7 @@ const SICHERUNGS_SCHLUESSEL = [
   'vt_regelStand',    /* Fortschritt in den Grammatikregeln */
   'vt_uebungStand',   /* laufende Uebung */
   'vt_uebungVorgestellt', /* welche Regel im Satzmodus schon ihre Karte gezeigt hat (uebungErstRegel) */
+  'vt_regelkarteZahl', /* wie oft jede Regel im Satzmodus drankam (regelKarteNachZahl) */
   'vt_quoteTage',     /* Tage der Tagesquote */
   'vt_wortQuote',     /* Wortquote */
   'vt_einzeln_frei',  /* einzeln freigeschaltete Woerter — steht nirgends sonst */

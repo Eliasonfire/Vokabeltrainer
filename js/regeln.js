@@ -846,9 +846,10 @@ function rkReiheZeichnen(box){
   const marken = box.querySelector('.wk-marken');
   if (marken) marken.innerHTML = viele ? `<span class="chip rk-zaehler">${pos + 1} von ${ids.length}</span>` : '';
   const kopf = box.querySelector('.wk-kopfzeile');
-  if (kopf) kopf.insertAdjacentHTML('afterend', `<div class="rk-klein">Neue Übung: Lies zuerst ${viele ? 'diese Regeln' : 'diese Regel'}.</div>`);
+  if (kopf && (typeof regelKarteWahl !== 'function' || regelKarteWahl() === 'aus')) kopf.insertAdjacentHTML('afterend', `<div class="rk-klein">Neue Übung: Lies zuerst ${viele ? 'diese Regeln' : 'diese Regel'}.</div>`);
   box.insertAdjacentHTML('beforeend', `<div class="rk-reihe">
-    ${pos > 0 || fremd ? '<button class="btn btn-secondary" type="button" data-rkreihe="-1">Zurück</button>' : ''}
+    ${pos > 0 || fremd ? '<button class="btn btn-secondary" type="button" data-rkreihe="-1">Zurück</button>'
+      : !letzte && regelKarteWahl() !== 'aus' ? '<button class="btn btn-secondary" type="button" data-rkreihe="99">Zur Übung</button>' : ''}
     <button class="btn btn-primary" type="button" data-rkreihe="1">${letzte ? 'Zur Übung' : 'Weiter'}</button></div>`);
 }
 function rkReiheWeiter(schritt){
