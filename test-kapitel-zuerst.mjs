@@ -238,7 +238,7 @@ function ersetze(quelle, alt, neu, wo){
 }
 const STOER = [
   { name: 'S1 die Reihenfolge wieder nur nach dem Tag des Eintrags', muss: ['R1', 'R2'],
-    kern: q => ersetze(q, "  const an = (typeof ankunftMs === 'function') ? ankunftMs : (w => Date.parse(tag(w) + 'T00:00:00') || 0);", "  const an = (w => Date.parse(tag(w) + 'T00:00:00') || 0);", 'S1') },
+    kern: q => ersetze(q, "  const anVon = (typeof ankunftMs === 'function') ? ankunftMs : (w => Date.parse(tag(w) + 'T00:00:00') || 0);", "  const anVon = (w => Date.parse(tag(w) + 'T00:00:00') || 0);", 'S1') },
   { name: 'S2 das Speichern merkt ein neues Kapitel nicht', muss: ['R2', 'R3'],
     kern: q => ersetze(q, "  if (typeof kapitelNeuAngehakt === 'function') kapitelNeuAngehakt(alt);\n", '', 'S2') },
   { name: 'S3 beim allerersten Mal bekommen alle Kapitel „jetzt"', muss: ['R4', 'R6'],

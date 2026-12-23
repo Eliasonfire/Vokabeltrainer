@@ -15,7 +15,11 @@ function alleSaetze(){
   /* Ohne Gegenwartskarten (30.11.2026, wie in Talib): ihr Satz ist oft der Satz des Verbs und stünde sonst zweimal da. */
   const ausVokabeln = VOCAB_DATA.filter(w=>w.sentAr && !w.istGegenwart);
   const ausLehrbuch = (typeof LEHRBUCH_SAETZE!=='undefined') ? LEHRBUCH_SAETZE : [];
-  return ausVokabeln.concat(ausLehrbuch, laengereSaetze()).filter(nichtVorausgeschrieben);
+  /* Die Karten einmal nach Kennung geordnet: vorher suchte nichtVorausgeschrieben() für jeden Satz alle Karten ab (23.12.2026,
+     Elias: „guck wo man das noch machen kann ohne qualitätsverlust“). Bei doppelter Kennung gilt wie bei find() die erste. */
+  const karten = new Map();
+  for (const v of VOCAB_DATA) if (!karten.has(v.id)) karten.set(v.id, v);
+  return ausVokabeln.concat(ausLehrbuch, laengereSaetze()).filter(s => nichtVorausgeschrieben(s, karten));
 }
 
 /* ⭐ Längere Sätze, die zu keiner Vokabel gehören (16.09.2026). Elias: „hier
@@ -50,7 +54,7 @@ function laengereSaetze(){
    Deshalb faellt ein Satz nur weg, wenn sein Wort in EINEM BUCH liegt, das er
    lernt, und dort in einem Kapitel VOR ihm liegt. Saetze aus Buechern ohne
    eigene Auswahl bleiben unangetastet. */
-function nichtVorausgeschrieben(s){
+function nichtVorausgeschrieben(s, karten){
   if (typeof istBekannt !== 'function') return true;
   /* ⛔ LEHRBUCHSAETZE BLEIBEN IMMER. Erster Anlauf hat sie mitgefiltert und
      dabei vier Saetze aus Kapitel 12 weggenommen (mb1-63-1, mb1-63-2,
@@ -66,7 +70,7 @@ function nichtVorausgeschrieben(s){
      Der Fall, um den es hier geht, ist ein anderer: von der Routine im
      Fenster +3 VORAUSGESCHRIEBENE Saetze zu Buchvokabeln. Nur die. */
   if (s.seite !== undefined) return true;
-  const w = VOCAB_DATA.find(v => v.id === s.id);
+  const w = karten ? karten.get(s.id) : VOCAB_DATA.find(v => v.id === s.id);
   if (!w) return true;
   /* ⛔⛔ DER SATZ EINER KARTE ERST, WENN ER DIE KARTE SCHON GESEHEN HAT (20.10.2026).
      Elias: „du sollst sichergehen, dass ich wirklich nur die vokabeln dran genommen werden auch
@@ -261,9 +265,13 @@ function geschichteWahl(w, ziel, geschichteId){
     if (gesehen.has(t) || kerne.has(k) || imSatz.has(t)) return;
     gesehen.add(t); kerne.add(k); kand.push(z);
   };
-  const liste = geschichteSaetze(geschichteId);
-  liste.forEach(s => { if (s !== w) nimm(geschichteLuecke(s)); });
-  liste.forEach(s => { if (s !== w) geschichteRede(s).split(/\s+/).map(ohnePunkt).filter(x => geschichteKarte(x)).forEach(nimm); });
+  /* Während uebungenAufbauen() läuft, werden Sätze, Lücken und bekannte Wörter der Geschichte einmal je Satz geholt statt für
+     jede Aufgabe neu (`bau`, 23.12.2026). Außerhalb davon wird wie immer frisch gerechnet. */
+  const bau = geschichteWahl.bau;
+  const einmal = (m, k, tu) => { if (!bau) return tu(); if (!bau[m].has(k)) bau[m].set(k, tu()); return bau[m].get(k); };
+  const liste = einmal('saetze', geschichteId, () => geschichteSaetze(geschichteId));
+  liste.forEach(s => { if (s !== w) nimm(einmal('luecke', s, () => geschichteLuecke(s))); });
+  liste.forEach(s => { if (s !== w) einmal('worte', s, () => geschichteRede(s).split(/\s+/).map(ohnePunkt).filter(x => geschichteKarte(x))).forEach(nimm); });
   const andere = kand.map((z, i) => ({ z, p: geschichteAehnlich(ziel, z), i }))
     .sort((a, b) => b.p - a.p || a.i - b.i).map(x => x.z);
   const wahl = [ziel].concat(andere.slice(0, 3));
@@ -892,10 +900,17 @@ function ohneTaschkil(s){ return (s||'').replace(/[ً-ْٰـ]/g,''); }
    und die angeschriebenen Partikeln اَلْ, وَ und فَ abziehen, bevor verglichen
    wird. */
 function wortKern(s){
-  return ohneTaschkil(s)
+  const merk = wortKern.m || (wortKern.m = new Map());   /* je Wort einmal umgerechnet (23.12.2026) */
+  let r = merk.get(s);
+  if (r === undefined){
+    if (merk.size > 30000) merk.clear();
+    r = ohneTaschkil(s)
     .replace(/[.،؟!«»:]/g, '')
     .replace(/^[وف]/, '')
     .replace(/^ال/, '');
+    merk.set(s, r);
+  }
+  return r;
 }
 
 function verwandteSatzPlaetze(w){

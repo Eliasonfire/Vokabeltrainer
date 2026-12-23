@@ -221,8 +221,10 @@ function koranListe(){
 function koranBuchInfo(){
   const l = koranListe();
   if (!l.length) return null;
+  const f = koranBuchInfo;   /* die feste Liste einmal durchzählen, nicht bei jeder Frage nach den Büchern */
+  if (f.liste !== l || f.zahl !== l.length){ f.liste = l; f.zahl = l.length; f.kapitel = l.reduce((m, e) => Math.max(m, Number(e.kap) || 0), 0); }
   return { slug: KORAN_BUCH, vokabeln: l.length,
-           kapitel: l.reduce((m, e) => Math.max(m, Number(e.kap) || 0), 0),
+           kapitel: f.kapitel,
            datei: 'koran-haeufig-data.js' };
 }
 /* Die Karten der Gruppe, so wie ein Buch sie liefert. `koranRang` trägt den Platz
@@ -279,8 +281,10 @@ function namenListe(){
 function namenBuchInfo(){
   const l = namenListe();
   if (!l.length) return null;
+  const f = namenBuchInfo;   /* die feste Liste einmal durchzählen, nicht bei jeder Frage nach den Büchern */
+  if (f.liste !== l || f.zahl !== l.length){ f.liste = l; f.zahl = l.length; f.kapitel = l.reduce((m, e) => Math.max(m, Number(e.kap) || 0), 0); }
   return { slug: NAMEN_BUCH, vokabeln: l.length,
-           kapitel: l.reduce((m, e) => Math.max(m, Number(e.kap) || 0), 0),
+           kapitel: f.kapitel,
            datei: 'namen-allahs-data.js' };
 }
 /* Die Karten der Gruppe. Umschrift und Beleg stehen in `note` — die Lernkarte zeigt sie dort; kommt
@@ -802,9 +806,10 @@ function koranKartenEinordnen(){
    fehlte der Gruppe genau das Wort, das er schon kann. Gelesen von istBekannt() und
    passtZurAuswahl() in js/kern.js. */
 function koranVertritt(w){
-  if (!w || w.book === KORAN_BUCH || !KORAN_KARTE.size || !buchGewaehlt(KORAN_BUCH)) return false;
+  if (!w || w.book === KORAN_BUCH || !KORAN_KARTE.size) return false;
+  /* Erst nachsehen, ob es überhaupt so eine Karte ist, dann die Bücher fragen: das trifft nur wenige (23.12.2026). */
   const e = KORAN_KARTE.get(String(w.id));
-  if (!e) return false;
+  if (!e || !buchGewaehlt(KORAN_BUCH)) return false;
   const stuecke = kapitelAuswahl(KORAN_BUCH);
   return !stuecke.length || stuecke.map(Number).indexOf(Number(e.kap)) >= 0;
 }

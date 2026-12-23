@@ -1905,11 +1905,19 @@ const DUB_HARAKA_ENDE = /[\u064B-\u0652]$/;
    Deshalb: ist eines der beiden W\u00F6rter eine Partikel (type 'particle' \u2014 so
    f\u00FChren Buch und Fachbegriffe die Pronomen), wird MIT Endung verglichen. */
 function dubForm(x, endungBehalten){
+  /* Je Wort einmal gerechnet: beim Start wird jede eigene Karte mit jeder Buchkarte verglichen, das waren über zwei Drittel der
+     Startzeit (gemessen 23.12.2026). */
+  const merk = endungBehalten ? (dubForm.mit || (dubForm.mit = new Map())) : (dubForm.ohne || (dubForm.ohne = new Map()));
+  const da = merk.get(x);
+  if (da !== undefined) return da;
+  if (merk.size > 60000) merk.clear();
   const s = String(x == null ? '' : x).normalize('NFC')
     .replace(/\u0640/g, '')
     .replace(/[\u0622\u0623\u0625\u0671]/g, '\u0627')
     .trim();
-  return endungBehalten ? s : s.replace(DUB_HARAKA_ENDE, '');
+  const form = endungBehalten ? s : s.replace(DUB_HARAKA_ENDE, '');
+  merk.set(x, form);
+  return form;
 }
 /* ⛔⛔ DER ARTIKEL GEHÖRT NICHT ZUM WORT (16.09.2026)
    Seine eigene Karte أَلْمُهَنْدِسٌ „Ingenieur" (arabicroots, viermal beantwortet) und
@@ -1926,13 +1934,17 @@ function dubForm(x, endungBehalten){
    nicht bei Verben (اِلْتَقَى ist Stamm VIII) — das entscheiden die Aufrufer über
    `artikelWeg`. [[allgemeine_regel_statt_listeneintrag]] */
 function dubOhneArtikel(x){
+  const merk = dubOhneArtikel.m || (dubOhneArtikel.m = new Map()), da = merk.get(x);
+  if (da !== undefined) return da;
+  if (merk.size > 60000) merk.clear();
+  const merke = form => { merk.set(x, form); return form; };
   const s = String(x == null ? '' : x).normalize('NFC').replace(/\u0640/g, '');
   const m = /^[\u0627\u0623\u0625\u0671][\u064E\u064F\u0650]?\u0644(\u0652?)([\u0621-\u064A])([\u064B-\u0652\u0670]*)/.exec(s);
-  if (!m) return s;
+  if (!m) return merke(s);
   const sonne = m[3].indexOf('\u0651') >= 0;
-  if (!m[1] && !sonne) return s;
+  if (!m[1] && !sonne) return merke(s);
   const rest = m[2] + m[3].replace('\u0651', '') + s.slice(m[0].length);
-  return rest.replace(/[\u064B-\u0652\u0670]/g, '').length >= 2 ? rest : s;
+  return merke(rest.replace(/[\u064B-\u0652\u0670]/g, '').length >= 2 ? rest : s);
 }
 function dubGleich(a, b, endungBehalten, artikelWeg){
   const f = v => dubForm(artikelWeg ? dubOhneArtikel(v) : v, endungBehalten);
@@ -3937,12 +3949,19 @@ const WORTFELD_TRENNER = /[^A-Za-zÀ-ÿ]+/;
    falsche Einordnung ist schlimmer als eine fehlende, weil man ihr glaubt;
    Komposita gehoeren deshalb ausgeschrieben in die Tabelle. */
 function wortfeldTreffer(text, woerter){
-  const teile = String(text || '').toLowerCase().split(WORTFELD_TRENNER).filter(Boolean);
-  return woerter.some(roh => {
-    const suche = roh.toLowerCase();
-    if (suche.endsWith('*')) return teile.some(t => t.startsWith(suche.slice(0, -1)));
-    return teile.includes(suche);
-  });
+  /* Seit 23.12.2026 werden die Suchwörter eines Feldes und der Text der letzten Karte nur einmal zerlegt: die Wortfelder fragen
+     jede Karte hintereinander nach jedem Feld. Verglichen wird wie vorher, ganz oder mit Stern am Ende. */
+  const m = wortfeldTreffer;
+  if (!m.felder) m.felder = new WeakMap();
+  let f = m.felder.get(woerter);
+  if (!f || f.zahl !== woerter.length){
+    const klein = woerter.map(roh => roh.toLowerCase());
+    f = { zahl: woerter.length, ganz: new Set(klein.filter(x => !x.endsWith('*'))), anfang: klein.filter(x => x.endsWith('*')).map(x => x.slice(0, -1)) };
+    m.felder.set(woerter, f);
+  }
+  const t = String(text || '');
+  if (m.text !== t){ m.text = t; m.teile = t.toLowerCase().split(WORTFELD_TRENNER).filter(Boolean); }
+  return m.teile.some(x => f.ganz.has(x) || f.anfang.some(a => x.startsWith(a)));
 }
 
 /* Steht dieses Wort buchstabengenau in einer Formenliste? */
@@ -4306,7 +4325,9 @@ function neueZuerst(liste){
      Tag des Eintrags ODER, wenn später, der Zeitpunkt, zu dem er ihr Kapitel
      freigeschaltet hat (ankunftMs() unten). Der typeof-Test hält Prüfstände
      lauffähig, die nur diese Funktion aus dem Quelltext schneiden. */
-  const an = (typeof ankunftMs === 'function') ? ankunftMs : (w => Date.parse(tag(w) + 'T00:00:00') || 0);
+  const anVon = (typeof ankunftMs === 'function') ? ankunftMs : (w => Date.parse(tag(w) + 'T00:00:00') || 0);
+  /* Je Karte einmal ausgerechnet, nicht bei jedem Vergleich (23.12.2026). */
+  const anW = new Map(neu.map(w => [w, anVon(w)])), an = w => anW.get(w);
   /* Bei gleicher Ankunft (der Zeitpunkt des Freischaltens ist unbekannt): im
      selben Buch das SPÄTER angehakte Kapitel zuerst — kapitelRang() unten. */
   /* ⚠️ Erst nach dem Buch, dann nach dem Rang: ein Vergleich, der nur im
@@ -4809,9 +4830,11 @@ function lerngruppeHeute(pool, neu, gruppe, platz1, beitritt){
     const sgBox = w => (PROGRESS[String(w.plVon || w.dualVon || w.gwVon || '')] || {}).box || 1;
     /* Mit „Freischalten“ vorgeholt: vor allen anderen neuen Wörtern, auch eine Mehrzahl (19.12.2026, vorgeholt()). */
     const gewollt = w => typeof vorgeholt === 'function' && vorgeholt(w);
+    /* Einmal gebaut statt bei jedem Vergleich; ordnet genau wie localeCompare('…', 'de', { numeric: true }) (23.12.2026). */
+    const nachNummer = new Intl.Collator('de', { numeric: true }).compare;
     const plW = kand.filter(w => pluralwort(w) && !p(w).zurueck && !gewollt(w)).sort((a, b) => (sgBox(b) - sgBox(a))
       || ((Number(a.chapter) || 0) - (Number(b.chapter) || 0))
-      || String(a.id).localeCompare(String(b.id), 'de', { numeric: true }));
+      || nachNummer(String(a.id), String(b.id)));
     let neuW = kand.filter(w => !p(w).zurueck && nieAbgefragt(w) && (!pluralwort(w) || gewollt(w)));
     if (plW.length && !faellig.some(pluralwort) && mitglieder.filter(pluralwort).length < PLURAL_PLAETZE)
       neuW = [plW[0]].concat(neuW);

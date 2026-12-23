@@ -228,7 +228,9 @@ function uebungHervorWorte(z, von, bis, mindestStamm){
 }
 
 function uebungNameNennt(rule, worte){
-  const n = uebungOhneZeichen(rule && (rule.name || rule.text));
+  const roh = rule && (rule.name || rule.text), merk = uebungNameNennt.m || (uebungNameNennt.m = new Map());
+  let n = merk.get(roh);
+  if (n === undefined) merk.set(roh, n = uebungOhneZeichen(roh));   /* der Name jeder Regel einmal umgerechnet */
   return !!n && worte.some(w => n.includes(w));
 }
 
@@ -3014,7 +3016,10 @@ const uebungNamensstamm = r => String(r.name || '').split('(')[0].trim();
 function uebungAblenker(rule, anzahl, verboten, bevorzugt){
   const aus = verboten || new Set();
   const stamm = uebungNamensstamm(rule);
-  const brauchbar = r => r.id !== rule.id && !regelAusgeblendet(r) && !uebungKeineRegel(r) && !aus.has(r.id);
+  /* `erlaubt` legt uebungenAufbauen() für die Dauer eines Aufbaus an: vorher wurde für jede Aufgabe jede Regel neu gefragt, ob sie
+     ausgeblendet ist (23.12.2026). Ohne den Aufbau wird wie immer gefragt. */
+  const vorrat = uebungAblenker.erlaubt || GRAMMAR_RULES.filter(r => !regelAusgeblendet(r) && !uebungKeineRegel(r));
+  const brauchbar = r => r.id !== rule.id && !aus.has(r.id);
   /* ⛔ `find` — die ERSTE passende Kategorie gewinnt, und drei Regeln passen
      auf zwei Muster: verb-enthaelt-pronomen-01 (wortarten + verben),
      zarf-als-mudaf-01 (idafa + zarf), adjektive-an-ohne-tanwin-01 (nat + al).
@@ -3032,10 +3037,10 @@ function uebungAblenker(rule, anzahl, verboten, bevorzugt){
   const thema = (typeof SATZ_THEMEN !== 'undefined')
     ? SATZ_THEMEN.find(t=>t.muster && t.muster.test(rule.id)) : null;
   const imThema = r => thema ? thema.muster.test(r.id) : r.color === rule.color;
-  const kandidaten = GRAMMAR_RULES.filter(brauchbar);
-  const nah        = kandidaten.filter(r=>uebungNamensstamm(r) === stamm);
-  const passend    = kandidaten.filter(r=>!nah.includes(r) && imThema(r));
-  const rest       = kandidaten.filter(r=>!nah.includes(r) && !passend.includes(r));
+  const kandidaten = vorrat.filter(brauchbar);
+  const nah        = new Set(kandidaten.filter(r=>uebungNamensstamm(r) === stamm));
+  const passend    = kandidaten.filter(r=>!nah.has(r) && imThema(r)), passendSet = new Set(passend);
+  const rest       = kandidaten.filter(r=>!nah.has(r) && !passendSet.has(r));
   /* ⛔ 27.10.2026, zwei Änderungen (Begründung beim Block „JE FRAGE NUR EINE
      RICHTIGE ANTWORT" oben):
      · Gleicher Namensstamm (`nah`) kommt NIE mehr — bis dahin letzte Wahl. Am
@@ -3153,7 +3158,9 @@ function uebungVerraetDeutsch(a, satz){
   if (!a || !a.optionen || a.loesung == null) return false;
   const de = String((satz && satz.sentDe) || '').toLowerCase();
   if (!de) return false;
-  const imSatz = new Set(de.match(UEB_DE_WORT) || []);
+  const f = uebungVerraetDeutsch;   /* die Wörter des letzten Satzes gemerkt: alle Aufgaben eines Satzes kommen hintereinander */
+  if (f.de !== de){ f.de = de; f.worte = new Set(de.match(UEB_DE_WORT) || []); }
+  const imSatz = f.worte;
   const treffer = a.optionen.filter(o => uebungDeWorte(o.text).some(w => imSatz.has(w)));
   return treffer.length === 1 && treffer[0].wert === a.loesung;
 }
@@ -3170,6 +3177,12 @@ function uebungenAufbauen(){
   UEB_WORTGRUPPEN = {};
   const nachModus = {};
   UEBUNGEN.forEach(m=>nachModus[m.id] = []);
+  /* Für die Dauer dieses Aufbaus (er läuft in einem Zug durch, nichts kann sich dazwischen ändern) gemerkt, danach wieder weg:
+     die erlaubten Regeln und die Lücken und Wörter der Geschichten (23.12.2026). */
+  if (typeof GRAMMAR_RULES !== 'undefined' && typeof regelAusgeblendet === 'function')
+    uebungAblenker.erlaubt = GRAMMAR_RULES.filter(r => !regelAusgeblendet(r) && !uebungKeineRegel(r));
+  if (typeof geschichteWahl === 'function') geschichteWahl.bau = { saetze: new Map(), luecke: new Map(), worte: new Map() };
+  try {
   SENT.list.forEach(satz=>{
     if (!satz.sentAr) return;
     const zeilen = analysiereSatz(satz.sentAr);
@@ -3197,6 +3210,7 @@ function uebungenAufbauen(){
     catch(e){ dazu = []; }
     dazu.forEach(a=>nachModus[m.id].push({ ...a, modus:m }));
   });
+  } finally { uebungAblenker.erlaubt = null; if (typeof geschichteWahl === 'function') geschichteWahl.bau = null; }
   UEB_CACHE = { thema:SATZ_THEMA, liste:abdruck, nachModus, kurz };
   return nachModus;
 }

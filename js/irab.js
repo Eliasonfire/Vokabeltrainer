@@ -239,7 +239,8 @@ const PRONOMEN = ['هذا','هذه','ذلك','تلك','هو','هي','أنا','ا
    und nichts behauptet, genau wie bei ـانِ und ـَيْنِ weiter unten. */
 const DUAL_HINWEIS = ['هذان','هاتان','ذانك','تانك'];
 
-const ohneVokale = s => (s || '').replace(/[ً-ْٰـ]/g, '');
+/* je Text einmal umgerechnet (23.12.2026) */
+const ohneVokale = s => { const m = ohneVokale.m || (ohneVokale.m = new Map()); let r = m.get(s); if (r === undefined){ if (m.size > 60000) m.clear(); r = (s || '').replace(/[ً-ْٰـ]/g, ''); m.set(s, r); } return r; };
 
 /* ---------- Skelettform fuer das Nachschlagen (C2, 18.08.2026) ------------
 

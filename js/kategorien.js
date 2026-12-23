@@ -139,11 +139,12 @@ function renderChapterCats(){
     [{ kopf: buch }, ...kapitelDesBuchs(buch).map(ch => ({ buch, ch }))])];
   /* Kapitel 12 wäre sonst „Kap. 12" ohne Hinweis darauf, wie weit es sitzt.
      Der Balken steht zwischen Titel und Unterzeile — siehe kapitelFortschritt(). */
+  const alleWoerter = buchVokabeln();   // einmal, nicht je Kapitel (23.12.2026)
   const html = chapters.map(eintrag=>{
     if (eintrag.kopf) return `<div class="kap-buch">${escapeHtml(buchTitel(eintrag.kopf))}</div>`;
     const buch = (typeof eintrag === 'object') ? eintrag.buch : null;
     const ch = (typeof eintrag === 'object') ? eintrag.ch : eintrag;
-    const words = buchVokabeln().filter(w=>w.chapter===ch && (!buch || w.book===buch));
+    const words = alleWoerter.filter(w=>w.chapter===ch && (!buch || w.book===buch));
     const name = (!buch || buch === 'madina-1') ? CHAPTER_NAMES[ch] : null;
     /* „Koran häufigste" (11.10.2026): ein Stück heißt nach seinen Plätzen
        („Platz 31–60"), nicht „Kap. 2" — koranStueck() in js/buecher.js. */
