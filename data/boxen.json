@@ -1,9 +1,9 @@
 {
   "_hinweis": "Leitner-Box je Wort-Id aus vt_progress. box 1 = noch nie richtig beantwortet; `angefangen` = davon die, die er schon einmal beantwortet hat (Fortschritt nach seiner Grundregel). Nur ein Messwert fuer Pruefer — massgeblich ist die App.",
-  "stempel": 1797701733252,
-  "geholt": "20.12.2026",
+  "stempel": 1797908443770,
+  "geholt": "23.12.2026",
   "verteilung": {
-    "1": 5760,
+    "1": 5761,
     "2": 3,
     "3": 30,
     "4": 21,
@@ -6088,6 +6088,7 @@
     "46283#pr": 1,
     "47718#pr": 1,
     "isl-s05": 1,
-    "p_1787185012359#du": 1
+    "p_1787185012359#du": 1,
+    "gram-kila": 1
   }
 }
