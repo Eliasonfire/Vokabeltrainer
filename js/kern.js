@@ -4328,6 +4328,7 @@ function neueZuerst(liste){
   const anVon = (typeof ankunftMs === 'function') ? ankunftMs : (w => Date.parse(tag(w) + 'T00:00:00') || 0);
   /* Je Karte einmal ausgerechnet, nicht bei jedem Vergleich (23.12.2026). */
   const anW = new Map(neu.map(w => [w, anVon(w)])), an = w => anW.get(w);
+  const jeKarte = f => { const m = new Map(); return w => { let r = m.get(w); if (r === undefined) m.set(w, r = f(w)); return r; }; };
   /* Bei gleicher Ankunft (der Zeitpunkt des Freischaltens ist unbekannt): im
      selben Buch das SPÄTER angehakte Kapitel zuerst — kapitelRang() unten. */
   /* ⚠️ Erst nach dem Buch, dann nach dem Rang: ein Vergleich, der nur im
@@ -4362,7 +4363,7 @@ function neueZuerst(liste){
      in js/buecher.js). */
   /* Was er mit „Freischalten“ vorgeholt hat, steht vor allen anderen neuen Wörtern (vorgeholt() oben, 19.12.2026). */
   const vor = (typeof vorgeholt === 'function') ? vorgeholt : (() => false);
-  const koran = w => !!w && w.book === 'koran-haeufig';
+  const koran = jeKarte(w => !!w && w.book === 'koran-haeufig');
   /* Gleiche Ankunft in zwei Büchern: in der Reihenfolge der Bücher (bis 20.12.2026 nach dem Alphabet der Kennungen). */
   const raenge = (typeof buchRaenge === 'function') ? buchRaenge() : new Map();
   const buchRang = w => { const n = raenge.get(w.book); return n === undefined ? 99 : n; };

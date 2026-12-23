@@ -1088,8 +1088,13 @@ function istMadiForm(w){
     if (stamm.length < 3) continue;
     if (istInListe(stamm, VERBEN)) return true;
     if (LEXIKON){
-      for (const [form, art] of LEXIKON)
-        if (art === 'verb' && ohneVokale(form) === stamm) return true;
+      /* Die Verbformen ohne Zeichen einmal je Lexikon gesammelt statt jedes Mal das ganze Lexikon durchzugehen (23.12.2026). */
+      const f = istMadiForm;
+      if (f.lexikon !== LEXIKON || f.zahl !== LEXIKON.size){
+        f.lexikon = LEXIKON; f.zahl = LEXIKON.size; f.verben = new Set();
+        for (const [form, art] of LEXIKON) if (art === 'verb') f.verben.add(ohneVokale(form));
+      }
+      if (f.verben.has(stamm)) return true;
     }
   }
   return false;

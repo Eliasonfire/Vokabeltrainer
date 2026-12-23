@@ -76,9 +76,16 @@
    Klasse), kein Datenfehler - aber ein `[Endung]$` trifft dann nichts. Genau
    daran ist الْقِطُّ zuerst durchgefallen. */
 function uebungOhneEndung(s){
-  return String(s || '').replace(/[.،؟!«»:؛]/g, '').trim()
+  const merk = uebungOhneEndung.m || (uebungOhneEndung.m = new Map());   /* je Wort einmal umgerechnet (23.12.2026) */
+  let r = merk.get(s);
+  if (r === undefined){
+    if (merk.size > 60000) merk.clear();
+    r = String(s || '').replace(/[.،؟!«»:؛]/g, '').trim()
     .replace(/ًا$/, '')
     .replace(/[ًٌٍَُِْ](ّ?)$/, '$1');
+    merk.set(s, r);
+  }
+  return r;
 }
 
 /* Kandidaten aus einer Form IM SATZ, von der wortgetreuesten zur kuehnsten.
@@ -87,6 +94,8 @@ function uebungOhneEndung(s){
    immer das assimilierte Lam des Artikels vor einem Sonnenbuchstaben
    (الطَّبِيبُ = اَل + طَبِيب). Deshalb darf es weg. */
 function uebungKandidaten(wort){
+  const merk = uebungKandidaten.m || (uebungKandidaten.m = new Map()), da = merk.get(wort);
+  if (da) return da.slice();
   const roh = uebungOhneEndung(wort);
   const k = [roh];
   k.push(roh.replace(/^أ[َ]?(?=[هأ])/, ''));           // Fragepartikel أَهَذَا
@@ -99,7 +108,10 @@ function uebungKandidaten(wort){
       k.push(ohneAl.replace(/^(.[ًٌٍَُِْ]?)ّ/, '$1'));
     }
   });
-  return [...new Set(k.filter(Boolean))];
+  const alle = [...new Set(k.filter(Boolean))];
+  if (merk.size > 30000) merk.clear();
+  merk.set(wort, alle);
+  return alle.slice();
 }
 
 let UEBUNG_LEX = null;
@@ -1299,7 +1311,13 @@ function uebMehrzahlTreffer(t, karten){
   /* Mehrzahlkarten stehen seit 13.11.2026 nicht mehr im Lexikon (uebungLexikon oben) — vorher
      fand es für رِجَالٌ die Mehrzahlkarte ohne `pl`, und diese Übung hatte 0 Aufgaben. */
   if (!v || !v.pl) return null;
-  const eintrag = karten.find(e => e.karte === v || String(e.karte.id) === String(v.id));
+  /* Die Mehrzahlkarten einmal nach Kennung geordnet statt für jedes Wort jedes Satzes abgesucht; bei doppelter gilt die erste. */
+  const f = uebMehrzahlTreffer;
+  if (f.karten !== karten || f.zahl !== karten.length){
+    f.karten = karten; f.zahl = karten.length; f.nachId = new Map();
+    for (const e of karten) if (!f.nachId.has(String(e.karte.id))) f.nachId.set(String(e.karte.id), e);
+  }
+  const eintrag = f.nachId.get(String(v.id));
   if (!eintrag) return null;
   const formen = uebungKandidaten(wort);
   const k = eintrag.kern.findIndex(f => formen.includes(f));
@@ -3038,7 +3056,9 @@ function uebungAblenker(rule, anzahl, verboten, bevorzugt){
     ? SATZ_THEMEN.find(t=>t.muster && t.muster.test(rule.id)) : null;
   const imThema = r => thema ? thema.muster.test(r.id) : r.color === rule.color;
   const kandidaten = vorrat.filter(brauchbar);
-  const nah        = new Set(kandidaten.filter(r=>uebungNamensstamm(r) === stamm));
+  /* Der Namensstamm jeder Regel während eines Aufbaus einmal (`stamm`, liegt an der Liste `erlaubt`). */
+  const staemme = uebungAblenker.erlaubt ? (vorrat.stamm || (vorrat.stamm = new Map(vorrat.map(r => [r, uebungNamensstamm(r)])))) : null;
+  const nah        = new Set(kandidaten.filter(r=>(staemme ? staemme.get(r) : uebungNamensstamm(r)) === stamm));
   const passend    = kandidaten.filter(r=>!nah.has(r) && imThema(r)), passendSet = new Set(passend);
   const rest       = kandidaten.filter(r=>!nah.has(r) && !passendSet.has(r));
   /* ⛔ 27.10.2026, zwei Änderungen (Begründung beim Block „JE FRAGE NUR EINE
@@ -3117,8 +3137,8 @@ const UEB_DE_STOPP = new Set(['dies','das','der','die','den','dem','ein','eine',
   'als','wie','vor','steht','stehen','zwei','drei','alle','man','kann','wenn',
   'dann','immer','nur','hier','dort','dieser','diese','dieses']);
 const UEB_DE_WORT = /[a-zäöüß]+/g;
-const uebungDeWorte = t => (String(t || '').toLowerCase().match(UEB_DE_WORT) || [])
-  .filter(w => w.length >= 4 && !UEB_DE_STOPP.has(w));
+const uebungDeWorte = t => { const m = uebungDeWorte.m || (uebungDeWorte.m = new Map()); let r = m.get(t); if (r === undefined){ if (m.size > 30000) m.clear(); r = (String(t || '').toLowerCase().match(UEB_DE_WORT) || [])
+  .filter(w => w.length >= 4 && !UEB_DE_STOPP.has(w)); m.set(t, r); } return r.slice(); };
 
 /* ⛔⛔ EIN ZITIERTES WORT IST KEIN SATZGLIED (06.09.2026 gemessen).
  *

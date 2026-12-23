@@ -147,8 +147,15 @@ function wzZerlege(wort){
 function wzEsc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
 function wzOhneZeichen(s){ return String(s).replace(/[ً-ْٰٓ-ٕ]/g,'').trim(); }
 function wzVergleichsform(s){
-  return String(s).replace(/[ً-ْٰٓ-ٕ]/g,'')
+  const merk = wzVergleichsform.m || (wzVergleichsform.m = new Map());   /* je Wort einmal umgerechnet (23.12.2026) */
+  let r = merk.get(s);
+  if (r === undefined){
+    if (merk.size > 60000) merk.clear();
+    r = String(s).replace(/[ً-ْٰٓ-ٕ]/g,'')
                   .replace(/[^ء-ي]/g,'').split('').map(wzGrundform).join('');
+    merk.set(s, r);
+  }
+  return r;
 }
 
 /* ⚠️ Lehnwoerter tragen im Abzug eine Wurzel, die reiner Zufall der Buchstaben
