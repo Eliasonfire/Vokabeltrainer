@@ -29,10 +29,9 @@ function rundeErgebnis(worte, rollen, gewusst, lernstand, heute){
   const liste = Array.isArray(worte) ? worte : [];
   const karten = liste.filter((_, i) => !(rollen && rollen[i])).length;
   const neu = new Set();
-  for (const w of liste){
-    const p = w && lernstand && lernstand[w.id];
-    if (p && p.gruppe === heute && p.gruppeArt === 'neu') neu.add(String(w.id));
-  }
+  /* Gezählt wird an der Runde, nicht am Lernstand: bei einer richtigen Antwort löscht js/lernen.js die Felder gruppe und
+     gruppeArt, bevor hier gezählt wird, und die Anzeige sagte „0 neue Wörter“ (24.12.2026). */
+  for (const [i, w] of liste.entries()) if (w && rollen && rollen[i] === 'info') neu.add(String(w.id));
   return { karten, gewusst: Math.max(0, Math.min(Number(gewusst) || 0, karten)), neu: neu.size };
 }
 

@@ -1035,7 +1035,7 @@ function pruefeLuecke(aufloesen){
     feld.className = 'luecke-antwort ' + (richtig ? 'richtig' : 'falsch');
     feld.innerHTML = richtig
       ? `Richtig: <span class="luecke-wort" lang="ar" dir="rtl">${escapeHtml(LUECKE.wort)}</span>`
-      : `Es hiess <span class="luecke-wort" lang="ar" dir="rtl">${escapeHtml(LUECKE.wort)}</span>`;
+      : `Es hieß <span class="luecke-wort" lang="ar" dir="rtl">${escapeHtml(LUECKE.wort)}</span>`;
     /* Nach dem Schreiben des Feldes, nicht davor: der Effekt greift auf das
        Wort darin zu (js/feier.js). Elias hat den Lueckentext ausdruecklich
        gelobt - hier lohnt die Rueckmeldung. */
@@ -1093,13 +1093,19 @@ function irabZeilenHtml(satz){
        Regel gar nicht geben kann. */
     const unsichtbar = (t.erwartet && !t.gelesen && typeof endungUnsichtbar === 'function')
       ? endungUnsichtbar(t.wort) : null;
+    /* Passt die Endung nicht zur erkannten Rolle, hat die Analyse den Satz nicht verstanden: dann lieber keine Auskunft als eine falsche
+       (24.12.2026, gemessen an 333 von 9785 Sätzen). */
+    if (t.stimmt === false) return `<div class="irab-zeile">
+      <span class="irab-wort" lang="ar" dir="rtl">${escapeHtml(t.rein)}</span>
+      <span class="irab-rolle">hier nicht eindeutig</span>
+    </div>`;
     const kasus = t.erwartet
       ? `<span class="irab-kasus" data-k="${t.erwartet}">${KASUS[t.erwartet].ar} · ${KASUS[t.erwartet].de}` +
         /* Bei den fuenf Nomen IST die Endung zu sehen — als Buchstabe (Waw, Alif, Yaa).
            „nicht sichtbar" waere dort falsch, der Grund sagt es selbst (23.10.2026, dhu). */
         (unsichtbar ? `<span class="irab-unsichtbar">${/Endung ist ein Buchstabe/.test(unsichtbar) ? '' : 'nicht sichtbar — '}${escapeHtml(unsichtbar)}</span>` : '') +
         '</span>'
-      : '<span class="irab-kasus">keine Endung</span>';
+      : `<span class="irab-kasus">${/^ظَرْف/.test(t.rolle) && /[\u064E\u064B]ا?$/.test(t.rein) ? KASUS.nasb.ar + ' · ' + KASUS.nasb.de : 'kein Fall'}</span>`;
     return `<div class="irab-zeile">
       <span class="irab-wort" lang="ar" dir="rtl">${escapeHtml(t.rein)}</span>
       <span class="irab-rolle">${escapeHtml(typeof rolleAnzeige === 'function' ? rolleAnzeige(t.rolle) : t.rolle)}<br>${kasus}</span>

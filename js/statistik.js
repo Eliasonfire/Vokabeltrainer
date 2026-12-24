@@ -26,7 +26,7 @@ function renderStats(){
      Erst die Ursache, dann die Kosmetik. [[erst_ursache_dann_zweite_massnahme]] */
   document.getElementById('statsGrid').innerHTML = `
     <div class="stat-card"><div class="v" data-count="${acc}" data-suffix="%">0%</div><div class="l">Trefferquote (in dieser App)</div></div>
-    <div class="stat-card"><div class="v" data-count="${serieAnzeigeZahl()}">0</div><div class="l">Tage am Stück <span aria-hidden="true">🔥</span></div></div>
+    <div class="stat-card"><div class="v" data-count="${serieAnzeigeZahl()}">0</div><div class="l">${serieAnzeigeZahl() === 1 ? 'Tag am Stück' : 'Tage am Stück'} <span aria-hidden="true">🔥</span></div></div>
   `;
   document.querySelectorAll('#statsGrid .v[data-count]').forEach(el=>{
     animateNumber(el, Number(el.dataset.count), el.dataset.suffix || '');
@@ -48,7 +48,7 @@ function renderStats(){
   /* v603: Box 7 grün, alle Boxen aus INTERVALS — Begründung in js/start.js. */
   const BOX_TON = { 1:'schlecht', [HOECHSTE_BOX]:'gut' };
   const bekanntFuerBoxen = bekannteVokabeln();
-  const boxCounts = Object.keys(INTERVALS).map(Number).map(b => bekanntFuerBoxen.filter(w=>PROGRESS[w.id] && PROGRESS[w.id].box===b).length);
+  const boxCounts = Object.keys(INTERVALS).map(Number).map(b => bekanntFuerBoxen.filter(w=>PROGRESS[w.id] && PROGRESS[w.id].box===b && !nochNeu(w)).length);
   /* ⛔⛔ `#boxBars` GIBT ES SEIT DEM 21.08.2026 NICHT MEHR — und deshalb steht
      hier eine Abfrage statt eines direkten Zugriffs.
 
@@ -175,7 +175,7 @@ function renderRegelStand(){
     const quote = z.gestellt
       ? z.richtig + '/' + z.gestellt
       : '—';
-    const wann = z.zuletzt ? tageHer(z.zuletzt) : (z.abbestellt ? 'abbestellt' : 'nie');
+    const wann = z.zuletzt ? tageHer(z.zuletzt) : (z.abbestellt ? 'ausgeschaltet' : 'nie');
     /* Goal, Punkt 9 (11.09.2026): ein Tipp auf die Zeile öffnet die Regel in
        der Sammlung (js/regeln.js). Bewusst ein <div> mit role=button: die
        Zeile behält ihr Raster, ein <button> brächte eigene Abstände mit. */
@@ -223,9 +223,9 @@ function renderRegelStand(){
   + 'ist die Stelle keiner einzelnen Regel zugeordnet; die zählen hier nicht mit.'
   + (REGEL_SORT.art === 'nie' && abbestellt.length
      ? ' ⛔ ' + (abbestellt.length === 1 ? 'Eine Zeile trägt' : abbestellt.length + ' Zeilen tragen')
-       + ' <b>abbestellt</b> statt <b>nie</b>: '
+       + ' <b>ausgeschaltet</b> statt <b>nie</b>: '
        + (abbestellt.length === 1 ? 'diese Regel hast du ausgeschaltet. Sie kann' : 'diese Regeln hast du ausgeschaltet. Sie können')
-       + ' gar nicht gefragt werden — nicht ungeübt, sondern abbestellt.'
+       + ' gar nicht gefragt werden — nicht ungeübt, sondern ausgeschaltet.'
      : '')
   + '</div>';
 }
@@ -257,7 +257,7 @@ function renderUebungStand(){
   }
   const zeilen = modi.map(m => {
     const e = stand[m.id] || { gestellt:0, richtig:0, zuletzt:null };
-    return { nr:m.nr, name:m.name, gestellt:e.gestellt||0, richtig:e.richtig||0,
+    return { nr:m.nr, name:m.name, gestellt:Number(e.gestellt)||0, richtig:Number(e.richtig)||0,
              zuletzt:e.zuletzt, quote:(e.gestellt ? (e.richtig||0)/e.gestellt : 0) };
   }).sort((a,b) => {
     /* Ungeuebte zuletzt, sonst die schwaechste zuerst — dieselbe Ordnung wie

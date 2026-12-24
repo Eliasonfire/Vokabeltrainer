@@ -2,6 +2,13 @@
    Teil der App-Logik; wird in index.html in fester Reihenfolge geladen und
    teilt sich mit den uebrigen js/-Dateien den globalen Namensraum. */
 /* ===================== HOME ===================== */
+/* Was heute in der Runde ist (24.12.2026). Vorher stand hier „899 warten noch“: Das waren fast nur Wörter, die man noch nie gesehen
+   hat, und es sah nach Rückstand aus. Elias dazu: „das kannst du in allen apps machen“. */
+function heuteInhalt(pool){
+  const neu = pool.filter(nochNeu).length, alt = pool.length - neu;
+  return [alt ? (alt === 1 ? '1 Wiederholung' : `${alt} Wiederholungen`) : '', neu ? (neu === 1 ? '1 neues Wort' : `${neu} neue Wörter`) : ''].filter(Boolean).join(' · ');
+}
+
 function renderHome(){
   /* ⭐⭐ „heute 10 · 42 warten" statt „52 fällig".
      Elias am 07.09.2026: „das ist gut". Der Rückstand bleibt bestehen, er hört
@@ -13,12 +20,9 @@ function renderHome(){
      einzuordnen. */
   const alle = currentPool();
   /* v603: dieselbe Runde, die „Jetzt lernen" baut (tagesRunde() in js/kern.js)
-     — mit noch nicht fälligen Karten auf freien Plätzen. „warten noch" zählt
-     deshalb nur das Fällige, das nicht in der Runde steht. */
+     — mit noch nicht fälligen Karten auf freien Plätzen. */
   const pool = (typeof tagesRunde === 'function') ? tagesRunde()
              : (typeof tagesPool === 'function') ? tagesAuswahl(alle, tagesDeckel()) : alle;
-  const inRunde = new Set(pool);
-  const wartet = alle.filter(w => !inRunde.has(w)).length;
   /* ⭐ Beim Wiedereinstieg nach einer Pause fällt die Wartezahl weg (B2). Der
      Grund steht bei `istWiedereinstieg()` in js/kern.js: nach zwei Wochen ist
      der Berg genau das, was zum Aufhören führt. Für einen Tag reicht
@@ -43,9 +47,8 @@ function renderHome(){
   document.getElementById('dueSub').textContent = offeneRunde
     ? zeile(`Deine Runde ist noch offen: ${offeneRunde.fehlt === 1 ? '1 Karte fehlt' : offeneRunde.fehlt + ' Karten fehlen'}`)
     : pool.length
-    ? (zurueck ? zeile('Willkommen zurück – wir fangen klein an')
-       : wartet > 0 ? zeile('Heute dran', `${wartet} warten noch`)
-       : zeile('Heute dran'))
+    ? (zurueck ? zeile('Willkommen zurück – schön, dass du weitermachst')
+       : heuteInhalt(pool))
     : 'Alles erledigt für heute – super gemacht.';
   zeigeSerie(serieAnzeigeZahl());
   renderStartWahl();
@@ -57,7 +60,7 @@ function renderHome(){
      js/statistik.js und in passtZurAuswahl(). */
   /* v603: alle Boxen aus INTERVALS — seit 25.09.2026 sieben, nicht getippt. */
   const bekanntFuerBoxen = bekannteVokabeln();
-  const boxCounts = Object.keys(INTERVALS).map(Number).map(b => bekanntFuerBoxen.filter(w=>PROGRESS[w.id] && PROGRESS[w.id].box===b).length);
+  const boxCounts = Object.keys(INTERVALS).map(Number).map(b => bekanntFuerBoxen.filter(w=>PROGRESS[w.id] && PROGRESS[w.id].box===b && !nochNeu(w)).length);
   /* Box 1 rot, Box 5 gruen - Elias' Wunsch vom 29.07.2026. Dieselbe Tabelle wie
      in js/statistik.js; 2-4 bleiben neutral, weil eine fuenfstufige Farbskala
      behaupten wuerde, Box 3 sei "halb gut". */
@@ -89,6 +92,8 @@ function renderHome(){
   document.getElementById('boxOverview').innerHTML = boxCounts.map((n,i)=>`
     <div class="box-pip${BOX_TON[i+1] ? ' box-'+BOX_TON[i+1] : ''}" data-openlist="box:${i+1}"><div class="n">${n}</div><div class="l">Box ${i+1}</div><div class="iv">${intervallText(i+1)}</div></div>
   `).join('');
+  const neuZeile = document.getElementById('boxNeu'), neuZahl = bekanntFuerBoxen.filter(nochNeu).length;
+  if (neuZeile){ neuZeile.hidden = !neuZahl; neuZeile.textContent = neuZahl === 1 ? 'Noch neu: 1 Wort' : `Noch neu: ${neuZahl} Wörter`; }
 
   /* Die Kachel haengt an der Einstellung (Elias, 31.07.2026). Sie zeigt genau
      die Woerter mit kuratiertem Beleg — ohne die Belege waere sie eine Liste
@@ -290,18 +295,18 @@ function ringExtra(){
   if (modus === 'hoeren'){
     zName = 'Hören'; zNav = 'hoeren';
     if (typeof hoerTag === 'function' && typeof hoerTagesziel === 'function'){
-      zStand = hoerTag().gesamt; zZiel = hoerTagesziel();
+      zStand = Number(hoerTag().gesamt) || 0; zZiel = hoerTagesziel();
     }
   } else if (modus === 'quiz'){
     zName = 'Quiz'; zNav = 'quiz';          /* ein fertiges Quiz macht den Ring voll */
-    if (typeof quizTag === 'function'){ zStand = quizTag().gesamt; zZiel = quizTagesziel(); }
+    if (typeof quizTag === 'function'){ zStand = Number(quizTag().gesamt) || 0; zZiel = quizTagesziel(); }
   } else {
     /* v606: Satz Teil 1 / Teil 2 (satzTeilHeute() in js/uebung.js). Seit v618
        der Teil, mit dem der Tag beginnt, und sein Ziel stellt sich selbst ein
        (jede seiner Übungen einmal); nach „geschafft" bleibt der Ring voll. */
     zName = (typeof satzTeilHeute === 'function') ? 'Satz ' + satzTeilHeute(false) : 'Sätze'; zNav = 'sentences';
     if (typeof satzTag === 'function' && typeof satzTageszielHeute === 'function'){
-      zStand = satzTag().gesamt; zZiel = satzTageszielHeute();
+      zStand = Number(satzTag().gesamt) || 0; zZiel = satzTageszielHeute();
     }
   }
   return { modus, name: zName, nav: zNav, stand: zStand, ziel: zZiel };

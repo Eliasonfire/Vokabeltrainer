@@ -5182,6 +5182,9 @@ for (const ereignis of ['pointerdown', 'keydown', 'touchstart']){
 function toast(msg){
   if (!TOAST_FREI) return;          /* Startphase: Elias hat nichts getan. */
   const el = document.getElementById('toast');
+  /* Liegt unten eine feste Knopfzeile (Satzmodus, Wurzeln), steht die Meldung darüber, nicht auf den Knöpfen (24.12.2026). */
+  const leiste = document.querySelectorAll ? [...document.querySelectorAll('.ueb-fuss, .sent-nav, .wz-nav')].find(x => x.getClientRects && x.getClientRects().length) : null;
+  if (el.style) el.style.bottom = leiste ? Math.max(104, Math.round(window.innerHeight - leiste.getBoundingClientRect().top + 8)) + 'px' : '';
   el.textContent = msg; el.classList.add('show');
   clearTimeout(toast._t);
   /* ⭐ Die Zeit wächst mit der Länge (v575, 23.09.2026). Bis dahin stand jede

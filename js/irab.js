@@ -42,7 +42,7 @@ const KASUS = {
    sagte die Funktionsanzeige zu عَنْ nur „Wort", ohne die Wirkung auf das
    naechste. /volles-programm A8. ⚠️ Ohne Vokalzeichen schreiben, wie die
    uebrigen: istInListe() vergleicht ueber ohneVokale(). */
-const HURUF_JARR = ['في', 'على', 'إلى', 'الى', 'من', 'ل', 'ب', 'عن'];
+const HURUF_JARR = ['في', 'على', 'إلى', 'الى', 'من', 'ل', 'ب', 'عن', 'منذ'];
 /* Praeposition MIT angehaengtem Pronomen - فِيهِ, عَلَيْهَا, مِنْهُ. Das ist
    bereits ein vollstaendiges جَارّ وَمَجْرُور: das Pronomen IST der Genitiv,
    es folgt nichts mehr, und die Endung ist مَبْنِيّ, also keine Kasusendung.
@@ -173,6 +173,7 @@ const INDEKLINABEL = ['هذا','هذه','ذلك','تلك','هو','هي','أنا'
                          das nie eine Kasusendung trägt. Ohne diesen Eintrag las die
                          Analyse es als مُبْتَدَأ — der Satzmodus hätte „Tippe alle
                          مُبْتَدَأٌ an" mit هَيَّا als Lösung gestellt. */
+                      'أمس','يومئذ','حينئذ','عندئذ','آنذاك','كذلك','فقط','إذا','عندما','كلما','لولا','حيث',   /* 24.12.2026 */
                       'هيا',
                       /* لِمَنْ ist ein festes Fragewort (istifham-liman-01), kein
                          angeschriebenes لِ vor einem Nomen - sonst landet es in der
@@ -308,8 +309,12 @@ function schaddaSuffixAb(w){
     if (w.length > suf.length + 2 && w.endsWith(suf)) return w.slice(0, -suf.length);
   return null;
 }
+/* ⛔ Ein Wort mit Artikel trägt nie eine Besitzendung: das -ka in ash-shubbāka „das Fenster“, das -ki in as-samaki „der Fisch“ und das
+   -hu in al-munabbihu „der Wecker“ gehören zum Wort (24.12.2026). Verben, die mit Alif und Lām beginnen, nimmt artikelWiderlegt() aus. */
+const mitArtikel = w => /^[وفبك]?[َِ]?(?:ال|للّ?)/.test(String(w).replace(/ْ/g, '')) && !artikelWiderlegt(w);
 function hatSuffix(w){
   const rein = String(w).replace(/[.،؟!«»:؛]/g, '');
+  if (mitArtikel(rein)) return false;
   if (schaddaSuffixAb(rein) !== null) return true;
   return SUFFIXE.some(suf => rein.length > suf.length + 2 && rein.endsWith(suf));
 }
@@ -350,7 +355,7 @@ function endung(wort){
      die Karte „Obst (Plural)“ als einzige keinen Satz — Elias: „aber da fehtl dann doch einer“. */
   const hWurzel = H_IST_WURZEL.includes(ohneVokale(roh).replace(/^(وال|فال|بال|لل|ال|و|ف)/, ''));
   const w = abSchadda !== null ? abSchadda.replace(/ّ/g, '')
-    : (gottesname || hWurzel) ? roh.replace(/ّ/g, '') : ohneSuffix(roh.replace(/ّ/g, ''));
+    : (gottesname || hWurzel || (mitArtikel(roh) && !/ي$/.test(roh))) ? roh.replace(/ّ/g, '') : ohneSuffix(roh.replace(/ّ/g, ''));
   if (w === null) return null;
   /* Ein Schluss-Alif gehoert nur zur Endung, wenn ein Fathatan davorsteht
      (كِتَابًا). Bei einfacher Fatha ist es ein langes aa und ueberhaupt keine
@@ -484,7 +489,17 @@ const nomenStattAdverb = w => {
 };
 const istIndeklinabel = w => (vorsilbeAbtrennbar(w) ? istIndeklinabelMitVorsilbe(w)
                                                     : istIndeklinabelGenau(w))
-                             && !nomenStattAdverb(w);
+                             && !nomenStattAdverb(w)
+  /* kallā „keineswegs“ (mit Schadda; kilā „beide“ ist etwas anderes) */
+  || /^كَل[\u064E\u0651]{2}ا[.،؟!]*$/.test(String(w || '').normalize('NFC'));
+
+/* Wörter auf -an, die sagen, wie oder wie oft etwas geschieht: im Verbalsatz sind sie kein Objekt (24.12.2026,
+   „er schickte den Jungen früh los“). kathīran min „viele von“ bleibt ein Objekt. */
+const UMSTAND_AN = ['مبكرا', 'باكرا', 'كثيرا', 'قليلا', 'تقريبا', 'جيدا', 'سريعا', 'بطيئا', 'طويلا', 'حقا', 'فعلا', 'أحيانا', 'مجانا', 'حتما', 'مؤقتا', 'قريبا', 'بعيدا'];
+const ROLLE_UMSTAND = 'Umstandsangabe (wie oder wie oft)';
+const istUmstandAn = (w, danach) => /ًا?[.،؟!؛:]*$|ا\u064B[.،؟!؛:]*$/.test(String(w || '').normalize('NFC'))
+  && UMSTAND_AN.includes(ohneVokale(String(w).replace(/[.،؟!«»:؛]/g, '')))
+  && !/^من$/.test(ohneVokale(String(danach || '')).replace(/[.،؟!«»:؛]/g, ''));
 
 /* Ein angeschriebenes لِلْ / بِالْ / كَالْ ist selbst ein حَرْف جَرّ - لِلطَّبِيبِ
    ist nicht "zufaellig Genitiv", sondern لِ + الطبيب.
@@ -544,7 +559,14 @@ const zarfMitPronomen = w => {
   const ohnePron = roh.replace(ZARF_PRONOMEN, '');
   return ohnePron !== roh && ZURUF.includes(ohnePron);
 };
+/* Weitere Ortsangaben (24.12.2026, Befund beim Gegenlesen: ḥawla, athnāʾa, khilāla, tujāha galten als Objekt oder Aussage). Nur mit
+   Fatḥa ohne Artikel und ohne Tanwīn, sonst sind es gewöhnliche Nomen (dākhilun „eintretend“). */
+const ZURUF_MIT_FATHA = ['حول', 'أثناء', 'خلال', 'تجاه', 'داخل', 'خارج', 'ضد', 'دون', 'بجانب'];
+const ZURUF_FATHA_FORM = /^(?:[وف]َ)?(?:حَوْلَ|أَثْنَاءَ|خِلَالَ|تُجَاهَ|دَاخِلَ|خَارِجَ|ضِدَّ|ضِدَّ|دُونَ|بِجَانِبِ)$/;
+const istZarfMitFatha = w => { const r = String(w || '').normalize('NFC').replace(/[.،؟!«»:؛]/g, '');
+  return ZURUF_MIT_FATHA.includes(ohneVokale(r).replace(/^[وف](?=.{3})/, '')) && ZURUF_FATHA_FORM.test(r); };
 const istZarf = w => {
+  if (istZarfMitFatha(w)) return true;
   if (istInListe(w, ZURUF)) return true;
   const roh = ohneFragepartikel(w).replace(/^[وف]/, '');
   const ohnePron = roh.replace(ZARF_PRONOMEN, '');
@@ -944,7 +966,7 @@ function funktionenVon(w){
      anders WIRKT, sondern nur, dass es kein حَرْف جَرّ IST. Die Wirkung ist
      dieselbe, und genau das steht jetzt auf der Karte. */
   if (drin(ZURUF))
-    nenn('Das Wort danach steht im Genitiv — dieselbe Wirkung wie bei einer Genitivpräposition');
+    nenn('Das Wort danach steht im Genitiv — dieselbe Wirkung wie bei einem Verhältniswort');
   else if (drin(HURUF_JARR) && !istFragewortMan)
     nenn('Das Wort danach steht im Genitiv');
   /* kilā / kiltā „beide“ (20.12.2026). Über die volle Form, kallā hat dieselben Buchstaben. */
@@ -1298,10 +1320,11 @@ function endungUnsichtbar(w){
     return 'Yāʾ des Sprechers (Endung verschmilzt)';
   /* اِسْم مَقْصُور: endet auf أَلِف مَقْصُورة und aendert sich in keinem Fall —
      الْمُسْتَشْفَى sieht im rafʿ, naṣb und jarr gleich aus. */
-  if (ohne.endsWith('ى')) return 'اِسْم مَقْصُور (unveraenderlich)';
+  if (ohne.endsWith('ى')) return 'اِسْم مَقْصُور (unveränderlich)';
+  if (/ٍ$/.test(rein)) return 'اِسْم مَنْقُوص (endet im Nominativ und im Genitiv auf -in)';
   /* Fremde Ortsnamen auf Alif: أَمْرِيكَا, أَلْمَانِيَا, سُوِيسْرَا. Steht so
      schon weiter oben in dieser Datei, dort aber nur fuer die Endungspruefung. */
-  if (ohne.endsWith('ا')) return 'endet auf Alif (unveraenderlich)';
+  if (ohne.endsWith('ا')) return 'endet auf Alif (unveränderlich)';
   return null;
 }
 
@@ -1465,6 +1488,9 @@ function LEXIKON_hat(w){
   const genau = String(w).replace(/[.،؟!«»:؛]/g, '').trim();
   return LEXIKON.has(genau) || (LEXIKON_ROH && LEXIKON_ROH.has(skelett(genau)));
 }
+const LEXIKON_ohneWa = w => !!LEXIKON && wortart(String(w).replace(/^وَ/, '')) === 'adjective';
+const LEXIKON_genau = w => !!LEXIKON && LEXIKON.has(String(w || '').trim());
+
 /* ⭐ DER GENITIV AUF FATHA — mamnu min as-sarf (23.10.2026).
    Seine Karte sagt es schon („nie Tanwin, nie Kasra", funktionenVon Punkt 5; Regel
    mamnu-min-as-sarf-01): ein solches Wort steht im Genitiv auf Fatha. «Ramadanu bada
@@ -1510,6 +1536,14 @@ function genitivMitFatha(w){
 function waGehoertZumWort(w){
   const rein = String(w || '').normalize('NFC').replace(/[.،؟!«»:؛]/g, '').trim();
   return /^وَ?ا[ب-غف-ي][َُِ](?![ّْ])/.test(rein);
+}
+
+/* Ein Nomen mit Artikel, das keine Endung zeigt (auf Alif, Yāʾ oder ى). */
+function artikelNomenObjekt(w){
+  const r = String(w || '').replace(/[.،؟!«»:؛]/g, '');
+  if (!istBestimmt(r) || wortart(r) !== 'noun') return false;
+  const e = endung(r);
+  return !e || !e.kasus;
 }
 
 /* ---------- Ein مُضَاف إِلَيْه steht im Genitiv — sonst war es keines (20.08.2026) ----------
@@ -1636,6 +1670,20 @@ function wortart(w){
 /* ---------- Analyse eines Satzes ----------
    Rueckgabe: je Wort { wort, rolle, erwartet, gelesen, stimmt } - `erwartet`
    und `stimmt` sind null, wo die Analyse die Rolle nicht sicher kennt. */
+const INNA_ALLEIN = /^(?:[وف]َ)?(?:إِنَّ|إِنَّ|أَنَّ|أَنَّ|ل(?:َا|ٰ|َٰ|َ)كِنَّ|ل(?:َا|ٰ|َٰ|َ)كِنَّ|كَأَنَّ|كَأَنَّ|لَعَلَّ|لَعَلَّ|لَيْتَ)$/;
+/* kāna „sein (Vergangenheit)“ und seine Schwestern (24.12.2026, Befund beim Gegenlesen). Sie haben kein Objekt: das Wort im Nominativ
+   ist ihr ism, das im Akkusativ ihr khabar (en.wikipedia „ʾIʿrab“, eigene Regel kana-khabar). Vorher stand die Aussage als mafʿūl
+   bihi da, 21 von 43 Sätzen. Bewacht von test-satzanalyse.mjs. */
+const KANA_FORM = /^(?:[وف]َ)?(?:كَانَ|كَانَتْ|كَانَتِ|كَانَا|كَانُوا|كُنْتُ|كُنْتَ|كُنْتِ|كُنَّا|كُنْتُمْ|[يتن]َكُونُ|أَكُونُ|صَارَ|صَارَتْ|صَارَتِ|صَارُوا|[يت]َصِيرُ|أَصْبَحَ|أَصْبَحَتْ|أَصْبَحَتِ|أَصْبَحُوا|[يت]ُصْبِحُ|ظَلَّ|ظَلَّ|ظَلَّتْ|ظَلَّتْ|[يت]َظَلُّ|بَاتَ|بَاتَتْ|أَمْسَى|زَالَ|زَالَتْ|يَزَالُ|تَزَالُ)$/;
+const istKana = (w, davor) => { const r = String(w || '').normalize('NFC').replace(/[.،؟!«»:؛]/g, '');
+  return KANA_FORM.test(r) && (!/زَ?ال/.test(ohneVokale(r)) || ['ما', 'لا'].includes(ohneVokale(String(davor || '')))); };
+/* Zahlen 11 bis 99: das Gezählte steht in der Einzahl und im Akkusativ (tamyīz); der erste Teil von „elf“ bis „neunzehn“ ist fest. */
+const ZEHNER = ['عشرون', 'عشرين', 'ثلاثون', 'ثلاثين', 'أربعون', 'أربعين', 'خمسون', 'خمسين', 'ستون', 'ستين', 'سبعون', 'سبعين', 'ثمانون', 'ثمانين', 'تسعون', 'تسعين'];
+const EINER_VOR_ZEHN = ['أحد', 'إحدى', 'اثنا', 'اثنتا', 'اثني', 'اثنتي', 'ثلاثة', 'ثلاث', 'أربعة', 'أربع', 'خمسة', 'خمس', 'ستة', 'ست', 'سبعة', 'سبع', 'ثمانية', 'ثماني', 'تسعة', 'تسع'];
+const zahlRoh = w => ohneVokale(String(w || '').replace(/[.،؟!«»:؛]/g, '')).replace(/^[وف](?=.{3})/, '');
+const istZehn = w => ['عشر', 'عشرة'].includes(zahlRoh(w));
+const istElfBisNeunzehn = (woerter, i) => !!woerter[i + 1] && EINER_VOR_ZEHN.includes(zahlRoh(woerter[i])) && istZehn(woerter[i + 1]);
+
 function analysiereSatz(satz){
   const woerter = String(satz || '')
     .split(/\s+/)
@@ -1683,6 +1731,8 @@ function analysiereSatz(satz){
      weiter unten. Eichung und Störtest: pruefe-saetze.js (EICH_TEIL). */
   let khabarDa = false, shibhVorher = false, nachRelativ = false;
   let nachLaysa = null;   /* 'ism' | 'khabar' — siehe istLaysa() */
+  let nachInna = false;     /* hinter inna oder einer Schwester steht das ism im Akkusativ */
+  let kanaSatz = false;   /* das Verb des Satzes ist kāna oder eine Schwester: siehe istKana() */
   /* لَا النَّافِيَةُ لِلْجِنْسِ (30.11.2026) — siehe den Zweig unten. laJinsImSatz merkt sich,
      dass im laufenden Satz eine stand: dann ist das Nomen hinter إِلَّا ein بَدَل im Nominativ. */
   let nachLaJins = false, laJinsImSatz = false, nachIlla = false;
@@ -1697,7 +1747,7 @@ function analysiereSatz(satz){
      einem Verb am Satzende blieb der nächste Satz ein Verbalsatz. */
   const neuerSatz = () => {
     ersteRolleVergeben = false; letzterKasus = null; letzteBestimmtheit = null;
-    vorherJarr = false; vorherMudaf = false; nachVerb = false; nachNida = false;
+    vorherJarr = false; vorherMudaf = false; nachVerb = false; nachNida = false; kanaSatz = false; nachInna = false;
     taeterOffen = false; imVerbalsatz = false;
     khabarDa = false; shibhVorher = false; nachRelativ = false;
     nachLaysa = null;
@@ -1715,7 +1765,8 @@ function analysiereSatz(satz){
     /* Dual und gesunder Plural haben eigene Endungen (ـانِ, ـَيْنِ, ـُونَ,
        ـِينَ) und kommen in Madina 1 noch nicht vor. Darueber wird hier
        nichts behauptet. */
-    const dualOderPlural = /(انِ|َيْنِ|ُونَ|ِينَ)$/.test(wort.replace(/[.،؟!«»:؛]/g, ''));
+    /* Nach NFC steht das Schadda hinter dem Vokal: jāddūna, ʿādiyyūna wurden sonst nicht als Mehrzahl erkannt (24.12.2026). */
+    const dualOderPlural = /(انِ|َيْنِ|ُ\u0651?ونَ|ِ\u0651?ينَ)$/.test(wort.replace(/[.،؟!«»:؛]/g, ''));
     let rolle = null, erwartet = null;
     let angerufen = false;   // steht das Wort direkt hinter يَا? (مُضَاف-Fall unten)
     /* ⛔ AN DER STELLE DES NAMENS KEIN VERB AUS EINEM FREMDEN BUCH (25.09.2026).
@@ -1737,12 +1788,47 @@ function analysiereSatz(satz){
     if (istInListe(wort, DUAL_HINWEIS)){
       /* Hinweiswort für zwei (DUAL_HINWEIS oben): am Satzanfang das مُبْتَدَأ,
          aber ohne Kasusprüfung — und es beginnt einen neuen Satzteil wie هَذَا. */
-      rolle = !ersteRolleVergeben ? 'مُبْتَدَأ (Dual — noch nicht geprüft)' : 'Dual — noch nicht geprüft';
+      rolle = !ersteRolleVergeben ? 'مُبْتَدَأ (Dual)' : 'Dual';
       ersteRolleVergeben = true;
       vorherJarr = false; vorherMudaf = false;
       letzterKasus = null; letzteBestimmtheit = null;
       out.push({ wort, rein, rolle, erwartet:null, gelesen:null, stimmt:null });
       if (satzende){ ersteRolleVergeben = false; khabarDa = false; shibhVorher = false; nachRelativ = false; }
+      return;
+    } else if (/^[لبك][َِ]?هٰ?َ?ٰ?ذ[َِ]?[اه]ِ?$/.test(rein) && woerter[i + 1] && !satzende){
+      /* „für diesen Stamm“: li- steht vor dem Hinweiswort, das Nomen dahinter ist kein Besitzer (24.12.2026). */
+      rolle = 'حَرْف جَرّ + Hinweiswort';
+      vorherJarr = true; vorherMudaf = false; letzterKasus = null; letzteBestimmtheit = null;
+      out.push({ wort, rein, rolle, erwartet:null, gelesen:null, stimmt:null });
+      return;
+    } else if (/^(?:لَمَّا|لَمَّا|مَهْمَا)$/.test(rein.normalize('NFC'))){
+      rolle = 'unveränderlich'; vorherJarr = false; vorherMudaf = false; letzterKasus = null; letzteBestimmtheit = null;
+      out.push({ wort, rein, rolle, erwartet:null, gelesen:null, stimmt:null });
+      return;
+    } else if (istElfBisNeunzehn(woerter, i) || (i > 0 && istElfBisNeunzehn(woerter, i - 1))){
+      /* „elf“ bis „neunzehn“ sind ein Ausdruck aus zwei Wörtern, die App nennt dafür keinen Fall (24.12.2026). Er kann der Täter sein. */
+      rolle = 'Zahl aus zwei Wörtern';
+      if (nachVerb) nachVerb = false; else if (!ersteRolleVergeben) khabarDa = shibhVorher;
+      ersteRolleVergeben = true; vorherJarr = false; vorherMudaf = false; letzterKasus = null; letzteBestimmtheit = null;
+      out.push({ wort, rein, rolle, erwartet:null, gelesen, stimmt:null });
+      if (satzende) neuerSatz();
+      return;
+    } else if (i > 0 && gelesen && gelesen.kasus === 'nasb' && gelesen.tanwin && !/[،؛:.؟!]$/.test(woerter[i - 1])
+               && (istZehn(woerter[i - 1]) && i > 1 && istElfBisNeunzehn(woerter, i - 2) || ZEHNER.includes(zahlRoh(woerter[i - 1])))){
+      rolle = 'تَمْيِيز (das Gezählte)'; erwartet = 'nasb';
+      letzterKasus = null; letzteBestimmtheit = null; vorherMudaf = false;
+      out.push({ wort, rein, rolle, erwartet, gelesen, stimmt:true });
+      if (satzende) neuerSatz();
+      return;
+    } else if (ohneVokale(rein).replace(/^[وف](?=.{3})/, '') === 'حتى' && !(woerter[i + 1] && !/[،؛:]$/.test(wort) && !giltAlsVerb(woerter[i + 1]) && (endung(woerter[i + 1]) || {}).kasus === 'jarr')){
+      /* ḥattā vor einem Verb („damit, bis“) setzt keinen Genitiv; nur vor einem Nomen im Genitiv ist es ein Verhältniswort. */
+      rolle = 'unveränderlich';
+      out.push({ wort, rein, rolle, erwartet:null, gelesen:null, stimmt:null });
+      letzterKasus = null; letzteBestimmtheit = null;
+      return;
+    } else if (ohneVokale(rein).replace(/^[وف](?=.{3})/, '') === 'حتى'){
+      rolle = 'حَرْف جَرّ'; vorherJarr = true; vorherMudaf = false;
+      out.push({ wort, rein, rolle, erwartet:null, gelesen, stimmt:null });
       return;
     } else if (istJarrMitPronomen(wort)){
       /* Vollstaendige Einheit: das Pronomen ist der Genitiv, es folgt nichts.
@@ -1862,7 +1948,7 @@ function analysiereSatz(satz){
                  stimmt: erwartet && gelesen && gelesen.kasus ? gelesen.kasus === erwartet : null });
       if (satzende){ neuerSatz(); }
       return;
-    } else if (!nachNida && !kannNurNameSein() && !istFragePronomen(wort) && (giltAlsVerb(wort) || gegenwartNachLa(woerter, i) || verbVorNominativ(woerter, i))){
+    } else if (!nachNida && !kannNurNameSein() && !istFragePronomen(wort) && !istZarfMitFatha(wort) && (istKana(wort, woerter[i - 1]) || giltAlsVerb(wort) || gegenwartNachLa(woerter, i) || verbVorNominativ(woerter, i))){
       /* ⛔ !istFragePronomen (04.10.2026): أَ + Personalpronomen ist nie ein Verb.
          Gefunden vom LEXIKON-VERGLEICH am ersten Satz mit هُمْ hinter der
          Fragepartikel, «أَهُمْ مُجْتَهِدُونَ؟» (mb1-68-2, Madina 1, S. 68): mit
@@ -1879,6 +1965,8 @@ function analysiereSatz(satz){
          hier nicht bewertet. Nach einem Verb faengt der Satz strukturell neu
          an, das folgende Wort ist فَاعِل und steht im Nominativ. */
       rolle = 'فِعْل';
+      kanaSatz = istKana(wort, woerter[i - 1]);
+      letzterKasus = null; letzteBestimmtheit = null;   /* was dahinter steht, beschreibt nicht das Wort vor dem Verb */
       vorherJarr = false; vorherMudaf = false; ersteRolleVergeben = false;
       nachVerb = true; imVerbalsatz = true; taeterOffen = false;
       khabarDa = false; shibhVorher = false; nachRelativ = false;
@@ -1890,6 +1978,13 @@ function analysiereSatz(satz){
       nachNida = true;
       vorherJarr = false; vorherMudaf = false;
       out.push({ wort, rein, rolle, erwartet:null, gelesen, stimmt:null });
+      return;
+    } else if (INNA_ALLEIN.test(rein.normalize('NFC')) && woerter[i + 1] && !giltAlsVerb(woerter[i + 1])){
+      /* inna, anna, lākinna, ka-anna, laʿalla, layta vor einem Nomen: es ist ihr ism und steht im Akkusativ, die Aussage danach im Nominativ. */
+      rolle = 'حَرْف مُشَبَّه بِالْفِعْل (مَبْنِيّ)';
+      ersteRolleVergeben = true; imVerbalsatz = false; nachVerb = false; kanaSatz = false; nachInna = true;
+      vorherJarr = false; vorherMudaf = false; letzterKasus = null; letzteBestimmtheit = null;
+      out.push({ wort, rein, rolle, erwartet:null, gelesen:null, stimmt:null });
       return;
     } else if (istSchwesterVonInna(wort)){
       /* ⛔ إِنَّ UND IHRE SCHWESTERN mit angehängtem Pronomen (20.08.2026).
@@ -1942,7 +2037,8 @@ function analysiereSatz(satz){
         rolle = 'مُبْتَدَأ (unveränderlich)';
         khabarDa = false; shibhVorher = false;
       } else {
-        rolle = 'unveränderlich';
+        /* al-yawma „heute“ ist eine Zeitangabe im Akkusativ, keine unveränderliche Form (al-yawmu „der Tag“). */
+        rolle = /^الْيَوْمَ$/.test(rein.normalize('NFC')) ? 'ظَرْف (Zeit-/Ortsangabe)' : 'unveränderlich';
       }
       if (istInListe(wort, RELATIV)) nachRelativ = true;
       /* ⛔ أَيُّ IST IMMER مُضَاف (20.08.2026). In أَيُّ كِتَابٍ هَذَا؟ galt كِتَابٍ
@@ -2018,7 +2114,7 @@ function analysiereSatz(satz){
          (لِخَالِدٍ), manchmal aber der erste Wurzelbuchstabe (لِسَانٌ).
          Am Schriftbild ist das nicht zu entscheiden - also keine
          Kasusaussage statt einer falschen. */
-      rolle = 'unklar (لِ + Wort oder eigenes Wort?)';
+      rolle = 'nicht sicher';
     } else if (/^بِ/.test(wort) && !LEXIKON_hat(wort)){
       /* Dasselbe fuer das angeschriebene بِـ, seit Folge 17 die sechste
          Praeposition. بِخَيْرٍ ist بِ + خَيْرٍ — aber بِنْتٌ, بِئْرٌ,
@@ -2030,7 +2126,7 @@ function analysiereSatz(satz){
          Pruefung aber gar nicht mehr schlecht ausfallen: sie prueft dann
          das, was sie selbst vorausgesetzt hat.
          [[pruefwerkzeug_mit_eingebauter_antwort]] */
-      rolle = 'unklar (بِ + Wort oder eigenes Wort?)';
+      rolle = 'nicht sicher';
     } else if (i === mafulIndex + 1 && letzterKasus && !istBestimmt(wort)){
       /* شُكْرًا جَزِيلًا — das zweite Wort ist نَعْت zum مَفْعُول مُطْلَق und
          stimmt mit ihm in Kasus und Unbestimmtheit überein. Ein خَبَر kann es
@@ -2061,6 +2157,10 @@ function analysiereSatz(satz){
       rolle = NAT_MONAT;
       erwartet = letzterKasus;
     } else if ((istInListe(wort, ADJEKTIVE) || wortart(wort) === 'adjective') && letzterKasus && !nachKomma
+               /* „Deutschland ist meine Heimat“ (waṭanī): das -ī ist „mein“, kein Eigenschaftswort. */
+               && !(satzende && !khabarDa && !imVerbalsatz && /[^\u0651]ِي$/.test(rein) && !/ّ/.test(rein.slice(-3)) && !LEXIKON_genau(rein))
+               /* „Der Arzt rettete den Kranken“: im Verbalsatz ist es dann das Objekt (24.12.2026). */
+               && !(imVerbalsatz && letzterKasus !== 'nasb' && !dualOderPlural && (istBestimmt(wort) || kanaSatz) && gelesen && gelesen.kasus === 'nasb')
                && !nachNida && istBestimmt(wort) === (letzteBestimmtheit || hatSuffix(woerter[i - 1] || ''))){
       /* ⛔ Die Besitzendung macht das Wort davor BESTIMMT (v650, 05.10.2026).
          Gefunden an «بَيْتُهُنَّ قَرِيبٌ مِنَ الْمَدْرَسَةِ» (mb1-74-4, Madina 1,
@@ -2082,11 +2182,20 @@ function analysiereSatz(satz){
          Zahl, Geschlecht UND Bestimmtheit mit ihm ueberein - so unterscheidet
          der Lehrer Wortgruppe von Satz (nat-bestimmtheit-01). Stimmt die
          Bestimmtheit nicht ueberein, ist es kein نَعْت, sondern ein خَبَر. */
-      rolle = 'نَعْت (Adjektiv zum Wort davor)';
+      /* „sauber und warm“: das zweite Eigenschaftswort hängt mit wa- am ersten. */
+      rolle = /^وَ/.test(rein) && !LEXIKON_genau(rein) && LEXIKON_ohneWa(rein) ? 'مَعْطُوف (mit وَ angehängt)' : 'نَعْت (Adjektiv zum Wort davor)';
       erwartet = letzterKasus;
       const zumMudaf = mudafFuerNat(out, wort, gelesen);
       if (zumMudaf){ rolle = 'نَعْت (zum مُضَاف davor)'; erwartet = zumMudaf.erwartet; }
     } else if (letzterKasus && letzteBestimmtheit && istBestimmt(wort) && !nachKomma
+               /* Im Verbalsatz ist ein NOMEN mit Artikel hinter dem Täter das Objekt, auch wenn man seine Endung nicht liest
+                  („Der Junge öffnete das Fenster“, ash-shubbāka: das -ka sieht aus wie „dein“). Befund vom 24.12.2026. */
+               && !(imVerbalsatz && !dualOderPlural && artikelNomenObjekt(wort))
+               /* „Er gab dem Jungen den Schlüssel“: das zweite Nomen ist ein zweites Objekt. */
+               && !(imVerbalsatz && wortart(wort) === 'noun' && out.length && out[out.length - 1].rolle === 'مَفْعُول بِهِ')
+               /* „Das Ziel des Mannes ist die Stadt“: das letzte Wort im Nominativ ist die Aussage, sonst hätte der Satz keine. */
+               && !(satzende && !khabarDa && !imVerbalsatz && !dualOderPlural && wortart(wort) === 'noun' && gelesen && gelesen.kasus === 'raf' && letzterKasus !== 'nasb'
+                    && !out.some(o => istInListe(o.wort, HINWEISWOERTER)))
                && !(imVerbalsatz && gelesen && gelesen.kasus
                     && gelesen.kasus !== letzterKasus)
                && !(/^و[َ]?/.test(wort) && !LEXIKON_hat(wort) && !waGehoertZumWort(wort))){
@@ -2130,6 +2239,14 @@ function analysiereSatz(satz){
       /* Kein vorzeitiges Ende: das Wort kann trotzdem ein مُضَاف sein
          (وَبَيْتُ الطَّبِيبِ), und dann haengt die Endung des naechsten
          Wortes daran. */
+    } else if (nachInna){
+      rolle = 'اِسْمُ إِنَّ'; erwartet = 'nasb'; nachInna = false;
+    } else if (imVerbalsatz && !kanaSatz && !nachNida && istUmstandAn(wort, woerter[i+1])){
+      /* „er verdient viel Geld“ (mālan kathīran): hinter einem unbestimmten Objekt beschreibt es dieses. */
+      const davor = out[out.length - 1];
+      rolle = davor && davor.rolle === 'مَفْعُول بِهِ' && davor.gelesen && davor.gelesen.tanwin && !['مبكرا', 'باكرا', 'تقريبا'].includes(ohneVokale(rein))
+        ? 'نَعْت (Adjektiv zum Wort davor)' : ROLLE_UMSTAND;
+      erwartet = 'nasb';
     } else if (nachVerb && !nachNida && gelesen && gelesen.kasus === 'nasb' && !dualOderPlural){
       /* ⛔⛔ DER فَاعِل IST IMMER مَرْفُوع — MIT SICHTBARER FATHA IST ES DAS OBJEKT
          (25.09.2026, Zerleger-Befund (b)). يَغْسِلُ الْمَلَابِسَ, يُصَلِّي الْفَجْرَ,
@@ -2303,10 +2420,21 @@ function analysiereSatz(satz){
         rolle = 'فَاعِل'; erwartet = 'raf';
       }
       taeterOffen = false;
+    } else if (khabarDa && dualOderPlural && /انِ$/.test(rein) && !istBestimmt(wort) && out.length && /^مُبْتَدَأ/.test(out[out.length - 1].rolle)
+               && /انِ$/.test(out[out.length - 1].rein) && !istBestimmt(out[out.length - 1].wort)){
+      /* „In der Geschichte gibt es zwei seltsame Wesen“: die Aussage steht schon vorn, das zweite Wort beschreibt das erste. */
+      rolle = 'نَعْت (Adjektiv zum Wort davor)';
+      erwartet = 'raf';
     } else {
       rolle = 'خَبَر';
       erwartet = 'raf';
       khabarDa = true;
+    }
+
+    if (kanaSatz && /^(فَاعِل|مَفْعُول بِهِ)$/.test(rolle)) {
+      if (rolle === 'فَاعِل') rolle = 'اِسْمُ كَانَ';
+      else if (!khabarDa){ rolle = 'خَبَرُ كَانَ'; khabarDa = true; }
+      else { rolle = 'ظَرْف (Zeit-/Ortsangabe)'; erwartet = null; }   /* „gestern Abend“ hinter der Aussage */
     }
 
     /* مُضَاف erkennen: ein bestimmtes oder endungsloses Nomen ohne Tanwin,
@@ -2357,7 +2485,7 @@ function analysiereSatz(satz){
       ersteRolleVergeben = false;
       letzterKasus = null; letzteBestimmtheit = null;
       vorherJarr = false; vorherMudaf = false; nachVerb = false; nachNida = false;
-      taeterOffen = false;
+      taeterOffen = false; kanaSatz = false;
       khabarDa = false; shibhVorher = false; nachRelativ = false;
       /* ⛔ Muss mit zurueckgesetzt werden, sonst gilt der naechste Satz
          weiterhin als Verbalsatz und sein Praedikat wird zum مَفْعُول بِهِ. */
@@ -2372,8 +2500,11 @@ function analysiereSatz(satz){
       gelesenEff = { kasus: 'jarr', tanwin: false, zeichen: gelesen.zeichen };
       rolle += ' (' + MAMNU + ': Genitiv mit Fatha)';
     }
+/* nādin „Verein“, qāḍin „Richter“, ʿālin „hoch“ (اِسْم مَنْقُوص): die Karte selbst endet auf -in, im Nominativ wie im Genitiv (24.12.2026). */
+    const manqus = erwartet === 'raf' && gelesen && gelesen.zeichen === 'Kasratan' && LEXIKON_genau(rein);
+    if (manqus) gelesenEff = null;
     const stimmt = (erwartet && gelesenEff && !dualOderPlural) ? (gelesenEff.kasus === erwartet) : null;
-    out.push({ wort, rein, rolle, erwartet, gelesen: gelesenEff, stimmt });
+    out.push(manqus ? { wort, rein, rolle, erwartet, gelesen: null, stimmt, manqus: true } : { wort, rein, rolle, erwartet, gelesen: gelesenEff, stimmt });
   });
 
   return out;

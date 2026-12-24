@@ -348,6 +348,9 @@ const STOERUNGEN = [
           const wx = x.rein || x.wort;
           if (!wx || wx === bezug || wx === (z.rein || z.wort)) continue;
           if (/نَعْت|حَرْف|ضَمِير/.test(String(x.rolle || ''))) continue;
+          /* Ein zweites Adjektiv mit wa- („ein schönes und sauberes Haus“) beschreibt dasselbe Nomen: davor gestellt ist nichts
+             verfälscht. Seit dem 24.12.2026 heißt seine Rolle „angehängt“ statt Adjektiv, darum hier eigens. */
+          if (/^مَعْطُوف/.test(String(x.rolle || '')) && /نَعْت/.test(String((zeilen[zeilen.indexOf(x) - 1] || {}).rolle || ''))) continue;
           const p = musterPos(w, wx);
           if (p >= 0 && p !== pAdj && p !== pBez){ pX = p; break; }
         }

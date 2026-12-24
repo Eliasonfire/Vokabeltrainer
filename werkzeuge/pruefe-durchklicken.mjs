@@ -97,11 +97,14 @@ const DURCHGANG = (stoerung) => `(async () => {
     const f0 = frage();
     let geantwortet = false;
     for (let runde = 0; runde < 6 && !geantwortet; runde++) {
-      const option = [...box.querySelectorAll('.ueb-option')].find(sichtbar) || [...box.querySelectorAll('#uebBank .ueb-wort')].find(sichtbar);
+      const option = [...box.querySelectorAll('.ueb-option')].find(sichtbar) || null;
+      /* Satzbau: alle Wörter legen, ein halber Satz wird nicht gewertet. In den ersten Tagen kommt er oft als erste Aufgabe (24.12.2026). */
+      const bank = () => [...box.querySelectorAll('#uebBank button, #uebBank .ueb-wort')].find(e => sichtbar(e) && !e.disabled && !e.closest('[disabled]'));
+      if (!option) for (let k = 0; k < 12 && bank(); k++){ bank().click(); await warte(60); }
       const eingabe = document.getElementById('uebEingabe');
       if (option) { option.click(); await warte(300); }
       else if (sichtbar(eingabe)) { eingabe.value = 'Probe'; eingabe.dispatchEvent(new Event('input', { bubbles: true })); }
-      else {   /* Antipp-Übung: erst ein Wort, denn ein leeres „Prüfen“ zählt seit 18.12.2026 nicht mehr */
+      else if (!document.getElementById('uebBank') || !sichtbar(document.getElementById('uebBank'))) {   /* Antipp-Übung: erst ein Wort, denn ein leeres „Prüfen“ zählt seit 18.12.2026 nicht mehr */
         const wort = [...box.querySelectorAll('#uebSatz [data-uebidx]')].find(sichtbar);
         if (wort) { wort.click(); await warte(200); }
       }

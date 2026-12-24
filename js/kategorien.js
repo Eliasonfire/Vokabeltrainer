@@ -60,7 +60,7 @@ function kapitelFortschritt(ch, words){
 
   const text = !begonnen
     ? 'noch nicht begonnen'
-    : Math.round(anteil * 100) + ' % im Kasten'
+    : Math.round(anteil * 100) + ' % gelernt'
       + (zaehlbar.length < words.length
           ? ' · ' + zaehlbar.length + ' von ' + words.length + ' freigeschaltet' : '');
 
@@ -204,7 +204,7 @@ function renderWortfeldCats(){
      leere eigene Kategorie hat Elias absichtlich angelegt und wartet darauf,
      gefuellt zu werden. Sie zu verstecken saehe aus wie ein Datenverlust. */
   const eigene = (typeof CUSTOM_CATS !== 'undefined' ? CUSTOM_CATS : []).map(cat=>
-    `<div class="list-row list-row-eigen" data-openlist="cat:${cat.id}">
+    `<div class="list-row list-row-eigen" data-openlist="cat:${escapeHtml(String(cat.id))}">
       <div class="list-row-title"><span class="eigen-stern">★</span><span>${escapeHtml(cat.name)}</span></div>
       <div class="list-row-count">${cat.wordIds.length}</div>
     </div>`).join('');
@@ -273,9 +273,12 @@ function openWordList(key){
     const cat = CUSTOM_CATS.find(c=>c.id===key.split(':')[1]);
     words = cat ? cat.wordIds.map(byId).filter(Boolean) : [];
     title = cat ? cat.name : 'Kategorie';
+  } else if (key === 'neu'){
+    words = bekannteVokabeln().filter(nochNeu);
+    title = 'Noch neu';
   } else if (key.startsWith('box:')){
     const boxNum = Number(key.split(':')[1]);
-    words = buchVokabeln().filter(w=>PROGRESS[w.id] && PROGRESS[w.id].box===boxNum);
+    words = buchVokabeln().filter(w=>PROGRESS[w.id] && PROGRESS[w.id].box===boxNum && !nochNeu(w));
     /* Das Intervall gehört in die Überschrift (18.08.2026, Elias' Wunsch nach
        Transparenz). Aus INTERVALS gelesen, nicht hier noch einmal getippt. */
     const t = INTERVALS[boxNum];
@@ -303,7 +306,7 @@ function openWordList(key){
         <span class="kasten"><svg class="ic"><use href="#ic-check"/></svg></span>
       </button>
       <div class="wl-text"><div class="wl-ar">${escapeHtml(w.ar)}</div><div class="wl-de">${escapeHtml(w.de)}</div></div>
-      <span class="wl-box">Box ${PROGRESS[w.id]?PROGRESS[w.id].box:1}</span>
+      <span class="wl-box">Box ${Number(PROGRESS[w.id] && PROGRESS[w.id].box) || 1}</span>
     </div>
   `).join('') || '<div class="empty-state">Keine Wörter in dieser Kategorie.</div>';
   document.getElementById('personalVocabAddForm').style.display = key==='chapter:personal' ? 'flex' : 'none';
@@ -590,7 +593,7 @@ function wkEselsbruecke(w){
 
 function baueWortKarte(w){
   const t = [];
-  const box = PROGRESS[w.id] ? PROGRESS[w.id].box : 1;
+  const box = Number(PROGRESS[w.id] && PROGRESS[w.id].box) || 1;
 
   /* ⭐ Einzeln freigeschaltet? — Elias am 20.08.2026. Beide Angaben werden
      gebraucht und sind NICHT dasselbe: `istBekannt` sagt bereits Ja, sobald
@@ -1533,7 +1536,7 @@ function suchWortZeilenHtml(liste){
     const fremd = !istBekannt(w);
     return `<div class="word-list-item" data-suchwort="${escapeHtml(String(w.id))}">
       <div class="wl-text">
-        <div class="wl-ar">${escapeHtml(w.sg || w.ar)}</div>
+        <div class="wl-ar">${escapeHtml(String(w.sg || w.ar).split('|').map(s => s.trim()).join(' / '))}</div>
         <div class="wl-de">${escapeHtml(w.de)} · ${escapeHtml(kapitelBeschriftung(w))}</div>
       </div>
       <div class="wl-marken">

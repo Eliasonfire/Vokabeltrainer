@@ -512,7 +512,7 @@ document.getElementById('wurzelFarbeSelect').addEventListener('change', (e)=>{
   saveSettings();
   document.body.dataset.wurzelfarbe = SETTINGS.wurzelFarbe;
   if (SETTINGS.wurzelFarbe === 'um'){
-    toast('Umgekehrt: 32 von 113 Wörtern bestehen restlos aus ihrer Wurzel und stehen dann ganz grau da.');
+    toast('Umgekehrt: Wörter, die nur aus ihrer Wurzel bestehen, stehen dann ganz grau da.');
   }
 });
 document.getElementById('toggleWurzelAusrichten').addEventListener('click', ()=>{
@@ -540,7 +540,8 @@ document.getElementById('toggleTippen').addEventListener('click', ()=>{
      jetzt nur noch wenn mir die deutsche seite kommt das arabische
      hinschreiben") nur noch, wenn die Karte auf Deutsch fragt — renderTippfeld()
      in js/lernen.js. [[widerspruch_liegt_in_der_beschriftung]] */
-  if (SETTINGS.tippenAbBox4) toast('Ab Box 4: Fragt die Karte auf Deutsch, schreibst du das arabische Wort. Mit „Überspringen".');
+  if (SETTINGS.tippenAbBox4 && (SETTINGS.direction || 'ar-de') === 'ar-de') toast('Das Eingabefeld kommt nur, wenn die Karte auf Deutsch fragt. Stell dafür „Lernrichtung“ auf „Gemischt“ oder „Nach Box“.');
+  else if (SETTINGS.tippenAbBox4) toast('Ab Box 4: Fragt die Karte auf Deutsch, schreibst du das arabische Wort. Mit „Überspringen".');
 });
 /* „Mehrzahl mit eintippen": seit 20.10.2026 wieder da, Voreinstellung AUS. Elias: „und ich will
    erstmal bei ab box 4 die plural einschreiben erstmal aus machen weil ich die plurals noch gar
@@ -561,6 +562,7 @@ document.getElementById('toggleVerbKurzzeilen').addEventListener('click', ()=>{
   SETTINGS.verbKurzzeilen = !SETTINGS.verbKurzzeilen;
   saveSettings();
   renderSettings();
+  if (typeof uebungNachEinstellung === 'function') uebungNachEinstellung();
   if (SETTINGS.verbKurzzeilen) toast('Verb einsetzen: Für Formen ohne Satz kommen jetzt kurze Zeilen dazu.');
 });
 document.getElementById('btnSettings').addEventListener('click', ()=>showScreen('settings'));
@@ -991,7 +993,7 @@ document.getElementById('sicherungDatei').addEventListener('change', (e)=>{
        fremde Datei; ungepruefte Schluessel aus ihr in den localStorage zu
        schreiben waere unnoetig grosszuegig. */
     SICHERUNGS_SCHLUESSEL.forEach(k=>{
-      if (typeof sicherung.daten[k] === 'string') localStorage.setItem(k, sicherung.daten[k]);
+      if (typeof sicherung.daten[k] === 'string') localStorage.setItem(k, sicherungWert(sicherung.daten[k]));
       else localStorage.removeItem(k);
     });
     toast('Sicherung eingelesen — die App startet neu.');
@@ -1929,3 +1931,15 @@ function zeichneFlaechenwahl(){
     b.setAttribute('aria-checked', b.dataset.flaeche === jetzt ? 'true' : 'false'));
 }
 zeichneFlaechenwahl();
+
+/* ⛔ Die Sicherungsdatei kann von jemand anderem kommen. Ein < oder " in einem Wert käme sonst als Programmcode in die Seite
+   (24.12.2026, in Talib im Browser gemessen). Beide Zeichen werden beim Zurückholen ersetzt; in Notizen steht danach ‹ und ”. */
+function sicherungSauber(v){
+  if (typeof v === 'string') return v.replace(/</g, '‹').replace(/"/g, '”');
+  if (Array.isArray(v)) return v.map(sicherungSauber);
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [sicherungSauber(k), sicherungSauber(x)]));
+  return v;
+}
+function sicherungWert(roh){
+  try { return JSON.stringify(sicherungSauber(JSON.parse(roh))); } catch (e){ return sicherungSauber(roh); }
+}

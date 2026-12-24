@@ -424,7 +424,7 @@ function wzSchritt1(){
   WZ_S1_REST = f.woerter.filter(function(x){ return x.kennst; });
   document.getElementById('wzS1Liste').innerHTML = '';
   document.getElementById('wzS1Frage').innerHTML =
-    'Du kennst <b>' + WZ_S1_REST.length + '</b> Wort' + (WZ_S1_REST.length === 1 ? '' : 'e')
+    'Du kennst <b>' + WZ_S1_REST.length + '</b> ' + (WZ_S1_REST.length === 1 ? 'Wort' : 'Wörter')
     + ' aus dieser Wurzel.<br>Welche? Erst überlegen, dann aufdecken.';
   document.getElementById('wzS1Knopf').textContent = 'Aufdecken';
   wzSchrittZeigen(0);
@@ -447,7 +447,8 @@ function wzSchritt2(){
   if (!kandidaten.length){ wzSchritt3(); return; }
   var x = wzMische(kandidaten)[0];
   var e = wzEinheiten(x.ar, f.wurzel);
-  var nurWurzel = !e.istWz.some(function(v){ return !v; });
+  /* Schadda und Madda sind selbst etwas, das dazukommt: dort stimmt „nichts kommt dazu“ nicht. */
+  var nurWurzel = !e.istWz.some(function(v){ return !v; }) && !/[\u0651\u0622]/.test(String(x.ar).normalize('NFC'));
   WZ_S2_ZIEL = e.istWz.filter(Boolean).length;
   WZ_S2_TREFFER = 0;
   document.getElementById('wzS2Wort').innerHTML = e.teile.map(function(t, i){
@@ -750,7 +751,7 @@ function wzNiveauInfo(){
   }).length;
   if (!WZ_FAMILIEN.length){
     el.innerHTML = 'Zu deiner Auswahl gibt es keine Wortfamilie mit mindestens '
-      + 'zwei Wörtern. Wähle oben auf der Startseite mehr Kapitel oder Bücher.';
+      + 'zwei Wörtern. Wähle auf der Startseite mehr Kapitel oder Bücher.';
     return;
   }
   if (!mitNeu){

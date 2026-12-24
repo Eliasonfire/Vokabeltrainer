@@ -956,8 +956,8 @@ let lexikonSchwer = 0;
           return safarFalsch !== satz('kal-safar') && r[2].stimmt === false; }),
         'Gegenprobe: Muharram traegt in seiner Grundform Tanwin — mit Fatha nach bada bleibt es ein Fehler'],
       ['Gegenprobe al-yawma', () => { const r = analysiereSatz(yawmaSatz);
-          return yawmaSatz !== satz('kal-sonntag') && /^unveränderlich/.test(r[0].rolle); },
-        'Gegenprobe: al-yawma auf Fatha bleibt das Adverb (unveraenderlich)']
+          return yawmaSatz !== satz('kal-sonntag') && /^ظَرْف/.test(r[0].rolle); },
+        'Gegenprobe: al-yawma auf Fatha ist die Zeitangabe „heute“ (Akkusativ), nicht der Satzgegenstand']
     ];
     eiche(EICH_KAL.map(([n, , warum]) => [n, true, warum]),
           n => { try { return EICH_KAL.find(e => e[0] === n)[1](); } catch (e) { return false; } },

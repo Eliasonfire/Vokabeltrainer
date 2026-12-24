@@ -156,10 +156,18 @@ function uebungVokabel(wort){
 
    نَعَمْ und لَا behandelt der Unterricht nicht. Sie bleiben حَرْف, weil
    nichts anderes belegbar waere. */
-const UEBUNG_ZARF_ALS_ISM = ['تحت','هنا','هناك','الآن','امام','أمام','خلف','فوق','بين','عند','بعد','قبل'];
+const UEBUNG_ZARF_ALS_ISM = ['تحت','هنا','هناك','الآن','امام','أمام','خلف','فوق','بين','عند','بعد','قبل',
+  /* 24.12.2026, Befund beim Gegenlesen: auch diese Ortsangaben, die Relativwörter, kilā und die Fragewörter sind Nomen (nur hal und a- sind Partikeln). */
+  'حول','مع','وراء','أثناء','خلال','دون','لدى','تجاه','الذي','التي','الذين','كلا','كلتا','كم','أين','متى','كيف','ماذا','أنى','أي','أية'];
+const UEBUNG_WORTART_OFFEN = ['ما','لماذا','لمن','إذا','مهما','لما','حتى'];   /* je nach Satz Nomen oder Partikel, oder aus zweien zusammengesetzt: nicht fragen */
+/* Bei diesen Wörtern nennt das Wörterbuch beide Geschlechter (en.wiktionary): zwei richtige Antworten, also keine Aufgabe. */
+const UEBUNG_BEIDE_GESCHLECHTER = ['طريق','سوق','سكين','لسان','عنق','سبيل','حال','إصبع','روح'];
+const uebungBeideGeschlechter = w => { const v = uebungVokabel(w); return !!v && v.type === 'noun' && UEBUNG_BEIDE_GESCHLECHTER.includes(uebungNackt(String(v.ar).split(/[|/]/)[0].trim())); };
 function uebungWortart(wort){
   const blank = String(wort||'').replace(/[ً-ْٰـ]/g,'').replace(/[.،؟!«»:؛]/g,'').replace(/^[وف]/,'');
+  if (/^مَن/.test(String(wort || '').normalize('NFC').replace(/^[وف]َ/, '')) && blank === 'من') return 'اِسْم';   /* man „wer“; min „von“ bleibt Partikel */
   if (UEBUNG_ZARF_ALS_ISM.includes(blank)) return 'اِسْم';
+  if (UEBUNG_WORTART_OFFEN.includes(blank)) return null;
   /* ⛔ PERSONALPRONOMEN FRAGT DIESE ÜBUNG NICHT AB (25.09.2026). Die Karte هُوَ
      (gram-pron-huwa) trägt type 'particle' — als Lösung stand deshalb „حَرْف",
      gemessen in 44 von 1.250 Aufgaben seines Satzvorrats. Übung 1 nennt
@@ -1646,7 +1654,7 @@ const UEBUNGEN = [
   {
     id:'kasus', nr:6, name:'Welcher Fall?', art:'wahl',
     baue(z){
-      return z.map((t,i)=>(t.erwartet && (t.erwartet !== 'nasb' || uebNasbErlaubt(t))) ? {
+      return z.map((t,i)=>(t.erwartet && t.stimmt !== false && !t.manqus && (t.erwartet !== 'nasb' || uebNasbErlaubt(t))) ? {
         frage:'In welchem Fall steht das hervorgehobene Wort?',
         wortIdx:i, optionen:KASUS_WAHL, loesung:t.erwartet, grund:uebGrund(t),
         aufloesung:`${typeof rolleAnzeige === 'function' ? rolleAnzeige(t.rolle) : t.rolle} → ${KASUS[t.erwartet].ar} (${KASUS[t.erwartet].de})`
@@ -1874,7 +1882,7 @@ const UEBUNGEN = [
     baue(z){
       return z.map((t,i)=>{
         const v = uebungVokabel(t.wort);
-        if (!v || !v.gender) return null;
+        if (!v || !v.gender || uebungBeideGeschlechter(t.wort)) return null;
         /* ⛔⛔ GEFRAGT IST DAS WORT IM SATZ, NICHT DIE LEXIKONFORM.
 
            Elias am 06.09.2026 an اللُّغَةُ الْعَرَبِيَّةُ سَهْلَةٌ: „ich habe
@@ -2014,7 +2022,11 @@ const UEBUNGEN = [
       return z.map((t,i)=>{
         const v = uebungVokabel(t.wort);
         if (!v || !v.femSg) return null;
-        const maennlich = String(v.sg || v.ar), weiblich = String(v.femSg);
+        /* Stehen zwei Formen auf der Karte, zählt die erste, die nicht zugleich die männliche ist; beide Antworten enden gleich (24.12.2026). */
+        const teile = x => String(x || '').split(/\s*[|/]\s*/).filter(Boolean);
+        const maennlich = teile(v.sg || v.ar)[0], weiblich = teile(v.femSg).find(f => uebungOhneEndung(f) !== uebungOhneEndung(maennlich));
+        if (!maennlich || !weiblich) return null;
+        const ungleich = /[\u064B-\u064D]$/.test(maennlich) !== /[\u064B-\u064D]$/.test(weiblich), zeig = f => ungleich ? f.replace(/[\u064B-\u0650]$/, '') : f;
         const formen = uebungKandidaten(t.wort);
         const istWeiblich = formen.includes(uebungOhneEndung(weiblich));
         const istMaennlich = formen.includes(uebungOhneEndung(maennlich));
@@ -2032,12 +2044,12 @@ const UEBUNGEN = [
            davon mit dieser irrefuehrenden Begruendung. Sie fallen jetzt weg;
            168 bleiben. [[bedingung_wird_durch_die_handlung_ungueltig]] */
         const bezug = uebungBezugswort(z, i, istWeiblich);
-        if (!bezug) return null;
+        if (!bezug || z.some((n, k) => k !== i && uebungBeideGeschlechter(n.wort))) return null;
         return {
           frage:'Welche Form gehört hierhin?',
           wortIdx:i, verdeckt:true,
           loesung: istWeiblich ? 'f' : 'm',
-          optionen:[{wert:'m',text:maennlich},{wert:'f',text:weiblich}],
+          optionen:[{wert:'m',text:zeig(maennlich)},{wert:'f',text:zeig(weiblich)}],
           aufloesung: `Es richtet sich nach ${bezug}.`
         };
       }).filter(Boolean);
@@ -3354,6 +3366,7 @@ const UEB_PROBE_SAETZE = 40, UEB_PROBE_UEBUNGEN = 4;
 function uebungenProbe(){
   const nur = satzTeilIds(), modi = UEBUNGEN.filter(m => nur.has(m.id) && !m.reihenfolge);
   const bau = uebungenBauHolen(), saetze = shuffle(SENT.list.slice()), aus = {};
+  if (satzAnfang()){ const m = new Map(saetze.map(s => [s, satzAnfangMass(s)])); saetze.sort((a, b) => (m.get(a).fremd - m.get(b).fremd) || (m.get(a).lang - m.get(b).lang)); }
   let voll = 0;
   for (let i = 0; i < saetze.length && (!i || voll < Math.min(UEB_PROBE_UEBUNGEN, modi.length)); i += UEB_PROBE_SAETZE){
     const teil = bau.probe(saetze.slice(i, i + UEB_PROBE_SAETZE), modi);
@@ -3466,7 +3479,7 @@ function renderUebungsLeiste(){
   const alle = uebungenDa();
   UEB_VORBAU.zahlenOffen = !alle;
   if (!alle) uebungenNachholen();
-  const anzahl = m => alle ? uebungAnzahl(alle[m.id]) : '…';
+  const anzahl = m => alle ? uebungAnzahl(alle[m.id], m) : '…';
   const zeile = m => {
     /* Die Zahl einer Runde, nicht des ganzen Vorrats — seit „je Antwort gleich
        viele" (uebungAnzahl) ist das nicht mehr dasselbe. */
@@ -3515,7 +3528,7 @@ function renderUebungsLeiste(){
   /* v606: Gemischt zeigt den heutigen Teil (satzTeile()) — seit v618 den,
      der gerade dran ist (nach „geschafft" der andere, satzTeilStand()). */
   const teilHeute = satzTeilStand().jetzt, imTeil = satzTeilIds(teilHeute);
-  const gesamt = alle ? UEBUNGEN.filter(m => imTeil.has(m.id)).reduce((s,m)=>s + uebungAnzahl(alle[m.id]), 0) : '…';
+  const gesamt = alle ? UEBUNGEN.filter(m => imTeil.has(m.id)).reduce((s,m)=>s + uebungAnzahl(alle[m.id], m), 0) : '…';
   html = '<div class="gruppe">Ohne Auswahl</div>'
        + `<button class="zeile${UEB.modus===UEB_GEMISCHT?' aktiv':''}${gesamt?'':' leer'}" type="button"`
        + ` data-uebmodus="${UEB_GEMISCHT}"${gesamt?'':' title="In dieser Auswahl gibt es keine Frage."'}>`
@@ -3674,8 +3687,17 @@ function uebungGleichViele(liste, schluessel){
 }
 /* So viele Aufgaben kommen in einer Runde wirklich dran — für den Wähler, damit
    dort dieselbe Zahl steht wie später in der Aufgabe („1 / N"). */
-function uebungAnzahl(liste){
+/* Eine Einstellung hat die Aufgaben geändert, während eine Runde offen war: die Runde mit den neuen Aufgaben beginnen.
+   Vorher zeigte der Kopf die neue Zahl und die Runde lief mit der alten Liste weiter (aus Talib v45, 24.12.2026). */
+function uebungNachEinstellung(){
+  if (!UEB || !UEB.modus) return;
+  UEB_CACHE = {};
+  uebungStarten(UEB.modus);
+}
+
+function uebungAnzahl(liste, modus){
   liste = liste || [];
+  if (modus && modus.reihenfolge) return liste.length;   // Geschichte: läuft der Reihe nach, wird nie gekürzt
   const s = uebungSchluessel(liste);
   if (!s) return liste.length;
   const deckel = uebungDeckelJeAntwort(liste, s), n = new Map();
@@ -3920,8 +3942,16 @@ function uebungBauMischen(bausteine){
 function uebungBauRichtig(a, reihe){
   if (!a || !Array.isArray(a.bausteine) || !Array.isArray(reihe)) return null;
   if (reihe.length < a.bausteine.length) return null;
-  return reihe.length === a.bausteine.length
-      && reihe.every((t, k) => a.bausteine[t] === a.bausteine[k]);
+  const gleich = soll => reihe.every((t, k) => a.bausteine[t] === a.bausteine[soll ? soll[k] : k]);
+  return reihe.length === a.bausteine.length && (gleich(null) || (uebungBauTaeterZuerst(a) && gleich(a.bausteine.map((_, k) => k === 0 ? 1 : k === 1 ? 0 : k))));
+}
+/* „Der Junge aß eine Nuss“ ist mit dem Verb vorn und mit dem Täter vorn richtig (24.12.2026). Nur bei EINEM Täter mit Artikel in der
+   Einzahl: in der Mehrzahl und im Dual sähe das Verb hinter dem Täter anders aus. */
+function uebungBauTaeterZuerst(a){
+  const z = a && a.zeilen;
+  if (!z || z.length !== a.bausteine.length || !z[1] || z[0].rolle !== UEBUNG_ROLLE_VERB || !/^فَاعِل$/.test(z[1].rolle) || !/^ال/.test(uebungOhneZeichen(z[1].wort))) return false;
+  const v = uebungVokabel(z[1].wort), f = uebungKandidaten(z[1].wort);
+  return !!v && !z.slice(1, -1).some(w => /[.؟!]$/.test(w.wort)) && String(v.sg || v.ar).split(/\s*[|/]\s*/).some(x => f.includes(uebungOhneEndung(x)));
 }
 
 /* Der Vorrat wird je Aufgabe EINMAL gemischt — renderUebung() läuft nach jedem
@@ -3949,9 +3979,10 @@ function uebungBauReihe(a){
    viele Zeilen es werden, hängt an der Reihenfolge; die des Satzes passt
    genau dann, wenn er richtig baut. Zu sehen ist davon nichts. */
 function uebungBauSatzHtml(a){
+  const allesRichtig = UEB.beantwortet && uebungBauRichtig(a, [...UEB.gewaehlt]) === true;
   const stein = (t, k) => {
     let klassen = 'ueb-wort bau-wort';
-    if (UEB.beantwortet) klassen += (a.bausteine[t] === a.bausteine[k]) ? ' richtig' : ' falsch';
+    if (UEB.beantwortet) klassen += (allesRichtig || a.bausteine[t] === a.bausteine[k]) ? ' richtig' : ' falsch';
     return `<span class="${klassen}" data-uebidx="${t}">${escapeHtml(a.bausteine[t])}</span>`;
   };
   const platz = a.bausteine
@@ -4872,6 +4903,42 @@ function satzTagSpeichern(t){ try { LS.set('vt_satzTag', t); } catch (e) { /* pr
    ⛔ Seit 15.11.2026 entscheidet diese Tabelle nur noch für eine Übung OHNE eigenen Eintrag:
    satzTeile() hat je Übung eine Schätzung aus seinen echten Zeiten (ZEIT_ELIAS). */
 const UEB_ZEIT_SCHAETZUNG = { mehrfach: 20, wahl: 12, schreiben: 60, bauen: 12 };
+/* ⭐ DIE ERSTEN TAGE IM SATZMODUS (24.12.2026). Wer erst zehn Wörter kannte, bekam als erste Aufgabe einen Lesetext mit fremden Wörtern und
+   danach eine Regel mit 13 Verbformen. Elias zum Vorschlag „kurze Fragen mit bekannten Wörtern, bis man etwa 30 kennt“: „das kannst du in
+   allen apps machen“. Bis dahin gibt es in „Gemischt“ nur diese Übungen, einen einzigen Teil und kurze Sätze ohne fremde Karten.
+   Einzeln gewählt bleibt jede Übung offen. Welche Übungen leicht sind, hat Claude gewählt. Bewacht von test-satz-anfang.mjs. */
+const SATZ_ANFANG_BIS = 30, SATZ_ANFANG_WORTE = 5, SATZ_ANFANG_JE = 12;
+const SATZ_ANFANG_UEBUNGEN = ['genus', 'isara', 'fem-form', 'pronomen', 'fragewort', 'satz-bauen'];
+function satzAnfang(){
+  if (typeof PROGRESS !== 'object' || !PROGRESS) return false;
+  let n = 0, da = false;
+  for (const id in PROGRESS){ da = true; if (!id.includes('#') && Number((PROGRESS[id] || {}).correct) > 0 && ++n >= SATZ_ANFANG_BIS) return false; }
+  return da;
+}
+/* Die Karte zu einem Wort im Satz, auch zu kleinen Wörtern und Formen; null heißt: am Anfang gilt es als fremd. */
+let SATZ_ANFANG_KARTEN = null;
+function satzAnfangKarte(wort){
+  const k = (typeof geschichteKarte === 'function' && geschichteKarte(wort)) || (typeof uebungVokabel === 'function' && uebungVokabel(wort));
+  if (k) return k;
+  if (!SATZ_ANFANG_KARTEN || SATZ_ANFANG_KARTEN.zahl !== VOCAB_DATA.length){
+    SATZ_ANFANG_KARTEN = new Map(); SATZ_ANFANG_KARTEN.zahl = VOCAB_DATA.length;
+    for (const v of VOCAB_DATA) for (const f of [v.ar, v.sg, v.pl]) for (const t of String(f || '').split(/\s*[|/]\s*/)) if (t && !SATZ_ANFANG_KARTEN.has(wortKern(t))) SATZ_ANFANG_KARTEN.set(wortKern(t), v);
+  }
+  return SATZ_ANFANG_KARTEN.get(wortKern(wort)) || null;
+}
+/* Wie schwer ein Satz am Anfang ist: zuerst zählen Karten, die noch nicht dran waren, dann die Länge. */
+function satzAnfangMass(satz){
+  const worte = String((satz && satz.sentAr) || '').split(/\s+/).filter(Boolean);
+  const fremd = worte.reduce((s, w) => { const k = satzAnfangKarte(w); return s + (!k ? 1 : schonGesehen(k) ? 0 : k.type === 'particle' ? 0.5 : 1); }, 0);
+  return { fremd, lang: worte.length };
+}
+function satzAnfangWahl(liste){
+  const mass = new Map(), von = a => { const s = a.satz; if (!s) return { fremd: 0, lang: 1 }; if (!mass.has(s)) mass.set(s, satzAnfangMass(s)); return mass.get(s); };
+  const reihe = liste.slice().sort((a, b) => (von(a).fremd - von(b).fremd) || (von(a).lang - von(b).lang));
+  const leicht = reihe.filter(a => !von(a).fremd && von(a).lang <= SATZ_ANFANG_WORTE);
+  return leicht.length >= SATZ_ANFANG_JE ? leicht : reihe.slice(0, SATZ_ANFANG_JE);
+}
+
 function satzTeile(){
   /* ⭐ VERWANDTE ÜBUNGEN NIE IM SELBEN TEIL (27.09.2026)
      Elias, mit Bild (Teil 1, erst Übung 12, dann Übung 10, beide am Satz
@@ -4980,6 +5047,10 @@ function satzTeile(){
   for (const k of nummern) teil[k].sort((a, b) => nr(a) - nr(b));
   /* Die ruhenden (oben schon nicht verteilt) — für die Anzeige und die Prüfer. */
   const ruht = UEBUNGEN.filter(m => m.ruht).map(m => m.id);
+  if (typeof satzAnfang === 'function' && satzAnfang()){
+    const leicht = UEBUNGEN.filter(m => !m.ruht && SATZ_ANFANG_UEBUNGEN.includes(m.id)).map(m => m.id);
+    if (leicht.length) return { 1: leicht, anzahl: 1, zeit, quelle, summe: { 1: leicht.reduce((s, id) => s + (zeit[id] || 0), 0) }, ruht };
+  }
   return { ...teil, anzahl: ANZAHL, zeit, quelle, summe, ruht };
 }
 /* ⭐⭐ v618 — DIE TEILE LAUFEN VON SELBST (25.09.2026)
@@ -5069,16 +5140,17 @@ function satzTageszielHeute(){ return satzTeilStand().ziel; }
 /** Nur die Übungen des Teils, der gerade dran ist — für „Gemischt". */
 /* Die Übungen eines Teils (ohne Angabe: des heutigen) und die, die in jedem Teil dabei sind. */
 function satzTeilIds(teil){
-  return new Set([...satzTeile()[teil || satzTeilStand().jetzt], ...UEBUNGEN.filter(m => m.ausserhalbTeile).map(m => m.id)]);
+  return new Set([...satzTeile()[teil || satzTeilStand().jetzt], ...(typeof satzAnfang === 'function' && satzAnfang() ? [] : UEBUNGEN.filter(m => m.ausserhalbTeile)).map(m => m.id)]);
 }
 
 function satzTeilAuswahl(alle){
+  const anfang = typeof satzAnfang === 'function' && satzAnfang();
   /* ⭐ Übung 22 (Geschichte, `ausserhalbTeile`) gehört in JEDEN Teil von „Gemischt" —
      Elias, 09.11.2026, auf meine Frage, ob sie draußen bleiben soll: „in gemischt rein".
      Verteilt (satzTeile) wird sie weiter nicht, damit keine andere Übung den Teil wechselt. */
   const nur = satzTeilIds();
   const raus = {};
-  for (const [id, l] of Object.entries(alle || {})) if (nur.has(id)) raus[id] = l;
+  for (const [id, l] of Object.entries(alle || {})) if (nur.has(id)) raus[id] = anfang ? satzAnfangWahl(l) : l;
   return raus;
 }
 
@@ -5527,7 +5599,7 @@ function uebWortFensterZeigen(i){
   const stueck = span.textContent;
   const t = uebersetzungFuer(stueck);
   /* Auch das Nicht-Finden wird gesagt (wie zeigeUebersetzung). */
-  el.innerHTML = arabischHervor(t || `${stueck} — dazu habe ich keine Vokabel.`);
+  el.innerHTML = arabischHervor(t || `${stueck} — dazu gibt es keine Karte.`);
   el.classList.remove('hidden');
   const r = span.getBoundingClientRect();
   const b = el.getBoundingClientRect();
@@ -5568,7 +5640,7 @@ function zeigeUebersetzung(stueck){
   /* ⭐ Auch das NICHT-Finden wird gesagt. Ein Tipp, der wortlos nichts tut,
      sieht aus wie ein kaputter Knopf — und Elias haette keinen Anhalt, ob das
      Wort fehlt oder die Funktion. [[ausfall_ist_unsichtbar_gebaut]] */
-  if (typeof toast === 'function') toast(t || `${stueck} — dazu habe ich keine Vokabel.`);
+  if (typeof toast === 'function') toast(t || `${stueck} — dazu gibt es keine Karte.`);
 }
 /* Welche deutschen Wörter zum verdeckten Wort gehören: seine Bedeutung aus den
    Vokabeln und Regelkarten (uebersetzungFuer), verglichen über den Wortanfang

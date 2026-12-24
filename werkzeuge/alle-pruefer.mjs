@@ -295,6 +295,8 @@ const PRUEFER = [
   ['werkzeuge/pruefe-vorbauen.mjs', []],     // 24.12.2026: Satzübungen im Hintergrund, gleiches Ergebnis wie direkt
   ['werkzeuge/pruefe-satz-probe.mjs', []],   // 24.12.2026: Satzmodus zeigt sofort eine Aufgabe, der Rest kommt nach
   ['werkzeuge/pruefe-quiz.mjs', []],         // 21.12.2026: Übung „Quiz“
+  ['test-satzanalyse.mjs', []],              // 24.12.2026: Rollen und Fälle der Satzanalyse (aus Talib)
+  ['test-satz-anfang.mjs', []],             // 24.12.2026: die ersten Tage im Satzmodus, neue Wörter nicht in Box 1
   ['test-start-ohne-netz.mjs', []],         // 22.12.2026: die installierte App startet ohne Internet
   ['test-abschluss.mjs', []],
   /* 24.11.2026 — kein Knopf „Lernfortschritt zurücksetzen" (alle Karten auf Box 1). Elias, in der Talib-Sitzung:

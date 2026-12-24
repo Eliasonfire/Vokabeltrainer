@@ -1929,6 +1929,8 @@ html.neuladen-wartet #screen-home{visibility:hidden;}
 }
 .feier-canvas{position:absolute;inset:0;}
 .feier-banner{
+  /* Der Text liegt über Karte und Antworten: ohne Grund war die zweite Zeile nicht zu lesen (24.12.2026). */
+  background:var(--surface-2);border-radius:var(--r-4);padding:16px 20px;
   position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);
   text-align:center;color:#fff;
   text-shadow:0 2px 18px rgba(0,0,0,.75);
@@ -5860,6 +5862,8 @@ body[data-wurzelfarbe="aus"]    .wz-ar .fm{color:var(--text);text-shadow:none;}
 :root{--fs-xs:.75rem;}
 .box-pip .l{font-size:.75rem;letter-spacing:0;color:var(--text-dim);}
 .box-pip .iv{font-size:.75rem;opacity:1;color:var(--text-dim);}
+.box-neu{display:block;width:100%;min-height:44px;margin-top:4px;padding:8px;background:none;border:none;color:var(--text-dim);font:inherit;font-size:var(--fs-sm);text-align:center;cursor:pointer;}
+.box-neu[hidden]{display:none;}
 .box-pip.box-schlecht .l,.box-pip.box-gut .l{opacity:1;}
 .learn-rolle{font-size:.75rem;}
 .wq-datum{font-size:.75rem;color:var(--text-dim);}
@@ -6383,6 +6387,7 @@ body[data-wurzelfarbe="aus"]    .wz-ar .fm{color:var(--text);text-shadow:none;}
       </div>
 
       <div class="box-overview" id="boxOverview"></div>
+      <button type="button" class="box-neu" id="boxNeu" data-openlist="neu" hidden></button>
     </section>
 
     <!-- ============ LEARN (Leitner Flashcards) ============ -->

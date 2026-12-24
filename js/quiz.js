@@ -85,7 +85,8 @@ const quizIstSatz = w => quizText(w).split(/\s+/).length >= 3 || /[.!?؟]$/.test
 /* Könnten beide Karten dieselbe Frage richtig beantworten? Ganze Sätze stehen nur neben ihresgleichen, sonst verrät die
    Form die Antwort. */
 function quizNah(a, b){
-  if (!hoerTaugtAlsAblenker(a, b) || quizIstSatz(a) !== quizIstSatz(b)) return true;
+  /* Dieselbe arabische Form steht nie zweimal da: „Jugend“ und die Mehrzahl von „junger Mann“ sind beide shabāb (24.12.2026). */
+  if (!hoerTaugtAlsAblenker(a, b) || quizIstSatz(a) !== quizIstSatz(b) || quizText(a) === quizText(b)) return true;
   const da = new Set(quizDeWorte(a)), x = String(a.id), y = String(b.id);
   return quizDeWorte(b).some(t => da.has(t)) || QUIZ_NAH.some(g => g.includes(x) && g.includes(y));
 }

@@ -700,7 +700,7 @@ function naechsteHoerfrage(){
     const namen = (typeof aktiveBuecher === 'function' ? aktiveBuecher() : [aktivesBuch()])
       .map(buchTitel).join(', ');
     leer.textContent = `In ${namen} stehen zu wenige Vokabeln mit Bedeutung `
-      + `(${pool.length}), um ${HOER_ANTWORTEN} Antworten anzubieten. Waehle oben auf der Startseite mehr aus.`;
+      + `(${pool.length}), um ${HOER_ANTWORTEN} Antworten anzubieten. Wähle auf der Startseite mehr aus.`;
     return;
   }
   karte.classList.remove('hidden');
@@ -829,7 +829,7 @@ function beantworteHoerfrage(i){
       'Tagesziel geschafft — tippe, wenn du trotzdem weitermachen willst.';
   } else {
     document.getElementById('hoerHinweis').textContent = richtig
-      ? 'Richtig — tippe für das nächste Wort.'
+      ? 'Richtig — tippe auf die Karte für die nächste Frage.'
       : 'Nicht ganz — sieh dir die Lösung an.';
   }
   /* ⭐⭐ Q8 (08.09.2026): nach einer FALSCHEN Antwort zwei Sekunden Sperre.
@@ -843,7 +843,7 @@ function beantworteHoerfrage(i){
     /* Nur wenn immer noch dieselbe Frage steht — sonst ueberschreibt die
        Meldung den Hinweis der naechsten. */
     if (HOER.beantwortet && Date.now() >= HOER.sperreBis)
-      document.getElementById('hoerHinweis').textContent = 'Tippe für das nächste Wort.';
+      document.getElementById('hoerHinweis').textContent = 'Tippe auf die Karte für die nächste Frage.';
   }, (typeof Q8_SPERRE_MS === 'number' ? Q8_SPERRE_MS : 2500) + 30);
 
   /* ⭐ AUSSERHALB des Uebergangs, und deshalb auch dann, wenn das Ziel schon
@@ -1254,7 +1254,7 @@ async function gehSchleife(){
     const pool = hoerbareVokabeln();
     if (!pool.length){
       document.getElementById('hoerHinweis').textContent =
-        'Keine Wörter zum Hören — wähle oben auf der Startseite mehr aus.';
+        'Keine Wörter zum Hören — wähle auf der Startseite mehr aus.';
       gehModusSetzen(false);
       return;
     }

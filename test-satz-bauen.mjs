@@ -284,7 +284,7 @@ const STOERUNGEN = [
   ['Bausteine mit Satzzeichen', "String((t && t.rein) || '').normalize('NFC')", "String((t && t.wort) || '').normalize('NFC')", '2 '],
   ['Sätze mit « » zugelassen', "if (UEB_ZITAT.test(String(satz.sentAr || ''))) return [];", '', '2 ein Satz mit « »'],
   ['Aufzählungen zugelassen', "if (z.slice(0, -1).every(t => /[،:]$/.test(String(t.wort || '')))) return [];", '', '2 eine reine Aufzählung'],
-  ['Wertung nach Nummer statt nach Wort', '&& reihe.every((t, k) => a.bausteine[t] === a.bausteine[k]);', '&& reihe.every((t, k) => t === k);', '3 zwei GLEICHE'],
+  ['Wertung nach Nummer statt nach Wort', 'reihe.every((t, k) => a.bausteine[t] === a.bausteine[soll ? soll[k] : k]);', 'reihe.every((t, k) => t === (soll ? soll[k] : k));', '3 zwei GLEICHE'],
   ['halber Satz wird gewertet', 'if (reihe.length < a.bausteine.length) return null;', '', '3 ein halber Satz'],
   ['Vorrat darf die Lösung sein', 'if (j > 0) [reihe[0], reihe[j]] = [reihe[j], reihe[0]];', '', '4 '],
   ['das Deutsche fehlt an der Frage', 'deAlsAufgabe:true,', 'deAlsAufgabe:false,', '5 das Deutsche steht lesbar'],

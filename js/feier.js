@@ -327,7 +327,7 @@ const FEIER_ANLAESSE = {
     einmalig: () => `tag-${todayStr(0)}`,
     effekt: d => {
       feierKonfetti(160);
-      feierBanner('Alles für heute geschafft', d.zahl
+      feierBanner('Karten für heute geschafft', d.zahl
         ? `${d.zahl} Karten heute wiederholt.` : 'Nichts mehr fällig.', 'gross');
     }
   },
@@ -387,7 +387,7 @@ const FEIER_ANLAESSE = {
     einmalig: () => `tagkomplett-${todayStr(0)}`,
     effekt: () => {
       feierKonfetti(180);
-      feierBanner('Alles geschafft', 'Karteikarten, Hören und Sätze — alle drei heute.', 'gross');
+      feierBanner('Alles geschafft', 'Alle Ringe für heute sind voll.', 'gross');
     }
   },
 

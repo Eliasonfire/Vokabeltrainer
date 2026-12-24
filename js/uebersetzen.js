@@ -755,7 +755,7 @@ function uebersetzungPruefen(satz, zeilen, eingabe){
   }
   if (!roh){
     return { richtig: false, leer: true, befunde: [], muster,
-             text: 'Da steht noch nichts. Schreib die Übersetzung ins Feld, dann prüfe ich sie.' };
+             text: 'Da steht noch nichts. Schreib zuerst die Übersetzung ins Feld.' };
   }
 
   const k = {
