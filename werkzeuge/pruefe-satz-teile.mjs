@@ -85,7 +85,7 @@ const AKTIV = UEBUNGEN.filter(u => !u.ruht && !u.ausserhalbTeile), RUHEND = UEBU
 if (!UEBUNGEN.some(u => u.ausserhalbTeile)) { console.log('X  kein Eintrag mit ausserhalbTeile gefunden — Übung 21 wird mitverteilt'); process.exitCode = 1; }
 const mSchaetzung = ueb.match(/const UEB_ZEIT_SCHAETZUNG = (\{[^}]+\});/);
 const NAMEN = ['satzTeile', 'satzTag', 'satzTagSpeichern', 'satzTeilZustand', 'satzTeilStand', 'satzTeilHeute',
-               'satzTageszielHeute', 'satzTeilAuswahl', 'uebungWeiter'];
+               'satzTageszielHeute', 'satzTeilIds', 'satzTeilAuswahl', 'uebungWeiter'];
 const teileUeb = NAMEN.map(n => [n, schneide(ueb, n)]);
 const teileKern = [['uebZeitGemessen', schneide(kern, 'uebZeitGemessen')]];
 const fehlt = teileUeb.concat(teileKern).filter(([, t]) => !t).map(([n]) => n);
@@ -251,7 +251,7 @@ pruefe('unter 10 Antworten gilt die Schätzung', m.lauf('satzTeile()').quelle.ue
 /* 5: die Aufrufer */
 const uebCode = nurCode(ueb);
 pruefe('„Gemischt" zieht den Teil, der dran ist', /uebungGemischteListe\(satzTeilAuswahl\(alle\)\)/.test(uebCode)
-  && /satzTeile\(\)\[satzTeilStand\(\)\.jetzt\]/.test(schneide(uebCode, 'satzTeilAuswahl') || ''), '');
+  && /satzTeilIds\(\)/.test(schneide(uebCode, 'satzTeilAuswahl') || '') && /satzTeile\(\)\[teil \|\| satzTeilStand\(\)\.jetzt\]/.test(schneide(uebCode, 'satzTeilIds') || ''), '');
 pruefe('der Ring im Satzmodus nimmt das Ziel des Teils', /modusRingZeichnen\('satzRing',\s*st\.gesamt,\s*satzTageszielHeute\(\)\)/.test(uebCode), '');
 const antwort = schneide(uebCode, 'uebungAuswerten') || '';
 const iZaehler = antwort.indexOf('satzTagSpeichern(satzT);'), iTeil = antwort.indexOf('satzTeilHeute(true)'), iFeier = antwort.indexOf("feiere('satz-tagesziel'");
@@ -322,7 +322,7 @@ else {
   const ohneReihe = echt.replace('m.reihenfolge ?', 'false ?');
   const r5 = geschichte(ohneReihe);
   pruefe('STÖRTEST — ohne die Ausnahme für `reihenfolge` würde gemischt', ohneReihe !== echt && r5 !== 'l1 l2 l3', r5);
-  const sta = schneide(ueb, 'satzTeilAuswahl') || '';
+  const sta = /satzTeilIds\(\)/.test(schneide(ueb, 'satzTeilAuswahl') || '') ? schneide(ueb, 'satzTeilIds') || '' : '';
   pruefe('„Gemischt" nimmt die Übungen mit `ausserhalbTeile` in jedem Teil mit', /UEBUNGEN\.filter\(m => m\.ausserhalbTeile\)/.test(sta), '');
 }
 
@@ -367,10 +367,10 @@ const alleinRuht = id => ohneRuhe(UEBUNGEN).map(u => (u.id === id ? { ...u, ruht
     const el = { uebBlatt: { innerHTML: '' }, uebWert: { textContent: '' }, uebZahl: { textContent: '' } };
     const tt = kontext(code, liste).lauf('satzTeile()');
     const k = { UEBUNGEN: liste, document: { getElementById: id => el[id] || null }, UEB: { modus: null }, UEB_GEMISCHT: 'gemischt',
-                uebungenAufbauen: () => Object.fromEntries(liste.map(m => [m.id, [1, 2, 3]])), uebungAnzahl: l => (l || []).length,
+                UEB_VORBAU: {}, uebungenNachholen: () => {}, uebungenDa: () => Object.fromEntries(liste.map(m => [m.id, [1, 2, 3]])), uebungAnzahl: l => (l || []).length,
                 escapeHtml: s => String(s), arabischHervor: s => String(s), satzTeilStand: () => ({ jetzt: 1 }), satzTeile: () => tt, Set, String, Object };
     vm.createContext(k);
-    vm.runInContext(gruppen + '\n' + aktivF + '\n' + quelle + '\nrenderUebungsLeiste();', k);
+    vm.runInContext(gruppen + '\n' + aktivF + '\n' + schneide(ueb, 'satzTeilIds') + '\n' + quelle + '\nrenderUebungsLeiste();', k);
     const html = el.uebBlatt.innerHTML;
     return { fehlt: liste.filter(m => !m.ruht && !html.includes(`data-uebmodus="${m.id}"`)).map(m => m.nr),
              zuviel: liste.filter(m => m.ruht && html.includes(`data-uebmodus="${m.id}"`)).map(m => m.nr),

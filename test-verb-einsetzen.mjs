@@ -386,7 +386,7 @@ const STOER = [
   ['die gemischte Runde zieht kurze Zeilen zuerst', '.sort((x, y) => (y.ohneSatz ? 1 : 0) - (x.ohneSatz ? 1 : 0)))', ')', /^13g:/],
   ['der Deckel streicht Sätze statt kurzer Zeilen', 'return shuffle(liste.slice()).sort((x, y) => (x.ohneSatz ? 1 : 0) - (y.ohneSatz ? 1 : 0)).filter(a => {', 'return shuffle(liste.slice()).filter(a => {', /^13d:/],
   ['der Aufbau hängt die kurzen Zeilen nicht an', '    dazu.forEach(a=>nachModus[m.id].push({ ...a, modus:m }));', '', /^14:/],
-  ['der Schalter baut die Liste nicht neu', 'b.thema === SATZ_THEMA && b.kurz === kurz', 'b.thema === SATZ_THEMA', /^14:/]
+  ['der Schalter baut die Liste nicht neu', ' || UEB_CACHE.kurz !== uebungenKurz()', '', /^14:/]
 ];
 for (const [name, alt, neu, muster] of STOER){
   if (!QUELLE.includes(alt)){ console.log(`❌ Störtest „${name}": Stelle nicht gefunden`); rot = 1; continue; }

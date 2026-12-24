@@ -3195,28 +3195,34 @@ function uebungenBau(saetze, thema, abdruck, kurz, stand){
   const wahl = { saetze: new Map(), luecke: new Map(), worte: new Map() };
   let erlaubt = null, lexikon = null, k = 0, i = 0, j = 0, teile = null, dazu = [];
 
-  /* Ein Satz, Übung für Übung. Dauert es länger als 4 ms (beim ersten Satz entstehen die Wortlisten), geht es im nächsten Schritt weiter. */
+  /* Ein Satz, Übung für Übung. Dauert es länger als 4 ms (beim ersten Satz entstehen die Wortlisten), geht es im nächsten Schritt weiter.
+     `voraus`: was bau.probe() schon gebaut hat; der Bau übernimmt es, statt es noch einmal zu bauen. */
   let offen = null;
+  const voraus = new Map();
+  const satzAnfang = satz => ({ zeilen: analysiereSatz(satz.sentAr), m: 0, je: null });
+  const satzAufgaben = (m, satz, { zeilen }) => {
+    let aufgaben = [];
+    try { aufgaben = m.baue(zeilen, satz) || []; }
+    catch(e){ aufgaben = []; }   // ein kaputter Modus darf nicht die anderen mitnehmen
+    const gut = [];
+    aufgaben.forEach(a=>{
+      if (uebungVerraetDeutsch(a, satz)) return;
+      /* ⛔ Die Zeilen muessen VOR der Pruefung dran sein — uebungAufZitat()
+         schlaegt sonst im Leeren nach und laesst alles durch. */
+      if (uebungAufZitat({ ...a, zeilen })) return;
+      gut.push({ ...a, satz, zeilen, modus:m });
+    });
+    return gut;
+  };
   const satzSchritt = satz => {
     if (!satz.sentAr) return true;
-    if (!offen){
-      const zeilen = analysiereSatz(satz.sentAr);
-      offen = { zeilen, m: 0 };
-    }
-    const { zeilen } = offen, anfang = Date.now();
+    if (!offen){ offen = voraus.get(satz) || satzAnfang(satz); voraus.delete(satz); }
+    const anfang = Date.now();
     while (offen.m < UEBUNGEN.length){
       if (Date.now() - anfang > 4) return false;
       const m = UEBUNGEN[offen.m++];
-      let aufgaben = [];
-      try { aufgaben = m.baue(zeilen, satz) || []; }
-      catch(e){ aufgaben = []; }   // ein kaputter Modus darf nicht die anderen mitnehmen
-      aufgaben.forEach(a=>{
-        if (uebungVerraetDeutsch(a, satz)) return;
-        /* ⛔ Die Zeilen muessen VOR der Pruefung dran sein — uebungAufZitat()
-           schlaegt sonst im Leeren nach und laesst alles durch. */
-        if (uebungAufZitat({ ...a, zeilen })) return;
-        nachModus[m.id].push({ ...a, satz, zeilen, modus:m });
-      });
+      const da = (offen.je && offen.je.get(m.id)) || satzAufgaben(m, satz, offen);
+      for (const a of da) nachModus[m.id].push(a);
     }
     offen = null;
     return true;
@@ -3237,14 +3243,21 @@ function uebungenBau(saetze, thema, abdruck, kurz, stand){
     return true;
   };
 
-  bau.schritt = () => {
-    if (bau.fertig) return true;
-    /* ⛔ Die gemerkten Werte gelten nur WÄHREND eines Schritts: dazwischen rechnen andere Seiten, und die müssen frisch rechnen. */
+  /* ⛔ Die gemerkten Werte gelten nur WÄHREND eines Schritts: dazwischen rechnen andere Seiten, und die müssen frisch rechnen. */
+  const imBau = tu => {
     const vorher = UEB_WORTGRUPPEN;
     UEB_WORTGRUPPEN = bau.gruppen;
     uebungAblenker.erlaubt = erlaubt;
     if (typeof geschichteWahl === 'function') geschichteWahl.bau = wahl;
-    try {
+    try { return tu(); }
+    finally {
+      UEB_WORTGRUPPEN = vorher; uebungAblenker.erlaubt = null;
+      if (typeof geschichteWahl === 'function') geschichteWahl.bau = null;
+    }
+  };
+  bau.schritt = () => {
+    if (bau.fertig) return true;
+    imBau(() => {
       if (!lexikon && typeof lexikonLeer === 'function') lexikon = lexikonLeer();
       if (lexikon && k < VOCAB_DATA.length){
         lexikonFuellen(lexikon, VOCAB_DATA.slice(k, k + 300));
@@ -3258,11 +3271,29 @@ function uebungenBau(saetze, thema, abdruck, kurz, stand){
       else if (i < saetze.length){ if (satzSchritt(saetze[i])) i++; }
       else if (j < UEBUNGEN.length){ if (ohneSatzSchritt(UEBUNGEN[j])) j++; }
       else bau.fertig = true;
-    } finally {
-      UEB_WORTGRUPPEN = vorher; uebungAblenker.erlaubt = null;
-      if (typeof geschichteWahl === 'function') geschichteWahl.bau = null;
-    }
+    });
     return bau.fertig;
+  };
+  /* Nur diese Sätze und nur diese Übungen, sofort (uebungenProbe). Was der Bau schon hat, wird genommen; was hier neu entsteht, übernimmt er. */
+  bau.probe = (auswahl, modi) => {
+    while (typeof lexikonLeer === 'function' && !bau.fertig && (!lexikon || k < VOCAB_DATA.length)) bau.schritt();
+    const durch = new Set(saetze.slice(0, i)), schon = new Set(), aus = {};
+    return imBau(() => {
+      for (const m of modi) aus[m.id] = [];
+      for (const satz of auswahl){
+        if (!satz.sentAr || (offen && satz === saetze[i])) continue;
+        if (durch.has(satz)){ schon.add(satz); continue; }
+        const v = voraus.get(satz) || satzAnfang(satz);
+        if (!v.je) v.je = new Map();
+        voraus.set(satz, v);
+        for (const m of modi){
+          if (!v.je.has(m.id)) v.je.set(m.id, satzAufgaben(m, satz, v));
+          aus[m.id].push(...v.je.get(m.id));
+        }
+      }
+      if (schon.size) for (const m of modi) for (const a of nachModus[m.id]) if (!a.ohneSatz && schon.has(a.satz)) aus[m.id].push(a);
+      return aus;
+    });
   };
   return bau;
 }
@@ -3281,32 +3312,84 @@ function uebungenNehmen(bau, geprueft){
   /* Die Wortgruppen der Übungen 11, 14, 15 gehören zu ihrem Bau: eine Karte, die heute freigeschaltet wurde, gehört ab jetzt zur Auswahl. */
   UEB_WORTGRUPPEN = bau.gruppen;
   UEB_CACHE = { thema:bau.thema, liste:bau.abdruck, nachModus:bau.nachModus, kurz:bau.kurz, stand:bau.stand, geprueft };
+  if (UEB.vorlaeufig) uebungErgaenzen(bau.nachModus);
+  if (UEB_VORBAU.zahlenOffen) renderUebungsLeiste();
+}
+
+/* Die fertigen Aufgaben, wenn sie zu dem passen, was jetzt gilt; sonst nichts. */
+function uebungenDa(){
+  if (!UEB_CACHE.nachModus || UEB_CACHE.thema !== SATZ_THEMA || UEB_CACHE.kurz !== uebungenKurz() || UEB_CACHE.liste !== uebListenAbdruck()) return null;
+  /* Vorgebautes wird beim ersten Öffnen einmal nachgeprüft. Danach zählt wie immer nur die Satzliste. */
+  if (UEB_CACHE.geprueft === false){
+    if (UEB_CACHE.stand !== uebungenStand()) return null;
+    UEB_CACHE.geprueft = UEB_VORBAU.warOffen = true;
+  }
+  return UEB_CACHE.nachModus;
+}
+/* Der Bau, der gerade läuft, wenn er noch gilt, sonst ein neuer. */
+function uebungenBauHolen(){
+  const abdruck = uebListenAbdruck(), kurz = uebungenKurz(), stand = uebungenStand(), b = UEB_VORBAU.bau;
+  if (!(b && b.thema === SATZ_THEMA && b.kurz === kurz && b.abdruck === abdruck && b.stand === stand))
+    UEB_VORBAU.bau = uebungenBau(SENT.list, SATZ_THEMA, abdruck, kurz, stand);
+  UEB_VORBAU.warOffen = true;
+  return UEB_VORBAU.bau;
 }
 
 function uebungenAufbauen(){
-  const abdruck = uebListenAbdruck(), kurz = uebungenKurz();
-  const passt = b => b && b.thema === SATZ_THEMA && b.kurz === kurz;
-  if (passt(UEB_CACHE) && UEB_CACHE.liste === abdruck && UEB_CACHE.nachModus){
-    /* Vorgebautes wird beim ersten Öffnen einmal nachgeprüft. Danach zählt wie immer nur die Satzliste. */
-    if (UEB_CACHE.geprueft !== false) return UEB_CACHE.nachModus;
-    if (UEB_CACHE.stand === uebungenStand()){ UEB_CACHE.geprueft = UEB_VORBAU.warOffen = true; return UEB_CACHE.nachModus; }
-  }
+  const da = uebungenDa();
+  if (da) return da;
   /* Läuft der Bau im Hintergrund noch, wird sein Rest hier in einem Zug fertig. */
-  const stand = uebungenStand();
-  let bau = UEB_VORBAU.bau;
-  UEB_VORBAU.bau = null; UEB_VORBAU.warOffen = true;
-  if (!(passt(bau) && bau.abdruck === abdruck && bau.stand === stand))
-    bau = uebungenBau(SENT.list, SATZ_THEMA, abdruck, kurz, stand);
+  const bau = uebungenBauHolen();
+  UEB_VORBAU.bau = null;
   while (!bau.schritt());
   uebungenNehmen(bau, true);
   return bau.nachModus;
 }
 
+/* ⭐ ZUERST NUR EINE PROBE (24.12.2026). Elias, zu 9 bis 10 Sekunden in Talib, wenn der Satzmodus gleich nach dem Start aufgeht: „wäre gut wenn man das noch
+   weiter nach unten kriegen kann bis auf 5 sec“. Für die erste Aufgabe reichen einige zufällige Sätze und die Übungen des heutigen Teils. Alles
+   andere holt uebungenNachholen() in den Pausen nach; dann ergänzt uebungErgaenzen() die Liste, als wäre sie von Anfang an ganz gewesen.
+   Die Geschichte (feste Reihenfolge) und Aufgaben ohne Satz kommen erst mit der ganzen Liste. Bewacht von test-satz-probe.mjs. */
+const UEB_PROBE_SAETZE = 40, UEB_PROBE_UEBUNGEN = 4;
+function uebungenProbe(){
+  const nur = satzTeilIds(), modi = UEBUNGEN.filter(m => nur.has(m.id) && !m.reihenfolge);
+  const bau = uebungenBauHolen(), saetze = shuffle(SENT.list.slice()), aus = {};
+  let voll = 0;
+  for (let i = 0; i < saetze.length && (!i || voll < Math.min(UEB_PROBE_UEBUNGEN, modi.length)); i += UEB_PROBE_SAETZE){
+    const teil = bau.probe(saetze.slice(i, i + UEB_PROBE_SAETZE), modi);
+    for (const m of modi) aus[m.id] = (aus[m.id] || []).concat(teil[m.id]);
+    voll = modi.filter(m => aus[m.id].length).length;
+  }
+  if (!voll) return null;
+  UEB_WORTGRUPPEN = bau.gruppen;
+  return aus;
+}
+function uebungenNachholen(){
+  if (UEB_VORBAU.nachholen) return;
+  UEB_VORBAU.nachholen = true;
+  uebungenPause(() => {
+    UEB_VORBAU.nachholen = false;
+    if (!uebungenDa()) uebungenVorbauWeiter(uebungenBauHolen());
+    else if (UEB_VORBAU.zahlenOffen) renderUebungsLeiste();
+  });
+}
+/* Die ganze Liste ist da: hinter der Aufgabe, die gerade offen ist, steht ab jetzt alles. Was schon dran war, zählt mit, und eine falsche
+   Aufgabe, die noch einmal kommen soll, behält ihren Platz. */
+function uebungErgaenzen(nachModus){
+  UEB.vorlaeufig = false;
+  if (UEB.modus !== UEB_GEMISCHT) return;
+  const vorn = UEB.liste.slice(0, UEB.idx + 1), hinten = UEB.liste.slice(UEB.idx + 1);
+  const neu = uebungGemischteListe(satzTeilAuswahl(nachModus), vorn.filter(a => !a.nochmal));
+  hinten.forEach((a, i) => { if (a.nochmal) neu.splice(Math.min(i, neu.length), 0, a); });
+  UEB.liste = vorn.concat(neu);
+  if (uebungAktuell()) uebungStandZeichnen();
+}
+
 /* ⭐ VORBAUEN IM HINTERGRUND (24.12.2026). Elias, zu 7,6 Sekunden beim Öffnen des Satzmodus in Talib: „geht es noch schneller?“
    Fast die ganze Zeit ging in den Bau der Aufgaben. Er läuft jetzt schon, während die Startseite, „Üben“ oder das Ende einer Runde offen ist, in kleinen
    Stücken und nur in den Pausen des Browsers. Ändert sich etwas (neue Karte gesehen, Kapitel, Regel), wird beim nächsten Ruhen neu
-   gebaut. ⛔ Nicht während der Lernrunde und nicht im Satzmodus selbst: dort soll nichts mitlaufen. */
-const UEB_VORBAU = { bau:null, uhr:null, warten:2000, warOffen:false };
+   gebaut. ⛔ Nicht während der Lernrunde. Im Satzmodus nur, solange dort noch etwas fehlt (uebungenNachholen). */
+const UEB_VORBAU = { bau:null, uhr:null, warten:2000, warOffen:false, nachholen:false, zahlenOffen:false };
 function uebungenVorbauPlanen(){
   clearTimeout(UEB_VORBAU.uhr);
   UEB_VORBAU.uhr = setTimeout(uebungenVorbauStart, UEB_VORBAU.warten);
@@ -3336,9 +3419,12 @@ function uebungenVorbauStart(){
   });
 }
 function uebungenVorbauWeiter(bau){
+  if (bau.laeuft) return;
+  bau.laeuft = true;
   uebungenPause(zeit => {
+    bau.laeuft = false;
     /* Seite gewechselt: der Bau bleibt liegen und geht beim nächsten Ruhen weiter. Schon gebraucht oder ersetzt: fertig. */
-    if (UEB_VORBAU.bau !== bau || !uebungenVorbauDarf()) return;
+    if (UEB_VORBAU.bau !== bau || !(uebungenVorbauDarf() || document.querySelector('#screen-sentences.active'))) return;
     do { if (bau.schritt()){ UEB_VORBAU.bau = null; uebungenNehmen(bau, UEB_VORBAU.warOffen); return; } } while (zeit.timeRemaining() > 4);
     uebungenVorbauWeiter(bau);
   });
@@ -3376,11 +3462,15 @@ function uebungAktiv(m){ return !!m && !m.ruht; }
 function renderUebungsLeiste(){
   const blatt = document.getElementById('uebBlatt');
   if (!blatt) return;
-  const alle = uebungenAufbauen();
+  /* Noch nicht fertig: die Liste steht schon da, die Zahlen kommen nach. */
+  const alle = uebungenDa();
+  UEB_VORBAU.zahlenOffen = !alle;
+  if (!alle) uebungenNachholen();
+  const anzahl = m => alle ? uebungAnzahl(alle[m.id]) : '…';
   const zeile = m => {
     /* Die Zahl einer Runde, nicht des ganzen Vorrats — seit „je Antwort gleich
        viele" (uebungAnzahl) ist das nicht mehr dasselbe. */
-    const n = uebungAnzahl(alle[m.id]);
+    const n = anzahl(m);
     /* Die Zahl steht dran, auch wenn sie 0 ist. Elias' Auflage: ein Modus
        ohne Fragen sagt das ehrlich, statt ins Leere zu laufen. */
     return `<button class="zeile${UEB.modus===m.id?' aktiv':''}${n?'':' leer'}" type="button" data-uebmodus="${m.id}"`
@@ -3424,8 +3514,8 @@ function renderUebungsLeiste(){
      sucht, sucht es vor der Liste, nicht dahinter. */
   /* v606: Gemischt zeigt den heutigen Teil (satzTeile()) — seit v618 den,
      der gerade dran ist (nach „geschafft" der andere, satzTeilStand()). */
-  const teilHeute = satzTeilStand().jetzt, imTeil = new Set([...satzTeile()[teilHeute], ...UEBUNGEN.filter(m => m.ausserhalbTeile).map(m => m.id)]);
-  const gesamt = UEBUNGEN.filter(m => imTeil.has(m.id)).reduce((s,m)=>s + uebungAnzahl(alle[m.id]), 0);
+  const teilHeute = satzTeilStand().jetzt, imTeil = satzTeilIds(teilHeute);
+  const gesamt = alle ? UEBUNGEN.filter(m => imTeil.has(m.id)).reduce((s,m)=>s + uebungAnzahl(alle[m.id]), 0) : '…';
   html = '<div class="gruppe">Ohne Auswahl</div>'
        + `<button class="zeile${UEB.modus===UEB_GEMISCHT?' aktiv':''}${gesamt?'':' leer'}" type="button"`
        + ` data-uebmodus="${UEB_GEMISCHT}"${gesamt?'':' title="In dieser Auswahl gibt es keine Frage."'}>`
@@ -3439,7 +3529,7 @@ function renderUebungsLeiste(){
   const zahl = document.getElementById('uebZahl');
   if (wert) wert.textContent = jetzt ? jetzt.name
                              : (UEB.modus===UEB_GEMISCHT ? 'Gemischt' : 'Modus wählen');
-  if (zahl) zahl.textContent = jetzt ? `${uebungAnzahl(alle[jetzt.id])} Fragen`
+  if (zahl) zahl.textContent = jetzt ? `${anzahl(jetzt)} Fragen`
                              : (UEB.modus===UEB_GEMISCHT ? `${gesamt} Fragen`
                                                          : `${UEBUNGEN.filter(uebungAktiv).length} Modi`);
   /* „im Satzmodus üben“ von einer Regelkarte: hier steht, woraus die Aufgaben gebaut sind (bis 19.12.2026 stand es am Lesemodus). */
@@ -3464,6 +3554,8 @@ function renderUebungsLeiste(){
    [[keine_meldung_ohne_seine_handlung]] */
 function starteGemischtFallsFrei(){
   if (UEB.modus) return;
+  const probe = uebungenDa() ? null : uebungenProbe();
+  if (probe){ uebungStarten(UEB_GEMISCHT, probe); return; }
   const alle = uebungenAufbauen();
   const gesamt = UEBUNGEN.reduce((s, m) => s + (alle[m.id] || []).length, 0);
   if (!gesamt) return;
@@ -3601,8 +3693,8 @@ function uebungMischen(m, liste){
   return uebungReihum(uebungGleichViele(liste, s), s, zweiter);
 }
 
-function uebungStarten(modusId){
-  const alle = uebungenAufbauen();
+function uebungStarten(modusId, probe){
+  const alle = probe || uebungenAufbauen();
   /* Gemischt ordnet reihum an und ist deshalb schon fertig gemischt —
      ein zweites shuffle() unten wuerde genau die Abwechslung zerstoeren,
      fuer die Elias den Modus haben wollte. */
@@ -3618,7 +3710,7 @@ function uebungStarten(modusId){
   const mod = UEBUNGEN.find(x=>x.id===modusId);
   /* Übung 22 (Geschichte) bleibt in Buchreihenfolge — Begründung an ihrem Eintrag. */
   UEB = { modus:modusId, liste: gemischt ? liste : (mod && mod.reihenfolge ? liste.slice() : uebungMischen(mod, liste)), idx:0, gewaehlt:new Set(),
-          beantwortet:false, richtig:0, gestellt:0,
+          beantwortet:false, richtig:0, gestellt:0, vorlaeufig: !!probe,
           /* Ohne das stünde der Text der letzten Übersetzung noch im Feld, und ein
              leeres „Prüfen" würde ihn werten (18.12.2026). */
           eingabeLeeren:true,
@@ -3693,7 +3785,9 @@ function uebungModusVon(a){
    erzeugen. */
 const UEB_GEMISCHT = 'gemischt';
 
-function uebungGemischteListe(nachModus){
+/* `schon`: Aufgaben, die gerade schon dran waren (uebungErgaenzen). Sie werden behandelt, als hätte diese Liste sie gezogen: ihre Übung ist in
+   diesem Durchgang fertig, ihr Satz kommt darin nicht noch einmal, ihre Antwort war dran. */
+function uebungGemischteListe(nachModus, schon = []){
   /* ⛔ Auch der ERSTE Durchgang wird gemischt. Ohne das aeussere shuffle()
      begannen alle drei Probelaeufe im Browser mit exakt „1,2,3,…,13" — die
      Umsortierung griff erst ab Runde zwei, und die ersten dreizehn Fragen
@@ -3708,6 +3802,26 @@ function uebungGemischteListe(nachModus){
   const raus = [];
   let i = 0;
   let imDurchgang = new Set();   // Sätze, die in diesem Durchgang schon dran waren (uebungZiehen)
+  if (schon.length){
+    let dran = new Set();
+    for (const a of schon){
+      if (dran.has(a.modus)){ dran = new Set(); imDurchgang = new Set(); }
+      dran.add(a.modus);
+      if (a.satz && a.satz.sentAr) imDurchgang.add(a.satz.sentAr);
+      const korb = koerbe.find(k => k.length && k[0].modus === a.modus);
+      if (!korb) continue;
+      const s = uebungSchluessel(korb), hier = korb.indexOf(a);
+      let platz = korb.length - 1;
+      if (s) while (platz > 0 && s(korb[platz]) !== s(a)) platz--;
+      if (s && s(korb[platz]) !== s(a)) platz = hier;
+      if (hier >= 0 && hier !== platz) korb[hier] = korb[platz];
+      if (platz >= 0) korb.splice(platz, 1);
+    }
+    koerbe = koerbe.filter(k => k.length);
+    const fertig = koerbe.filter(k => dran.has(k[0].modus));
+    koerbe = fertig.concat(koerbe.filter(k => !dran.has(k[0].modus)));
+    i = fertig.length;
+  }
   while (koerbe.length){
     /* ⭐ Nach jedem vollen Durchgang wird die Reihenfolge der Modi NEU
        gemischt. Ohne das laeuft die Liste stur 1,2,3,…,13,1,2,3,… — im
@@ -3717,7 +3831,7 @@ function uebungGemischteListe(nachModus){
     if (i >= koerbe.length){
       i = 0;
       imDurchgang = new Set();
-      const zuletzt = raus.length ? raus[raus.length-1].modus : null;
+      const zuletzt = raus.length ? raus[raus.length-1].modus : schon.length ? schon[schon.length-1].modus : null;
       koerbe = shuffle(koerbe);
       /* Der erste des neuen Durchgangs darf nicht der letzte des alten sein —
          sonst erzeugt genau die Naht die Wiederholung, die das Mischen
@@ -3903,6 +4017,35 @@ function uebungOptionHtml(text){
   return arabischHervor(t);
 }
 
+/* Die Zeile „3 / 812 · 2 richtig“ mit Ring und Balken. Solange die Liste noch nicht ganz ist (uebungenProbe), steht statt der Gesamtzahl „…“. */
+function uebungStandZeichnen(){
+  /* ⭐ Die Standzeile fuehrt das Tagesziel mit (07.09.2026). Ohne das waere die
+     Feier nach 13 Aufgaben eine Ueberraschung aus dem Nichts: man saehe nur
+     „7 / 4750", also eine Zahl, die nie kleiner wird. Dieselbe Ueberlegung wie
+     im Hoermodus, wo die Standzeile aus demselben Grund erweitert wurde. */
+  const st = (typeof satzTag === 'function') ? satzTag() : null;
+  /* ⭐ v618: die Zeile nennt den Teil. Vor „geschafft" das Tagesziel des
+     Anfangsteils, danach den Teil, mit dem es von selbst weitergeht.
+     ⚠️ Kurz gehalten: bei 375 px rutscht der Ring ab etwa 240 px Text in
+     eine eigene Zeile (gemessen 25.09.2026 im eigenen Tab). */
+  const ts = (st && typeof satzTeilStand === 'function') ? satzTeilStand() : null;
+  const zielText = !ts ? ''
+    /* ⚠️ Geschuetzte Leerzeichen (U+00A0) in den Zahlenpaaren: die Zeile
+       darf an den Trennpunkten umbrechen, aber nie zwischen einer Zahl und
+       ihrem Bezugswort. Sichtbar ist der Unterschied nicht, im Umbruch schon. */
+    : !ts.geschafft
+      ? ` · Teil ${ts.anfang}: ${ts.gesamt} von ${ts.ziel}`
+      : ` · ${ts.fertig >= (ts.anzahl || 2) ? 'alle Teile' : ts.fertig >= 2 ? ts.fertig + ' Teile' : 'Teil ' + ts.anfang} geschafft · Teil ${ts.jetzt}: ${ts.stand} von ${ts.groesse}`;
+  document.getElementById('uebStand').textContent =
+    `${UEB.idx+1} / ${UEB.vorlaeufig ? '…' : UEB.liste.length} · ${UEB.richtig} richtig${zielText}`;
+  /* ⭐ Ring und Balken (15.09.2026): der Ring zeigt den TAG, der Balken die
+     RUNDE. Beides stand vorher nur als Text in der Zeile darüber. */
+  if (typeof modusRingZeichnen === 'function')
+    modusRingZeichnen('satzRing', st.gesamt, satzTageszielHeute());
+  if (typeof modusBalkenZeichnen === 'function')
+    modusBalkenZeichnen('uebBalken', UEB.idx + 1, UEB.vorlaeufig ? Infinity : UEB.liste.length);
+}
+
 function renderUebung(){
   /* v606: Startzeit je Aufgabe — einmal je Aufgabe, nicht bei jedem Neuzeichnen. */
   if (typeof UEB === 'object' && UEB && UEB.zeitIdx !== UEB.idx){ UEB.zeitIdx = UEB.idx; UEB.startZeit = Date.now(); if (typeof aufgabeUhrStart === 'function') aufgabeUhrStart(); }
@@ -3924,31 +4067,7 @@ function renderUebung(){
      entstehen. Deshalb hier `innerHTML` mit arabischHervor(), das selbst
      maskiert. [[allgemeine_regel_statt_listeneintrag]] */
   document.getElementById('uebName').innerHTML = arabischHervor(`${m.nr}. ${m.name}`);
-  /* ⭐ Die Standzeile fuehrt das Tagesziel mit (07.09.2026). Ohne das waere die
-     Feier nach 13 Aufgaben eine Ueberraschung aus dem Nichts: man saehe nur
-     „7 / 4750", also eine Zahl, die nie kleiner wird. Dieselbe Ueberlegung wie
-     im Hoermodus, wo die Standzeile aus demselben Grund erweitert wurde. */
-  const st = (typeof satzTag === 'function') ? satzTag() : null;
-  /* ⭐ v618: die Zeile nennt den Teil. Vor „geschafft" das Tagesziel des
-     Anfangsteils, danach den Teil, mit dem es von selbst weitergeht.
-     ⚠️ Kurz gehalten: bei 375 px rutscht der Ring ab etwa 240 px Text in
-     eine eigene Zeile (gemessen 25.09.2026 im eigenen Tab). */
-  const ts = (st && typeof satzTeilStand === 'function') ? satzTeilStand() : null;
-  const zielText = !ts ? ''
-    /* ⚠️ Geschuetzte Leerzeichen (U+00A0) in den Zahlenpaaren: die Zeile
-       darf an den Trennpunkten umbrechen, aber nie zwischen einer Zahl und
-       ihrem Bezugswort. Sichtbar ist der Unterschied nicht, im Umbruch schon. */
-    : !ts.geschafft
-      ? ` · Teil ${ts.anfang}: ${ts.gesamt} von ${ts.ziel}`
-      : ` · ${ts.fertig >= (ts.anzahl || 2) ? 'alle Teile' : ts.fertig >= 2 ? ts.fertig + ' Teile' : 'Teil ' + ts.anfang} geschafft · Teil ${ts.jetzt}: ${ts.stand} von ${ts.groesse}`;
-  document.getElementById('uebStand').textContent =
-    `${UEB.idx+1} / ${UEB.liste.length} · ${UEB.richtig} richtig${zielText}`;
-  /* ⭐ Ring und Balken (15.09.2026): der Ring zeigt den TAG, der Balken die
-     RUNDE. Beides stand vorher nur als Text in der Zeile darüber. */
-  if (typeof modusRingZeichnen === 'function')
-    modusRingZeichnen('satzRing', st.gesamt, satzTageszielHeute());
-  if (typeof modusBalkenZeichnen === 'function')
-    modusBalkenZeichnen('uebBalken', UEB.idx + 1, UEB.liste.length);
+  uebungStandZeichnen();
   /* ⭐ Satzbau (Übung 17, 04.10.2026): die deutsche Übersetzung IST die Aufgabe
      und steht lesbar an der Frage (m.deAlsAufgabe); statt des arabischen Satzes
      steht sein eigener, darunter der Vorrat. Begründung am Eintrag in UEBUNGEN. */
@@ -4948,11 +5067,16 @@ function satzTeilHeute(speichern){
 /** Das Satz-Tagesziel für HEUTE: die Übungen des Anfangsteils, jede einmal. */
 function satzTageszielHeute(){ return satzTeilStand().ziel; }
 /** Nur die Übungen des Teils, der gerade dran ist — für „Gemischt". */
+/* Die Übungen eines Teils (ohne Angabe: des heutigen) und die, die in jedem Teil dabei sind. */
+function satzTeilIds(teil){
+  return new Set([...satzTeile()[teil || satzTeilStand().jetzt], ...UEBUNGEN.filter(m => m.ausserhalbTeile).map(m => m.id)]);
+}
+
 function satzTeilAuswahl(alle){
   /* ⭐ Übung 22 (Geschichte, `ausserhalbTeile`) gehört in JEDEN Teil von „Gemischt" —
      Elias, 09.11.2026, auf meine Frage, ob sie draußen bleiben soll: „in gemischt rein".
      Verteilt (satzTeile) wird sie weiter nicht, damit keine andere Übung den Teil wechselt. */
-  const nur = new Set([...satzTeile()[satzTeilStand().jetzt], ...UEBUNGEN.filter(m => m.ausserhalbTeile).map(m => m.id)]);
+  const nur = satzTeilIds();
   const raus = {};
   for (const [id, l] of Object.entries(alle || {})) if (nur.has(id)) raus[id] = l;
   return raus;
@@ -5295,6 +5419,10 @@ function uebungWeiter(){
       const neu = uebungGemischteListe(satzTeilAuswahl(uebungenAufbauen()));
       if (neu.length){ UEB.liste = UEB.liste.slice(0, UEB.idx + 1).concat(neu); UEB.teil = jetzt; }
     }
+  }
+  if (UEB.idx + 1 >= UEB.liste.length && UEB.vorlaeufig){
+    const alle = uebungenAufbauen();
+    if (UEB.vorlaeufig) uebungErgaenzen(alle);
   }
   if (UEB.idx + 1 >= UEB.liste.length){
     const stand = `Durch! ${UEB.richtig} von ${UEB.gestellt} richtig.`;

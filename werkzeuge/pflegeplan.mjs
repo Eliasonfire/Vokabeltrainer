@@ -1525,7 +1525,7 @@ export const PFLEGEPLAN = [
     bildschirme: [],
     neuerInhalt: { nein: 'Gebaut werden dieselben Aufgaben wie beim Öffnen des Satzmodus; neue Sätze, Wörter und Regeln sind ohne Zutun dabei.' },
     eingaben: { nein: 'Er trägt nichts ein, gespeichert wird nichts.' },
-    veralten: { nein: 'Ein veralteter Vorbau wird beim Öffnen am Stand der Karten, Wörter und Regeln erkannt (uebungenStand) und neu gebaut; das misst werkzeuge/pruefe-vorbauen.mjs im Sammellauf.' },
+    veralten: { nein: 'Ein veralteter Vorbau wird beim Öffnen am Stand der Karten, Wörter und Regeln erkannt (uebungenStand) und neu gebaut; das misst werkzeuge/pruefe-vorbauen.mjs im Sammellauf. Gleich nach dem Start entsteht zuerst eine Probe (uebungenProbe), der Rest kommt nach: werkzeuge/pruefe-satz-probe.mjs.' },
   },
   {
     /* 21.12.2026, Elias: „wir können eigentlich auch in all meinen apps so quiz hinzufügen“. */
