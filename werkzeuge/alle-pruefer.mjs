@@ -297,6 +297,9 @@ const PRUEFER = [
   ['werkzeuge/pruefe-quiz.mjs', []],         // 21.12.2026: Übung „Quiz“
   ['test-satzanalyse.mjs', []],              // 24.12.2026: Rollen und Fälle der Satzanalyse (aus Talib)
   ['test-satz-anfang.mjs', []],             // 24.12.2026: die ersten Tage im Satzmodus, neue Wörter nicht in Box 1
+  ['test-wiederkommen.mjs', []],            // 24.12.2026: nach einer Pause der Rekord und fünf Karten zum Aufwärmen
+  ['test-rettung.mjs', []],                 // 24.12.2026: ein beschädigter Lernstand kommt aus der automatischen Sicherung
+  ['test-schutzregel.mjs', []],             // 24.12.2026: fremder Code läuft in der Seite nicht
   ['test-start-ohne-netz.mjs', []],         // 22.12.2026: die installierte App startet ohne Internet
   ['test-abschluss.mjs', []],
   /* 24.11.2026 — kein Knopf „Lernfortschritt zurücksetzen" (alle Karten auf Box 1). Elias, in der Talib-Sitzung:

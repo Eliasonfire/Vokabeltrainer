@@ -1803,6 +1803,8 @@ document.getElementById('btnAktualisieren').addEventListener('click', async ()=>
 const AUTO_SICHERUNG_KEY = 'auto-sicherung';
 
 async function sichereAutomatisch(grund){
+  /* js/rettung.js holt gerade den guten Stand, oder der jetzige ist unlesbar: die gute Sicherung bleibt. */
+  if (rettungLaeuft || !rettungLesbar('vt_progress', localStorage.getItem('vt_progress'))) return;
   try {
     const db = await paketDbOeffnen();
     await new Promise((fertig, fehler)=>{

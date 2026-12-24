@@ -409,14 +409,20 @@ function waehleLautKarten(words){
   return gewaehlt;
 }
 
-function startLearningSession(){
+/* Die Taste „Erst 5 Karten zum Aufwärmen“ (aufwaermRunde() in js/kern.js). Eine laufende oder offene Runde geht vor. */
+function aufwaermenBeginnen(){
+  if (SESSION.words.length && !SESSION.fertig){ showScreen('learn'); return; }
+  startLearningSession(aufwaermRunde());
+}
+
+function startLearningSession(vorgabe){
   /* ⭐ Die Runde kommt aus der TAGESRATION, nicht aus dem ganzen Rückstand.
      Ohne den Deckel bestünde sie bei 80 täglich fälligen Box-1-Wörtern
      praktisch immer aus Box 1 — die Wiederholungen aus Box 4 und 5 kämen nie
      dran. Die Begründung steht bei `tagesAuswahl()` in js/kern.js. */
   /* v603: tagesRunde() = das Fällige nach tagesAuswahl() und, solange das
      Tagesziel offen ist, freie Plätze mit noch nicht fälligen Karten. */
-  let words = (typeof tagesRunde === 'function') ? tagesRunde()
+  let words = Array.isArray(vorgabe) && vorgabe.length ? vorgabe : (typeof tagesRunde === 'function') ? tagesRunde()
             : (typeof tagesPool === 'function') ? tagesPool() : currentPool();
   /* ⭐⭐ IMMER WEITERLERNEN (08.12.2026). Elias von unterwegs (Eingang 06.12. und 07.12.2026, dort
      „WICHTIG, GANZ OBEN“): „Man soll immer lernen können, auch wenn heute nichts mehr fällig ist.“ Die

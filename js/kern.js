@@ -5031,7 +5031,52 @@ function tagesPool(){
     freie Plätze mit noch nicht fälligen Karten (vorziehVorrat()) und neue
     Mitglieder der Lerngruppe (v604). */
 function tagesRunde(){
-  return tagesAuswahl(currentPool(), tagesDeckel(), zielHeuteOffen() ? vorziehVorrat() : undefined, lerngruppe());
+  const r = tagesRest();
+  return tagesAuswahl(currentPool(), r ? r.fehlt : tagesDeckel(), !zielHeuteOffen() ? undefined : r && r.erster ? [] : vorziehVorrat(), lerngruppe());
+}
+
+/* Nur noch die fehlenden Karten (24.12.2026). Elias: „mach 11 bis 13 und 15“, zu: Nach der kleinen ersten Runde (5 von 10
+   geschafft) bot die Startseite wieder 10 an, davon fünf gerade gewusste. Gilt am allerersten Lerntag und am ersten Tag nach
+   einer Pause (dort nach „5 Karten zum Aufwärmen“), sobald etwas, aber nicht alles geschafft ist. An allen anderen Tagen
+   bleibt die Runde so groß wie das Tagesziel. Am ersten Tag kommen keine gerade gelernten Wörter als Füllung dazu ([]).
+   Gerechnet nur aus vt_uebungstage. Bewacht von test-wiederkommen.mjs. */
+function tagesRest(){
+  const ziel = tagesDeckel(), heute = todayStr(0);
+  const stand = Number((getUebungstage() || {})[heute]) || 0;
+  if (!(ziel > 0 && stand > 0 && stand < ziel)) return null;
+  const vorher = letzterUebungstag(true);
+  if (vorher && tageBisHeute(vorher) < PAUSE_AB_TAGEN) return null;
+  return { stand, ziel, fehlt: ziel - stand, erster: !vorher };
+}
+/* Der letzte Tag, an dem geübt wurde (JJJJ-MM-TT) oder null; vorHeute lässt den heutigen aus. */
+function letzterUebungstag(vorHeute){
+  const heute = todayStr(0);
+  let l = null;
+  for (const t in (getUebungstage() || {})) if ((vorHeute ? t < heute : t <= heute) && (!l || t > l)) l = t;
+  return l;
+}
+function tageBisHeute(tag){ return Math.max(0, Math.round((new Date(todayStr(0)) - new Date(tag)) / 86400000)); }
+
+/* Die längste Serie. Eine Stelle für die Startseite (nach einer Pause) und den Wochen-Balken in js/statistik.js; sie behält
+   die gespeicherte Serie, auch wenn sie abgelaufen ist. */
+function rekordTage(){
+  let laengste = 0, lauf = 0, vorher = null;
+  for (const t of Object.keys(getUebungstage() || {}).sort()){
+    lauf = (vorher && (new Date(t) - new Date(vorher)) === 86400000) ? lauf + 1 : 1;
+    if (lauf > laengste) laengste = lauf;
+    vorher = t;
+  }
+  return Math.max(laengste, serieAnzeigeZahl(), Number(getStreak().count) || 0);
+}
+
+/* „Erst 5 Karten zum Aufwärmen“, nur am ersten Tag nach einer Pause: Wörter, die schon gut saßen (höchste Box zuerst),
+   erst die fälligen, dann die nächsten. Sie zählen wie jede Karte für das Tagesziel. */
+const AUFWAERMEN_KARTEN = 5;
+function aufwaermRunde(){
+  const gut = w => { const p = PROGRESS[w.id]; return !!p && (p.box || 1) > 1 && Number(p.correct) > 0 && !String(w.id).includes('#'); };
+  const guete = w => PROGRESS[w.id].box * 1000 + Number(PROGRESS[w.id].correct) - (Number(PROGRESS[w.id].wrong) || 0);
+  const faellig = currentPool().filter(gut).sort((a, b) => guete(b) - guete(a));
+  return faellig.concat(vorziehVorrat(faellig.map(w => w.id)).filter(gut)).slice(0, AUFWAERMEN_KARTEN);
 }
 
 /* ⭐ WIEDEREINSTIEG NACH EINER PAUSE (B2, 07.09.2026)
@@ -5062,8 +5107,11 @@ function pauseInTagen(){
      Die Rückgabe bleibt (der Aufrufer kennt nur diese beiden Fälle), aber der
      Ausfall wird gemeldet. [[vorgabewert_sieht_aus_wie_befund]] */
   try { s = getStreak(); } catch (e) { stillerFehler('kern.pauseInTagen', e); return null; }
-  if (!s || !s.last) return null;
-  const heute = new Date(todayStr(0)), letzte = new Date(s.last);
+  /* Auch ein Tag, an dem das Tagesziel nicht ganz geschafft wurde, ist ein Übungstag (24.12.2026): die Serie kennt ihn nicht. */
+  const geuebt = letzterUebungstag();
+  const zuletzt = [s && s.last, geuebt].filter(Boolean).sort().pop();
+  if (!zuletzt) return null;
+  const heute = new Date(todayStr(0)), letzte = new Date(zuletzt);
   if (isNaN(heute) || isNaN(letzte)) return null;
   return Math.max(0, Math.round((heute - letzte) / 86400000));
 }

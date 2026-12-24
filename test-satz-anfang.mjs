@@ -5,6 +5,7 @@
 //   A1 bis 30 gewusste Karten gilt der Anfang, ab 30 nicht mehr; ohne Lernstand auch nicht; Mehrzahlkarten (#pl) zählen nicht mit
 //   A2 im Anfang ein Teil nur mit den leichten Übungen, jede davon gibt es und sie ruht nicht
 //   A3 Sätze mit einer Karte, die noch nicht dran war, kommen nur, wenn es sonst zu wenige gibt; kurze zuerst
+//      Sätze mit mindestens einem gelernten Wort gehen vor; ohne gelerntes Wort kommen sie zuletzt
 //   A4 nie gefragte Karten zählen nicht zu Box 1; die Zeile nennt Wiederholungen und neue Wörter
 import fs from 'node:fs';
 import vm from 'node:vm';
@@ -37,6 +38,9 @@ fall('A3 fremde Karten nur, wenn sonst zu wenig da ist; kurze zuerst', a3(c) ===
 fall('A3 Störprobe: ohne die fremden Karten wird rot', a3(probe(anfang.replace('(von(a).fremd - von(b).fremd) ||', '').replace('!von(a).fremd &&', ''))) !== 'false;k a|k a b c d e g|f1 a');
 const a3b = t => c.satzAnfangMass({ sentAr: t }).fremd;
 fall('A3 unbekannte Wörter zählen ganz, kleine ungelernte halb, gelernte nicht', [a3b('k a'), a3b('p a'), a3b('f a'), a3b('x a')].join() === '0,0.5,1,1', [a3b('k a'), a3b('p a'), a3b('f a'), a3b('x a')]);
+const a3c = c => text(c.satzAnfangWahl([satz('f1 f2'), satz('k a f1 f2 f3')])).join('|');
+fall('A3 ein Satz mit gelerntem Wort geht vor einem, in dem alles fremd ist', a3c(c) === 'k a f1 f2 f3|f1 f2', a3c(c));
+fall('A3 Störprobe: ohne diesen Vorzug wird rot', a3c(probe(anfang.replace('(von(a).ohne - von(b).ohne) ||', ''))) !== 'k a f1 f2 f3|f1 f2');
 const w = (id) => ({ id }), k = { PROGRESS: { neu: { box: 1 }, neu2: { box: 1 }, dran: { box: 1, wrong: 1 }, alt: { box: 3, correct: 2 } }, Number, String };
 vm.createContext(k);
 vm.runInContext(/\nfunction nochNeu\(w\)\{[\s\S]*?\n\}/.exec(kern)[0] + '\n' + /\nfunction nieAbgefragt\(w\)\{[\s\S]*?\n\}/.exec(kern)[0] + '\n' + stueck(start, 'function heuteInhalt(pool){', '\nfunction renderHome'), k);
@@ -44,5 +48,12 @@ fall('A4 neu ist nur, was nie gefragt wurde', ['neu', 'dran', 'alt', 'fehlt'].ma
 const z = [['neu', 'neu2', 'dran', 'alt'], ['neu', 'alt'], ['neu', 'neu2'], ['alt', 'dran']].map(l => k.heuteInhalt(l.map(w))).join(' | ');
 fall('A4 die Zeile nennt Wiederholungen und neue Wörter', z === '2 Wiederholungen · 2 neue Wörter | 1 Wiederholung · 1 neues Wort | 2 neue Wörter | 2 Wiederholungen', z);
 fall('A4 „warten noch“ steht nirgends mehr', !/`\$\{wartet\} warten noch`/.test(start));
+/* A5: die Liste „Noch neu“ behält kein Wort, das gerade in Box 2 oder höher gelegt wurde */
+const verlegen = (quelle, liste, ziel) => { let weg = 0; const z = { remove(){ weg++; }, querySelector: () => null };
+  vm.runInNewContext(quelle, { AKTUELLE_LISTE: liste, ziel, BOX_AUSWAHL: new Set(['x']), CSS: { escape: s => s }, document: { querySelector: () => z }, Number }); return weg; };
+const zeilen = stueck(lies('js/kategorien.js'), "  const istBoxListe = AKTUELLE_LISTE.startsWith('box:');", '\n  boxAuswahlLeer();');
+const a5 = q => [verlegen(q, 'neu', 2), verlegen(q, 'neu', 1), verlegen(q, 'box:1', 2), verlegen(q, 'cat:a', 2)].join();
+fall('A5 aus „Noch neu“ verschwindet ein Wort, das in Box 2 kommt', a5(zeilen) === '1,0,1,0', a5(zeilen));
+fall('A5 Störprobe: ohne die Zeile wird rot', a5(zeilen.replace("AKTUELLE_LISTE === 'neu'", 'false')) !== '1,0,1,0');
 console.log(schlecht ? `\n${schlecht} Fehler` : '\nAlles in Ordnung.');
 process.exit(schlecht ? 1 : 0);

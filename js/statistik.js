@@ -477,15 +477,9 @@ function renderUebungskalender(){
 
   /* Längste Serie aus den aufgezeichneten Tagen; die laufende kommt aus vt_streak (sie kennt den Gnadentag). */
   const alle = Object.keys(tage).sort();
-  let laengste = 0, lauf = 0, vorher = null;
-  for (const t of alle){
-    lauf = (vorher && (new Date(t) - new Date(vorher)) === 86400000) ? lauf + 1 : 1;
-    if (lauf > laengste) laengste = lauf;
-    vorher = t;
-  }
   /* Dieselbe Zahl wie die Flamme oben; der Rekord behält die gespeicherte Serie, auch wenn sie abgelaufen ist. */
   const serie = serieAnzeigeZahl();
-  const rekord = Math.max(laengste, serie, Number(getStreak().count) || 0);
+  const rekord = rekordTage();
   const heuteN = Number(tage[heute]) || 0;
 
   const saeule = t => {

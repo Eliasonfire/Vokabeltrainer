@@ -34,6 +34,7 @@ console.log('test-wochen-balken.mjs — Tagesziel als Wochen-Balken\n');
 const HEUTE = '2026-11-23';   // ein Montag
 const tagVon = off => new Date(Date.parse(HEUTE + 'T12:00:00Z') + off * 86400000).toISOString().slice(0, 10);
 const quelle = schneide(stat, 'renderUebungskalender');
+const rekord = schneide(fs.readFileSync(path.join(W, 'js/kern.js'), 'utf8'), 'rekordTage');
 pruefe('renderUebungskalender() steht in js/statistik.js', !!quelle, 'fehlt');
 
 function lauf(tage, { ziel = 10, serie = 0 } = {}){
@@ -42,7 +43,7 @@ function lauf(tage, { ziel = 10, serie = 0 } = {}){
     getUebungstage: () => tage, todayStr: off => tagVon(off || 0), tagesDeckel: () => ziel,
     getStreak: () => ({ count: serie }), serieAnzeigeZahl: () => serie, Math, Number, Date, Object };
   vm.createContext(c);
-  vm.runInContext(quelle + '\nrenderUebungskalender();', c);
+  vm.runInContext(rekord + '\n' + quelle + '\nrenderUebungskalender();', c);
   const h = kasten.innerHTML;
   const tasten = [...h.matchAll(/<button class="([^"]*)" data-kaltag="([^"]*)"[^>]*><span class="wz-spur"><span class="wz-saeule" style="height:([\d.]+)%"><\/span><\/span><span class="wz-name">([^<]*)<\/span><\/button>/g)]
     .map(m => ({ klasse: m[1], tag: m[2], hoehe: Number(m[3]), name: m[4] }));

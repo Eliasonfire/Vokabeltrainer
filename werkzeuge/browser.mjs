@@ -28,12 +28,14 @@
  */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
+import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const PORT = 8149;
+/* Freier Port je Prüfer (24.12.2026; vorher fest 8149): zwei Browser-Prüfer gleichzeitig wurden sonst rot, ohne dass etwas kaputt war. */
+const PORT = await new Promise((ok, nein) => { const s = net.createServer(); s.on('error', nein); s.listen(0, () => { const p = s.address().port; s.close(() => ok(p)); }); });
 const BROWSER = [
   'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
   'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
@@ -92,6 +94,9 @@ export async function oeffneApp({ breite = 375, hoehe = 812, pfad = '/' } = {}) 
   await sende('Runtime.enable');
   await sende('Log.enable');
   await sende('Page.enable');
+  /* Die Schutzregel aus index.html (24.12.2026) verbietet eval, die Prüfer rechnen aber damit in der Seite. Nur hier im
+     Prüfbrowser aus; dass die Regel in der App steht und stimmt, prüft test-schutzregel.mjs. */
+  await sende('Page.setBypassCSP', { enabled: true });
   await sende('Emulation.setDeviceMetricsOverride', { width: breite, height: hoehe, deviceScaleFactor: 1, mobile: breite < 768 });
 
   async function rechne(ausdruck) {

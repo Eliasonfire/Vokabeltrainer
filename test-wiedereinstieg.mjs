@@ -31,7 +31,7 @@ function schneide(text, name){
   }
   return null;
 }
-const teile = ['pauseInTagen', 'istWiedereinstieg'].map(n => schneide(quelle, n));
+const teile = ['letzterUebungstag', 'pauseInTagen', 'istWiedereinstieg'].map(n => schneide(quelle, n));
 if (teile.some(t => !t)) { console.log('⛔ pauseInTagen/istWiedereinstieg nicht gefunden'); process.exit(1); }
 const mGrenze = quelle.match(/const PAUSE_AB_TAGEN\s*=\s*(\d+)/);
 if (!mGrenze) { console.log('⛔ PAUSE_AB_TAGEN nicht gefunden'); process.exit(1); }
@@ -46,7 +46,7 @@ const GRENZE = Number(mGrenze[1]);
 const c = { Date, Math, Number, isNaN, console, streak: null, heute: '2026-09-07',
   gemeldet: [],
   stillerFehler(wo){ c.gemeldet.push(wo); },
-  getStreak(){ return c.streak; }, todayStr(){ return c.heute; } };
+  getStreak(){ return c.streak; }, getUebungstage(){ return c.tage || {}; }, todayStr(){ return c.heute; } };
 vm.createContext(c);
 vm.runInContext('const PAUSE_AB_TAGEN = ' + GRENZE + ';\n' + teile.join('\n')
   + '\n;globalThis.__p = pauseInTagen; globalThis.__w = istWiedereinstieg;', c);
@@ -63,6 +63,9 @@ console.log('  (Grenze aus der Quelle gelesen: ' + GRENZE + ' Tage)\n');
   pruefe('gestern geübt → 1 Tag', pause() === 1, pause());
   c.streak = { count: 3, last: '2026-08-24' };
   pruefe('am 24.08. geübt → 14 Tage', pause() === 14, pause());
+  c.tage = { '2026-09-05': 3 };
+  pruefe('Serie vom 24.08., aber am 05.09. drei Karten (Tagesziel nicht geschafft) → 2 Tage', pause() === 2, pause());
+  c.tage = {};
 }
 
 /* ---------- 2. ⭐ Die Grenze, von beiden Seiten ---------- */

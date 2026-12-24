@@ -4926,15 +4926,17 @@ function satzAnfangKarte(wort){
   }
   return SATZ_ANFANG_KARTEN.get(wortKern(wort)) || null;
 }
-/* Wie schwer ein Satz am Anfang ist: zuerst zählen Karten, die noch nicht dran waren, dann die Länge. */
+/* Wie schwer ein Satz am Anfang ist: zuerst, ob überhaupt ein gelerntes Wort darin steht (sonst kamen mit zehn gelernten
+   Wörtern Sätze, in denen alles fremd war), dann zählen Karten, die noch nicht dran waren, dann die Länge. */
 function satzAnfangMass(satz){
   const worte = String((satz && satz.sentAr) || '').split(/\s+/).filter(Boolean);
-  const fremd = worte.reduce((s, w) => { const k = satzAnfangKarte(w); return s + (!k ? 1 : schonGesehen(k) ? 0 : k.type === 'particle' ? 0.5 : 1); }, 0);
-  return { fremd, lang: worte.length };
+  let ohne = 1;
+  const fremd = worte.reduce((s, w) => { const k = satzAnfangKarte(w); if (k && schonGesehen(k)){ ohne = 0; return s; } return s + (k && k.type === 'particle' ? 0.5 : 1); }, 0);
+  return { fremd, ohne, lang: worte.length };
 }
 function satzAnfangWahl(liste){
-  const mass = new Map(), von = a => { const s = a.satz; if (!s) return { fremd: 0, lang: 1 }; if (!mass.has(s)) mass.set(s, satzAnfangMass(s)); return mass.get(s); };
-  const reihe = liste.slice().sort((a, b) => (von(a).fremd - von(b).fremd) || (von(a).lang - von(b).lang));
+  const mass = new Map(), von = a => { const s = a.satz; if (!s) return { fremd: 0, ohne: 0, lang: 1 }; if (!mass.has(s)) mass.set(s, satzAnfangMass(s)); return mass.get(s); };
+  const reihe = liste.slice().sort((a, b) => (von(a).ohne - von(b).ohne) || (von(a).fremd - von(b).fremd) || (von(a).lang - von(b).lang));
   const leicht = reihe.filter(a => !von(a).fremd && von(a).lang <= SATZ_ANFANG_WORTE);
   return leicht.length >= SATZ_ANFANG_JE ? leicht : reihe.slice(0, SATZ_ANFANG_JE);
 }

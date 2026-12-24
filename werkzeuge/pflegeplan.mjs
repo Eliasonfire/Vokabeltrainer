@@ -1609,4 +1609,12 @@ export const PFLEGEPLAN = [
     eingaben: { nein: 'Die Wahl der Stimme steht in SETTINGS.tonStimme und läuft mit dem Abgleich und der Sicherung mit; niemand muss sie weiterverarbeiten.' },
     veralten: { nein: 'Gleicher Text, gleiche Aufnahme: Bündel veralten nicht von selbst. Ein geänderter Text fällt unter neuerInhalt (neuer Schlüssel).' },
   },
+  {
+    funktion: 'Beschädigten Lernstand aus der automatischen Sicherung zurückholen (js/rettung.js, 24.12.2026)',
+    dateien: ['js/rettung.js'],
+    bildschirme: [],
+    neuerInhalt: { nein: 'Kein eigener Inhalt: Die Datei liest nur die Sicherung, die js/einstellungen.js (sichereAutomatisch) ohnehin schreibt.' },
+    eingaben: { nein: 'Nimmt keine Eingaben entgegen; sie zeigt nach dem Zurückholen einmal einen Satz.' },
+    veralten: { nein: 'Eine beschädigte Sicherung wird nicht zurückgespielt, und solange der Lernstand kaputt ist, wird keine neue geschrieben. Beides prüft test-rettung.mjs.' },
+  },
 ];

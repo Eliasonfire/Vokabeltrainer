@@ -452,6 +452,7 @@ document.getElementById('boxZiele').addEventListener('click', (e)=>{
     const zeile = document.querySelector(`#wordList .word-list-item[data-wordid="${CSS.escape(id)}"]`);
     if (!zeile) return;
     if (istBoxListe && Number(AKTUELLE_LISTE.split(':')[1]) !== ziel){ zeile.remove(); return; }
+    if (AKTUELLE_LISTE === 'neu' && ziel > 1){ zeile.remove(); return; }
     const etikett = zeile.querySelector('.wl-box');
     if (etikett) etikett.textContent = `Box ${ziel}`;
   });

@@ -28,6 +28,7 @@ function renderHome(){
      der Berg genau das, was zum Aufhören führt. Für einen Tag reicht
      „heute 10". Ab morgen steht die Zahl wieder da. */
   const zurueck = (typeof istWiedereinstieg === 'function') && istWiedereinstieg();
+  const rest = pool.length ? tagesRest() : null;
   /* ⛔ Bis zum 22.09.2026 stand hier „Sitzungsgröße: 20 Karten pro Runde". Die
      Einstellung ist an diesem Tag ersatzlos weggefallen (Begründung bei den
      SETTINGS-Vorgaben in js/kern.js), und mit ihr die Zahl. Geblieben ist die
@@ -37,6 +38,7 @@ function renderHome(){
      bekommt bei einem leeren Teil einen Trenner, der ins Leere zeigt. */
   const zeile = (...teile) => teile.filter(Boolean).join(' · ');
   animateNumber(document.getElementById('dueCount'), pool.length);
+  { const el = document.getElementById('dueLabel'); if (el) el.textContent = !rest ? 'Karten heute fällig' : pool.length === 1 ? 'Karte fehlt noch für heute' : 'Karten fehlen noch für heute'; }
   /* ⭐ „Deine Runde ist noch offen" (19.09.2026). Seit die App eine angefangene
      Runde sichert (`offeneRundeStand()` in js/lernen.js), darf sie das auch
      sagen: Elias sieht sonst nur einen Kreis, der nicht zugeht, und weiß nicht,
@@ -47,10 +49,14 @@ function renderHome(){
   document.getElementById('dueSub').textContent = offeneRunde
     ? zeile(`Deine Runde ist noch offen: ${offeneRunde.fehlt === 1 ? '1 Karte fehlt' : offeneRunde.fehlt + ' Karten fehlen'}`)
     : pool.length
-    ? (zurueck ? zeile('Willkommen zurück – schön, dass du weitermachst')
+    ? (rest ? zeile(heuteInhalt(pool), `${rest.stand} von ${rest.ziel} geschafft`)
+       : zurueck ? zeile(rekordTage() > 1 ? `Willkommen zurück! Dein Rekord: ${rekordTage()} Tage` : 'Willkommen zurück – schön, dass du weitermachst')
        : heuteInhalt(pool))
     : 'Alles erledigt für heute – super gemacht.';
   zeigeSerie(serieAnzeigeZahl());
+  /* Nach einer Pause ein kleiner Anfang (24.12.2026, aufwaermRunde() in js/kern.js). */
+  { const auf = document.getElementById('btnAufwaermen');
+    if (auf) auf.hidden = !(zurueck && !offeneRunde && pool.length > AUFWAERMEN_KARTEN && aufwaermRunde().length === AUFWAERMEN_KARTEN); }
   renderStartWahl();
 
   /* ⚠️ `bekannteVokabeln()` statt `buchVokabeln()` seit dem 17.08.2026: die
@@ -810,3 +816,5 @@ function zielverlaufBericht(tage){
     + ' (' + Math.round(ganzVoll / alleTage * 100) + ' %)');
   return { zeilen, uebersicht };
 }
+
+{ const auf = document.getElementById('btnAufwaermen'); if (auf) auf.addEventListener('click', () => aufwaermenBeginnen()); }
