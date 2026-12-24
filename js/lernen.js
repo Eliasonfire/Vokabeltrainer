@@ -2084,6 +2084,9 @@ document.getElementById('btnExitLearn').addEventListener('click', ()=>{
   let letzterY=0, rollAnfang=0, rollProben=0, rollenSelbst=false;
 
   card.addEventListener('pointerdown', (e)=>{
+    /* Maus: hat die Karte den Zeiger gefangen, geht der Klick an sie statt an den Knopf, und die Merkhilfe ließ sich am PC nicht
+       öffnen (24.12.2026, gemessen; mit dem Finger ging es). Mit dem Finger beginnt ein Wisch weiter auch auf dem Knopf. */
+    if (e.pointerType === 'mouse' && e.target.closest('#cardNoteBox, #cardNoteEigene')) return;
     /* Sobald die Karte angefasst wird, verschwindet eine offene Erklaerung.
        `renderCard` schliesst sie ebenfalls - das hier ist der frueher wirkende
        Weg: das Popover soll schon beim Anfassen weg sein und nicht erst, wenn

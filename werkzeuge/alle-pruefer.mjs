@@ -604,6 +604,8 @@ const PRUEFER = [
   ['test-woche-auffrischen.mjs', []],
   /* 24.12.2026: ein neues Wort kommt mit Infokarte, Übung und Abfrage, bis es beantwortet ist. Elias: „ja in allen“. */
   ['test-einfuehrung.mjs', []],
+  /* 24.12.2026: mit der Maus drehte ein Klick auf die Merkhilfe die Karte um, statt das Notizfenster zu öffnen. */
+  ['test-merkhilfe-maus.mjs', []],
   ['test-gesehen-uebungen.mjs', []],
   ['test-dual.mjs', []],
   /* 20.12.2026 — der Dual und kilā („beide“) in der Satzzerlegung, beim Bauen der Karte gram-kila gefunden. */
