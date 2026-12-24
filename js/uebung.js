@@ -3781,11 +3781,19 @@ function uebungBeenden(){
    26.11.2026, dort nach „Beenden“: „Das ist der alte Lesemodus und der sollte eigentlich komplett verschwinden. […] ich
    sollte darauf nicht kommen“; hier am 19.12.2026 zum Lesemodus: „Ja, rausnehmen“. Ohne Übung steht nur der Hinweis
    #satzLeer da, „Beenden“ und das Ende einer Übung führen zurück. Bewacht von test-satz-ohne-lesemodus.mjs. */
+/* Während einer Aufgabe bleibt auf dem Handy oben nur eine schmale Zeile mit Zurück und Stand (24.12.2026). Elias zum
+   Vorschlag „Weniger Kopf über der Aufgabe im Satz-Modus“: „dann mach das alles“. Logo, Flamme, Punkte, Titel und
+   Übungsauswahl sind wieder da, sobald die Übung zu ist. Der Stil steht bei body.satz-fokus in index.html. */
+function satzFokus(){
+  const seite = document.getElementById('screen-sentences'), box = document.getElementById('uebBox');
+  document.body.classList.toggle('satz-fokus', !!(seite && box && seite.classList.contains('active') && !box.classList.contains('hidden')));
+}
 function uebungAnsicht(an){
   document.getElementById('sentenceCard').classList.add('hidden');
   const nav = document.querySelector('.sent-nav');
   if (nav) nav.classList.add('hidden');
   document.getElementById('uebBox').classList.toggle('hidden', !an);
+  if (typeof satzFokus === 'function') satzFokus();
   const leer = document.getElementById('satzLeer');
   if (leer) leer.classList.toggle('hidden', an);
 }
@@ -4174,6 +4182,8 @@ function uebungStandZeichnen(){
     `${UEB.idx+1} / ${UEB.vorlaeufig ? '…' : UEB.liste.length} · ${UEB.richtig} richtig${zielText}`;
   /* ⭐ Ring und Balken (15.09.2026): der Ring zeigt den TAG, der Balken die
      RUNDE. Beides stand vorher nur als Text in der Zeile darüber. */
+  const oben = document.getElementById('satzKopfStand');
+  if (oben) oben.textContent = document.getElementById('uebStand').textContent;
   if (typeof modusRingZeichnen === 'function')
     modusRingZeichnen('satzRing', st.gesamt, satzTageszielHeute());
   if (typeof modusBalkenZeichnen === 'function')

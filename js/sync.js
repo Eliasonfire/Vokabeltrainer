@@ -846,6 +846,11 @@ function fuehreZusammen(fern){
             richtig:  Math.max(h.richtig  || 0, d.richtig  || 0),
             zuletzt:  (String(h.zuletzt || '') >= String(d.zuletzt || '')) ? h.zuletzt : d.zuletzt
           };
+          /* Regeln auffrischen (24.12.2026): `af` und `afAm` gehören zusammen und kommen von dem Gerät, das weiter ist,
+             also dem mit dem späteren nächsten Tag; ohne Tag heißt „fertig“. Sonst verschwänden sie beim ersten Abgleich. */
+          const weit = e => e.af === undefined ? '' : (e.afAm || '9999');
+          const vorn = weit(d) > weit(h) ? d : h;
+          if (vorn.af !== undefined){ raus[id].af = vorn.af; raus[id].afAm = vorn.afAm; }
         });
         const neu = JSON.stringify(raus);
         if (neu !== hierRoh){ localStorage.setItem(k, neu); etwasGeaendert = true; }

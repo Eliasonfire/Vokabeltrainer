@@ -1537,6 +1537,15 @@ export const PFLEGEPLAN = [
     veralten: { nein: 'Nichts Erzeugtes; dass nur eine Antwort passt, Falsches wiederkommt und die Boxen unberührt bleiben, misst werkzeuge/pruefe-quiz.mjs im Sammellauf.' },
   },
   {
+    /* 24.12.2026, aus Talib. Elias: „dann mach das alles“, „das mit den regeln kannst du auch in all meine apps machen“. */
+    funktion: 'Regeln auffrischen',
+    dateien: ['js/auffrischen.js'],
+    bildschirme: ['screen-auffrischen'],
+    neuerInhalt: { nein: 'Die Fragen entstehen aus den markierten Sätzen und den Aufgaben des Satzmodus; eine neue Regel ist dabei, sobald sie an einem Satz markiert ist. Eine Regel ohne Frage wird nicht vorgemerkt.' },
+    eingaben: { nein: 'Er wählt nur Antworten; wann eine Regel wieder dran ist (af, afAm in vt_regelStand), ist reiner App-Zustand und wird beim Geräteabgleich behalten.' },
+    veralten: { nein: 'Nichts Erzeugtes; Abstände, Ende, Abgleich und verschiedene Antworten misst test-woche-auffrischen.mjs im Sammellauf.' },
+  },
+  {
     /* 24.11.2026, aus Talib d26eeba: die Seite nach jeder Lernrunde. */
     funktion: 'Seite „Runde geschafft“',
     dateien: ['js/abschluss.js'],

@@ -75,7 +75,9 @@ try {
     lauf('Start 1').then(() => lauf('Start 2')).then(() => lauf('Start 3')),
     lauf('Lernen', [['Lernen öffnen', tipp('.nav-btn[data-nav="learn-entry"]')], ['Karte umdrehen', tipp('#flashcard,.flashcard')]]),
     lauf('Quran', [['Surenliste', auf('quranfull')], ['Sure 67', 'openSurah(67).then(()=>true)'], ['Ansicht-Menü', tipp('#btnQuranAnsicht')], ['Tajweed-Farben an', tipp('[data-qurantajweed="an"]')]]),
-    lauf('Satzmodus', [['Satzmodus', auf('sentences')]]),
+    /* Seit 24.12.2026 geht der Kopf auf dem Handy während der Aufgabe weg (satzFokus): im selben Bild wie der Seitenwechsel, das ist kein
+       Nachrücken. Erst was nach zwei Bildern noch wandert, zählt; käme der Kopf später weg, steht hier „nicht gefunden“. */
+    lauf('Satzmodus', [['Satzmodus', `(async()=>{showScreen('sentences');if(!document.body.classList.contains('satz-fokus'))return false;for(let i=0;i<2;i++)await new Promise(r=>requestAnimationFrame(r));await new Promise(r=>setTimeout(r,30));__s.length=0;return true;})()`]]),
     lauf('Hören', [['Hören', auf('hoeren')]]),
     lauf('Wörter', [['Kategorien', auf('categories')]]),
   ]);

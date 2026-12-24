@@ -24,6 +24,7 @@ function renderSettings(){
   /* Wurzelmodus. Die Ausrichtung ist standardmaessig AN, deshalb wird auf
      `!== false` geprueft und nicht auf Wahrheit - ein fehlender Eintrag ist
      hier "an", nicht "aus". */
+  { const g = document.getElementById('schriftSelect'); if (g) g.value = SCHRIFT_STUFEN[SETTINGS.schriftGroesse] ? SETTINGS.schriftGroesse : 'normal'; }
   document.getElementById('wurzelFarbeSelect').value = SETTINGS.wurzelFarbe || 'normal';
   document.getElementById('wurzelNiveauSelect').value = SETTINGS.wurzelNiveau || 'stand';
   document.getElementById('toggleWurzelAusrichten')
@@ -502,6 +503,13 @@ document.getElementById('btnKenneSchonAlle').addEventListener('click', ()=>{
   woerter.forEach(w => setzeKennErSchon(w.id, false));
   zeichneKenneSchonListe();
   toast(`${woerter.length} ${woerter.length===1?'Wort kommt':'Wörter kommen'} wieder in die Abfrage.`);
+});
+
+/* Schriftgröße (24.12.2026, js/darstellung.js) */
+document.getElementById('schriftSelect').addEventListener('change', (e)=>{
+  SETTINGS.schriftGroesse = SCHRIFT_STUFEN[e.target.value] ? e.target.value : 'normal';
+  saveSettings();
+  wendeSchriftAn();
 });
 
 /* Faerbung der Wurzel. Wirkt ueber ein Attribut am <body>, nicht ueber eine

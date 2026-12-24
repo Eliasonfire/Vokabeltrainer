@@ -112,7 +112,7 @@ const STOER = [
   ['Block fehlt', DAR, EINST, HTML.replace('Stil-Schicht · Flächenfarbe', 'Stil-Schicht · Weg')],
   ['ein Rand nicht getönt', DAR, EINST, HTML.replace('--border-strong: color-mix(in srgb, #33333a, var(--fl-ton) 34%);', '--border-strong: #33333a;')],
   ['falscher Grundwert', DAR, EINST, HTML.replace('--surface-3: color-mix(in srgb, #1b1b1e, var(--fl-ton) 28%);', '--surface-3: color-mix(in srgb, #1c1c1e, var(--fl-ton) 28%);')],
-  ['Zahl am Kopf nicht erhöht', DAR, EINST, HTML.replace('Aussehen</span><span class="einst-gruppe-zahl">4<', 'Aussehen</span><span class="einst-gruppe-zahl">3<')],
+  ['Zahl am Kopf nicht erhöht', DAR, EINST, HTML.replace('Aussehen</span><span class="einst-gruppe-zahl">5<', 'Aussehen</span><span class="einst-gruppe-zahl">3<')],
   ['Tipp speichert nicht', DAR, EINST.replace('SETTINGS.flaeche = wendeFlaecheAn(b.dataset.flaeche);\n      saveSettings();', 'SETTINGS.flaeche = wendeFlaecheAn(b.dataset.flaeche);'), HTML],
   ['renderSettings ohne Flächenwahl', DAR, EINST.replace("  if (typeof zeichneFlaechenwahl === 'function') zeichneFlaechenwahl();\n", ''), HTML]
 ];

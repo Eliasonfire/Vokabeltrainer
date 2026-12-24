@@ -599,6 +599,9 @@ const PRUEFER = [
   /* 24.12.2026 — „Übersetzen“: Falsches gilt nicht mehr als richtig, Richtiges nicht mehr als falsch. Feste Fälle je Prüfung aus
      js/uebersetzen.js; die Störproben schalten jede einzeln ab. Elias: „alles soll überprüft werden in unserer app“. */
   ['test-uebersetzen-streng.mjs', []],
+  /* 24.12.2026 — Regeln auffrischen (nach 1, 3, 7, 16 Tagen), wechselnder Beispielsatz, „Deine Woche“, Schriftgröße, weniger Kopf im
+     Satz-Modus; dazu: kein Funktionsname doppelt, der Geräteabgleich behält die Merker. Elias: „dann mach das alles“. */
+  ['test-woche-auffrischen.mjs', []],
   ['test-gesehen-uebungen.mjs', []],
   ['test-dual.mjs', []],
   /* 20.12.2026 — der Dual und kilā („beide“) in der Satzzerlegung, beim Bauen der Karte gram-kila gefunden. */

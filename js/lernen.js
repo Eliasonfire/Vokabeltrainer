@@ -819,9 +819,10 @@ function renderCard(){
   const koranSatzDa = !w.sentAr && !!(w.koranSatz && w.koranSatz.ar);
   if (w.sentAr){
     sentBox.classList.remove('hidden');
+    const satz = typeof kartenSatzHeute === 'function' ? kartenSatzHeute(w) : { ar: w.sentAr, de: w.sentDe };
     document.getElementById('cardSentenceAr').innerHTML =
-      buildSentenceHtml(w, { ohneLuecke:true, karteikarte:true });
-    document.getElementById('cardSentenceDe').textContent = w.sentDe || '';
+      buildSentenceHtml({ ...w, sentAr: satz.ar }, { ohneLuecke:true, karteikarte:true });
+    document.getElementById('cardSentenceDe').textContent = satz.de || '';
     /* Jede Karte kommt mit verschwommener Übersetzung — Begründung und sein
        Wortlaut bei kartenSatzDeVerwischen() weiter unten. */
     kartenSatzDeVerwischen();
@@ -917,6 +918,47 @@ function aktualisiereMehrHinweis(){
 }
 
 karteRueckseite().addEventListener('scroll', aktualisiereMehrHinweis, { passive:true });
+
+/* Der Beispielsatz wechselt (24.12.2026, Vorschlag 26 aus Talib). Elias fragte „wie meinst du das“, nach der Erklärung: „dann mach das alles“.
+   Beim ersten Mal steht der eigene Satz der Karte da, danach reihum bis zu drei weitere, in denen dasselbe Wort vorkommt: man soll das
+   Wort erkennen, nicht die Karte. Es sind Sätze anderer Karten aus der eigenen Auswahl (istBekannt), zuerst von schon geübten. Ein Satz
+   zählt nur, wenn seine Übersetzung die Bedeutung der Karte enthält: so bleiben gleich geschriebene Wörter mit anderer Bedeutung draußen. */
+const KARTEN_SAETZE = 4;
+let KARTEN_SATZ_LISTE = null, KARTEN_SATZ_VON = '';
+/* Zu welcher Karte gehört ein Satzwort? Das sagt uebungVokabel() in js/uebung.js. */
+const satzKarteVon = t => { const v = uebungVokabel(t); return v ? String(v.id) : ''; };
+const kartenSchluessel = w => String(w.id);
+const satzWorteDe = t => String(t || '').toLowerCase().match(/\p{L}+/gu) || [];
+const kartenSatzFest = w => !!(w.istPlural || w.istDual || w.istGegenwart || w.satzAusSchablone);
+function kartenSatzListe(){
+  const marke = VOCAB_DATA.length + '|' + bekannteVokabeln().length;   /* die Auswahl kann sich ändern */
+  if (KARTEN_SATZ_LISTE && KARTEN_SATZ_VON === marke) return KARTEN_SATZ_LISTE;
+  const m = new Map();
+  for (const w of VOCAB_DATA){
+    if (!w.sentAr || !w.sentDe || kartenSatzFest(w) || !istBekannt(w)) continue;
+    const worte = w.sentAr.trim().split(/\s+/);
+    if (worte.length > 8) continue;
+    for (const k of new Set(worte.map(satzKarteVon))) if (k){ if (!m.has(k)) m.set(k, []); m.get(k).push(w); }
+  }
+  KARTEN_SATZ_VON = marke;
+  return KARTEN_SATZ_LISTE = m;
+}
+function kartenSaetze(w){
+  const eigen = { ar: w.sentAr, de: w.sentDe || '' }, geaendert = WORT_AENDERUNGEN[String(w.id)];
+  /* Einen selbst geänderten Satz zeigt die Karte immer. */
+  if (!w.sentAr || kartenSatzFest(w) || (geaendert && (geaendert.sentAr !== undefined || geaendert.sentDe !== undefined))) return [eigen];
+  /* Kurze Bedeutungen müssen genau stehen, längere mit ihrem Anfang (Endungen wechseln). */
+  const bed = String(w.de || '').split(/[,;/(]/).map(t => satzWorteDe(t).filter(x => !/^(der|die|das|ein|eine|einen|sich|etwas|jemanden|jemandem|jdn|jdm|zu)$/.test(x)).pop()).filter(Boolean);
+  const passt = de => { const l = satzWorteDe(de); return bed.some(b => l.some(x => b.length < 5 ? x === b : x.startsWith(b.slice(0, Math.max(4, b.length - 2))))); };
+  const gesehen = new Set([w.sentAr]), kennt = x => { const p = PROGRESS[x.id]; return !!(p && (p.correct || p.wrong)); };
+  const mehr = (kartenSatzListe().get(kartenSchluessel(w)) || []).filter(x => x.id !== w.id && passt(x.sentDe) && !gesehen.has(x.sentAr) && gesehen.add(x.sentAr))
+    .map(x => ({ ar: x.sentAr, de: x.sentDe, neu: kennt(x) ? 0 : 1 })).sort((a, b) => a.neu - b.neu || a.ar.length - b.ar.length || (a.ar < b.ar ? -1 : 1));
+  return [eigen, ...mehr.slice(0, KARTEN_SAETZE - 1)];
+}
+function kartenSatzHeute(w){
+  const p = PROGRESS[w.id] || {}, l = kartenSaetze(w);
+  return l[((Number(p.correct) || 0) + (Number(p.wrong) || 0)) % l.length];
+}
 
 /* ---------- Verbformen (Elias' Wunsch vom 29.07.2026) ----------
    "Was ich brauche ist (für Verben) die (Zeit)formen (Vergangenheit,
@@ -2432,6 +2474,7 @@ function answer(stufe){
      wie auf den Knöpfen. */
   const erg = stufeErgebnis(stufe, p, heute);
   const markiertVorher = !!p.vorgezogen;
+  const erstesMal = !(Number(p.correct) > 0) && !(Number(p.wrong) > 0);
   p.box = erg.box;
 
   /* ⭐ r6 (08.09.2026): faellt ein Wort aus Box 3 oder hoeher zurueck, wird das
@@ -2555,7 +2598,7 @@ function answer(stufe){
      Parameter. Kein zweiter Aufruf und keine zweite Definition von „richtig",
      aus demselben Grund wie oben. [[dieselbe_frage_zwei_antworten]] */
   if (typeof merkeQuote === 'function')
-    merkeQuote(s.richtig, 'karte', w.id, { box: boxVorher, frueh: erg.frueh, markiert: markiertVorher });
+    merkeQuote(s.richtig, 'karte', w.id, { box: boxVorher, frueh: erg.frueh, markiert: markiertVorher, neu: erstesMal });
 
   /* ---------- Meilensteine (js/feier.js) ----------
      Erst gespeichert, DANN gefeiert. Ein Effekt darf den Endzustand nie tragen:

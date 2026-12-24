@@ -356,6 +356,14 @@ function wendeFlaecheAn(id){
   return f.id;
 }
 
+/* Schriftgröße in den Einstellungen (24.12.2026, Vorschlag 29 aus Talib; Elias: „dann mach das alles“). */
+const SCHRIFT_STUFEN = { klein: .9, normal: 1, gross: 1.15, sehrgross: 1.3 };
+function wendeSchriftAn(){
+  const s = typeof SETTINGS === 'object' && SETTINGS ? SETTINGS.schriftGroesse : '', f = SCHRIFT_STUFEN[s] || 1, r = document.documentElement;
+  if (f === 1) r.style.removeProperty('font-size'); else r.style.fontSize = f * 100 + '%';
+  if (typeof farbenMerken === 'function') farbenMerken();
+}
+
 /* Sofort anwenden, nicht erst wenn die Einstellungen geöffnet werden.
    ⚠️ Direkt aus dem Speicher gelesen statt über SETTINGS: dieses Modul lädt
    nach js/kern.js, aber vor allem, was zeichnet — so gibt es kein Aufblitzen
@@ -364,4 +372,5 @@ try {
   const s = (typeof LS !== 'undefined' && LS.get) ? (LS.get('vt_settings', {}) || {}) : {};
   if (s.akzentFarbe) wendeAkzentfarbeAn(s.akzentFarbe);
   wendeFlaecheAn(s.flaeche || FLAECHE_VORGABE);
+  wendeSchriftAn();
 } catch (e) { /* gesperrter Speicher: dann bleibt die Voreinstellung, das ist der Rückweg */ }

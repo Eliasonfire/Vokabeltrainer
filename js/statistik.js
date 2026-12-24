@@ -32,6 +32,7 @@ function renderStats(){
     animateNumber(el, Number(el.dataset.count), el.dataset.suffix || '');
   });
   if (typeof renderUebungskalender === 'function') renderUebungskalender();
+  renderDeineWoche();
   if (typeof renderWochenquote === 'function') renderWochenquote();
   if (typeof renderUebungStand === 'function') renderUebungStand();
 
@@ -110,6 +111,32 @@ function renderStats(){
    Eine Quote ohne Bezugsgroesse ist bei kleinen Zahlen wertlos: 1/1 sind
    100 % und sagen nichts. Aus demselben Grund gilt eine Regel erst ab drei
    Versuchen als „schwach" eingefaerbt. */
+/* „Deine Woche“ (24.12.2026, Vorschlag 28; Elias: „dann mach das alles“): neue Wörter, Lerntage und Aufgaben seit Montag, darunter die
+   letzte Woche. Neue Wörter zählt die App erst seit dieser Fassung (merkeQuote): Wochen davor stehen ohne diese Zahl da, nicht mit 0. */
+function wochenZahlen(zurueck){
+  const wtag = (new Date(todayStr(0)).getDay() + 6) % 7, von = todayStr(-(wtag + zurueck * 7)), bis = todayStr(-(wtag + zurueck * 7) + 6);
+  const tage = new Set(), aus = { neu: null, tage: 0, aufgaben: 0 };
+  for (const [tag, e] of Object.entries(QUOTE_TAGE || {})){
+    if (!e || tag < von || tag > bis) continue;
+    const n = (Number(e.gestellt) || 0) + (Number(e.kGestellt) || 0);
+    if (n) tage.add(tag);
+    aus.aufgaben += n;
+    if (e.neu !== undefined) aus.neu = (aus.neu || 0) + (Number(e.neu) || 0);
+  }
+  const geuebt = typeof getUebungstage === 'function' ? getUebungstage() : {};
+  for (const tag of Object.keys(geuebt || {})) if (tag >= von && tag <= bis) tage.add(tag);
+  aus.tage = tage.size;
+  return aus;
+}
+function renderDeineWoche(){
+  const kasten = document.getElementById('deineWoche');
+  if (!kasten) return;
+  const jetzt = wochenZahlen(0), davor = wochenZahlen(1);
+  const zahl = (n, wort) => `<div class="stat-card"><div class="v">${n}</div><div class="l">${wort}</div></div>`;
+  kasten.innerHTML = '<div class="woche-zahlen">' + zahl(jetzt.neu || 0, 'Neue Wörter') + zahl(jetzt.tage, 'Lerntage') + zahl(jetzt.aufgaben, 'Aufgaben') + '</div>'
+    + (davor.tage ? `<div class="woche-davor"><b>Letzte Woche</b>${davor.neu === null ? '' : `<span>Neue Wörter</span> <i>${davor.neu}</i>`}<span>Lerntage</span> <i>${davor.tage}</i><span>Aufgaben</span> <i>${davor.aufgaben}</i></div>` : '');
+}
+
 const REGEL_SORT = { art: 'schwach' };
 
 function regelZeilen(){

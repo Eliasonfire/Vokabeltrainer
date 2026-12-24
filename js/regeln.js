@@ -895,6 +895,7 @@ function oeffneRegelKarte(id, modus, opt){
   RK_ID = id || null;
   RK_MODUS = modus || 'ansehen';
   zeichneRegelKarte();
+  if (RK_ID && RK_MODUS === 'ansehen' && typeof regelVormerken === 'function' && grammatikRegel(RK_ID)) regelVormerken(RK_ID);
   box.scrollTop = 0;
   box.classList.remove('hidden');
   hinter.classList.remove('hidden');

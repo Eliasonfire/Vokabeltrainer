@@ -572,6 +572,27 @@ function merkeRegel(regelId, richtig){
   e.zuletzt = todayStr(0);
   REGEL_STAND[regelId] = e;
   LS.set('vt_regelStand', REGEL_STAND);
+  regelVormerken(regelId);
+}
+
+/* Regeln auffrischen (24.12.2026, Vorschlag 23; Elias: „dann mach das alles“): Wer eine Regel liest oder übt, bekommt nach 1, 3, 7
+   und 16 Tagen zwei Fragen dazu (js/auffrischen.js). `af` = wie oft geschafft, `afAm` = der nächste Tag.
+   Falsch heißt: morgen wieder. Nach vier Mal ist Schluss. */
+const REGEL_ABSTAND = [1, 3, 7, 16];
+function regelVormerken(regelId){
+  const e = REGEL_STAND[regelId] || { gestellt:0, richtig:0, zuletzt:null };
+  if (!regelId || e.af !== undefined) return;
+  e.af = 0; e.afAm = todayStr(REGEL_ABSTAND[0]);
+  REGEL_STAND[regelId] = e;
+  LS.set('vt_regelStand', REGEL_STAND);
+}
+function regelAufgefrischt(regelId, gut){
+  const e = REGEL_STAND[regelId];
+  if (!e) return;
+  e.af = gut ? Math.min(REGEL_ABSTAND.length, (Number(e.af) || 0) + 1) : 0;
+  e.afAm = e.af >= REGEL_ABSTAND.length ? null : todayStr(REGEL_ABSTAND[e.af]);
+  REGEL_STAND[regelId] = e;
+  LS.set('vt_regelStand', REGEL_STAND);
 }
 
 /* ⛔⛔ FORTSCHRITT JE UEBUNGSMODUS (06.09.2026)
@@ -770,6 +791,7 @@ function merkeQuote(richtig, art, wortId, info){
        Vorziehen beim Behalten hilft (Plan-Punkt d). Kurze Feldnamen, weil der
        Abgleich jedes Feld einzeln zusammenführt (js/sync.js, vt_quoteTage).
        Gelesen von werkzeuge/lernlast.mjs. */
+    if (info && 'neu' in info) e.neu = (Number(e.neu) || 0) + (info.neu ? 1 : 0);   /* zum ersten Mal beantwortet: „Deine Woche“ (js/statistik.js) */
     const b = info ? Number(info.box) : 0;
     if (b >= 1){
       const zaehle = k => { e[k + 'g'] = (e[k + 'g'] || 0) + 1; if (richtig) e[k + 'r'] = (e[k + 'r'] || 0) + 1; };
