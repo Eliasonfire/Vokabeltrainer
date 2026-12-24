@@ -1252,12 +1252,15 @@ function pruefeTippen(){
   /* Ohne Vokalzeichen vergleichen - getippt wird auf dem Handy, und die
      Taschkil ist hier nicht der Punkt. Die richtige Schreibweise steht auf
      der Rueckseite vollstaendig da. */
-  const roh = s => String(s||'').replace(/[ً-ْٰـ]/g,'').replace(/[.،؟!«»:؛]/g,'').trim();
-  const richtig = roh(eingabe) === roh(w.ar) || (!!w.sg && roh(eingabe) === roh(w.sg));
+  /* Hamza zählt mit. Elias, 07.10.2026: „arabisch schreiben da muss ich mir wenigsten mühe machen es auch richtig zu schreiben“. */
+  const roh = s => String(s||'').normalize('NFC').replace(/[ً-ْٰـ]/g,'').replace(/[.،؟!«»:؛]/g,'').trim();
+  /* Stehen zwei Formen auf der Karte, genügt eine. */
+  const eine = (s, karte) => !!roh(s) && (roh(s) === roh(karte) || String(karte || '').split(/[|\/]/).some(f => roh(f) === roh(s)));
+  const richtig = eine(eingabe, w.ar) || eine(eingabe, w.sg);
   if (plFeld){
     /* Beide Felder zusammen: „richtig" erst, wenn Wort UND Mehrzahl stimmen — sonst sagt die
        Zeile, welches von beiden noch fehlt. */
-    const plRichtig = roh(plEingabe) === roh(w.pl);
+    const plRichtig = eine(plEingabe, w.pl);
     feld.className = 'tipp-antwort ' + (richtig && plRichtig ? 'richtig' : 'falsch');
     feld.textContent = richtig && plRichtig ? 'Richtig — umdrehen und einordnen.'
       : richtig ? 'Das Wort stimmt — die Mehrzahl noch nicht.'
@@ -1265,7 +1268,10 @@ function pruefeTippen(){
     return richtig && plRichtig;
   }
   feld.className = 'tipp-antwort ' + (richtig ? 'richtig' : 'falsch');
-  feld.textContent = richtig ? 'Richtig — umdrehen und einordnen.' : 'Noch nicht.';
+  /* Zwei Wörter mit derselben Bedeutung („Familie“): das andere ist kein Fehler, nur nicht das gesuchte. */
+  const andere = !richtig && typeof VOCAB_DATA !== 'undefined' && typeof hoerGleicheBedeutung === 'function'
+    && VOCAB_DATA.some(v => v.id !== w.id && (eine(eingabe, v.ar) || eine(eingabe, v.sg)) && hoerGleicheBedeutung(w, v));
+  feld.textContent = richtig ? 'Richtig — umdrehen und einordnen.' : andere ? 'Auch richtig. Gesucht ist hier ein anderes Wort.' : 'Noch nicht.';
   return richtig;
 }
 

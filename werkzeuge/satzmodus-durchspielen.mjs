@@ -107,8 +107,10 @@ function masse({ je, nur }) {
       const n = a.bausteine.length;
       $('btnUebPruefen').click();
       if (UEB.beantwortet) return 'leerer Satz wurde gewertet';
-      const reihe = a.bausteine.map((_, i) => i);
-      if (!richtig) { reihe.reverse(); if (reihe.every((t, k) => a.bausteine[t] === a.bausteine[k])) return null; }
+      let reihe = a.bausteine.map((_, i) => i);
+      /* 24.12.2026: Umgedreht ist nicht immer falsch („Heute hat der Junge gefastet“ geht im Arabischen in jeder Folge). Gesucht wird eine
+         Reihenfolge, die keine richtige ist; gibt es keine, entfällt die falsche Antwort. Die Stellungen selbst prüft test-satz-bauen.mjs. */
+      if (!richtig) { reihe = ((a, x) => { const gilt = r => (typeof uebungBauStellungen === 'function' ? uebungBauStellungen(a) : []).concat([x.slice().sort((p, q) => p - q)]).some(l => l.every((t, k) => a.bausteine[t] === a.bausteine[r[k]])); const l = [x.slice().reverse()]; for (let d = 1; d < x.length; d++) l.push([...x.slice(d), ...x.slice(0, d)]); for (let d = 1; d < x.length; d++) { const y = x.slice(); [y[d - 1], y[d]] = [y[d], y[d - 1]]; l.push(y); } return l.find(r => !gilt(r)) || null; })(a, reihe); if (!reihe) return null; }
       for (const t of reihe) { const s = document.querySelector(`#uebBank [data-baustein="${t}"]`); if (!s || s.disabled) return 'Baustein nicht antippbar'; s.click(); }
       $('btnUebPruefen').click();
       return UEB.gewaehlt.size === n ? true : 'Bausteine fehlen';
@@ -231,7 +233,7 @@ if (TEIL.includes('2')) for (const br of BREITEN) {
       const a = uebungAktuell(), art = uebungArtVon(a);
       if (art === 'mehrfach' || art === 'tippen') return { art, klicks: (richtig ? (art === 'tippen' ? a.ziele.slice(0, 1) : a.ziele) : [a.zeilen.findIndex((_, i) => !a.ziele.includes(i))]).map((i) => `#uebSatz [data-uebidx="${i}"]`) };
       if (art === 'schreiben') return { art, text: richtig ? a.satz.sentDe : 'Elefant' };
-      if (art === 'bauen') { const x = a.bausteine.map((_, i) => i); if (!richtig) x.reverse(); return { art, klicks: x.map((t) => `#uebBank [data-baustein="${t}"]`) }; }
+      if (art === 'bauen') { let x = a.bausteine.map((_, i) => i); if (!richtig) x = ((a, x) => { const gilt = r => (typeof uebungBauStellungen === 'function' ? uebungBauStellungen(a) : []).concat([x.slice().sort((p, q) => p - q)]).some(l => l.every((t, k) => a.bausteine[t] === a.bausteine[r[k]])); const l = [x.slice().reverse()]; for (let d = 1; d < x.length; d++) l.push([...x.slice(d), ...x.slice(0, d)]); for (let d = 1; d < x.length; d++) { const y = x.slice(); [y[d - 1], y[d]] = [y[d], y[d - 1]]; l.push(y); } return l.find(r => !gilt(r)) || null; })(a, x) || x.reverse(); return { art, klicks: x.map((t) => `#uebBank [data-baustein="${t}"]`) }; }
       const i = [...document.querySelectorAll('#uebWahl [data-uebwahl]')].findIndex((k) => (k.dataset.uebwahl === String(a.loesung)) === richtig);
       return { art, klicks: [`#uebWahl [data-uebwahl] >> nth=${i}`] };
     }, { id, richtig });

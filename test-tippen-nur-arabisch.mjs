@@ -204,7 +204,7 @@ const STOER = [
   { name: 'S3 ohne den Schalter in den Einstellungen', muss: ['T4'],
     lernen: q => ersetze(q, '  const dran = SETTINGS.tippenAbBox4 && p && ', '  const dran = p && ', 'S3') },
   { name: 'S4 jede Eingabe gilt als richtig', muss: ['T6', 'T7'],
-    lernen: q => ersetze(q, '  const richtig = roh(eingabe) === roh(w.ar) || (!!w.sg && roh(eingabe) === roh(w.sg));', '  const richtig = true;', 'S4') },
+    lernen: q => ersetze(q, '  const richtig = eine(eingabe, w.ar) || eine(eingabe, w.sg);', '  const richtig = true;', 'S4') },
   { name: 'S5 die Meldung beim Einschalten verspricht wieder beide Richtungen', muss: ['T9'],
     einst: q => ersetze(q, "toast('Ab Box 4: Fragt die Karte auf Deutsch, schreibst du das arabische Wort.", "toast('Ab Box 4 wird eingetippt — in beide Richtungen.", 'S5') }
 ];

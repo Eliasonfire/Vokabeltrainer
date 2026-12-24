@@ -192,6 +192,32 @@ function laufe(lernen){
     return nachher === vorher ? true : 'nach dem Umdrehen hat sich etwas geändert: ' + nachher;
   });
 
+  fall('U8 Zwei Formen auf der Karte: eine genügt, im Wortfeld und im Mehrzahlfeld; ohne Hamza gilt sie nicht (24.12.2026)', () => {
+    const IKHWA = z(0x0625, 0x0650, 0x062E, 0x0652, 0x0648, 0x064E, 0x0629, 0x064C), IKHWAN = z(0x0625, 0x062E, 0x0648, 0x0627, 0x0646), IKHWA_NACKT = z(0x0625, 0x062E, 0x0648, 0x0629), IKHWA_OHNE = z(0x0627, 0x062E, 0x0648, 0x0629);
+    const PAAR = IKHWA + '|' + IKHWAN;
+    for (const wort of [IKHWA_NACKT, IKHWAN]){
+      const w = welt(lernen, { karten: [{ id: 'k', ar: PAAR, sg: '', de: 'Brüder' }] }); w.tippe(wort);
+      if (!w.gedreht()) return 'eine der zwei Formen genügt nicht: ' + w.antwort();
+      const m = welt(lernen, { karten: [{ id: 'k', ar: KITAB_VOLL, de: 'x', pl: PAAR }], zweiFelder: true }); m.tippe(KITAB_NACKT, wort);
+      if (!m.gedreht()) return 'im Mehrzahlfeld genügt eine Form nicht: ' + m.antwort();
+    }
+    const f = welt(lernen, { karten: [{ id: 'k', ar: PAAR, sg: '', de: 'Brüder' }] }); f.tippe(KITAB_NACKT);
+    if (f.gedreht()) return 'ein fremdes Wort gilt als richtig';
+    const o = welt(lernen, { karten: [{ id: 'k', ar: PAAR, sg: '', de: 'Brüder' }] }); o.tippe(IKHWA_OHNE);
+    return o.gedreht() ? 'ohne Hamza gilt als richtig' : true;
+  });
+
+  fall('U9 Ein anderes Wort mit derselben Bedeutung: „Auch richtig“, die Karte bleibt stehen (24.12.2026)', () => {
+    const w = welt(lernen, EIN_WORT);
+    w.hole('var VOCAB_DATA = ' + JSON.stringify([{ id: 'k', ar: KITAB_VOLL, de: 'das Buch' }, { id: 'q', ar: QALAM_NACKT, de: 'Buch' }, { id: 'p', ar: KUTUB_VOLL, de: 'Bücher' }])
+      + '; function hoerGleicheBedeutung(a, b){ return a.de.replace("das ", "") === b.de; }');
+    w.tippe(QALAM_NACKT);
+    if (w.gedreht()) return 'die Karte dreht sich um';
+    if (w.antwort() !== 'tipp-antwort falsch | Auch richtig. Gesucht ist hier ein anderes Wort.') return 'Urteil: ' + w.antwort();
+    w.tippe(KUTUB_NACKT);
+    return w.antwort() === 'tipp-antwort falsch | Noch nicht.' ? true : 'andere Bedeutung, Urteil: ' + w.antwort();
+  });
+
   return erg;
 }
 

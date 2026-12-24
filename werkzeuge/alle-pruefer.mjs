@@ -59,7 +59,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, execFile } from 'node:child_process';
 
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HIER, '..');
@@ -596,6 +596,9 @@ const PRUEFER = [
      tippPruefenUndUmdrehen(), tippTaste() und beide Horcher auf die Eingabetaste
      aus dem Quelltext; acht Störtests. */
   ['test-tippen-umdrehen.mjs', []],
+  /* 24.12.2026 — „Übersetzen“: Falsches gilt nicht mehr als richtig, Richtiges nicht mehr als falsch. Feste Fälle je Prüfung aus
+     js/uebersetzen.js; die Störproben schalten jede einzeln ab. Elias: „alles soll überprüft werden in unserer app“. */
+  ['test-uebersetzen-streng.mjs', []],
   ['test-gesehen-uebungen.mjs', []],
   ['test-dual.mjs', []],
   /* 20.12.2026 — der Dual und kilā („beide“) in der Satzzerlegung, beim Bauen der Karte gram-kila gefunden. */
@@ -1158,15 +1161,31 @@ const NUR_IM_BROWSER = ['pruefe-oberflaeche.js'];
   }
 }
 
+/* ⭐ 24.12.2026 — zu viert statt einzeln. Vorab gleichzeitig laufen nur Pruefer, die nichts schreiben, keinen Browser und keinen Anschluss
+   oeffnen und kein anderes Programm starten (am eigenen Quelltext abgelesen). Alle uebrigen laufen danach einzeln wie bisher, damit kein
+   Stoertest einem anderen Pruefer die Datei unter den Fuessen aendert. Reihenfolge und Urteil bleiben gleich. `--einzeln` schaltet es ab. */
+const VORAB = new Map();
+if (!process.argv.includes('--einzeln')){
+  const allein = /child_process|browser\.mjs|chrome|listen\(|fetch\(|https?\.|(write|append)File|createWriteStream|rename(Sync)?\(|copyFile|unlink|rmSync|mkdir|utimes/i;
+  const schlange = PRUEFER.map((p, i) => [i, ...p]).filter(([, rel]) => { try { return !allein.test(fs.readFileSync(path.join(REPO, rel), 'utf8')); } catch { return false; } });
+  const arbeiter = async () => { for (let n; (n = schlange.shift());) await new Promise(fertig => {
+    const [i, rel, args] = n;
+    execFile('node', [rel, ...args], { cwd: REPO, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }, (e, raus, fehler) =>
+      { VORAB.set(i, { code: e ? (typeof e.code === 'number' ? e.code : -1) : 0, aus: e ? (raus || '') + (fehler || '') : raus }); fertig(); });
+  }); };
+  await Promise.all([1, 2, 3, 4].map(arbeiter));
+  console.log('  ' + VORAB.size + ' Pruefer liefen gleichzeitig, ' + (PRUEFER.length - VORAB.size) + ' laufen jetzt einzeln.');
+}
 const ergebnisse = [];
-for (const [rel, args] of PRUEFER){
+for (const [nr, [rel, args]] of PRUEFER.entries()){
   const datei = path.join(REPO, rel);
   if (!fs.existsSync(datei)){
     ergebnisse.push({ rel, code: null, letzte: '⛔ Datei fehlt' });
     continue;
   }
   let code = 0, aus = '';
-  try { aus = execFileSync('node', [rel, ...args], { cwd: REPO, encoding: 'utf8' }); }
+  if (VORAB.has(nr)) ({ code, aus } = VORAB.get(nr));
+  else try { aus = execFileSync('node', [rel, ...args], { cwd: REPO, encoding: 'utf8' }); }
   catch (e){ code = typeof e.status === 'number' ? e.status : -1; aus = (e.stdout || '') + (e.stderr || ''); }
   /* Die VOLLE Ausgabe jedes Pruefers in einen Ordner legen, wenn die Umgebung
      PRUEFER_AUSGABEN nennt. Gebraucht vom Probelauf des Wechsels auf die

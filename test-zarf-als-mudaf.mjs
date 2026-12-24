@@ -89,6 +89,15 @@ function laufe(quelle, still){
   const teile = [
     schneideFunktion(quelle, 'uebungSammel'),
     schneideFunktion(quelle, 'uebungZarfMitGenitiv'),
+    /* 24.12.2026: „mein Haus“ neben einer Besitzverbindung, dann gibt es keine Aufgabe „alle مُضَافٌ“. */
+    schneideFunktion(quelle, 'uebungBesitzEndung'),
+    'let UEBUNG_LEX = null;',
+    schneideFunktion(quelle, 'uebungLexikon'),
+    schneideFunktion(quelle, 'uebungVokabel'),
+    schneideFunktion(quelle, 'uebungKandidaten'),
+    schneideFunktion(quelle, 'uebungOhneEndung'),
+    schneideBis(quelle, 'const UEB_ENDUNG_PRAEP =', '];'),
+    schneideBis(quelle, 'const uebungOhneZeichen =', ';'),
     schneideBis(quelle, 'const UEB_ZARF_ZEIT =', ';'),
     schneideFunktion(quelle, 'uebBesitzErklaerung'),
     schneideBis(quelle, 'const UEBUNG_WARUM_UNSICHTBAR =', ';'),
@@ -101,11 +110,12 @@ function laufe(quelle, still){
   pruefe('alle Bausteine sind in js/uebung.js zu finden', teile.every(Boolean),
     teile.map((t, i) => t ? null : i).filter(i => i !== null).join(','));
   if (!teile.every(Boolean)) return schlecht;
-  const c = { console, endungUnsichtbar: irab.endungUnsichtbar, istDhu: irab.istDhu, dhuKasus: irab.dhuKasus, DHU_VOLL: irab.DHU_VOLL,
+  const hatSuffix = (new Function(IRAB_TEXT + ';return hatSuffix;'))();
+  const c = { console, hatSuffix, VOCAB_DATA, endungUnsichtbar: irab.endungUnsichtbar, istDhu: irab.istDhu, dhuKasus: irab.dhuKasus, DHU_VOLL: irab.DHU_VOLL,
     regelArt: id => BEKANNT.has(id) ? 'regel' : null, regelText: id => ({ name: id }) };
   vm.createContext(c);
   try {
-    vm.runInContext(teile.join('\n') + '\n;globalThis.__U = UEBUNGEN; globalThis.__W = uebungWarum; globalThis.__Z = uebungZarfMitGenitiv;', c);
+    vm.runInContext(teile.join('\n') + '\n;globalThis.__U = UEBUNGEN; globalThis.__W = uebungWarum; globalThis.__Z = uebungZarfMitGenitiv; globalThis.__E = uebungBesitzEndung;', c);
   } catch (e){ pruefe('die Übungen lassen sich laden', false, e.message); return schlecht; }
   const idafa = c.__U.find(m => m.id === 'idafa');
   const kasus = c.__U.find(m => m.id === 'kasus');
@@ -128,10 +138,13 @@ function laufe(quelle, still){
   }
 
   log('\n3. Jede Orts- und Zeitangabe im Bestand');
-  let stellen = 0, verfehlt = [], mitPronomen = 0, pronomenGezaehlt = [], ohneKarte = 0, falscheKarte = 0, jarrKarte = null;
+  let stellen = 0, ausgelassen = 0, verfehlt = [], mitPronomen = 0, pronomenGezaehlt = [], ohneKarte = 0, falscheKarte = 0, jarrKarte = null;
   for (const { s, z } of ANALYSEN){
     const liste = bau(idafa, z, s);
-    const [a, b] = liste;
+    const a = liste.find(x => (x.reihum || [])[0] === 'mudaf'), b = liste.find(x => (x.reihum || [])[0] === 'mudaf-ilayhi');
+    /* Seit dem 24.12.2026: steht „mein Haus“ daneben, gibt es keine Aufgabe „alle مُضَافٌ“ (sie wäre nicht eindeutig). */
+    const ohneErste = !a && z.some(t => c.__E(t));
+    if (ohneErste) ausgelassen++;
     let hatPaar = false;
     z.forEach((t, i) => {
       const istZarf = String(t.rolle || '').startsWith('ظَرْف');
@@ -143,7 +156,7 @@ function laufe(quelle, still){
            der Satz Aufgaben stellt, zählt die Ortsangabe darin mit — und ein
            Satz ohne Aufgabe hat wirklich nur einen Treffer. */
         const einer = z.filter((_, j) => String(z[j].rolle || '').includes('(مُضَاف)') || c.__Z(z, j)).length < 2;
-        if (liste.length ? (!a || !a.ziele.includes(i) || !b || !b.ziele.includes(i + 1)) : !einer) verfehlt.push(s.id + ' ' + t.wort);
+        if (liste.length ? ((a ? !a.ziele.includes(i) : !ohneErste) || !b || !b.ziele.includes(i + 1)) : !einer) verfehlt.push(s.id + ' ' + t.wort);
       } else if (istZarf && /(ي|ك|ه|ها|نا|كم|هم)$/.test(nackt(t.wort))){
         mitPronomen++;
         if (a && a.ziele && a.ziele.includes(i)) pronomenGezaehlt.push(s.id + ' ' + t.wort);
@@ -157,7 +170,7 @@ function laufe(quelle, still){
       if (!hatPaar && x.warum) falscheKarte++;
     }
   }
-  log('     gemessen: ' + stellen + ' Orts-/Zeitangaben vor einem Genitiv, ' + mitPronomen + ' mit angehängtem Pronomen');
+  log('     gemessen: ' + stellen + ' Orts-/Zeitangaben vor einem Genitiv, ' + mitPronomen + ' mit angehängtem Pronomen, ' + ausgelassen + ' Sätze ohne die erste Aufgabe (Besitz-Endung daneben)');
   pruefe('es gibt solche Stellen (sonst prüft das hier nichts)', stellen >= 10, stellen);
   pruefe('jede zählt als مُضَافٌ, das Wort dahinter als مُضَافٌ إِلَيْهِ', verfehlt.length === 0, verfehlt.slice(0, 3).join(' · '));
   pruefe('mit angehängtem Pronomen (عِنْدِي) zählt keine', pronomenGezaehlt.length === 0, pronomenGezaehlt.join(' · '));
@@ -173,7 +186,7 @@ if (STOERTEST){
   for (const [was, q] of [
     ['die Hilfsfunktion erkennt nichts mehr', UEBUNG.replace(/function uebungZarfMitGenitiv\(z, i\)\{/, 'function uebungZarfMitGenitiv(z, i){ return false;')],
     ['die Übung fragt die Hilfsfunktion nicht mehr', UEBUNG.replace('if (uebungZarfMitGenitiv(z, i)){', 'if (false){')],
-    ['die Karte wird nicht mehr mitgegeben', UEBUNG.replace(".map(a => mitZarf ? { ...a, warum: 'zarf-als-mudaf-01' } : a)", '')],
+    ['die Karte wird nicht mehr mitgegeben', UEBUNG.replace("...(mitZarf ? { warum: 'zarf-als-mudaf-01' } : {})", '')],
     ['„Welcher Fall?" zeigt wieder die Genitivpartikel', UEBUNG.replace("if (uebungZarfMitGenitiv(a.zeilen, a.wortIdx - 1) && regelArt('zarf-als-mudaf-01')) id = 'zarf-als-mudaf-01';", '')],
     ['sein Satz ist „verbessert"', UEBUNG.replace('ortangaben oder zeitangeben', 'Ortsangaben oder Zeitangaben')]
   ]){

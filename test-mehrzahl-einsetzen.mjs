@@ -298,7 +298,7 @@ const STOER = [
   ['derselbe Klang zählt nicht mehr', 'const klang = muster ? e.muster.indexOf(muster) : -1;', 'const klang = -1;', /^4k:/],
   ['dieselbe Art zählt nicht mehr', 'stufen[(e.art || null) === (ziel.art || null) ? 1 : 2]', 'stufen[2]', /^4a:/],
   ['dieselbe Form steht zweimal zur Wahl', '    if (gesehen.has(g)) continue;\n    gesehen.add(g);\n    const karte = f.eintrag.karte;', '    gesehen.add(g);\n    const karte = f.eintrag.karte;', /^4d:|^4:/],
-  ['überschneidende Bedeutung steht zur Wahl', '    if (ueberlappt(e.bedeutungen, ziel.bedeutungen)) continue;', '', /^5b:/],
+  ['überschneidende Bedeutung steht zur Wahl', '    if (ueberlappt(e.bedeutungen, ziel.bedeutungen) || ueberlappt(e.bedeutungen, imSatz)) continue;', '', /^5b:/],
   ['dasselbe Wort auf einer zweiten Karte steht zur Wahl', 'if (e === ziel || e.einzahl === ziel.einzahl) continue;', 'if (e === ziel) continue;', /^5w:/],
   ['bei zwei Formen steht immer die erste da', "optionen: shuffle([{ wert: 'k' + v.id, text: st.eintrag.formen[st.k] },", "optionen: shuffle([{ wert: 'k' + v.id, text: st.eintrag.formen[0] },", /^6:/],
   ['dieselbe Mehrzahl zweimal bleibt zwei Aufgaben', 'x.eintrag === st.eintrag) ? j : -1', 'false) ? j : -1', /^7:/],

@@ -409,7 +409,7 @@ function hoerBedeutungen(w){
     .map(t => ({
       kern: t.replace(/\([^)]*\)/g, ' ')
         .replace(/[.!?„“”"']/g, '')
-        .replace(/^\s*(der|die|das|ein|eine|einen)\s+/, '')
+        .replace(/^\s*(der|die|das|ein|eine|einen|to|a|an|the)\s+/, '')
         .replace(/\s+/g, ' ').trim(),
       zusatz: (t.match(/\([^)]*\)/g) || []).join(' ').replace(/[()]/g, '').replace(/\s+/g, ' ').trim(),
     }))
@@ -507,10 +507,18 @@ function hoerGleicheBedeutung(a, b){
   return false;
 }
 
+/* Zwillinge aus QUIZ_NAH in js/quiz.js („Haus“ und „Wohnung“), auch für ihre Mehrzahl-, Zweizahl- und Gegenwartskarten (24.12.2026). */
+function hoerInListe(a, b){
+  if (typeof QUIZ_NAH === 'undefined') return false;
+  const k = w => String(w.id).split('#')[0], x = k(a), y = k(b);
+  return x !== y && QUIZ_NAH.some(g => g.includes(x) && g.includes(y));
+}
+
 function hoerTaugtAlsAblenker(ziel, w){
   return w.id !== ziel.id
     && hoerMerkmale(w).kern !== hoerMerkmale(ziel).kern
-    && !hoerGleicheBedeutung(ziel, w);
+    && !hoerGleicheBedeutung(ziel, w)
+    && !hoerInListe(ziel, w);
 }
 
 /* Wie viele Plaetze aus demselben Wortfeld kommen: EINER immer, ein ZWEITER

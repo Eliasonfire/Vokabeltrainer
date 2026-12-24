@@ -276,7 +276,7 @@ function stoere(name, alt, neu, pruefung){
 stoere('zahl', 'const HOER_ANTWORTEN = 5;', 'const HOER_ANTWORTEN = 4;', q => pruefeZahl(q));
 stoere('aehnlichkeit stillgelegt', 'const wert = Math.max(laut, schrift);', 'const wert = 0;',
   q => urteile(messeKarten(lade(q), 5)));
-stoere('bedeutungsschutz stillgelegt', '&& !hoerGleicheBedeutung(ziel, w);', ';',
+stoere('bedeutungsschutz stillgelegt', '&& !hoerGleicheBedeutung(ziel, w)\n    && !hoerInListe(ziel, w);', ';',
   q => eichung(lade(q)).befunde);
 stoere('wortkern stillgelegt', '&& hoerMerkmale(w).kern !== hoerMerkmale(ziel).kern', '',
   q => eichung(lade(q)).befunde);

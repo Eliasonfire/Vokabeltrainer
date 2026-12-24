@@ -459,7 +459,8 @@ const STOERUNGEN = [
        Amerika" bleibt dagegen richtig — dieselbe Bedeutung.
        ⚠️ Kein `\b` am Ende: ß ist für `\b` kein Wortzeichen, „weiß." hätte
        nie gepasst. */
-    art: 'weise statt weiß', erwartet: 'ausgelassen',
+    /* Seit dem 24.12.2026 heißt der Befund „anderes-wort“ und nennt beide Wörter: „Bei dir steht ‚weise‘, im Satz ‚weiß‘.“ Falsch bleibt falsch. */
+    art: 'weise statt weiß', erwartet: 'anderes-wort',
     mach(s){
       const n = s.sentDe.replace(/(^|[^A-Za-zÄÖÜäöüß])([Ww])eiß(e|en|em|er|es)?(?![A-Za-zÄÖÜäöüß])/,
         (_, vor, w, endung) => vor + w + 'eis' + (endung || 'e'));

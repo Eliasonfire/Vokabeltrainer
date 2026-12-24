@@ -161,7 +161,9 @@ const UEBUNG_ZARF_ALS_ISM = ['تحت','هنا','هناك','الآن','امام',
   'حول','مع','وراء','أثناء','خلال','دون','لدى','تجاه','الذي','التي','الذين','كلا','كلتا','كم','أين','متى','كيف','ماذا','أنى','أي','أية'];
 const UEBUNG_WORTART_OFFEN = ['ما','لماذا','لمن','إذا','مهما','لما','حتى'];   /* je nach Satz Nomen oder Partikel, oder aus zweien zusammengesetzt: nicht fragen */
 /* Bei diesen Wörtern nennt das Wörterbuch beide Geschlechter (en.wiktionary): zwei richtige Antworten, also keine Aufgabe. */
-const UEBUNG_BEIDE_GESCHLECHTER = ['طريق','سوق','سكين','لسان','عنق','سبيل','حال','إصبع','روح'];
+const UEBUNG_BEIDE_GESCHLECHTER = ['طريق','سوق','سكين','لسان','عنق','سبيل','حال','إصبع','روح',
+  /* 24.12.2026: Palmen stehen im Quran in beiden Geschlechtern (54:20 und 69:7); Waffe, Spinne, Arm, Eimer, Rüstung nach den Wörterbüchern ebenso. */
+  'نخل','سلاح','عنكبوت','ذراع','دلو','درع'];
 const uebungBeideGeschlechter = w => { const v = uebungVokabel(w); return !!v && v.type === 'noun' && UEBUNG_BEIDE_GESCHLECHTER.includes(uebungNackt(String(v.ar).split(/[|/]/)[0].trim())); };
 function uebungWortart(wort){
   const blank = String(wort||'').replace(/[ً-ْٰـ]/g,'').replace(/[.،؟!«»:؛]/g,'').replace(/^[وف]/,'');
@@ -459,6 +461,13 @@ function uebungSammel(treffer, frage){
    Liste ZURUF) nennt das erste „ظَرْف (Ortsangabe)" und das zweite
    „nach حَرْف جَرّ / ظَرْف". Mit angehängtem Pronomen (عِنْدِي) steht dahinter
    kein Genitiv — dann gilt es nicht. Wofür: siehe Übung `idafa`. */
+/* Ein Nomen mit angehängtem „mein, dein, sein …“, kein Verb und kein Verhältniswort. */
+function uebungBesitzEndung(t){
+  if (!t || typeof hatSuffix !== 'function' || /فِعْل|لَيْسَ/.test(String(t.rolle || '')) || !hatSuffix(t.wort)) return false;
+  const nackt = uebungOhneZeichen(t.wort), v = uebungVokabel(t.wort);
+  if (UEB_ENDUNG_PRAEP.some(p => nackt.startsWith(p) && /^(ي|كم?|كن|ه[امن]?|نا)$/.test(nackt.slice(p.length)))) return false;
+  return !(v && [v.ar, v.sg, v.pl, v.femSg].some(f => f && uebungOhneZeichen(f) === nackt));
+}
 function uebungZarfMitGenitiv(z, i){
   const t = z && z[i], n = z && z[i + 1];
   return !!(t && n && String(t.rolle || '').startsWith('ظَرْف')
@@ -1240,11 +1249,11 @@ const UEB_MZ_STOPP = new Set(['der', 'die', 'das', 'den', 'dem', 'des', 'ein', '
   'sich', 'etwas', 'jemand', 'jemanden', 'jemandem', 'von', 'vom', 'zum', 'zur', 'mit', 'für', 'fuer', 'auf', 'aus', 'bei',
   'nicht', 'sehr', 'sein', 'haben', 'werden', 'als', 'wie']);
 const uebMzFalten = s => String(s || '').toLowerCase().replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u')
-  .replace(/ß/g, 'ss').replace(/[^a-z]/g, '');
+  .replace(/ß/g, 'ss').replace(/ё/g, 'е').replace(/[^\p{L}]/gu, '');   /* auch kyrillisch: sonst wäre Russisch leer (24.12.2026) */
 const uebMzGleich = (p, q) => { let n = 0; while (n < p.length && n < q.length && p[n] === q[n]) n++; return n; };
 /* Die Bedeutungswörter einer Karte: ohne Klammerzusätze, ohne Artikel und Füllwörter, ohne Umlaute. */
 function uebMehrzahlBedeutungen(de){
-  return [...new Set(String(de || '').replace(/\([^)]*\)/g, ' ').split(/[^A-Za-zÄÖÜäöüß]+/)
+  return [...new Set(String(de || '').replace(/\([^)]*\)/g, ' ').split(/[^\p{L}]+/u)
     .filter(x => x.length >= 3 && !UEB_MZ_STOPP.has(x.toLowerCase())).map(uebMzFalten).filter(x => x.length >= 3))];
 }
 /* Welche Wörter der Übersetzung lesbar bleiben: die, die mit einem Bedeutungswort der Karte beginnen
@@ -1334,13 +1343,15 @@ function uebMehrzahlTreffer(t, karten){
   return { eintrag, k, davor: m[1], danach: m[3], imSatz: m[2] };
 }
 /* Bis zu n falsche Antworten für eine Stelle — Stufen und Sperren stehen im Kopf oben. */
-function uebMehrzahlFalsche(st, n){
+function uebMehrzahlFalsche(st, n, satz){
   const ziel = st.eintrag, muster = ziel.muster[st.k];
   const ueberlappt = (a, b) => a.some(x => b.some(y => uebMzGleich(x, y) >= Math.min(x.length, y.length, 4)));
+  /* „Die Kinder …“: steht auf der Karte „Junge“, wäre auch das andere Wort für Kinder richtig. */
+  const imSatz = uebMehrzahlBedeutungen(satz && satz.sentDe).filter(x => x.length >= 4);
   const stufen = [[], [], []];
   for (const e of uebMehrzahlKarten()){
     if (e === ziel || e.einzahl === ziel.einzahl) continue;             /* dasselbe Wort auf einer zweiten Karte */
-    if (ueberlappt(e.bedeutungen, ziel.bedeutungen)) continue;         /* die Übersetzung könnte beide meinen */
+    if (ueberlappt(e.bedeutungen, ziel.bedeutungen) || ueberlappt(e.bedeutungen, imSatz)) continue;         /* die Übersetzung könnte beide meinen */
     const klang = muster ? e.muster.indexOf(muster) : -1;
     if (klang >= 0) stufen[0].push({ eintrag: e, k: klang });
     else stufen[(e.art || null) === (ziel.art || null) ? 1 : 2].push({ eintrag: e, k: 0 });
@@ -1412,6 +1423,7 @@ function uebBesitzErklaerung(z){
   return { aufloesung: teile.join(' '), ...(glieder.length ? { kette: true, paket: glieder.map(i => ({ ar: rein(i) })) } : {}) };
 }
 
+const UEB_BI_VERSTECKT = /^(بجانب|بسم$)/;
 const UEBUNGEN = [
   {
     id:'mubtada-khabar', nr:1, name:'مُبْتَدَأٌ / خَبَرٌ — Satzteile', art:'mehrfach',
@@ -1549,6 +1561,8 @@ const UEBUNGEN = [
       });
       mudaf.sort((a,b)=>a-b); zu.sort((a,b)=>a-b);
       if (!mudaf.length || !zu.length) return [];
+      /* „mein Haus“ ist selbst ein Besessenes (possessiv-ist-idafa-01): steht es daneben, wäre „alle“ nicht eindeutig (24.12.2026). */
+      const mitEndung = z.some((t, i) => !mudaf.includes(i) && uebungBesitzEndung(t));
       /* ⭐ Zwei Aufgaben statt einer mit zwei Antippen bleibt: so sagt die
          Rueckmeldung, WELCHER Teil sass und welcher nicht. Neu ist nur, dass
          jede von beiden alle ihre Fundstellen kennt. */
@@ -1564,7 +1578,7 @@ const UEBUNGEN = [
          anderen Modi bekommen ihn weiter. Nachschub: satz-lang-09 … 18 in
          data/beispielsaetze.js. test-satzmodus-schwerer.mjs bewacht beides. */
       return [
-        mudaf.length > 1 ? uebungSammel(mudaf, 'Tippe alle مُضَافٌ (das Besessene) an.') : null,
+        mudaf.length > 1 && !mitEndung ? uebungSammel(mudaf, 'Tippe alle مُضَافٌ (das Besessene) an.') : null,
         zu.length > 1 ? uebungSammel(zu, 'Tippe alle مُضَافٌ إِلَيْهِ (der Besitzer) an.') : null
         /* Reihum nach der Art der Frage (25.09.2026) — uebungSchluessel. */
       ].map((a, k) => a && { ...a, reihum: [k ? 'mudaf-ilayhi' : 'mudaf'] })
@@ -1590,6 +1604,8 @@ const UEBUNGEN = [
          „Tippe den حَرْف جَرّ an" lautet. Beim Nachmessen nach der grossen
          Reparatur war das die EINE Aufgabe, die noch mehrdeutig blieb.
          [[bedingung_wird_durch_die_handlung_ungueltig]] */
+      /* „gestern“ mit angeschriebenem bi- enthält selbst eine Präposition und steht im Genitiv, wäre hier aber keine Lösung (24.12.2026). */
+      if (z.some(t => /^nach angeschriebenem/.test(t.rolle) || UEB_BI_VERSTECKT.test(uebSkelett(t.wort)))) return [];
       const partikel = [], nomen = [];
       z.forEach((t,i)=>{
         if (t.rolle !== 'حَرْف جَرّ') return;
@@ -1642,6 +1658,8 @@ const UEBUNGEN = [
          Antwort steht an jedem Wort sein Grund („… die gründe warum es im
          gentiv ist"). Reihum nach Präposition: uebungMischen. Bewacht von
          werkzeuge/pruefe-satzmodus-aktuell.mjs (Teil F). */
+      /* Ein mit wa- angeschlossenes Wort steht mit im Genitiv, die Zerlegung lässt seinen Fall offen; „neben“ und „im Namen“ beginnen mit bi- (24.12.2026). */
+      if (z.some(t => /^Anschluss mit/.test(t.rolle) || UEB_BI_VERSTECKT.test(uebSkelett(t.wort)))) return [];
       const gen = uebGenitivGruende(z);
       const arten = new Set(gen.map(g => g.grund));
       if (gen.length < 2 || arten.size < 2) return [];
@@ -1997,6 +2015,8 @@ const UEBUNGEN = [
         if (!z[i+1]) return;
         const tr = uebTreffer(t.rein, glieder);
         if (!tr) return;
+        /* „dieses Messer“ geht männlich und weiblich, solange kein Adjektiv es zeigt (24.12.2026). */
+        if (uebungBeideGeschlechter(z[i+1].wort) && !(z[i+2] && /^نَعْت/.test(z[i+2].rolle))) return;
         const L = tr.glied, lFern = fern(L);
         const deSagt = lFern ? (deFern && !deNah) : (deNah && !deFern);
         const einzahl = uebKlarEinzahl(z[i+1]);
@@ -2091,7 +2111,9 @@ const UEBUNGEN = [
         const davor = i > 0 ? uebSkelett(z[i-1].rein) : '';
         if (L.skelett === 'اين' && ['من', 'الى', 'الي'].includes(davor)) return;
         const bed = uebBedeutung(L.de);
-        const wahl = glieder.filter(g => g === L || uebBedeutung(g.de) !== bed);
+        /* „Was ist die Zahl der …?“ heißt auf Deutsch „Wie viele …?“: dort passt auch „wie viele“ (24.12.2026). */
+        const mass = L.skelett === 'ما' && z[i+1] && /^(عدد|عمر|طول|قيمة|مقدار|حجم)/.test(uebSkelett(z[i+1].wort));
+        const wahl = glieder.filter(g => g === L || (uebBedeutung(g.de) !== bed && !(mass && g.skelett === 'كم')));
         if (wahl.length < 2) return;
         out.push({
           frage:'Welches Fragewort gehört hierhin?',
@@ -2461,7 +2483,7 @@ const UEBUNGEN = [
     falschNochmal: 3,
     hinweis:'Welches Wort fehlt, sagt die Übersetzung unter dem Satz. Gesucht ist seine Mehrzahl, so wie sie auf deiner Karte steht.',
     hinweisVerraet:false,
-    baue(z){
+    baue(z, satz){
       const karten = uebMehrzahlKarten();
       if (karten.length < 2) return [];
       const stellen = z.map(t => uebMehrzahlTreffer(t, karten));
@@ -2471,7 +2493,7 @@ const UEBUNGEN = [
         if (!st || erledigt.has(i)) return;
         const zwillinge = stellen.map((x, j) => (j !== i && x && x.eintrag === st.eintrag) ? j : -1).filter(j => j >= 0);
         zwillinge.forEach(j => erledigt.add(j));
-        const falsche = uebMehrzahlFalsche(st, 3);
+        const falsche = uebMehrzahlFalsche(st, 3, satz);
         if (!falsche.length) return;
         const luecke = {};
         [i, ...zwillinge].forEach(j => { luecke[j] = stellen[j].davor + '____' + stellen[j].danach; });
@@ -2838,6 +2860,8 @@ const UEBUNG_ZUSAMMEN = [
   ['mansub-nach-kam-01', 'tanwin-fath-alif-01'],                   // كَمْ قَلَمًا: manṣūb UND das Alif (20.11.2026)
   ['mudaf-ilayh-01', 'idafa-zweitglied-01'],                       // zweites Wort (l-mudarrisi)
   ['ismul-isara-hadha-01', 'isara-genus-kongruenz-01'],            // hādhā
+  ['ismul-isara-hadhihi-01', 'isara-genus-kongruenz-01'],          // hādhihi
+  ['hadha-al-kein-satz-01', 'isara-genus-kongruenz-01'],           // hādhā d-darsu
   ['ismul-isara-dhalika-01', 'kaf-der-entfernung-01', 'isara-genus-kongruenz-01'],   // dhālika
   ['ismul-isara-tilka-01', 'kaf-der-entfernung-01', 'isara-genus-kongruenz-01'],     // tilka
   ['ismul-isara-ulaika-01', 'kaf-der-entfernung-01'],              // ulāʾika: auch das kāf am Ende
@@ -3942,17 +3966,96 @@ function uebungBauMischen(bausteine){
 function uebungBauRichtig(a, reihe){
   if (!a || !Array.isArray(a.bausteine) || !Array.isArray(reihe)) return null;
   if (reihe.length < a.bausteine.length) return null;
+  if (reihe.length !== a.bausteine.length) return false;
   const gleich = soll => reihe.every((t, k) => a.bausteine[t] === a.bausteine[soll ? soll[k] : k]);
-  return reihe.length === a.bausteine.length && (gleich(null) || (uebungBauTaeterZuerst(a) && gleich(a.bausteine.map((_, k) => k === 0 ? 1 : k === 1 ? 0 : k))));
+  return gleich(null) || uebungBauStellungen(a).some(gleich);
 }
-/* „Der Junge aß eine Nuss“ ist mit dem Verb vorn und mit dem Täter vorn richtig (24.12.2026). Nur bei EINEM Täter mit Artikel in der
-   Einzahl: in der Mehrzahl und im Dual sähe das Verb hinter dem Täter anders aus. */
-function uebungBauTaeterZuerst(a){
+/* ⭐ Weitere richtige Wortstellungen (24.12.2026, „Der strenge Lerner“). Die Endungen auf den Bausteinen zeigen, wer handelt; darum sind
+   im Arabischen oft mehrere Stellungen richtig: „Der Junge aß eine Nuss“ mit dem Verb vorn, mit dem Täter vorn und mit dem Objekt vor
+   dem Täter. Jedes Stück (Verhältniswort + Nomen, Nomen + Adjektiv, Besitzverbindung) bleibt beisammen. Bewacht von test-satz-bauen.mjs. */
+function uebungBauTeile(z){
+  /* Passt eine Endung nicht zur erkannten Rolle, hat sich die Zerlegung geirrt; „fīmā baʿdu“ bleibt zusammen. */
+  if (z.slice(0, -1).some(x => /[.،؟!:«»]/.test(x.wort)) || z.some(x => x.stimmt === false || /^(في|م|ع)ما$/.test(uebungOhneZeichen(x.wort)))) return null;
+  const t = [];
+  for (let i = 0; i < z.length; i++){
+    const r = String(z[i].rolle || '');
+    if (r === UEBUNG_ROLLE_VERB) t.push({ k: 'V', i: [i] });
+    else if (/^فَاعِل/.test(r)) t.push({ k: 'S', i: [i] });
+    else if (/^مَفْعُول بِهِ/.test(r)) t.push({ k: 'O', i: [i] });
+    else if (r === 'حَرْف جَرّ' || /^ظَرْف/.test(r)){
+      t.push({ k: 'P', i: [i] });
+      if (z[i + 1] && /^nach حَرْف جَرّ \/ ظَرْف/.test(String(z[i + 1].rolle || ''))) t[t.length - 1].i.push(++i);
+      else if (r === 'حَرْف جَرّ') return null;
+    }
+    else if (/^nach angeschriebenem/.test(r)) t.push({ k: 'P', i: [i] });
+    /* Satz mit dem Täter vorn („Der Junge isst …“): er muss mit einem Nomen beginnen, kein Pronomen, kein Hinweiswort. */
+    else if (!i && /^مُبْتَدَأ(?! \(unv)/.test(r)) t.push({ k: 'S', i: [i] });
+    else if (/^(مُضَاف إِلَيْه|نَعْت)/.test(r) && t.length && t[t.length - 1].k !== 'V') t[t.length - 1].i.push(i);
+    else return null;
+  }
+  const zahl = k => t.filter(x => x.k === k).length;
+  if (zahl('S') !== 1 || zahl('V') > 1 || zahl('O') > 1 || zahl('P') > 1) return null;
+  /* Ein angehängtes „sein/ihr“ zeigt zurück: dann bleibt die Reihenfolge fest. */
+  if (z.some(x => /[^\u0627]ه(ا|م|ما|ن)?$/.test(uebungOhneZeichen(x.wort)) && !/^الل/.test(uebungOhneZeichen(x.wort)))) return null;
+  return t;
+}
+/* Ist der Täter bestimmt und eine Einzahl? Nur dann darf er vor dem Verb stehen: hinter ihm richtete sich das Verb auch nach der Zahl. */
+function uebungBauTaeterVorn(z, S){
+  const w = z[S.i[0]].wort, v = uebungVokabel(w), f = uebungKandidaten(w), roh = uebungOhneZeichen(w);
+  const einzahl = !!v && String(v.sg || v.ar).split(/\s*[|/]\s*/).some(x => f.includes(uebungOhneEndung(x)));
+  if (/^ال/.test(roh)) return einzahl;
+  if (S.i.length > 1) return einzahl && S.i.slice(1).some(i => /^مُضَاف إِلَيْه/.test(z[i].rolle) && /^ال/.test(uebungOhneZeichen(z[i].wort)));
+  /* „mein Bruder“, „meine Großmutter“: ohne die Endung die Einzahl einer Karte. */
+  const mein = /ي$/.test(roh) ? roh.slice(0, -1) : '';
+  return !!mein && VOCAB_DATA.some(x => x.type === 'noun' && !String(x.id).includes('#')
+    && [mein, mein.replace(/ت$/, 'ة')].includes(uebungOhneZeichen(String(x.sg || x.ar).split('|')[0])));
+}
+const UEB_BAU_ZEIT = /^(الْيَوْمَ|الْآنَ|غَدًا|دَائِمًا)$/;
+/* Alle Stellungen (als Listen von Bausteinnummern), die neben der gezeigten auch richtig sind. */
+function uebungBauStellungen(a){
   const z = a && a.zeilen;
-  if (!z || z.length !== a.bausteine.length || !z[1] || z[0].rolle !== UEBUNG_ROLLE_VERB || !/^فَاعِل$/.test(z[1].rolle) || !/^ال/.test(uebungOhneZeichen(z[1].wort))) return false;
-  const v = uebungVokabel(z[1].wort), f = uebungKandidaten(z[1].wort);
-  return !!v && !z.slice(1, -1).some(w => /[.؟!]$/.test(w.wort)) && String(v.sg || v.ar).split(/\s*[|/]\s*/).some(x => f.includes(uebungOhneEndung(x)));
+  if (!z || !Array.isArray(a.bausteine) || z.length !== a.bausteine.length) return [];
+  /* „heute, jetzt, morgen, immer“ steht vorn, in der Mitte oder hinten; der übrige Satz wird für sich geordnet. */
+  const zeit = z.map((x, i) => UEB_BAU_ZEIT.test(uebungOhneSatzzeichen(x.wort)) ? i : -1).filter(i => i >= 0);
+  const rest = z.map((_, i) => i).filter(i => zeit.length !== 1 || i !== zeit[0]);
+  const aus = uebungBauOrdnungen(rest.map(i => z[i])).map(l => l.map(k => rest[k]));
+  if (zeit.length !== 1) return aus;
+  const alle = [], klebt = /^(مُضَاف إِلَيْه|نَعْت|nach |gehört)/;
+  for (const l of [rest, ...aus]) for (let k = 0; k <= l.length; k++){
+    const davor = k ? z[l[k - 1]] : null, danach = k < l.length ? z[l[k]] : null;
+    if (danach && klebt.test(danach.rolle)) continue;
+    /* Nicht vor oder gleich hinter Wörter wie „wie“, „nicht“, „vielleicht“: sie gehören zu dem, was folgt. */
+    if (danach && uebungBauKlein(z[rest[0]]) && (!k || uebungBauKlein(davor))) continue;
+    alle.push([...l.slice(0, k), zeit[0], ...l.slice(k)]);
+  }
+  return alle;
 }
+const uebungOhneSatzzeichen = s => String(s || '').replace(/[.،؟!«»:؛]/g, '').trim();
+const uebungBauKlein = x => /^(unveränderlich|لَيْسَ|لَا |حَرْف (?!جَرّ))/.test(x.rolle) || /^(رُبَّمَا|لَنْ|لَمْ|قَدْ|هَلْ|مَا|لَا|هٰذَا|هٰذِهِ|ذٰلِكَ)$/.test(uebungOhneSatzzeichen(x.wort));
+function uebungBauOrdnungen(z){
+  if (z.length < 2) return [];
+  /* kāna, laysa, ṣāra: „Das Haus ist nicht alt“ auch mit „das Haus“ vorn. */
+  if (/^(فِعْل|لَيْسَ)/.test(z[0].rolle) && /^اِسْمُ (كَانَ|لَيْسَ)$/.test(z[1].rolle))
+    return /[\u064F\u064C][^\u0621-\u064A]*$/.test(z[1].wort) && z[2] && !/^(نَعْت|مُضَاف)/.test(z[2].rolle) && uebungBauEinzahl(z[1].wort)
+      ? [[1, 0, ...z.map((_, i) => i).slice(2)]] : [];
+  const t = uebungBauTeile(z);
+  if (!t) return [];
+  const [V, S, O, P] = ['V', 'S', 'O', 'P'].map(k => t.find(x => x.k === k)), aus = [];
+  const nimm = (...l) => aus.push(l.filter(Boolean).flatMap(x => x.i));
+  const vorn = uebungBauTaeterVorn(z, S);
+  /* „Mein Freund ist im Garten“: auch mit dem Ort vorn. */
+  if (!V){ if (!O && P && t.length === 2 && vorn) nimm(P, S); return aus; }
+  if (t[0].k === 'S' && !vorn) return [];
+  /* Der Fall muss am Täter UND am Objekt zu sehen sein, sonst wäre unklar, wer handelt. */
+  const zeigt = x => !!x && /[\u064B-\u0650](?=[^\u0621-\u064A]*$)|\u064B\u0627|\u0627\u064B/.test(z[x.i[0]].wort);
+  nimm(V, S, O, P);
+  if (O && P) nimm(V, S, P, O);
+  if (P){ nimm(P, V, S, O); if (!O) nimm(V, P, S); }
+  if (O && zeigt(S) && zeigt(O)) nimm(V, O, S, P);
+  if (vorn){ nimm(S, V, O, P); if (O && P) nimm(S, V, P, O); }
+  return aus;
+}
+const uebungBauEinzahl = w => { const v = uebungVokabel(w), f = uebungKandidaten(w); return !!v && String(v.sg || v.ar).split(/\s*[|/]\s*/).some(x => f.includes(uebungOhneEndung(x))); };
 
 /* Der Vorrat wird je Aufgabe EINMAL gemischt — renderUebung() läuft nach jedem
    Tipp neu, und ein Vorrat, der dabei jedes Mal anders läge, wäre nicht zu

@@ -132,6 +132,8 @@ function laufe(quelle, still){
     const genitivHilfen = [
       (quelle.match(/const UEB_ZEICHEN = [^\n]+/) || [''])[0],
       (quelle.match(/const UEB_PRAEP_KERNE = [^\n]+/) || [''])[0],
+      /* Seit 24.12.2026: „mein Haus“ neben „alle Besessenen“ und ein verstecktes bi- sperren die Aufgabe. */
+      (quelle.match(/const UEB_BI_VERSTECKT = [^\n]+/) || [''])[0], schneideFunktion(quelle, 'uebungBesitzEndung') || '',
       /* Seit v827 erklärt Übung 3 die Besitz-Kette (uebBesitzErklaerung); ohne sie starb ihr baue() hier still. */
       (quelle.match(/const UEB_ZARF_ZEIT = [^;]+;/) || [''])[0],
       schneideFunktion(quelle, 'uebBesitzErklaerung') || '',
