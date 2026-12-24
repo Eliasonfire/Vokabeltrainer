@@ -1246,8 +1246,14 @@ html.neuladen-wartet #screen-home{visibility:hidden;}
   width:100%;max-width:calc(var(--karte-max) + var(--gutter) * 2);
   margin-inline:auto;
 }
+/* Höhe der Lernkarte (24.12.2026): was das Fenster übrig lässt, damit die vier Antwortknöpfe immer zu sehen sind. Vorher
+   ein Anteil der Fensterhöhe (62 bzw. 74 von 100): auf einem Laptop und auf kleinen Handys lagen die Knöpfe unter dem
+   Rand. 370 bzw. 390 px brauchen Leisten, Knöpfe und Abstände. */
+:root{--karte-rest:370px;--karte-hoch:clamp(260px,calc(100vh - var(--karte-rest)),640px);}
+@media (min-width:1024px){:root{--karte-rest:390px;}}
+@supports (height:100dvh){:root{--karte-hoch:clamp(260px,calc(100dvh - var(--karte-rest)),640px);}}
 .flashcard{
-  width:100%;max-width:var(--karte-max);perspective:1500px;min-height:min(62vh,460px);
+  width:100%;max-width:var(--karte-max);perspective:1500px;min-height:var(--karte-hoch);
   transition:transform var(--dur-3) var(--ease-spring);
   /* pan-y, nicht none: Ohne diese Zeile darf der Browser eine waagerechte
      Fingerbewegung selbst als Scrollen deuten und schickt uns mitten in der
@@ -1258,7 +1264,7 @@ html.neuladen-wartet #screen-home{visibility:hidden;}
 }
 .flashcard.swiping{transition:none;}
 .flashcard-inner{
-  position:relative;width:100%;height:100%;min-height:min(62vh,460px);
+  position:relative;width:100%;height:100%;min-height:var(--karte-hoch);
   transform-style:preserve-3d;
   transition:transform var(--dur-4) var(--ease-in-out);
 }
@@ -1805,6 +1811,12 @@ html.neuladen-wartet #screen-home{visibility:hidden;}
 .btn-leicht{background:var(--surface-2);border:1.5px solid var(--green);color:var(--green);}
 .btn-leicht:hover{background:rgba(16,185,129,.12);}
 @media (max-width: 380px){ .btn-stufe{font-size:var(--fs-sm);padding:var(--sp-3) 4px;} }
+/* Beim Üben steht „zählt nicht“ auf allen vier Knöpfen; englisch und russisch war es abgeschnitten (24.12.2026). Dass es eine
+   Übung ist, sagt das Schild über der Karte. */
+@media (max-width: 700px){
+  .answer-buttons.uebung .btn-stufe{padding-inline:2px;}
+  .answer-buttons.uebung .btn-stufe em i{font-size:.75rem;white-space:normal;overflow:visible;line-height:1.15;}
+}
 
 /* --- Swipe-Hinweise --- */
 .swipe-hint{
@@ -5656,12 +5668,6 @@ body[data-wurzelfarbe="aus"]    .wz-ar .fm{color:var(--text);text-shadow:none;}
        dem unten die Haelfte fehlt. */
     --karte-max:680px;
   }
-  /* ⚠️ Die eigentliche Ursache war nicht die Breite, sondern `min-height:
-     min(62vh,460px)` weiter oben: die 460 px deckeln die Karte auf JEDEM
-     grossen Bildschirm, auch auf einem 1249 px hohen Tablet, wo 62vh = 774 px
-     waeren. Ein min() mit fester Obergrenze macht aus einer relativen Angabe
-     stillschweigend eine feste. */
-  .flashcard{min-height:min(74vh,640px);}
   /* Auch hier gemessen statt geraten — dieselbe Begruendung wie im 700er-Block
      oben. Die 96 sind nur der Rueckfall ohne Skript. */
   /* Ebenfalls gemessen statt geschaetzt (09.09.2026): bei 1100 px ist die

@@ -3666,6 +3666,67 @@ function setNotiz(id, text){
 let CUSTOM_CATS = LS.get('vt_customCats', []);
 function saveCustomCats(){ LS.set('vt_customCats', CUSTOM_CATS); }
 
+/* Die App in zwei Fenstern (24.12.2026, aus Talib). Jedes Fenster hält den Lernstand im Arbeitsspeicher und schreibt ihn als Ganzes
+   zurück; das zweite überschrieb darum, was im ersten gelernt wurde (gemessen: 5 Karten weg). Der Browser meldet jedem
+   anderen Fenster jede Änderung am Speicher („storage“): genau dieser eine Eintrag wird sofort neu gelesen, die Seite
+   kurz danach neu gezeichnet. ⛔ Wer einen neuen Eintrag als Variable im Speicher hält und ganz zurückschreibt, trägt ihn
+   hier ein. */
+function fremdLeser(){
+  const o = v => (v && typeof v === 'object' && !Array.isArray(v)) ? v : {};
+  const l = v => Array.isArray(v) ? v : [];
+  const haken = () => { if (typeof ladeQuranStandNeu === 'function') ladeQuranStandNeu(); };
+  return {
+    vt_progress: () => { PROGRESS = initProgress(); },
+    vt_settings: v => { Object.assign(SETTINGS, o(v)); },
+    vt_feiern: v => { FEIERN = o(v); },
+    vt_personalVocab: v => { PERSONAL_VOCAB = l(v); },
+    vt_regelStand: v => { REGEL_STAND = o(v); },
+    vt_uebungStand: v => { UEBUNG_STAND = o(v); },
+    vt_quoteTage: v => { QUOTE_TAGE = o(v); },
+    vt_wortQuote: v => { WORT_QUOTE = o(v); },
+    vt_geloescht: v => { GELOESCHT = o(v); },
+    vt_wortAenderungen: v => { WORT_AENDERUNGEN = o(v); wendeWortAenderungenAn(); },
+    vt_bekannt: v => { BEKANNT = o(v); },
+    vt_einzeln_frei: v => { EINZELN = o(v); },
+    vt_vorschlagNr: v => { VORSCHLAG_WAHL = o(v); },
+    vt_vorschlagWeg: v => { VORSCHLAG_WEG = o(v); },
+    vt_notes: v => { NOTES = o(v); },
+    vt_lautStand: v => { LAUT_STAND = o(v); },
+    vt_lautRunde: v => { LAUT_RUNDE = Number(v) || 0; },
+    vt_notizen: v => { NOTIZEN = o(v); },
+    vt_customCats: v => { CUSTOM_CATS = l(v); },
+    vt_lesestand: v => { LESESTAND = v || null; },
+    vt_suraGelesen: v => { WDH = o(v); },
+    vt_suraGelesenZeit: v => { WDH_ZEIT = o(v); },
+    vt_hifz: haken, vt_hifzVerse: haken, vt_quranFav: haken
+  };
+}
+let FREMD_UHR = null;
+function fremdesFensterSchrieb(schluessel){
+  const lies = fremdLeser()[schluessel];
+  if (lies) lies(LS.get(schluessel, null));
+  if (!/^(vt|tb)_/.test(String(schluessel))) return;
+  clearTimeout(FREMD_UHR);
+  FREMD_UHR = setTimeout(() => {
+    const da = name => { const s = document.getElementById('screen-' + name); return !!s && s.classList.contains('active'); };
+    zeigeSerie(serieAnzeigeZahl());
+    if (typeof zeigePunkteOben === 'function') zeigePunkteOben();
+    if (da('home') && typeof renderHome === 'function') renderHome();
+    if (da('settings') && typeof renderSettings === 'function') renderSettings();
+    if ((da('home') || da('statistik')) && typeof renderStats === 'function') renderStats();
+  }, 250);
+}
+if (typeof window !== 'undefined' && window.addEventListener){
+  window.addEventListener('storage', e => {
+    if (e.storageArea && e.storageArea !== localStorage) return;
+    /* Alles gelöscht (Zurücksetzen im anderen Fenster): neu laden, sonst schriebe dieses hier den alten Stand zurück. */
+    if (e.key === null){ location.reload(); return; }
+    fremdesFensterSchrieb(e.key);
+  });
+  /* Über „Zurück“ aus dem Gedächtnis des Browsers geholt: in der Zwischenzeit kamen keine Meldungen an. */
+  window.addEventListener('pageshow', e => { if (e.persisted) Object.keys(fremdLeser()).forEach(fremdesFensterSchrieb); });
+}
+
 /* ---------- Streak ---------- */
 /* Ein verpasster Tag hat die Serie bisher hart auf 1 zurueckgesetzt. Wer nach
    vierzig Tagen einmal krank ist oder eine Klausur schreibt, faengt bei null
@@ -3733,6 +3794,9 @@ function touchStreak(){
   const vorher = s.count;
   if (s.last === t) { /* schon heute gezaehlt */ }
   else if (s.last === y) { s.count += 1; s.last = t; }
+  /* Der letzte Tag liegt in der Zukunft (24.12.2026, aus Talib): die Uhr ging vor, oder man ist über die Zeitzonen
+     zurückgereist. Verpasst ist dabei nichts, die Serie bleibt und zählt ab heute weiter. */
+  else if (s.last > t) { s.last = t; }
   else if (s.last === vy) {
     /* Genau ein Tag ausgelassen: Serie bleibt stehen. Ohne Sperrfrist — siehe
        oben, Elias' Entscheidung vom 14.09.2026. `gnadeAm` wird weiter gesetzt:

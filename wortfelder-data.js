@@ -65,7 +65,7 @@ const WORTFELDER = [
      `adverb`-Eintraege bringt; solange es leer ist, wird es nicht angezeigt.
      أَيْضاً faellt damit unter "Noch ohne Wortfeld" - das ist ehrlich, denn sein
      Unterricht hat das Wort keiner Wortart zugeordnet. */
-  { name: 'Adverbien (aus dem Abzug)', typ: 'adverb', wortart: true },
+  { name: 'Adverbien', typ: 'adverb', wortart: true },
   { name: 'Wendungen',   typ: ['expression', 'phrase'], wortart: true },
   { name: 'Grammatik-Begriffe', typ: 'grammar', wortart: true },
 

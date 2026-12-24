@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vokabeltrainer-v845';
+const CACHE_NAME = 'vokabeltrainer-v846';
 
 /* ⚠️ In diese Liste gehoeren KEINE Kommentare zwischen die Eintraege.
    validate.js liest sie zeilenweise und hat am 18.08.2026 einen erklaerenden
@@ -157,16 +157,27 @@ const ASSETS = [
    ist offline unbenutzbar. Einzeln abgelegt fehlt im schlechtesten Fall eine
    Datei, der Rest steht. Was nicht geklappt hat, holt der fetch-Handler beim
    naechsten Aufruf nach. */
+/* Bei einer NEUEN Fassung gilt (24.12.2026, aus Talib): fehlt nach zwei Versuchen auch nur eine Datei, scheitert die Einrichtung.
+   Dann bleibt die alte Fassung mit ihrem vollen Vorrat in Dienst, und der Browser versucht es beim nächsten Öffnen wieder.
+   Vorher räumte „activate“ den alten Vorrat auch dann weg, wenn das Netz mittendrin abbrach, und ohne Internet ging
+   nichts mehr. Nur beim allerersten Mal genügt, was da ist. */
 self.addEventListener('install', (e)=>{
-  e.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache=>Promise.allSettled(ASSETS.map(a=>cache.add(a))))
-      .then(ergebnisse=>{
-        const fehler = ergebnisse.filter(r=>r.status==='rejected').length;
-        if (fehler) console.warn(`[sw] ${fehler} von ${ASSETS.length} Dateien nicht vorab gecacht`);
-      })
-  );
-  self.skipWaiting();
+  e.waitUntil((async ()=>{
+    const frueher = (await caches.keys()).some(k=>k!==CACHE_NAME && k!=='vt-ton');
+    const cache = await caches.open(CACHE_NAME);
+    const alle = ASSETS;
+    let fehlend = alle;
+    for (let versuch = 0; versuch < 2 && fehlend.length; versuch++){
+      const ergebnisse = await Promise.allSettled(fehlend.map(a=>cache.add(a)));
+      fehlend = fehlend.filter((a, i)=>ergebnisse[i].status==='rejected');
+    }
+    if (fehlend.length){
+      const text = `[sw] ${fehlend.length} von ${alle.length} Dateien nicht vorab gecacht`;
+      if (frueher) throw new Error(text + ', die alte Fassung bleibt');
+      console.warn(text);
+    }
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', (e)=>{

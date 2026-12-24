@@ -858,6 +858,7 @@ function renderCard(){
      „Weiter"; die Übung in der Mitte trägt ein Schild (ersterTagAnordnen()). */
   const rolle = rundenRolle(SESSION.idx);
   document.getElementById('answerButtons').classList.toggle('hidden', rolle === 'info');
+  document.getElementById('answerButtons').classList.toggle('uebung', rolle === 'uebung');
   const weiterKasten = document.getElementById('infoWeiter');
   if (weiterKasten) weiterKasten.classList.toggle('hidden', rolle !== 'info');
   const rollenSchild = document.getElementById('learnRolle');
@@ -2317,7 +2318,7 @@ function stufenVorschau(){
   if (rundenRolle(SESSION.idx) === 'uebung'){
     Object.keys(STUFEN).forEach(k => {
       const el = document.getElementById('stufe' + ziel[k]);
-      if (el) el.innerHTML = '<b>Übung</b><i>zählt nicht</i>';
+      if (el) el.innerHTML = '<i>zählt nicht</i>';
     });
     return;
   }
@@ -2649,14 +2650,23 @@ function answer(stufe){
   card.classList.add(feedback);
   setTimeout(weiter, 210);
 }
+/* Zweimal schnell getippt gilt als einmal (24.12.2026): die nächste Karte steht nach 210 ms da, bei „Neues Wort“ und „Übung“
+   sofort, und der zweite Finger beantwortete sie ungesehen. */
+const ANTWORT_RUHE_MS = 400;
+let ANTWORT_ZULETZT = -ANTWORT_RUHE_MS;
+function zuSchnellGetippt(e){
+  if (e.timeStamp - ANTWORT_ZULETZT < ANTWORT_RUHE_MS) return true;
+  ANTWORT_ZULETZT = e.timeStamp;
+  return false;
+}
 document.getElementById('answerButtons').addEventListener('click', (e)=>{
   const b = e.target.closest('[data-stufe]');
-  if (b) answer(b.dataset.stufe);
+  if (b && !zuSchnellGetippt(e)) answer(b.dataset.stufe);
 });
 /* v605: „Weiter" auf der Infokarte eines neuen Wortes. */
 (function(){
   const k = document.getElementById('btnInfoWeiter');
-  if (k) k.addEventListener('click', () => answer('weiter'));
+  if (k) k.addEventListener('click', e => { if (!zuSchnellGetippt(e)) answer('weiter'); });
 })();
 
 /* ---------- ?start=lernen: aus der anderen App direkt ins Lernen (06.12.2026) ----------

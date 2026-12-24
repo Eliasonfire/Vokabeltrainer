@@ -1952,7 +1952,7 @@ const UEBUNGEN = [
   },
   {
     id:'isara', nr:11, name:'هَذَا / ذَلِكَ — alle Hinweiswörter', art:'wahl',
-    hinweis:'Das Hinweiswort richtet sich nach Geschlecht und Zahl des Wortes danach (isara-genus-kongruenz-01). Ob nah oder fern, zeigt die deutsche Zeile.',
+    hinweis:'Das Hinweiswort richtet sich nach Geschlecht und Zahl des Wortes danach. Ob nah oder fern, zeigt die deutsche Zeile.',
     /* Diese Wörter der deutschen Zeile bleiben lesbar (renderUebung) — dieselben,
        an denen deNah/deFern unten nah und fern ablesen. */
     deKlar: /^(dies(e|er|es|en|em)?|jen(e|er|es|en|em)?|hier|dort)[.,;:!?]*$/i,
