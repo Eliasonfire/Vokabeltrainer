@@ -602,6 +602,8 @@ const PRUEFER = [
   /* 24.12.2026 — Regeln auffrischen (nach 1, 3, 7, 16 Tagen), wechselnder Beispielsatz, „Deine Woche“, Schriftgröße, weniger Kopf im
      Satz-Modus; dazu: kein Funktionsname doppelt, der Geräteabgleich behält die Merker. Elias: „dann mach das alles“. */
   ['test-woche-auffrischen.mjs', []],
+  /* 24.12.2026: ein neues Wort kommt mit Infokarte, Übung und Abfrage, bis es beantwortet ist. Elias: „ja in allen“. */
+  ['test-einfuehrung.mjs', []],
   ['test-gesehen-uebungen.mjs', []],
   ['test-dual.mjs', []],
   /* 20.12.2026 — der Dual und kilā („beide“) in der Satzzerlegung, beim Bauen der Karte gram-kila gefunden. */

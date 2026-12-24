@@ -27,11 +27,13 @@ function rundeGezaehlt(bis){
    entscheidet (nochmal/schwer → bleibt in der Lerngruppe, gut → Box 2,
    leicht → Box 3). Nur für ein NEUES Wort (nie beantwortet) an seinem
    Beitrittstag (`gruppe` = heute, lerngruppeAufnehmen() in js/kern.js). */
+/* ⭐ 24.12.2026: bis zur ersten Antwort, nicht nur am Tag der Aufnahme. Brach man die Runde vor der Abfrage ab, kam das Wort
+   an den Tagen danach ohne Infokarte. Elias auf „Soll ich das in den anderen fünf Apps auch ändern lassen?“: „ja in allen“.
+   Bewacht von test-einfuehrung.mjs. */
 function ersterTagAnordnen(worte){
-  const heute = todayStr(0);
   const neuHeute = worte.filter(w => {
     const p = PROGRESS[w.id];
-    return p && p.gruppe === heute && p.gruppeArt === 'neu' && !(Number(p.correct) > 0) && !(Number(p.wrong) > 0);
+    return p && p.gruppe && p.gruppeArt === 'neu' && !(Number(p.correct) > 0) && !(Number(p.wrong) > 0);
   });
   if (!neuHeute.length) return { worte, rollen: worte.map(() => null) };
   const rest = worte.filter(w => !neuHeute.includes(w));
