@@ -85,17 +85,20 @@ try {
     await seite.evaluate(() => showScreen('home')); await seite.waitForTimeout(200);
     sag(await seite.evaluate(() => !document.body.classList.contains('satz-fokus') && document.querySelector('.topbar').offsetHeight > 30), `${wo}: danach ist die Leiste wieder da`);
 
-    /* Beispielsatz */
+    /* Beispielsatz: immer der eigene Satz der Karte, er wechselt nur in Talib (Elias, 24.12.2026: „das soll nur für talib sein“) */
     const saetze = await seite.evaluate(() => {
-      const w = VOCAB_DATA.find(x => x.sentAr && kartenSaetze(x).length > 3), l = kartenSaetze(w), aus = [];
-      for (let i = 0; i < l.length + 1; i++){ PROGRESS[w.id] = { ...(PROGRESS[w.id] || { box: 1 }), correct: i, wrong: 0 }; aus.push(kartenSatzHeute(w)); }
-      WORT_AENDERUNGEN[w.id] = { sentAr: w.sentAr }; const geaendert = kartenSaetze(w).length; delete WORT_AENDERUNGEN[w.id];
-      SESSION.words = [w]; SESSION.idx = 0; SESSION.fertig = false; PROGRESS[w.id].correct = 1; showScreen('learn'); renderCard(); document.getElementById('flashcard').classList.add('flipped');
-      return { l: l.length, eigen: aus[0].ar === w.sentAr, verschieden: new Set(aus.map(x => x.ar)).size, wieder: aus[l.length].ar === aus[0].ar, de: aus.every(x => x.de), geaendert, zeigt: document.getElementById('cardSentenceAr').textContent === aus[1].ar && document.getElementById('cardSentenceDe').textContent === aus[1].de, texte: aus.map(x => x.de) };
+      const rein = t => String(t || '').replace(/\s+/g, ' ').trim(), l = VOCAB_DATA.filter(x => x.sentAr && x.sentDe).slice(0, 40), falsch = [];
+      showScreen('learn');
+      for (const w of l) for (const n of [0, 1, 2, 3]){
+        PROGRESS[w.id] = { ...(PROGRESS[w.id] || { box: 1 }), correct: n, wrong: 0 };
+        SESSION.words = [w]; SESSION.idx = 0; SESSION.fertig = false; renderCard();
+        if (rein(document.getElementById('cardSentenceDe').textContent) !== rein(w.sentDe)) falsch.push(w.id + '/' + n);
+      }
+      document.getElementById('flashcard').classList.add('flipped');
+      return { karten: l.length, falsch, weg: typeof kartenSatzHeute === 'undefined' && typeof kartenSaetze === 'undefined' };
     });
     await seite.waitForTimeout(700);
-    sag(saetze.l === 4 && saetze.eigen && saetze.verschieden === 4 && saetze.wieder && saetze.de && saetze.zeigt, `${wo}: vier Sätze reihum, zuerst der eigene`, saetze);
-    sag(saetze.geaendert === 1, `${wo}: ein selbst geänderter Satz bleibt stehen`); await bild('karte');
+    sag(saetze.karten > 20 && !saetze.falsch.length && saetze.weg, `${wo}: die Karte zeigt immer ihren eigenen Satz (${saetze.karten} Karten, je viermal)`, saetze); await bild('karte');
 
     const mz = await seite.evaluate(() => { const l = VOCAB_DATA.filter(x => x.istPlural), m = l.filter(x => x.sentAr && x.sentDe); return { karten: l.length, mit: m.length, eigen: Object.keys(BEISPIELSAETZE).some(k => k.endsWith('#pl')) }; });
     sag(!mz.eigen || mz.mit > mz.karten * 0.5, `${wo}: Mehrzahlkarten haben ihren Satz (${mz.mit} von ${mz.karten})`, mz);
