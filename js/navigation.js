@@ -121,6 +121,7 @@ function zeigeBildschirm(name){
      hier, weil JEDER Bildschirmwechsel durch diese Funktion geht — auch der
      ueber die Zurueck-Taste. ⛔ Sie zeigt nichts an; das ist Elias' Vorgabe
      („am besten mir nicht sagen"), nicht ein vergessener Bildschirm. */
+  if (typeof uebungenVorbauPlanen === 'function') uebungenVorbauPlanen();   /* Satzübungen im Hintergrund vorbereiten (js/uebung.js) */
   if (typeof zeitBildschirm === 'function') zeitBildschirm(name);
   /* ⛔ HIER STAND EINE KLASSE `leser`, die den roten Schein im Quran-Leser ganz
      abschaltete — eine halbe Stunde lang, dann nahm Elias es zurück: „dieser

@@ -2705,22 +2705,23 @@ const UEBUNGEN = [
     reihenfolge:true,
     ausserhalbTeile:true,
     baue(){ return []; },
-    ohneSatz(){
-      if (typeof geschichten !== 'function') return [];
-      const out = [];
-      geschichten().forEach(g => {
+    ohneSatz(){ return [...this.ohneSatzTeile()].flat(); },
+    /* Satz für Satz, damit das Vorbauen im Hintergrund nirgends lange anhält (uebungenBau, 24.12.2026). */
+    *ohneSatzTeile(){
+      if (typeof geschichten !== 'function') return;
+      for (const g of geschichten()){
         const liste = geschichteSaetze(g.id);
-        liste.forEach((s, k) => {
+        for (const [k, s] of liste.entries()){
           const ziel = geschichteLuecke(s);
-          if (!ziel) return;
+          if (!ziel) continue;
           const zeilen = analysiereSatz(s.sentAr);
           const idx = zeilen.findIndex(t => gleichesWortLose(t.wort, ziel));
-          if (idx < 0) return;
+          if (idx < 0) continue;
           /* Steht das Wort zweimal im Satz, wird es überall verdeckt (mb1-68-2). */
           const ohneSuffix = {};
           zeilen.forEach((t, i) => { if (i !== idx && gleichesWortLose(t.wort, ziel)) ohneSuffix[i] = '____'; });
           const grund = geschichteGrund(s, ziel);
-          out.push({
+          yield [{
             frage: `${g.name} · Welches Wort fehlt?`, art: 'wahl',
             satz: s, zeilen, wortIdx: idx, verdeckt: true, ohneSuffix,
             loesung: ziel,
@@ -2729,10 +2730,9 @@ const UEBUNGEN = [
             aufloesung: `Im Buch steht ${ziel}` + (grund ? (grund.startsWith('„') ? ` — ${grund}.` : ` — im Satz: ${grund}.`) : '.'),
             bisher: liste.slice(0, k).map(x => x.sentAr),
             geschichte: g.id
-          });
-        });
-      });
-      return out;
+          }];
+        }
+      }
     }
   }
 ];
@@ -3185,28 +3185,28 @@ function uebungVerraetDeutsch(a, satz){
   return treffer.length === 1 && treffer[0].wert === a.loesung;
 }
 
-function uebungenAufbauen(){
-  const abdruck = uebListenAbdruck();
-  /* Der Schalter „Verb einsetzen: kurze Zeilen" gehört zum Abdruck: legt er ihn um, wird neu gebaut. */
-  const kurz = !!(typeof SETTINGS === 'object' && SETTINGS && SETTINGS.verbKurzzeilen);
-  if (UEB_CACHE.thema === SATZ_THEMA && UEB_CACHE.liste === abdruck && UEB_CACHE.kurz === kurz && UEB_CACHE.nachModus)
-    return UEB_CACHE.nachModus;
-  if (typeof setzeLexikon === 'function') setzeLexikon(VOCAB_DATA);
-  /* Die Wortgruppen der Übungen 11, 14, 15 je Aufbau neu lesen: eine Karte,
-     die heute freigeschaltet wurde, gehört ab jetzt zur Auswahl. */
-  UEB_WORTGRUPPEN = {};
-  const nachModus = {};
+/* Ein Bau der Übungsaufgaben in kleinen Schritten: Wortverzeichnis, dann Satz für Satz, dann je Übung die Aufgaben ohne Satz.
+   schritt() tut das nächste Stück und sagt, ob alles fertig ist. In einem Zug durchlaufen (uebungenAufbauen) kommt dasselbe heraus
+   wie in vielen Teilen (uebungenVorbauPlanen), weil Reihenfolge und Zufall gleich bleiben. (24.12.2026) */
+function uebungenBau(saetze, thema, abdruck, kurz, stand){
+  const nachModus = {}, bau = { thema, abdruck, kurz, stand, nachModus, gruppen: {}, fertig: false };
   UEBUNGEN.forEach(m=>nachModus[m.id] = []);
-  /* Für die Dauer dieses Aufbaus (er läuft in einem Zug durch, nichts kann sich dazwischen ändern) gemerkt, danach wieder weg:
-     die erlaubten Regeln und die Lücken und Wörter der Geschichten (23.12.2026). */
-  if (typeof GRAMMAR_RULES !== 'undefined' && typeof regelAusgeblendet === 'function')
-    uebungAblenker.erlaubt = GRAMMAR_RULES.filter(r => !regelAusgeblendet(r) && !uebungKeineRegel(r));
-  if (typeof geschichteWahl === 'function') geschichteWahl.bau = { saetze: new Map(), luecke: new Map(), worte: new Map() };
-  try {
-  SENT.list.forEach(satz=>{
-    if (!satz.sentAr) return;
-    const zeilen = analysiereSatz(satz.sentAr);
-    UEBUNGEN.forEach(m=>{
+  /* Für die Dauer dieses Baus gemerkt: die erlaubten Regeln und die Lücken und Wörter der Geschichten (23.12.2026). */
+  const wahl = { saetze: new Map(), luecke: new Map(), worte: new Map() };
+  let erlaubt = null, lexikon = null, k = 0, i = 0, j = 0, teile = null, dazu = [];
+
+  /* Ein Satz, Übung für Übung. Dauert es länger als 4 ms (beim ersten Satz entstehen die Wortlisten), geht es im nächsten Schritt weiter. */
+  let offen = null;
+  const satzSchritt = satz => {
+    if (!satz.sentAr) return true;
+    if (!offen){
+      const zeilen = analysiereSatz(satz.sentAr);
+      offen = { zeilen, m: 0 };
+    }
+    const { zeilen } = offen, anfang = Date.now();
+    while (offen.m < UEBUNGEN.length){
+      if (Date.now() - anfang > 4) return false;
+      const m = UEBUNGEN[offen.m++];
       let aufgaben = [];
       try { aufgaben = m.baue(zeilen, satz) || []; }
       catch(e){ aufgaben = []; }   // ein kaputter Modus darf nicht die anderen mitnehmen
@@ -3217,22 +3217,131 @@ function uebungenAufbauen(){
         if (uebungAufZitat({ ...a, zeilen })) return;
         nachModus[m.id].push({ ...a, satz, zeilen, modus:m });
       });
+    }
+    offen = null;
+    return true;
+  };
+  /* Ein Stück der Aufgaben ohne Satz; fällt eines aus, fehlen wie bisher alle dieser Übung, die anderen bleiben. */
+  const ohneSatzSchritt = m => {
+    let ende = true;
+    try {
+      if (typeof m.ohneSatzTeile === 'function'){
+        if (!teile) teile = m.ohneSatzTeile(nachModus[m.id]);
+        const s = teile.next();
+        if (!s.done){ dazu.push(...s.value); ende = false; }
+      } else if (typeof m.ohneSatz === 'function') dazu = m.ohneSatz(nachModus[m.id]) || [];
+    } catch(e){ dazu = []; }
+    if (!ende) return false;
+    dazu.forEach(a=>nachModus[m.id].push({ ...a, modus:m }));
+    teile = null; dazu = [];
+    return true;
+  };
+
+  bau.schritt = () => {
+    if (bau.fertig) return true;
+    /* ⛔ Die gemerkten Werte gelten nur WÄHREND eines Schritts: dazwischen rechnen andere Seiten, und die müssen frisch rechnen. */
+    const vorher = UEB_WORTGRUPPEN;
+    UEB_WORTGRUPPEN = bau.gruppen;
+    uebungAblenker.erlaubt = erlaubt;
+    if (typeof geschichteWahl === 'function') geschichteWahl.bau = wahl;
+    try {
+      if (!lexikon && typeof lexikonLeer === 'function') lexikon = lexikonLeer();
+      if (lexikon && k < VOCAB_DATA.length){
+        lexikonFuellen(lexikon, VOCAB_DATA.slice(k, k + 300));
+        k += 300;
+        if (k >= VOCAB_DATA.length){
+          lexikonNehmen(lexikon);
+          if (typeof GRAMMAR_RULES !== 'undefined' && typeof regelAusgeblendet === 'function')
+            erlaubt = GRAMMAR_RULES.filter(r => !regelAusgeblendet(r) && !uebungKeineRegel(r));
+        }
+      }
+      else if (i < saetze.length){ if (satzSchritt(saetze[i])) i++; }
+      else if (j < UEBUNGEN.length){ if (ohneSatzSchritt(UEBUNGEN[j])) j++; }
+      else bau.fertig = true;
+    } finally {
+      UEB_WORTGRUPPEN = vorher; uebungAblenker.erlaubt = null;
+      if (typeof geschichteWahl === 'function') geschichteWahl.bau = null;
+    }
+    return bau.fertig;
+  };
+  return bau;
+}
+
+const uebungenKurz = () => !!(typeof SETTINGS === 'object' && SETTINGS && SETTINGS.verbKurzzeilen);
+/* Alles, wovon die Aufgaben außer der Satzliste abhängen: je Karte „gesehen“ und „freigeschaltet“, geänderte und eigene Wörter, die
+   ausgeblendeten Regeln (gemessen am 24.12.2026: mehr liest der Bau nicht). Nur für Vorgebautes: gilt es noch? */
+function uebungenStand(){
+  let karten = '';
+  for (const w of VOCAB_DATA) karten += (typeof schonGesehen !== 'function' || schonGesehen(w) ? 1 : 0) + (typeof istBekannt !== 'function' || istBekannt(w) ? 2 : 0);
+  /* Gibt es eine Angabe in dieser App nicht, kann sie sich auch nicht ändern: dann zählt sie als leer. */
+  const text = x => { try { return JSON.stringify(x()); } catch (e){ /* Angabe fehlt, siehe oben */ return ''; } };
+  return [VOCAB_DATA.length, karten, text(() => WORT_AENDERUNGEN), text(() => PERSONAL_VOCAB), text(() => localStorage.getItem('vt_regeln'))].join('|');
+}
+function uebungenNehmen(bau, geprueft){
+  /* Die Wortgruppen der Übungen 11, 14, 15 gehören zu ihrem Bau: eine Karte, die heute freigeschaltet wurde, gehört ab jetzt zur Auswahl. */
+  UEB_WORTGRUPPEN = bau.gruppen;
+  UEB_CACHE = { thema:bau.thema, liste:bau.abdruck, nachModus:bau.nachModus, kurz:bau.kurz, stand:bau.stand, geprueft };
+}
+
+function uebungenAufbauen(){
+  const abdruck = uebListenAbdruck(), kurz = uebungenKurz();
+  const passt = b => b && b.thema === SATZ_THEMA && b.kurz === kurz;
+  if (passt(UEB_CACHE) && UEB_CACHE.liste === abdruck && UEB_CACHE.nachModus){
+    /* Vorgebautes wird beim ersten Öffnen einmal nachgeprüft. Danach zählt wie immer nur die Satzliste. */
+    if (UEB_CACHE.geprueft !== false) return UEB_CACHE.nachModus;
+    if (UEB_CACHE.stand === uebungenStand()){ UEB_CACHE.geprueft = UEB_VORBAU.warOffen = true; return UEB_CACHE.nachModus; }
+  }
+  /* Läuft der Bau im Hintergrund noch, wird sein Rest hier in einem Zug fertig. */
+  const stand = uebungenStand();
+  let bau = UEB_VORBAU.bau;
+  UEB_VORBAU.bau = null; UEB_VORBAU.warOffen = true;
+  if (!(passt(bau) && bau.abdruck === abdruck && bau.stand === stand))
+    bau = uebungenBau(SENT.list, SATZ_THEMA, abdruck, kurz, stand);
+  while (!bau.schritt());
+  uebungenNehmen(bau, true);
+  return bau.nachModus;
+}
+
+/* ⭐ VORBAUEN IM HINTERGRUND (24.12.2026). Elias, zu 7,6 Sekunden beim Öffnen des Satzmodus in Talib: „geht es noch schneller?“
+   Fast die ganze Zeit ging in den Bau der Aufgaben. Er läuft jetzt schon, während die Startseite, „Üben“ oder das Ende einer Runde offen ist, in kleinen
+   Stücken und nur in den Pausen des Browsers. Ändert sich etwas (neue Karte gesehen, Kapitel, Regel), wird beim nächsten Ruhen neu
+   gebaut. ⛔ Nicht während der Lernrunde und nicht im Satzmodus selbst: dort soll nichts mitlaufen. */
+const UEB_VORBAU = { bau:null, uhr:null, warten:2000, warOffen:false };
+function uebungenVorbauPlanen(){
+  clearTimeout(UEB_VORBAU.uhr);
+  UEB_VORBAU.uhr = setTimeout(uebungenVorbauStart, UEB_VORBAU.warten);
+}
+function uebungenVorbauDarf(){
+  return !!document.querySelector('#screen-home.active, #screen-ueben.active, #screen-fertig.active')
+    && typeof SENT !== 'undefined' && SATZ_THEMA === 'alle' && !SATZ_REGELFILTER;
+}
+/* Holt die nächste Pause des Browsers; ohne requestIdleCallback (Safari) höchstens 8 ms am Stück. */
+function uebungenPause(tu){
+  if (typeof requestIdleCallback === 'function') return requestIdleCallback(tu);
+  setTimeout(() => { const bis = performance.now() + 8; tu({ timeRemaining: () => bis - performance.now() }); }, 24);
+}
+function uebungenVorbauStart(){
+  if (!uebungenVorbauDarf()) return;
+  uebungenPause(() => {
+    if (!uebungenVorbauDarf()) return;
+    const saetze = satzListe('alle'), abdruck = saetze.map(s=>s.id).join(','), kurz = uebungenKurz();
+    uebungenPause(() => {
+      if (!uebungenVorbauDarf()) return;
+      const stand = uebungenStand(), gilt = b => b && b.thema === 'alle' && b.kurz === kurz && b.stand === stand;
+      if (gilt(UEB_CACHE) && UEB_CACHE.liste === abdruck) return;
+      if (!(gilt(UEB_VORBAU.bau) && UEB_VORBAU.bau.abdruck === abdruck))
+        UEB_VORBAU.bau = uebungenBau(saetze, 'alle', abdruck, kurz, stand);
+      uebungenVorbauWeiter(UEB_VORBAU.bau);
     });
   });
-  /* ⭐ AUFGABEN OHNE SATZ (13.10.2026, Übung 17 „kurze Zeilen"). Eine Übung kann nach dem
-     Durchgang durch die Sätze eigene Aufgaben anhängen (`ohneSatz(vorhanden)`); sie bringen
-     ihren Satz-Ersatz (`satz`, `zeilen`) selbst mit. Heute tut das nur Übung 17, und nur mit
-     seinem Schalter — Begründung dort. Ein Fehler darin nimmt die Satzaufgaben nicht mit. */
-  UEBUNGEN.forEach(m=>{
-    if (typeof m.ohneSatz !== 'function') return;
-    let dazu = [];
-    try { dazu = m.ohneSatz(nachModus[m.id]) || []; }
-    catch(e){ dazu = []; }
-    dazu.forEach(a=>nachModus[m.id].push({ ...a, modus:m }));
+}
+function uebungenVorbauWeiter(bau){
+  uebungenPause(zeit => {
+    /* Seite gewechselt: der Bau bleibt liegen und geht beim nächsten Ruhen weiter. Schon gebraucht oder ersetzt: fertig. */
+    if (UEB_VORBAU.bau !== bau || !uebungenVorbauDarf()) return;
+    do { if (bau.schritt()){ UEB_VORBAU.bau = null; uebungenNehmen(bau, UEB_VORBAU.warOffen); return; } } while (zeit.timeRemaining() > 4);
+    uebungenVorbauWeiter(bau);
   });
-  } finally { uebungAblenker.erlaubt = null; if (typeof geschichteWahl === 'function') geschichteWahl.bau = null; }
-  UEB_CACHE = { thema:SATZ_THEMA, liste:abdruck, nachModus, kurz };
-  return nachModus;
 }
 
 /* Waehler mit Gruppen — Elias' Entscheidung vom 19.08.2026 (Entwurf B3).

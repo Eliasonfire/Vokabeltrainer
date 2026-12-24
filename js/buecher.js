@@ -1348,5 +1348,6 @@ document.addEventListener('DOMContentLoaded', async ()=>{
     renderChapterFilterChips();
   }
   /* Der Bestand steht — ab jetzt darf eine Runde entstehen (STARTBESTAND_BEREIT oben). */
+  if (typeof uebungenVorbauPlanen === 'function') uebungenVorbauPlanen();   /* Satzübungen im Hintergrund vorbereiten (js/uebung.js) */
   startbestandFertig();
 });

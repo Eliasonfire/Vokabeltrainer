@@ -292,6 +292,7 @@ const PRUEFER = [
   /* 24.11.2026 — Startseite aufgeräumt: Auswahl und Fortschritt zugeklappt (aus Talib 41456dd). */
   ['test-startseite.mjs', []],
   ['test-ueben.mjs', []],
+  ['werkzeuge/pruefe-vorbauen.mjs', []],     // 24.12.2026: Satzübungen im Hintergrund, gleiches Ergebnis wie direkt
   ['werkzeuge/pruefe-quiz.mjs', []],         // 21.12.2026: Übung „Quiz“
   ['test-start-ohne-netz.mjs', []],         // 22.12.2026: die installierte App startet ohne Internet
   ['test-abschluss.mjs', []],

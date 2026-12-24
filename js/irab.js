@@ -1379,13 +1379,21 @@ let LEXIKON_ROH = null;     // Form ohne Vokalzeichen -> Wortart oder "mehrdeuti
 let LEXIKON_GRUND = null;   // Formen ohne Vokalzeichen, ohne die Dualkarten (dualWortart)
 let LEXIKON_MUDARI = null;  // Präsensformen der Verben ohne Vorsilbe und Endvokal (istMudariForm)
 function setzeLexikon(eintraege){
-  LEXIKON = new Map(); LEXIKON_ROH = new Map(); LEXIKON_MUDARI = new Set(); LEXIKON_GRUND = new Map();
+  const z = lexikonLeer();
+  lexikonFuellen(z, eintraege);
+  lexikonNehmen(z);
+}
+/* Dasselbe in Teilen, für das Vorbauen im Hintergrund (uebungenBau in js/uebung.js, 24.12.2026): gefüllt wird ein eigenes
+   Verzeichnis, gültig wird es erst als Ganzes. */
+function lexikonLeer(){ return { genau: new Map(), roh: new Map(), mudari: new Set(), grund: new Map() }; }
+function lexikonNehmen(z){ LEXIKON = z.genau; LEXIKON_ROH = z.roh; LEXIKON_MUDARI = z.mudari; LEXIKON_GRUND = z.grund; }
+function lexikonFuellen(z, eintraege){
   const putz = x => String(x).replace(/[.،؟!«»:؛]/g, '').trim();
   const merke = (form, typ, istGrundform) => {
     if (!form) return;
     const genau = putz(form);
     if (!genau) return;
-    if (!LEXIKON.has(genau)) LEXIKON.set(genau, typ);
+    if (!z.genau.has(genau)) z.genau.set(genau, typ);
     const roh = skelett(genau);
     /* Ohne Vokalzeichen faellt عَمٌّ (Onkel) mit عَمَّ (verbreitete sich)
        zusammen. Wo zwei Wortarten dieselbe Skelettform beanspruchen, wird
@@ -1394,17 +1402,17 @@ function setzeLexikon(eintraege){
        Nebenformen. قَرِيبٌ ist als Grundform ein Adjektiv; dass zufaellig
        auch ein Plural eines anderen Nomens so aussieht, darf das nicht
        ueberdecken. */
-    const da = LEXIKON_ROH.get(roh);
-    if (!da){ LEXIKON_ROH.set(roh, { typ, grund: !!istGrundform }); return; }
+    const da = z.roh.get(roh);
+    if (!da){ z.roh.set(roh, { typ, grund: !!istGrundform }); return; }
     if (da.typ === typ) { da.grund = da.grund || !!istGrundform; return; }
-    if (istGrundform && !da.grund){ LEXIKON_ROH.set(roh, { typ, grund:true }); return; }
+    if (istGrundform && !da.grund){ z.roh.set(roh, { typ, grund:true }); return; }
     if (!istGrundform && da.grund) return;
-    LEXIKON_ROH.set(roh, { typ: 'mehrdeutig', grund: true });
+    z.roh.set(roh, { typ: 'mehrdeutig', grund: true });
   };
   for (const v of eintraege || []){
     if (!v.istDual) [v.ar, v.sg, v.pl, v.femSg, v.femPl].forEach(f => einzelformen(f).forEach(einzel => {
       const roh = skelett(putz(einzel)).replace(/^ال/, '');
-      if (!LEXIKON_GRUND.has(roh)) LEXIKON_GRUND.set(roh, v.type);
+      if (!z.grund.has(roh)) z.grund.set(roh, v.type);
     }));
     merke(v.ar, v.type, true);
     /* Doppelformen einzeln merken - sonst steht "بُيُوتٌ / أَبْيَاتٌ" als EIN
@@ -1424,7 +1432,7 @@ function setzeLexikon(eintraege){
     einzelformen(v.masdar).forEach(einzel => merke(einzel, v.type === 'verb' ? 'noun' : v.type, false));
     if (v.type === 'verb') einzelformen(v.present).forEach(f => {
       const stamm = mudariStamm(f);
-      if (stamm) LEXIKON_MUDARI.add(stamm);
+      if (stamm) z.mudari.add(stamm);
     });
   }
 }

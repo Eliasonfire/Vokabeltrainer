@@ -1519,6 +1519,15 @@ export const PFLEGEPLAN = [
     veralten: { nein: 'Nichts Gespeichertes; dass Leiste, Karten und navMap zusammenpassen, bewacht test-ueben.mjs im Sammellauf und validate.js (7c).' },
   },
   {
+    /* 24.12.2026, Elias, zu 7,6 Sekunden beim Öffnen des Satzmodus in Talib: „geht es noch schneller?“ */
+    funktion: 'Satzübungen im Hintergrund vorbauen (uebungenVorbauPlanen in js/uebung.js)',
+    dateien: [],
+    bildschirme: [],
+    neuerInhalt: { nein: 'Gebaut werden dieselben Aufgaben wie beim Öffnen des Satzmodus; neue Sätze, Wörter und Regeln sind ohne Zutun dabei.' },
+    eingaben: { nein: 'Er trägt nichts ein, gespeichert wird nichts.' },
+    veralten: { nein: 'Ein veralteter Vorbau wird beim Öffnen am Stand der Karten, Wörter und Regeln erkannt (uebungenStand) und neu gebaut; das misst werkzeuge/pruefe-vorbauen.mjs im Sammellauf.' },
+  },
+  {
     /* 21.12.2026, Elias: „wir können eigentlich auch in all meinen apps so quiz hinzufügen“. */
     funktion: 'Übung „Quiz“',
     dateien: ['js/quiz.js'],
