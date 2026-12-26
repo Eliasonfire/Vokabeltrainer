@@ -1036,6 +1036,9 @@ const PRUEFER = [
      zusammenpassen und dass data/ nach einem Wechsel auf dem Stand von
      data-ersatz/ ist. */
   ['werkzeuge/test-ersatz-wechsel.mjs', []],
+  /* 26.12.2026 — die vier Vorlesestimmen gehen beim Bündeln und Hochladen nicht still verloren (in Talib fehlten sie an
+     diesem Tag 80 Minuten online, hier steckte dieselbe Lücke). Kopien in einem Wegwerfordner, lädt nichts hoch. */
+  ['werkzeuge/test-stimmen-dabei.mjs', []],
   /* 12.11.2026 — die App im unsichtbaren Edge (werkzeuge/browser.mjs, nichts installiert):
      jeder Bildschirm, Lernen, Satz-Modus, Hören, Suche, Service-Worker-Vorrat, Konsole, bei
      375 und 1024 px, dazu EINMAL pruefe-oberflaeche.js (siehe NUR_IM_BROWSER unten: läuft

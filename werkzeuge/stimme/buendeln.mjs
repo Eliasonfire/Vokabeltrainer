@@ -18,6 +18,11 @@
 
      node werkzeuge/stimme/buendeln.mjs            zählt nur (was käme woher)
      node werkzeuge/stimme/buendeln.mjs --schreiben
+
+   ⛔ Seit dem 26.12.2026 entsteht alles zuerst in ton/app.neu und wird erst nach der Gegenprobe getauscht. Hat eine
+   Stimme danach deutlich weniger Aufnahmen als jetzt, wird nichts geschrieben. Anlass: In Talib waren die vier Stimmen
+   an diesem Tag 80 Minuten weg; ein Bündeln hier hätte in der Zeit fast alle Aufnahmen verloren, ohne Meldung.
+   Absichtlich weniger: --weniger.
 */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -70,11 +75,22 @@ for (const st of VIER){
 const stand = fingerabdruck.digest('hex').slice(0, 12);
 console.log(JSON.stringify({ texte: texte.length, woerter: woerter.size, saetze: saetze.size, stand, bericht }, null, 1));
 
+const NEUBAU = ZIEL + '.neu', ALT = ZIEL + '.alt';
 if (SCHREIBEN){
+  /* Abgebrochener Tausch: der alte Stand liegt noch in ton/app.alt und kommt zurück. */
+  if (!fs.existsSync(ZIEL) && fs.existsSync(ALT)) fs.renameSync(ALT, ZIEL);
   for (const { st, stuecke } of stimmen){
-    const ordner = path.join(ZIEL, st.id);
+    const jetzt = path.join(ZIEL, st.id, 'verzeichnis.json');
+    const vorher = fs.existsSync(jetzt) ? Object.keys(JSON.parse(fs.readFileSync(jetzt, 'utf8'))).length : 0;
+    if ((!stuecke.length || stuecke.length < vorher * 0.9) && !process.argv.includes('--weniger')){
+      console.error('⛔ ' + st.id + ': nur ' + stuecke.length + ' Aufnahmen, jetzt sind es ' + vorher + '. Nichts geschrieben. Fehlen die Stimmen in Talib (Arabisch-App/ton/app)?');
+      process.exit(1);
+    }
+  }
+  fs.rmSync(NEUBAU, { recursive: true, force: true });
+  for (const { st, stuecke } of stimmen){
+    const ordner = path.join(NEUBAU, st.id);
     fs.mkdirSync(ordner, { recursive: true });
-    for (const alt of fs.readdirSync(ordner)) if (/^b\d{3}\.mp3$/.test(alt)) fs.rmSync(path.join(ordner, alt));
     const verz = {};
     for (let i = 0; i * BUENDEL < stuecke.length; i++){
       const teil = stuecke.slice(i * BUENDEL, (i + 1) * BUENDEL);
@@ -94,6 +110,10 @@ if (SCHREIBEN){
     }
     if (falsch){ console.error(st.id + ': ' + falsch + ' Aufnahmen weichen nach dem Schreiben ab'); process.exit(1); }
   }
-  fs.writeFileSync(path.join(ZIEL, 'stimmen.json'), JSON.stringify({ stand, buendel: BUENDEL, stimmen: VIER }));
+  fs.writeFileSync(path.join(NEUBAU, 'stimmen.json'), JSON.stringify({ stand, buendel: BUENDEL, stimmen: VIER }));
+  fs.rmSync(ALT, { recursive: true, force: true });
+  if (fs.existsSync(ZIEL)) fs.renameSync(ZIEL, ALT);
+  fs.renameSync(NEUBAU, ZIEL);
+  fs.rmSync(ALT, { recursive: true, force: true });
   console.log('geschrieben: ton/app (Gegenprobe Byte für Byte: 0 Abweichungen)');
 }

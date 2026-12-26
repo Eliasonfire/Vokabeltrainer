@@ -181,11 +181,24 @@ if (mitDaten){
 /* Eigene Stimmen (30.11.2026, werkzeuge/stimme/buendeln.mjs): ton/app/stimmen.json, je Stimme das Verzeichnis
    und genau die Bündel, die es nennt. ⛔ Nur mit --mit-daten: die Aufnahmen sprechen die Wörter des
    arabicroots-Abzugs vor, also gilt dieselbe Bedingung (beide Adressen hinter dem Login).
-   ⚠️ ton/ steht nicht in Git; ohne die Dateien liefert die App wie vorher nur die Gerätestimme.
+   ⚠️ ton/ steht nicht in Git; ohne die Dateien bricht das Hochladen ab (siehe unten).
    Eine stimmen.json OHNE Stimmen ist der Aus-Schalter (kein 404 in der Konsole) und geht immer mit. */
 const tonStimmenDatei = path.join(WURZEL, 'ton', 'app', 'stimmen.json');
 const tonAus = fs.existsSync(tonStimmenDatei) && !JSON.parse(fs.readFileSync(tonStimmenDatei, 'utf8')).stimmen.length;
 if (tonAus) liste.add('ton/app/stimmen.json');
+/* ⛔ Ohne die vier Stimmen geht nichts hinaus (26.12.2026): In Talib waren sie an diesem Tag 80 Minuten weg, und das Protokoll
+   sagte trotzdem „Success“. Absichtlich ohne: --ohne-stimmen. */
+if (mitDaten && !tonAus && !process.argv.includes('--ohne-stimmen')){
+  let ganz = 0;
+  try {
+    for (const s of JSON.parse(fs.readFileSync(tonStimmenDatei, 'utf8')).stimmen)
+      if (Object.keys(JSON.parse(fs.readFileSync(path.join(WURZEL, 'ton', 'app', s.id, 'verzeichnis.json'), 'utf8'))).length > 1000) ganz++;
+  } catch (e) { /* fehlende Datei zählt als fehlende Stimme */ }
+  if (ganz !== 4){
+    console.error('⛔ ton/app/ hat ' + ganz + ' von 4 Stimmen. Nichts wird hochgeladen. Neu bündeln: node werkzeuge/stimme/buendeln.mjs --schreiben');
+    process.exit(1);
+  }
+}
 if (mitDaten && !tonAus && fs.existsSync(tonStimmenDatei)){
   liste.add('ton/app/stimmen.json');
   const st = JSON.parse(fs.readFileSync(tonStimmenDatei, 'utf8'));
