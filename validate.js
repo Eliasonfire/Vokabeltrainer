@@ -1171,7 +1171,15 @@ try {
          Vorrat startet, holt den Rest von dort (Zeile mit AUS_DEM_VORRAT.has).
          Diese eine Zeile ist bewusst „Vorrat zuerst“ und zählt hier nicht mit;
          für jeden ANDEREN Abruf gilt weiter: Netz zuerst. */
-      const ohneVorratsZweig = fetchBlock.replace(/^.*AUS_DEM_VORRAT\.has[\s\S]*?\n\s*return;\n\s*\}\n/m, '');
+      let ohneVorratsZweig = fetchBlock.replace(/^.*AUS_DEM_VORRAT\.has[\s\S]*?\n\s*return;\n\s*\}\n/m, '');
+      /* Seit 26.12.2026 über https sofort aus dem Vorrat (SOFORT in sw.js; Elias: „all meine apps extrem langsam auf
+         gehen das erste mal … das ist richtig dringend“). Die Sorge von damals (tagelang eine alte Fassung) trägt jetzt
+         der Wechsel in js/init.js: Nur wenn er dasteht, zählt der Zweig SOFORT hier nicht mit. Das Verhalten misst
+         test-schneller-start.mjs. */
+      const initRoh = fs.readFileSync(path.join(DIR, 'js', 'init.js'), 'utf8');
+      if (/'controllerchange'/.test(initRoh) && /location\.reload\(\)/.test(initRoh) && /nachsehen=1/.test(initRoh)
+          && /skipWaiting\(\)/.test(swRoh) && fs.existsSync(path.join(DIR, 'test-schneller-start.mjs')))
+        ohneVorratsZweig = ohneVorratsZweig.replace(/^\s*if \(SOFORT &&[\s\S]*?\n\s*return;\n\s*\}\n/m, '');
       const netzStellen = [ohneVorratsZweig.indexOf('fetch(new Request'), ohneVorratsZweig.search(/ausDemNetz\(e\.request, lauf[,)]/)].filter(i => i !== -1);
       const iNetz  = netzStellen.length ? Math.min(...netzStellen) : -1;
       const iCache = ohneVorratsZweig.indexOf('caches.match');

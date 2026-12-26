@@ -3,6 +3,65 @@
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-V2L2COWX5QEO4V/Wnt1pyFoyVUK6Il1ZrAQp1GTZE9I=' 'sha256-CuyEstkzup/gIKP+Okfo6q558TvcoCGVPTjV2So80a8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob: https://verses.quran.com https://mirrors.quranicaudio.com; connect-src 'self' data: blob: https://api.quran.com https://verses.quran.com https://mirrors.quranicaudio.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<!-- vorausladen (26.12.2026): Wegen der Schutzzeile „Content-Security-Policy“ darüber holt Chrome die Dateien am Ende der Seite
+     nicht mehr voraus, sondern eine nach der anderen. Gemessen in Talib auf mittlerem Handynetz: 9,4 statt 2,9 Sekunden bei jedem Öffnen.
+     Hier genannt, holt er sie wieder gleichzeitig. Elias: „das ist richtig dringend“. Jede Startdatei der Seite gehört in diese Liste;
+     bewacht von test-schneller-start.mjs. -->
+<link rel="preload" as="script" href="vocab-data.js" id="vorausladen">
+<link rel="preload" as="script" href="data/buecher.js">
+<link rel="preload" as="script" href="data/eselsbruecken.js">
+<link rel="preload" as="script" href="data/eselsbruecken-alt.js">
+<link rel="preload" as="script" href="data/eselsbilder.js">
+<link rel="preload" as="script" href="data/beispielsaetze.js">
+<link rel="preload" as="script" href="data/fachbegriffe.js">
+<link rel="preload" as="script" href="data/kalender.js">
+<link rel="preload" as="script" href="data/feld-ausnahmen.js">
+<link rel="preload" as="script" href="data/de-mehrzahl.js">
+<link rel="preload" as="script" href="surah-data.js">
+<link rel="preload" as="script" href="quran-seiten.js">
+<link rel="preload" as="script" href="quran-verszeichen.js">
+<link rel="preload" as="script" href="grammar-data.js">
+<link rel="preload" as="script" href="regelsammlung-data.js">
+<link rel="preload" as="script" href="wortfelder-data.js">
+<link rel="preload" as="script" href="hoersaetze-data.js">
+<link rel="preload" as="script" href="lehrbuch-saetze.js">
+<link rel="preload" as="script" href="koran-haeufig-data.js">
+<link rel="preload" as="script" href="namen-allahs-data.js">
+<link rel="preload" as="script" href="lehrerblatt-data.js">
+<link rel="preload" as="script" href="lesetexte-data.js">
+<link rel="preload" as="script" href="js/rettung.js">
+<link rel="preload" as="script" href="js/kern.js">
+<link rel="preload" as="script" href="js/vokabelpaket.js">
+<link rel="preload" as="script" href="js/buecher.js">
+<link rel="preload" as="script" href="js/irab.js">
+<link rel="preload" as="script" href="js/darstellung.js">
+<link rel="preload" as="script" href="js/feier.js">
+<link rel="preload" as="script" href="js/navigation.js">
+<link rel="preload" as="script" href="js/start.js">
+<link rel="preload" as="script" href="js/lernen.js">
+<link rel="preload" as="script" href="js/abschluss.js">
+<link rel="preload" as="script" href="js/sprachausgabe.js">
+<link rel="preload" as="script" href="js/kategorien.js">
+<link rel="preload" as="script" href="uebersichten-data.js">
+<link rel="preload" as="script" href="js/uebersicht.js">
+<link rel="preload" as="script" href="js/regeln.js">
+<link rel="preload" as="script" href="js/saetze.js">
+<link rel="preload" as="script" href="js/lehrerblatt.js">
+<link rel="preload" as="script" href="js/uebersetzen.js">
+<link rel="preload" as="script" href="js/uebung.js">
+<link rel="preload" as="script" href="js/quran.js">
+<link rel="preload" as="script" href="js/quran-audio.js">
+<link rel="preload" as="script" href="js/quran-farben.js">
+<link rel="preload" as="script" href="js/quran-markierung.js">
+<link rel="preload" as="script" href="js/hoeren.js">
+<link rel="preload" as="script" href="js/quiz.js">
+<link rel="preload" as="script" href="js/auffrischen.js">
+<link rel="preload" as="script" href="js/wurzel.js">
+<link rel="preload" as="script" href="js/statistik.js">
+<link rel="preload" as="script" href="js/zeitmessung.js">
+<link rel="preload" as="script" href="js/einstellungen.js">
+<link rel="preload" as="script" href="js/sync.js">
+<link rel="preload" as="script" href="js/init.js">
 <!-- ⛔ `user-scalable=no` (09.09.2026). Elias vom Tablet: „beim tablet kann ich
      auf der ganzen app heran zoomen und heraus, das will ich auch nicht".
      `maximum-scale=1` allein reichte nicht — es begrenzt, sperrt aber nicht

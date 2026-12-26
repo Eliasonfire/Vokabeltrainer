@@ -11,6 +11,11 @@ async function seite(){
   return { e: f => s.seite.evaluate(f), cdp: (n, p) => c.send(n, p), zu: () => s.kontext.close() };
 }
 const warte = ms => new Promise(r => setTimeout(r, ms));
+/* Wartet, bis die Karte fertig umgedreht ist und das Ziel wirklich unter dem Zeiger liegt (höchstens 5 s). Feste 700 ms
+   reichten am 26.12.2026 nicht, als nebenher andere Prüfungen liefen: Der Klick traf die Karte mitten im Umdrehen. */
+const bereit = async (s, wahl) => { for (let i = 0; i < 50; i++){ if (await s.e(new Function(`const x = document.querySelector('${wahl}'); if (!x) return false; x.scrollIntoView({ block: 'nearest' });
+  if (document.getAnimations().some(a => a.playState === 'running' && a.effect && a.effect.getComputedTiming().iterations !== Infinity)) return false;
+  const r = x.getBoundingClientRect(), u = document.elementFromPoint(r.left + r.width / 2, r.top + Math.min(14, r.height / 2)); return !!u && x.contains(u);`))) return; await warte(100); } };
 async function lauf(finger, stoer, knoepfe){
   const s = await seite();
   try {
@@ -26,6 +31,7 @@ async function lauf(finger, stoer, knoepfe){
         await s.e(new Function(`document.getElementById('flashcard').classList.toggle('flipped', ${seite === 'back'})`)); await warte(700);
         const n = await s.e(new Function(`const l = [...document.querySelectorAll('.flashcard-${seite} button, .flashcard-${seite} .gram-underline')].filter(x => x.checkVisibility() && x.getBoundingClientRect().width); l.forEach((x, i) => { x.dataset.probe = '${seite}' + i; }); return l.map(x => x.id || x.className);`));
         for (let i = 0; i < n.length; i++){
+          await bereit(s, `[data-probe="${seite}${i}"]`);
           const q = await s.e(new Function(`const x = document.querySelector('[data-probe="${seite}${i}"]'); x.scrollIntoView({ block: 'nearest' }); const r = x.getBoundingClientRect(); window.__traf = null; return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + Math.min(14, r.height / 2)) };`));
           if (finger){ await s.cdp('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [q] }); await warte(60); await s.cdp('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await warte(350); }
           else { for (const type of ['mousePressed', 'mouseReleased']) await s.cdp('Input.dispatchMouseEvent', { type, ...q, button: 'left', clickCount: 1 }); await warte(80); }
@@ -34,6 +40,7 @@ async function lauf(finger, stoer, knoepfe){
       }
       return { zahl, daneben };
     }
+    await bereit(s, '#cardNoteBox');
     const p = await s.e(() => { const e = document.getElementById('cardNoteBox'); e.scrollIntoView({ block: 'nearest' }); const r = e.getBoundingClientRect(); return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + 14) }; });
     if (finger){ await s.cdp('Emulation.setTouchEmulationEnabled', { enabled: true }); await s.cdp('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [p] }); await warte(60); await s.cdp('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); }
     else for (const type of ['mousePressed', 'mouseReleased']) await s.cdp('Input.dispatchMouseEvent', { type, ...p, button: 'left', clickCount: 1 });

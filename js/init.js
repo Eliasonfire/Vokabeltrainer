@@ -69,6 +69,32 @@ if ('serviceWorker' in navigator){
      ohne Service Worker ist sie ein Browser-Tab mit Internetzwang.
      Der Fehler wird weiter abgefangen (ein Absturz waere schlimmer), aber er
      steht jetzt in der Diagnosekarte. [[ausfall_ist_unsichtbar_gebaut]] */
+  /* NEUE FASSUNG (26.12.2026). Die App startet sofort aus dem Vorrat auf dem Gerät (sw.js, SOFORT), also zuerst mit der
+     Fassung von gestern. Ist im Hintergrund eine neue eingerichtet, wechselt die App von selbst zu ihr, aber nur, solange
+     noch nichts angetippt ist; sonst erst, wenn sie auf der Startseite steht und weggelegt wird. Mitten in einer Runde
+     wird nie neu geladen, und es gibt keine Meldung (Elias zum Hinweis „Neue Fassung ist da“: „diese nachricht will ich
+     auch nicht bekommen, ich lade schon selbst immer“).
+     Dasselbe für die Anmeldung bei Cloudflare: ist sie abgelaufen, leitet das Netz weiter; das merkt die App aus dem
+     Vorrat sonst nicht, und der Abgleich stünde still. Bewacht von test-schneller-start.mjs. */
+  let beruehrt = false, wartet = '';
+  ['pointerdown', 'keydown'].forEach(art => document.addEventListener(art, () => { beruehrt = true; }, { capture: true, once: true }));
+  const wechseln = () => {
+    const ziel = wartet; wartet = '';
+    if (ziel === 'neu') location.reload();
+    if (ziel === 'anmelden') location.replace('./?anmelden=1');
+  };
+  const vormerken = ziel => { if (wartet !== 'anmelden') wartet = ziel; if (!beruehrt) wechseln(); };
+  const lief = !!navigator.serviceWorker.controller;   /* beim allerersten Besuch gibt es nichts zu wechseln */
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (lief) vormerken('neu'); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && wartet && document.querySelector('#screen-home.active')) wechseln();
+  });
+  if (lief && location.protocol === 'https:' && !location.search.includes('anmelden')){
+    (async () => {
+      try { const r = await fetch('./?nachsehen=1', { redirect: 'manual', cache: 'no-store' }); if (r.type === 'opaqueredirect') vormerken('anmelden'); }
+      catch { /* kein Netz: weiter aus dem Vorrat */ }
+    })();
+  }
   window.addEventListener('load', ()=>{
     navigator.serviceWorker.register('sw.js')
       .catch(e => stillerFehler('Service Worker meldet sich nicht an — kein Offline-Betrieb', e));

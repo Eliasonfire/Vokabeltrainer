@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vokabeltrainer-v855';
+const CACHE_NAME = 'vokabeltrainer-v856';
 
 /* ⚠️ In diese Liste gehoeren KEINE Kommentare zwischen die Eintraege.
    validate.js liest sie zeilenweise und hat am 18.08.2026 einen erklaerenden
@@ -319,6 +319,19 @@ self.addEventListener('fetch', (e)=>{
   const vorratsSchluessel = (eigen && adresse.pathname.endsWith('/index.html'))
     ? adresse.origin + adresse.pathname.slice(0, -'index.html'.length) : e.request;
 
+  /* SOFORT AUS DEM VORRAT (26.12.2026). Elias: „all meine apps extrem langsam auf gehen das erste mal … das ist richtig
+     dringend“. Bis dahin holte jedes Öffnen alle Startdateien neu aus dem Netz, obwohl sie hier lagen.
+     Eine neue Fassung kommt vollständig über install; js/init.js wechselt dann von selbst zu ihr, solange noch nichts
+     angetippt ist. ?anmelden und ?nachsehen gehen ans Netz vorbei: damit merkt js/init.js, dass die Anmeldung abgelaufen ist.
+     Nur über https. Auf http://localhost (Vorschau beim Bauen) gilt weiter „Netz zuerst“, sonst sähe man alte Dateien.
+     Bewacht von test-schneller-start.mjs. */
+  if (SOFORT && adresse.origin === self.location.origin){
+    if (adresse.searchParams.has('anmelden') || adresse.searchParams.has('nachsehen')) return;
+    e.respondWith(caches.match(vorratsSchluessel).then(da=> da || ausDemNetz(e.request, { zuSpaet: false }, vorratsSchluessel)
+      .catch(()=> istSeite ? caches.match('./') : Response.error())));
+    return;
+  }
+
   /* Dieses Fenster startet schon aus dem Vorrat (siehe ZEITGRENZE unten):
      alles Weitere auch von dort, ohne noch einmal zu warten. Nur wenn eine
      Datei im Vorrat fehlt, geht es doch ins Netz. */
@@ -382,6 +395,7 @@ self.addEventListener('fetch', (e)=>{
    0,5 Sekunden, die Datei selbst erst nach 5,3 — die Grenze war „eingehalten"
    und die App stand trotzdem erst nach 11 Sekunden. Deshalb liest
    ausDemNetz() eine erfolgreiche Antwort ganz, bevor sie zählt. */
+const SOFORT = self.location.protocol === 'https:';
 const ZEITGRENZE_MS = 3000;
 const AUS_DEM_VORRAT = new Set();
 
