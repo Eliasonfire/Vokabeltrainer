@@ -128,7 +128,8 @@ pruefe('r4: renderWochenquote existiert', true, /function renderWochenquote\(/.t
 
 const lern = fs.readFileSync(REPO + '/js/lernen.js', 'utf8');
 pruefe('r6: p.rueckfall wird gesetzt', true, /p\.rueckfall = boxVorher/.test(lern));
-pruefe('K2: wort-zurueck wird gefeiert', true, /feiere\('wort-zurueck'/.test(lern));
+/* Seit 26.12.2026 ohne Meldung (Elias: „Konfetti soll bleiben, die anderen beiden Meldungen auch weg“). */
+pruefe('K2: wort-zurueck wird NICHT mehr gefeiert', true, !/feiere\('wort-zurueck'/.test(lern));
 
 const feier = fs.readFileSync(REPO + '/js/feier.js', 'utf8');
 pruefe('K2: SITZT_MEILEN', '[25, 50, 75, 100, 150, 200, 300]',
