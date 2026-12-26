@@ -117,7 +117,7 @@ function feierBannerPlatz(neu, buehne){
   if (belegt) neu.style.top = (tiefste + FEIER_BANNER_ABSTAND + h / 2) + 'px';
 }
 
-/* Ein kleiner Chip, der aufsteigt und verblasst - fuer die Boxaenderung.
+/* Ein kleiner Chip, der aufsteigt und verblasst - fuer die Serie („5× richtig“).
    Er startet dort, wo das Auge schon ist: an der Karte. */
 function feierChip(text, ton){
   const chip = document.createElement('div');
@@ -259,7 +259,7 @@ const FEIER_ANLAESSE = {
     einmalig: d => `box5-${d.id}`,
     effekt: d => {
       feierKonfetti(38);
-      feierBanner('Sitzt!', `${d.wort} ist in Box ${d.box || 5}.`, 'mittel');
+      /* Nur Konfetti, kein Text. Elias, 25.12.2026: „kam so ein kleines runde Benachrichtigung in der Mitte … Und ich möchte das nicht haben“, dazu „Konfetti soll bleiben, die anderen beiden Meldungen auch weg“. */
     }
   },
 
@@ -278,12 +278,7 @@ const FEIER_ANLAESSE = {
      ⚠️ KEIN Konfetti. Die Auflage steht oben bei 'serie-meilenstein': Konfetti
      soll der seltenste Effekt bleiben. Ein Wort zurueckzuerobern ist selten,
      aber nicht so selten wie 30 Tage Serie. */
-  'wort-zurueck': {
-    effekt: d => {
-      feierPuls(document.getElementById('flashcard'), 'feier-rand', 900);
-      feierBanner('Zurückerobert', `${d.wort} ist wieder in Box ${d.box}.`, 'mittel');
-    }
-  },
+  /* Eine zurückgeholte Karte bekommt keine Meldung mehr („Zurückerobert“, bis 26.12.2026). Elias, 25.12.2026: „kam so ein kleines runde Benachrichtigung in der Mitte … Und ich möchte das nicht haben“, dazu „Konfetti soll bleiben, die anderen beiden Meldungen auch weg“. */
 
   /* ⭐ K2, zweiter Anlass: der Bestand als Ganzes. Die Einzelkarte hat ihren
      Moment ('box-5'), der GESAMTSTAND hatte keinen — und der ist das, was
@@ -297,17 +292,10 @@ const FEIER_ANLAESSE = {
     einmalig: d => `sitzt-${d.zahl}`,
     effekt: d => {
       feierKonfetti(d.zahl >= 100 ? 120 : 70);
-      feierBanner(`${d.zahl} Wörter sitzen`, 'Alle ab Box 5.', 'gross');
+      /* Nur Konfetti, kein Text (siehe box-5). */
     }
   },
-  /* Die Boxaenderung passiert heute unsichtbar. Ein Chip, der aufsteigt und
-     verblasst, sagt sie ohne den Lernfluss zu bremsen. */
-  'box-auf': {
-    effekt: d => feierChip(`Box ${d.von} → ${d.nach}`, 'gut')
-  },
-  'box-ab': {
-    effekt: d => feierChip(`Box ${d.von} → ${d.nach}`, 'schlecht')
-  },
+  /* Der Wechsel in eine andere Box bekommt keinen runden Hinweis („Box 2 → 3“) mehr, bei keiner Box. Elias, 26.12.2026: „mach bei den anderen auch weg bei allen“. */
 
   /* ⭐ Elias am 30.07. ausdruecklich nachgefordert: "du kannst auch eine schoene
      animation machen wenn ich meine vokabel karten fuer heute geuebt habe. also
@@ -524,7 +512,11 @@ function feiere(anlass, daten){
    gefragt.
 
    Die Marke wird trotzdem gesetzt (feierStill): sonst käme „Sitzt!" nach,
-   sobald der Merker einmal fehlt. Bewacht von test-zurueckerobert-allein.mjs. */
+   sobald der Merker einmal fehlt. Bewacht von test-zurueckerobert-allein.mjs.
+
+   Seit 26.12.2026 gibt es beide Texte nicht mehr, nur noch das Konfetti bei der
+   Premiere (siehe 'box-5' oben). Die Unterscheidung bleibt nötig: Eine
+   zurückgeholte Karte bekommt weiter kein Konfetti. */
 function feierStill(anlass, daten){
   const a = FEIER_ANLAESSE[anlass];
   if (!a || !a.einmalig) return;

@@ -454,12 +454,14 @@ console.log('=== 3. Ids, Anzahl und Doppelungen ===');
      Dualkarte wirklich entsteht (dualPruefen in js/kern.js), misst werkzeuge/pruefe-karten-programm.mjs
      an der laufenden App — eine Brücke ohne Karte fiele dort nicht auf, hier aber auch nicht. */
   const DU_MARKE = '#du';
+  const PL_NACHGETRAGEN = ladeAusSkript('data/feld-ausnahmen.js', 'FELD_ERGAENZUNGEN');
   Object.keys(ALT).forEach(id => {
     const basis = id.endsWith(PL_MARKE) ? id.slice(0, -PL_MARKE.length)
                 : id.endsWith(DU_MARKE) ? id.slice(0, -DU_MARKE.length) : id;
     const grund = VOCAB_DATA.find(x => String(x.id) === basis)
                || BUCH_WOERTER.find(x => String(x.id) === basis);
-    if (grund && id.endsWith(PL_MARKE) && !grund.pl){
+    /* Die Mehrzahl kann auch aus data/feld-ausnahmen.js kommen (Fleisch, Ingenieur): die App traegt sie beim Start nach (26.12.2026). */
+    if (grund && id.endsWith(PL_MARKE) && !grund.pl && !(PL_NACHGETRAGEN[basis] || {}).pl){
       melde(`Id ${id}: ${grund.ar} hat keinen Plural — diese Karte entsteht nie`);
       return;
     }

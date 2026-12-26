@@ -859,9 +859,9 @@ function beantworteHoerfrage(i){
      Ein zweites Mal am selben Tag passiert dabei nichts — `einmalig`. */
   hoerZielPruefen();
 
-  /* Nach der Antwort noch einmal vorsprechen: jetzt sieht man die Schrift
-     dazu, und genau dabei praegt sich der Klang ein. */
-  setTimeout(()=>speakArabic(sprechText(w), undefined, undefined), 320);
+  /* ⛔ Nach der Antwort spricht die App NICHT noch einmal von selbst (bis 26.12.2026 tat sie es nach 320 ms).
+     Elias: „beim hörmodus soll sobald man die antwort geklickt hat nicht nochmals automatisch das wort gesprochen
+     bekommen, das gilt für all meine apps“. Wer es noch einmal hören will, tippt auf den Lautsprecher. */
 }
 
 document.getElementById('hoerOptionen').addEventListener('click', (e)=>{

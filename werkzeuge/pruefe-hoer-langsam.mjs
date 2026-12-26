@@ -14,7 +14,7 @@
  * Tempo (`rate`), gesprochen wird nichts. Getippt wird wie von Hand: click() auf die Tasten.
  *   T1  Lautsprecher viermal: immer 0,85 (kein Langsamerwerden mehr)
  *   T2  Schnecke: langsam (HOER_LANGSAM_TEMPO), auch beim ersten Mal
- *   T3  das Vorsprechen nach der Antwort ist normal
+ *   T3  nach der Antwort bleibt es still (Elias, 26.12.2026: „nicht nochmals automatisch das wort gesprochen bekommen“)
  *   T4  die Karteikarte (speakArabic ohne Tempo) bleibt bei 0,85
  *   T5  die Schnecke steht neben dem Lautsprecher, der Lautsprecher bleibt in der Mitte der Karte
  * Störtest: die Schnecke ruft hoerAbspielen(false) → T2 muss rot werden.
@@ -77,7 +77,7 @@ const L = echt.langsam;
 console.log(`Tempo normal 0,85 · Schnecke ${L}`);
 pruefe('T1 Lautsprecher viermal: immer normal', gleich(echt.t1, [0.85, 0.85, 0.85, 0.85]), echt.t1);
 pruefe('T2 Schnecke: langsam, schon beim ersten Mal', L < 0.85 && gleich(echt.t2, [L]), echt.t2);
-pruefe('T3 Vorsprechen nach der Antwort: normal', gleich(echt.t3, [0.85]), echt.t3);
+pruefe('T3 nach der Antwort bleibt es still', gleich(echt.t3, []), echt.t3);
 pruefe('T4 Karteikarte bleibt bei 0,85', gleich(echt.t4, [0.85]), echt.t4);
 pruefe('T5 Schnecke rechts neben dem Lautsprecher, Lautsprecher mittig',
   echt.lage.mittenAbstand <= 2 && echt.lage.schneckeRechts && echt.lage.gleicheHoehe && echt.lage.schneckeBreite >= 44, echt.lage);

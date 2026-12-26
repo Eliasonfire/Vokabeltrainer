@@ -33,6 +33,14 @@ try {
   /* Warten, bis die Kartenzahl 2 s lang gleich bleibt: die Bücher werden nach dem Start nachgeladen,
      ein früher Blick zählte am 30.11.2026 nur 268 statt 475 Lücken. */
   await app.rechne(`new Promise(r => { let n = -1, seit = Date.now(); const t = () => { const m = (typeof vorschlagsListe === 'function' && typeof VOCAB_DATA !== 'undefined') ? VOCAB_DATA.length : -1; if (m !== n){ n = m; seit = Date.now(); } if (m > 0 && Date.now() - seit > 2000) r(true); else setTimeout(t, 200); }; t(); })`);
+  /* ⛔ Ohne Auswahl lädt die App nur Madina 1. Elias lernt auch Bayna Yadayk; dort fehlten bis 26.12.2026 bei 96 Mehrzahl-,
+     Dual- und Gegenwartskarten die Sätze, und dieser Prüfer meldete 0 (Elias mit Bild der Karte „Spiegel“: „ich brauche zu
+     jeder Vokabeln beispielsätze“). Darum werden beide Bücher geöffnet, in denen
+     er lernt, mit ihren freien Kapiteln. Madina 2 ist frei, aber er lernt dort nicht (data/lernstand.json, 19.08.2026). */
+  await app.rechne(`(() => { SETTINGS.buecher = { 'madina-1': FREIGESCHALTET['madina-1'], 'bayna-yadayk-1': FREIGESCHALTET['bayna-yadayk-1'] }; LS.set('vt_settings', SETTINGS); setTimeout(() => location.reload(), 50); return 1; })()`);
+  await new Promise(r => setTimeout(r, 1500));
+  await app.rechne(`new Promise(r => { let n = -1, seit = Date.now(); const t = () => { const m = (typeof vorschlagsListe === 'function' && typeof VOCAB_DATA !== 'undefined') ? VOCAB_DATA.length : -1;
+    if (m !== n){ n = m; seit = Date.now(); } if (n > 0 && Date.now() - seit > 2500) return r(n); setTimeout(t, 200); }; t(); })`);
   const m = await app.rechne(`(() => {
     /* '#pr' = Gegenwartskarte (aus Talib übernommen, 30.11.2026): Elias' „alle dual und plural formen
        und generell alle vokabeln sollen volles programm bekommen“ gilt auch für sie. */
@@ -44,7 +52,12 @@ try {
     const satz = w => istSelbstSatz(w) || !!((w.sentAr && String(w.sentAr).trim()) || (w.koranSatz && w.koranSatz.ar));
     const esel = w => vorschlagsListe(w).length > 0;
     const z = {}, luecken = [];
+    /* Die Buchdatei bringt alle Kapitel mit; gezählt wird nur, was drankommen kann. */
+    const frei = w => !FREIGESCHALTET[w.book] || typeof w.chapter !== 'number' || FREIGESCHALTET[w.book].includes(w.chapter);
+    const buecher = {};
     for (const w of VOCAB_DATA){
+      if (!frei(w)) continue;
+      buecher[w.book] = (buecher[w.book] || 0) + 1;
       const a = art(w);
       const e = z[a] = z[a] || { n: 0, ohneSatz: 0, ohneEsel: 0 };
       e.n++;
@@ -61,6 +74,7 @@ try {
       const ohneEsel = { ...voll, id: 'stoerprobe-ohne-esel', mnemo: '' };
       stoer = (!satz(ohneSatz) && !esel(ohneEsel)) ? 'ok' : 'Störprobe nicht erkannt (Satz ' + satz(ohneSatz) + ', Brücke ' + esel(ohneEsel) + ')';
     }
+    if (!(buecher['bayna-yadayk-1'] > 100)) stoer = 'Bayna Yadayk ist nicht geladen, nur ' + JSON.stringify(buecher);
     return { z, luecken, stoer };
   })()`);
 

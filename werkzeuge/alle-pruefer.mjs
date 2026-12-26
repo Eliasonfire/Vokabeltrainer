@@ -607,6 +607,9 @@ const PRUEFER = [
   /* 24.12.2026: mit der Maus drehte ein Klick auf die Merkhilfe die Karte um, statt das Notizfenster zu öffnen. */
   ['test-merkhilfe-maus.mjs', []],
   ['test-schneller-start.mjs', []],
+  ['test-still-und-zu.mjs', []],   /* 26.12.2026: Hören bleibt nach der Antwort still, Einstellungen starten zugeklappt */
+  ['werkzeuge/neue-nummer.mjs', []],   /* 26.12.2026: geänderte Dateien nur mit neuer Nummer hochladen */
+  ['werkzeuge/deploy-ordner.mjs', []],   /* 26.12.2026: beim Hochladen nur Geändertes schreiben */
   ['test-gesehen-uebungen.mjs', []],
   ['test-dual.mjs', []],
   /* 20.12.2026 — der Dual und kilā („beide“) in der Satzzerlegung, beim Bauen der Karte gram-kila gefunden. */

@@ -36,6 +36,8 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { auslieferform } from './auslieferform.mjs';
 import { execSync, execFileSync } from 'child_process';
+import { nummerFehlt, nummerMerken } from './neue-nummer.mjs';
+import { fuelleOrdner } from './deploy-ordner.mjs';
 
 /* ⚠️ fileURLToPath, NICHT die URL von Hand zerlegen: der Ordner heisst
    "1. Workspace" mit Leerzeichen, und das steht in import.meta.url als %20.
@@ -248,6 +250,12 @@ if (fehlend.length){
 }
 
 /* Grenzen von Cloudflare Pages im Gratistarif, nachgesehen am 11.08.2026 */
+/* Geändert, aber CACHE_NAME nicht erhöht? Dann käme es auf keinem Gerät an (werkzeuge/neue-nummer.mjs, 26.12.2026). */
+if (!process.argv.includes('--nur-bauen') && !process.argv.includes('--pruefen')) {
+  const grund = nummerFehlt(WURZEL, dabei.map((d) => d.rel));
+  if (grund) { console.error('⛔ ' + grund + ' Nichts wird hochgeladen.'); process.exit(1); }
+}
+
 const zuGross = dabei.filter(d => d.groesse > 25 * 1048576);
 if (zuGross.length){
   console.error('⛔ Ueber der 25-MiB-Grenze je Datei:');
@@ -347,14 +355,10 @@ if (nurPruefen){ console.log('--pruefen: nichts gebaut, nichts hochgeladen.'); p
 /* ---------- Ordner bauen ---------- */
 /* ⚠️ Das loescht auch den Upload-Beleg: ab hier ist .deploy/ NICHT mehr belegt
    oben, bis der Upload unten gelingt. */
-fs.rmSync(ZIEL, { recursive: true, force: true });
-dabei.forEach(d => {
-  const von  = path.join(WURZEL, d.rel.replace(/\//g, path.sep));
-  const nach = path.join(ZIEL,   d.rel.replace(/\//g, path.sep));
-  fs.mkdirSync(path.dirname(nach), { recursive: true });
-  /* Ohne Kommentare (16.12.2026, werkzeuge/auslieferform.mjs; geprüft von pruefe-auslieferform.mjs). */
-  fs.writeFileSync(nach, auslieferform(d.rel, fs.readFileSync(von)));
-});
+/* Nur Geändertes schreiben, nichts vorher löschen (werkzeuge/deploy-ordner.mjs, 26.12.2026): Google Drive hebt jede gelöschte Kopie 30 Tage auf. */
+/* Ohne Kommentare (16.12.2026, werkzeuge/auslieferform.mjs; geprüft von pruefe-auslieferform.mjs). */
+const fuellung = fuelleOrdner(ZIEL, dabei.map((d) => d.rel), (rel) => auslieferform(rel, fs.readFileSync(path.join(WURZEL, rel.replace(/\//g, path.sep)))));
+console.log('Geschrieben ' + fuellung.neu + ', unverändert ' + fuellung.gleich + ', entfernt ' + fuellung.weg + '.');
 console.log('Ordner .deploy gebaut: ' + dabei.length + ' Dateien, ' + mb(gesamt));
 
 /* ---------- Hochladen ---------- */
@@ -382,6 +386,7 @@ fs.writeFileSync(BELEG, JSON.stringify({
   hochgeladen: new Date().toISOString(), wrangler: WRANGLER, dateien: dabei.length,
 }, null, 2) + '\n');
 console.log('');
+nummerMerken(WURZEL, dabei.map((d) => d.rel));
 console.log('✅ Veroeffentlicht.');
 
 /* ⭐ Gedächtnis-Spiegel (17.09.2026): was eben ausgeliefert wurde, steht danach

@@ -435,56 +435,21 @@ document.getElementById('btnKenneSchonListe')
 document.getElementById('btnEinzelnFreiListe')
   .addEventListener('click', ()=> schalteListeUm('btnEinzelnFreiListe', 'einzelnFreiListe'));
 /* ---------- Die Gruppen in den Einstellungen (08.09.2026) ----------
-
-   Elias: „guck mal ob man in meiner app die einstellungen etwas aufräumen
-   kann." Vorher standen 24 Zeilen in EINER Liste, ohne eine einzige
-   Überschrift und in gewachsener statt sortierter Reihenfolge.
-
-   ⭐ Dasselbe Bauteil wie `schalteListeUm()` eine Ebene tiefer, nur über
-   `aria-controls` statt über ein zweites Argument — damit die Zuordnung im
-   HTML steht und nicht in zwei Dateien gleichzeitig gepflegt werden muss.
-
-   ⭐ DER ZUSTAND WIRD GEMERKT, und das ist der eigentliche Punkt. Welche
-   Gruppe er täglich braucht, weiß ich nicht — er schon. Das HTML gibt nur
-   den ERSTEN Eindruck vor („Daten & App" zu, der Rest offen); ab dem ersten
-   eigenen Klick entscheidet, was er selbst zuletzt eingestellt hat.
-   [[pc_daten_sind_nicht_sein_lernstand]] */
-const EINST_GRUPPEN_SCHLUESSEL = 'vt_einstGruppen';
-
+   Elias: „guck mal ob man in meiner app die einstellungen etwas aufräumen kann.“
+   Seit 26.12.2026 startet jede Gruppe zugeklappt (so steht sie in index.html), gemerkt wird nichts mehr. Elias:
+   „ich will bei allen apps auch haben, dass wenn man die app neu lädt oder neu startet das dann die einstellungen alle
+   wieder zu geklappt sind“. Der frühere Speicher vt_einstGruppen wird einmal entfernt. */
 function schalteEinstGruppe(knopf){
   const inhalt = document.getElementById(knopf.getAttribute('aria-controls'));
   if (!inhalt) return;
   const zu = inhalt.classList.toggle('hidden');
   knopf.setAttribute('aria-expanded', String(!zu));
-  merkeEinstGruppen();
 }
 
-function merkeEinstGruppen(){
-  const stand = {};
-  document.querySelectorAll('.einst-gruppe').forEach(k => {
-    stand[k.id] = k.getAttribute('aria-expanded') === 'true';
-  });
-  LS.set(EINST_GRUPPEN_SCHLUESSEL, stand);
-}
-
-function stelleEinstGruppenHer(){
-  const stand = LS.get(EINST_GRUPPEN_SCHLUESSEL, null);
-  document.querySelectorAll('.einst-gruppe').forEach(knopf => {
-    knopf.addEventListener('click', ()=> schalteEinstGruppe(knopf));
-    /* ⛔ Kein gespeicherter Wert heisst NICHT „zugeklappt": dann gilt, was im
-       HTML steht. Ein `stand[k.id] || false` haette beim allerersten Start
-       ALLE Gruppen zugeklappt — und die Einstellungen wären leer gewesen.
-       [[vorgabewert_greift_nicht_bei_null]] */
-    if (!stand || !(knopf.id in stand)) return;
-    const inhalt = document.getElementById(knopf.getAttribute('aria-controls'));
-    if (!inhalt) return;
-    const offen = stand[knopf.id] === true;
-    inhalt.classList.toggle('hidden', !offen);
-    knopf.setAttribute('aria-expanded', String(offen));
-  });
-}
-
-stelleEinstGruppenHer();
+try { localStorage.removeItem('vt_einstGruppen'); } catch (e) { stillerFehler('Einstellungen: alter Speicher der Gruppen', e); }
+document.querySelectorAll('.einst-gruppe').forEach(knopf => {
+  knopf.addEventListener('click', ()=> schalteEinstGruppe(knopf));
+});
 
 
 document.getElementById('kenneSchonListe').addEventListener('click', (e)=>{

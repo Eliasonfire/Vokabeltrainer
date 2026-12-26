@@ -5329,4 +5329,117 @@ const ESELSBRUECKEN_ALT = {
     'كِلَا und كُلٌّ teilen sich die ersten zwei Buchstaben. كُلٌّ kennst du aus Kapitel 19: alle, egal wie viele. Sind es genau zwei, sagt man كِلَا. Auf Deutsch ist es genauso: erst „alle“, bei zweien „beide“.',
     'Das Paar كِلَا und كِلْتَا merkst du dir mit هَذَانِ und هَاتَانِ: Das ت steht jedes Mal beim weiblichen Wort. كِلَا الطَّالِبَيْنِ sind beide Studenten, كِلْتَا السَّيَّارَتَيْنِ sind beide Autos.'
   ],
+
+  /* Bayna Yadayk 1, Kapitel 1 bis 4: Dualkarten und zwei Mehrzahlkarten (26.12.2026, Claude, volles Programm). */
+  '45985#du': [
+    'Freundschaft braucht immer zwei: صَدِيقٌ und noch einer, das sind صَدِيقَانِ. -āni hinten heißt zwei.'
+  ],
+  '45987#du': [
+    'Zwei Bilder nebeneinander an der Wand: صُورَتَانِ. Aus dem ة wird vor der Endung ein ت: ṣūra wird zu ṣūrat-āni.'
+  ],
+  '45988#du': [
+    'Eine Frage, und der Student weiß gleich zwei Antworten: جَوَابَانِ. -āni hinten heißt zwei.'
+  ],
+  '45989#du': [
+    'Zwei Sätze an der Tafel: جُمْلَتَانِ. Aus dem ة wird vor der Endung ein ت: jumla wird zu jumlat-āni.'
+  ],
+  '45990#du': [
+    'In وَحْدَةٌ steckt „eins“ (وَاحِدٌ, Wurzel و ح د). Zwei solche Einheiten sind وَحْدَتَانِ. Aus dem ة wird vor der Endung ein ت: waḥda wird zu waḥdat-āni.'
+  ],
+  '45991#du': [
+    'Denk an jemanden mit zwei Pässen: جِنْسِيَّتَانِ. Aus dem ة wird vor der Endung ein ت: jinsiyya wird zu jinsiyyat-āni.'
+  ],
+  '45993#du': [
+    'Zwei Übungen, dann ist die Lektion geschafft: تَدْرِيبَانِ. -āni hinten heißt zwei.'
+  ],
+  '45994#du': [
+    'Zwei gleiche Buchstaben stecken schon in عَدَدٌ (د und د). Zwei Zahlen sind عَدَدَانِ, mit -āni hinten.'
+  ],
+  '45995#du': [
+    'Ein Beispiel reicht oft nicht, erst mit zweien versteht man es: مِثَالَانِ. -āni hinten heißt zwei.'
+  ],
+  '45996#du': [
+    'Eine Nummer für zu Hause, eine für die Arbeit: رَقْمَانِ. -āni hinten heißt zwei.'
+  ],
+  '45997#du': [
+    'Zwei Zeichen am Buch, damit du die Stelle wiederfindest: عَلَامَتَانِ. Aus dem ة wird vor der Endung ein ت: ʿalāma wird zu ʿalāmat-āni.'
+  ],
+  '46002#du': [
+    'Wer heiratet, verbindet zwei Familien: أُسْرَتَانِ. Aus dem ة wird vor der Endung ein ت: usra wird zu usrat-āni.'
+  ],
+  '46003#du': [
+    'Deine Mutter und die Mutter deines Freundes: وَالِدَتَانِ. Aus dem ة wird vor der Endung ein ت: wālida wird zu wālidat-āni.'
+  ],
+  '46004#du': [
+    'Jeder hat zwei davon, den Vater des Vaters und den Vater der Mutter: جَدَّانِ. Die Schadda bleibt, -āni kommt dran.'
+  ],
+  '46005#du': [
+    'Eine Tochter an jeder Hand: ابْنَتَانِ. Aus dem ة wird vor der Endung ein ت: ibna wird zu ibnat-āni.'
+  ],
+  '46006#du': [
+    'Zwei Lehrer stehen vor der Klasse: مُعَلِّمَانِ. Merk dir den Unterschied: -āni sind zwei, -ūna sind viele (مُعَلِّمُونَ).'
+  ],
+  '46007#du': [
+    'Ein Mantel für den Herbst, einer für den Winter: مِعْطَفَانِ. -āni hinten heißt zwei.'
+  ],
+  '46008#du': [
+    'Jeder hat zwei davon, die Mutter des Vaters und die Mutter der Mutter: جَدَّتَانِ. Aus dem ة wird vor der Endung ein ت: jadda wird zu jaddat-āni.'
+  ],
+  '46009#du': [
+    'Eine Brille zum Lesen, eine gegen die Sonne: نَظَّارَتَانِ. Aus dem ة wird vor der Endung ein ت: naẓẓāra wird zu naẓẓārat-āni.'
+  ],
+  '46010#du': [
+    'Mit Artikel heißt الْوَالِدَانِ „die Eltern“: Vater und Mutter zusammen, das sind zwei. -āni hinten heißt zwei.'
+  ],
+  '46013#du': [
+    'Unter der Woche wohnt er am Studienort, am Wochenende zu Hause: سَكَنَانِ. -āni hinten heißt zwei.'
+  ],
+  '46014#du': [
+    'Das Dorf ist klein, es hat nur zwei Viertel: حَيَّانِ. Die Schadda bleibt, -āni kommt dran.'
+  ],
+  '46015#du': [
+    'Ein Haus mit einer Wohnung oben und einer unten: شَقَّتَانِ. Aus dem ة wird vor der Endung ein ت: shaqqa wird zu shaqqat-āni.'
+  ],
+  '46016#du': [
+    'Ein Fenster hat meist zwei, links einen und rechts einen: سِتَارَتَانِ. Aus dem ة wird vor der Endung ein ت: sitāra wird zu sitārat-āni.'
+  ],
+  '46017#du': [
+    'Zwei Gebetsteppiche nebeneinander, einer für dich, einer für deinen Bruder: سَجَّادَتَانِ. Aus dem ة wird vor der Endung ein ت: sajjāda wird zu sajjādat-āni.'
+  ],
+  '46018#du': [
+    'Ein Bäcker braucht mehr als einen Ofen, er hat zwei: فُرْنَانِ. -āni hinten heißt zwei.'
+  ],
+  '46019#du': [
+    'Ein Haus mit Erdgeschoss und einem Stock darüber: دَوْرَانِ. -āni hinten heißt zwei.'
+  ],
+  '46020#du': [
+    'Beim Friseur schaust du in zwei Spiegel, einer vorne und einer hinter dem Kopf: مِرْآتَانِ. Aus dem ة wird vor der Endung ein ت: mirʾāt bleibt, dann -āni.'
+  ],
+  '46028#du': [
+    'سَاعَتَانِ heißt „zwei Uhren“ und auch „zwei Stunden“. Aus dem ة wird vor der Endung ein ت: sāʿa wird zu sāʿat-āni.'
+  ],
+  '46029#du': [
+    'Die Zeitung von gestern und die von heute: صَحِيفَتَانِ. Aus dem ة wird vor der Endung ein ت: ṣaḥīfa wird zu ṣaḥīfat-āni.'
+  ],
+  '46030#du': [
+    'Man wartet ewig, und dann kommen zwei Busse auf einmal: حَافِلَتَانِ. Aus dem ة wird vor der Endung ein ت: ḥāfila wird zu ḥāfilat-āni.'
+  ],
+  '46031#du': [
+    'Zweimal im Jahr frei, im Sommer und im Winter: عُطْلَتَانِ. Aus dem ة wird vor der Endung ein ت: ʿuṭla wird zu ʿuṭlat-āni.'
+  ],
+  '46032#du': [
+    'Zwei Fernseher, damit sich niemand um das Programm streitet: تِلْفَازَانِ. -āni hinten heißt zwei.'
+  ],
+  '46033#du': [
+    'Essen für zwei, also zwei Teller: طَبَقَانِ. -āni hinten heißt zwei.'
+  ],
+  '48611#du': [
+    'Ein Boiler in der Küche, einer im Bad: سَخَّانَانِ. Hinten hörst du zweimal ān, sakhkhān-āni.'
+  ],
+  '59e30a8a-e400-4380-8adf-89e811852a1d#pl': [
+    'لُحُومٌ klingt wie بُيُوتٌ und دُرُوسٌ: zweimal u, das zweite lang. Merk dir nur diese erste Form, sie ist die übliche; die anderen auf der Karte triffst du selten.'
+  ],
+  '36e01b96-9367-4f09-acaf-31a82bdcf061#pl': [
+    'An مُهَنْدِسٌ hängt sich nur ـُونَ: ein Ingenieur, viele Ingenieure, مُهَنْدِسُونَ. Genauso wie مُدَرِّسُونَ.'
+  ],
 };

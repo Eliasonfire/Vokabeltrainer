@@ -31,7 +31,10 @@ const PRUEFSAETZE = {
   'w1276': { sentAr: "بَعَثَ الْأَبُ الْوَلَدَ مُبَكِّرًا." },
   'w1774': { sentAr: "كَلَّا، هٰذَا خَاطِئٌ." }
 };
-const lade = text => { const m = { exports: {} }; vm.runInNewContext('(function(module){' + text + '\n})', { console, stillerFehler: c.stillerFehler })(m); m.exports.setzeLexikon(alle); return m.exports; };
+/* Seit 26.12.2026 gibt es Sätze zu den Verben aus Bayna Yadayk 1. Ihre Verben kennt die App erst mit diesem Buch, also braucht der Test es auch. */
+if (existsSync('data/vokabeln-bayna-yadayk-1.js')) vm.runInContext(lies('data/vokabeln-bayna-yadayk-1.js'), c);
+const lexikon = [...alle, ...((c.VOKABELN || {})['bayna-yadayk-1'] || [])];
+const lade = text => { const m = { exports: {} }; vm.runInNewContext('(function(module){' + text + '\n})', { console, stillerFehler: c.stillerFehler })(m); m.exports.setzeLexikon(lexikon); return m.exports; };
 const quelle = lies(process.argv[2] || 'js/irab.js').replace(/\r\n/g, '\n');
 
 let ok = 0, schlecht = 0;

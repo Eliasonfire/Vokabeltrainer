@@ -65,7 +65,7 @@ try {
   fs.mkdirSync(path.join(K, 'werkzeuge'));
   /* auslieferform.mjs und js-quelltext.mjs: seit 16.12.2026 laden beide Werkzeuge sie (ohne Kommentare ausliefern). */
   for (const f of ['werkzeuge/veroeffentlichen.mjs', 'werkzeuge/pruefe-ausgeliefert.mjs',
-                   'werkzeuge/auslieferform.mjs', 'werkzeuge/js-quelltext.mjs',
+                   'werkzeuge/auslieferform.mjs', 'werkzeuge/js-quelltext.mjs', 'werkzeuge/neue-nummer.mjs', 'werkzeuge/deploy-ordner.mjs',
                    'pruefe-erreichbarkeit.js', '.access-geprueft.json'])
     fs.copyFileSync(path.join(HIER, f), path.join(K, f));
   fs.mkdirSync(BIN);
@@ -89,6 +89,8 @@ try {
   /* 2. Eine Aenderung, und der Upload scheitert — der Fall vom 24.09. */
   /* Als CODE, nicht als Kommentar: Kommentare gehen seit 16.12.2026 nicht mehr mit hinaus. */
   fs.appendFileSync(path.join(K, 'sw.js'), "\nself.testUploadBeleg = 'test-upload-beleg: eine Aenderung, die nie oben ankommt';\n");
+  /* Seit 26.12.2026 geht eine Aenderung nur mit neuer Nummer hinaus (werkzeuge/neue-nummer.mjs). */
+  { const sw = path.join(K, 'sw.js'); fs.writeFileSync(sw, fs.readFileSync(sw, 'utf8').replace(/(CACHE_NAME\s*=\s*'vokabeltrainer-v)\d+/, '$199999')); }
   fs.writeFileSync(SCHEITERN, '');
   v = ausliefern();
   ok(v.code !== 0 && /Upload ist fehlgeschlagen/.test(v.text), '2. Upload scheitert (E404) → Exit ' + v.code);

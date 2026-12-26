@@ -1,6 +1,11 @@
-/* test-zurueckerobert-allein.mjs — eine zurückgeholte Karte bekommt NUR „Zurückerobert"
+/* test-zurueckerobert-allein.mjs — Box 5 ohne Text: Premiere nur Konfetti, zurückgeholte Karte gar nichts
  *
  *   node test-zurueckerobert-allein.mjs
+ *
+ * ⭐ SEIT 26.12.2026 GILT: gar kein Text mehr. Elias, 25.12.2026: „kam so ein kleines runde Benachrichtigung in der
+ * Mitte … das jetzt in Box 5 ist … ich möchte das nicht haben“, dazu „Konfetti soll bleiben, die anderen beiden
+ * Meldungen auch weg“ („Zurückerobert“ und je 25 Wörter). Wo unten noch von Bannern die Rede ist, ist das die
+ * Vorgeschichte; die Unterscheidung (zurückgeholt: kein Konfetti) gilt weiter.
  *
  * ⛔ DER SATZ, DEN DIESER TEST BEWACHT — Elias am 02.10.2026. Erst die Meldung:
  *
@@ -81,10 +86,8 @@ function umgebung(feierQuelle){
 /* Die Aufrufstelle, wie sie in rate() steht: erst die Ankunft in Box 5, dann
    die Rückkehr. `zurueck` ist das, was rate() als `zurueckerobert` errechnet. */
 function antwort(u, { id, von, nach, rueckfall }){
-  const zurueck = (rueckfall && nach >= rueckfall) ? rueckfall : 0;
   u.protokoll.length = 0;
   u.lauf(`feiereAnkunftBoxFuenf({ id: ${id}, ar: 'wort${id}' }, ${von}, ${nach}, ${rueckfall || 0});`);
-  if (zurueck) u.lauf(`feiere('wort-zurueck', { wort: 'wort${id}', box: ${zurueck} });`);
   return u.protokoll.slice();
 }
 
@@ -98,36 +101,40 @@ function pruefeAlles(feierQuelle, lernenQuelle){
 
   /* A — seine Karte */
   let p = antwort(u, { id: 7, von: 4, nach: 5, rueckfall: 5 });
-  pruefe('A: genau ein Banner, „Zurückerobert"', p.filter(x => x.startsWith('banner:')).join('|') === 'banner:Zurückerobert', p);
+  pruefe('A: zurückgeholte Karte: kein Text', !p.some(x => /^(banner|chip):/.test(x)), p);
   pruefe('A: kein Konfetti', !p.includes('konfetti'), p);
   pruefe('A: die Marke box5-7 steht trotzdem', u.marken().includes('box5-7'), u.marken());
   /* … und beim zweiten Mal (wieder gefallen, wieder zurück) dasselbe */
   p = antwort(u, { id: 7, von: 4, nach: 5, rueckfall: 5 });
-  pruefe('A: auch beim zweiten Zurückholen nur „Zurückerobert"', p.join('|') === 'banner:Zurückerobert', p);
+  pruefe('A: auch beim zweiten Zurückholen nichts', p.length === 0, p);
   /* … und sollte der Merker einmal fehlen, hält die Marke „Sitzt!" zurück */
   p = antwort(u, { id: 7, von: 4, nach: 5, rueckfall: 0 });
   pruefe('A: ohne Merker kommt „Sitzt!" nicht nach (Marke steht)', p.length === 0, p);
 
   /* B — die Premiere */
   p = antwort(u, { id: 8, von: 4, nach: 5, rueckfall: 0 });
-  pruefe('B: Premiere zeigt „Sitzt!"', p.includes('banner:Sitzt!'), p);
-  pruefe('B: Premiere mit Konfetti', p.includes('konfetti'), p);
+  pruefe('B: Premiere: nur Konfetti, kein Text', p.join('|') === 'konfetti', p);
   p = antwort(u, { id: 8, von: 4, nach: 5, rueckfall: 0 });
   pruefe('B: die Premiere gibt es nur einmal', p.length === 0, p);
   p = antwort(u, { id: 11, von: 4, nach: 6, rueckfall: 0 });
-  pruefe('B: „leicht" aus Box 4 in Box 6 ist auch eine Premiere', p.includes('banner:Sitzt!'), p);
+  pruefe('B: „leicht" aus Box 4 in Box 6 ist auch eine Premiere', p.join('|') === 'konfetti', p);
 
   /* C — aus Box 6 gefallen */
   p = antwort(u, { id: 9, von: 4, nach: 5, rueckfall: 6 });
   pruefe('C: aus Box 6 gefallen, in Box 5 angekommen: nichts', p.length === 0, p);
   pruefe('C: die Marke box5-9 steht', u.marken().includes('box5-9'), u.marken());
   p = antwort(u, { id: 9, von: 5, nach: 6, rueckfall: 6 });
-  pruefe('C: bei Box 6 dann „Zurückerobert", sonst nichts', p.join('|') === 'banner:Zurückerobert', p);
+  pruefe('C: auch bei Box 6 nichts', p.length === 0, p);
 
   /* D — echte Premiere, die mit einer Rückkehr zusammenfällt */
   p = antwort(u, { id: 10, von: 3, nach: 5, rueckfall: 4 });
-  pruefe('D: aus Box 4 gefallen, zum ersten Mal in Box 5: beide Meldungen',
-    p.includes('banner:Sitzt!') && p.includes('banner:Zurückerobert') && p.includes('konfetti'), p);
+  pruefe('D: aus Box 4 gefallen, zum ersten Mal in Box 5: nur Konfetti', p.join('|') === 'konfetti', p);
+
+  /* F — je 25 Wörter in Box 5 */
+  u.protokoll.length = 0; u.lauf("feiere('sitzt-meilenstein', { zahl: 25 });");
+  pruefe('F: 25 Wörter in Box 5: nur Konfetti', u.protokoll.join('|') === 'konfetti', u.protokoll.slice());
+  u.protokoll.length = 0; u.lauf("feiere('runde-fertig', { karten: 10 });");
+  pruefe('F: „Runde geschafft“ bleibt', u.protokoll.includes('banner:Runde geschafft'), u.protokoll.slice());
 
   /* Keine Ankunft in Box 5 — dann darf gar nichts geschehen */
   for (const [von, nach] of [[5, 6], [4, 4], [5, 4], [2, 3], [6, 5]]){
@@ -144,8 +151,9 @@ function pruefeAlles(feierQuelle, lernenQuelle){
   pruefe('E: … und zwar VOR dem Löschen', iSichern > 0 && iLoeschen > iSichern, { iSichern, iLoeschen });
   pruefe('E: rate() ruft feiereAnkunftBoxFuenf() mit dem gesicherten Merker auf', iAufruf > iLoeschen && iLoeschen > 0, { iAufruf, iLoeschen });
   pruefe("E: die alte Zeile feiere('box-5', …) steht nicht mehr in js/lernen.js", !/feiere\(\s*'box-5'/.test(lernenQuelle));
-  const iZurueck = lernenQuelle.indexOf("feiere('wort-zurueck'");
-  pruefe('E: „Zurückerobert" wird weiter ausgelöst, und zwar nach der Ankunft', iZurueck > iAufruf && iAufruf > 0, { iZurueck, iAufruf });
+  pruefe('E: „Zurückerobert" wird nirgends mehr ausgelöst', !/wort-zurueck'/.test(lernenQuelle) && !/^\s*'wort-zurueck'/m.test(feierQuelle));
+  /* Elias, 26.12.2026: „mach bei den anderen auch weg bei allen“. */
+  pruefe('E: kein runder Hinweis „Box 2 → 3" mehr, bei keiner Box', !/box-auf|box-ab/.test(lernenQuelle) && !/box-auf|box-ab|feierChip\(`Box /.test(feierQuelle));
 
   return befunde;
 }
@@ -159,7 +167,7 @@ if (befunde.length){
   console.log('❌ ' + befunde.length + ' Befund(e):');
   befunde.forEach(b => console.log('   - ' + b));
 } else {
-  console.log('✅ Eine zurückgeholte Karte bekommt nur „Zurückerobert"; die Premiere bleibt.');
+  console.log('✅ Box 5 ohne Text: Premiere nur Konfetti, zurückgeholte Karte nichts, 25er nur Konfetti.');
 }
 
 /* ---------- Störtests: jede Verfälschung des echten Quelltexts muss auffallen ---------- */
@@ -182,6 +190,8 @@ const STOER = [
     () => [FEIER, ersetze(LERNEN, 'feiereAnkunftBoxFuenf(w, boxVorher, p.box, rueckfallVorher);',
       "if (p.box >= 5 && boxVorher < 5) feiere('box-5', { id: w.id, wort: w.ar, box: p.box });", '4')]],
 ];
+STOER.push(['5 das Banner „Sitzt!" kommt zurück', () => [ersetze(FEIER, 'feierKonfetti(38);', "feierKonfetti(38); feierBanner('Sitzt!', '', 'mittel');", '5'), LERNEN]],
+  ['6 der runde Hinweis kommt zurück', () => [FEIER, ersetze(LERNEN, '    feiereAnkunftBoxFuenf(w, boxVorher', "    if (p.box !== boxVorher) feiere('box-auf', { von: boxVorher, nach: p.box });\n    feiereAnkunftBoxFuenf(w, boxVorher", '6')]]);
 let stumm = 0;
 for (const [name, bau] of STOER){
   let rot;

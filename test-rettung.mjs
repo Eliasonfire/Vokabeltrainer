@@ -22,7 +22,8 @@ async function start(eintraege, sich, dbFehler){
       setTimeout(() => { if (sich === undefined){ a.transaction = { abort(){ setTimeout(() => a.onerror(), 0); } }; return a.onupgradeneeded(); }
         a.result = { close(){}, transaction: () => ({ objectStore: () => ({ get(){ const q = { result: sich }; setTimeout(() => { offenBeiLesen = vm.runInContext('rettungLaeuft', c); q.onsuccess(); }, 0); return q; } }) }) }; a.onsuccess(); }, 0); return a; } } };
   vm.createContext(c); vm.runInContext(quelle, c);
-  await new Promise(r => setTimeout(r, 40));
+  /* Bis die Suche nach der Sicherung fertig ist (höchstens 4 s); feste 40 ms reichten unter Last nicht (26.12.2026). */
+  for (let i = 0; i < 100 && (i < 2 || vm.runInContext('rettungLaeuft', c)); i++) await new Promise(r => setTimeout(r, 40));
   return { m: ls.m, notiz: ss.m.get('geholt'), neustarts, offenBeiLesen, laeuft: vm.runInContext('rettungLaeuft', c), c };
 }
 {

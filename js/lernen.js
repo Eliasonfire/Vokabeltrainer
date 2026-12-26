@@ -2470,11 +2470,7 @@ function answer(stufe){
   /* v641: der Merker, wie er vor dem Löschen stand. feiereAnkunftBoxFuenf()
      (js/feier.js) liest daran ab, ob die Karte schon einmal in Box 5 saß. */
   const rueckfallVorher = p.rueckfall || 0;
-  let zurueckerobert = 0;
-  if (p.rueckfall && p.box >= p.rueckfall){
-    zurueckerobert = p.rueckfall;
-    delete p.rueckfall;
-  }
+  if (p.rueckfall && p.box >= p.rueckfall) delete p.rueckfall;
   if (s.richtig) p.correct = (p.correct||0)+1;
   else           p.wrong   = (p.wrong||0)+1;
   /* v707: welche Hälfte dieses „schwer" bei arabicroots ist — Elias' Satz und
@@ -2574,8 +2570,7 @@ function answer(stufe){
      ueberhaupt". */
   if (typeof feiere === 'function'){
     SESSION.serie = s.richtig ? (SESSION.serie || 0) + 1 : 0;
-    if (p.box !== boxVorher)
-      feiere(p.box > boxVorher ? 'box-auf' : 'box-ab', { von: boxVorher, nach: p.box });
+    /* Kein Hinweis „Box 2 → 3“ mehr, bei keiner Box. Elias, 26.12.2026: „mach bei den anderen auch weg bei allen“. */
     /* v603: „sitzt" heißt ab Box 5. Seit es Box 6 und 7 gibt, kann „leicht"
        aus Box 4 direkt in Box 6 springen — die Premiere darf das nicht
        verpassen. */
@@ -2584,11 +2579,6 @@ function answer(stufe){
        Wort dazu und die Begründung stehen bei feiereAnkunftBoxFuenf() in
        js/feier.js. */
     feiereAnkunftBoxFuenf(w, boxVorher, p.box, rueckfallVorher);
-    /* ⭐ K2: der teuerste Erfolg der App — ein Wort, das entglitten war, ist
-       wieder oben. Er steht NACH 'box-5', damit die Premiere in Box 5 nicht
-       von der Rueckkehr ueberdeckt wird, wenn beides zusammenfaellt (seit
-       v641 nur noch möglich, wenn die Karte aus Box 3 oder 4 gefallen war). */
-    if (zurueckerobert) feiere('wort-zurueck', { wort: w.ar, box: zurueckerobert });
     /* ⭐ K2: der Gesamtstand. Nur zaehlen, wenn gerade eine Karte in Box 5
        angekommen ist — sonst liefe die Schleife ueber alle 331 Eintraege bei
        JEDER Antwort, und zwar fuer nichts. */
