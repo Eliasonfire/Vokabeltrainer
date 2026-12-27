@@ -10951,7 +10951,7 @@ Commit mit expliziten Pfaden (`data/abgelehnt.json`, `data/auswendig.json`, `dat
 - Für Elias: Partizip aktiv als Karte? · al-mamnūʿ min aṣ-ṣarf als Karte? · Kapitel 21–24 in seine Auswahl? · 6 Duplikat-Paare · 14× pl, 2× femSg · 57 Kalenderkarten ohne Satz · Tagesziel-Frage (59 Tage) · 5 Regelkandidaten · madina-2 1–24 nur in `FREIGESCHALTET` · Box-1-Schlange 1336.
 - Veröffentlichung in einer Sitzung: Regelkategorien-Netzfassung, Warteseite, Fragenseite, Freigabeseite (jetzt 5 statt 6).
 
-## 2026-12-27 14:10 – Wöchentliche Wartung (So/Mi-Check)
+## 2026-12-27 14:07 – Wöchentliche Wartung (So/Mi-Check)
 
 **App schließen und neu öffnen** — ausgeliefert als **v858**.
 
