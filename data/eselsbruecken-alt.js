@@ -5442,4 +5442,144 @@ const ESELSBRUECKEN_ALT = {
   '36e01b96-9367-4f09-acaf-31a82bdcf061#pl': [
     'An مُهَنْدِسٌ hängt sich nur ـُونَ: ein Ingenieur, viele Ingenieure, مُهَنْدِسُونَ. Genauso wie مُدَرِّسُونَ.'
   ],
+
+  '46049': [
+    'Wollen und Können als Paar: أَرَادَ (wollen, bayna-yadayk-1 Kapitel 3) wird in der Gegenwart zu يُرِيدُ, اِسْتَطَاعَ zu يَسْتَطِيعُ. Beide Male wird das lange ā der Mitte zu ī — die Wurzel hat in der Mitte einen schwachen Buchstaben.',
+    'Der Anfang اِسْتَـ steht auch bei اِسْتَيْقَظَ (aufwachen, bayna-yadayk-1 Kapitel 4): يَسْتَيْقِظُ und يَسْتَطِيعُ beginnen gleich. Ein Bild dazu: wer morgens nicht aufwacht, kann den ganzen Tag nichts.'
+  ],
+
+  '46050': [
+    'Sure az-Zalzala, ebenfalls auswendig: fa-man yaʿmal miṯqāla ḏarratin ḫairan yarah (99:7) — „wer im Gewicht eines Stäubchens Gutes tut, wird es sehen“. yaʿmal ist die Gegenwart يَعْمَلُ dieser Vokabel.',
+    'Die Reihe aus dem Buch: عَمِلَ · يَعْمَلُ · اِعْمَلْ — mit a in der Gegenwart wie سَمِعَ · يَسْمَعُ (hören, bayna-yadayk-1 Kapitel 1). Beide haben dazu ein i in der Mitte der Vergangenheit.'
+  ],
+
+  '46051': [
+    'Das lange ā nach dem ersten Buchstaben wie bei شَاهَدَ (anschauen, bayna-yadayk-1 Kapitel 4): سَافَرَ · يُسَافِرُ wie شَاهَدَ · يُشَاهِدُ. Beide nehmen in der Gegenwart vorn ein u.',
+    'Setz es in ein Bild aus deinem Bestand: der تَاجِرٌ (Händler, madina-1 Kapitel 1) fährt mit der حَافِلَةٌ (Bus, bayna-yadayk-1 Kapitel 4) zum مَطَارٌ (Flughafen, madina-1 Kapitel 14) — er سَافَرَ.'
+  ],
+
+  '46052': [
+    'Im Ḥadīṯ wird intiẓār aṣ-ṣalāti baʿda ṣ-ṣalāh gelobt — das Warten auf das nächste Gebet nach dem Gebet. intiẓār ist das masdar dieser Vokabel, اِنْتِظَارٌ.',
+    'Das eingeschobene ت nach dem ersten Wurzelbuchstaben hast du auch in اِسْتَمَعَ (zuhören, bayna-yadayk-1 Kapitel 1): aus س م ع wird اِسْتَمَعَ, aus ن ظ ر wird اِنْتَظَرَ. Die Gegenwart geht gleich: يَسْتَمِعُ · يَنْتَظِرُ.'
+  ],
+
+  '46053': [
+    'Kurzer Vokal, Sukūn, dann ـةٌ: فِكْرَةٌ wie جُمْلَةٌ (Satz) und وَحْدَةٌ (Kapitel / Einheit), beide bayna-yadayk-1 Kapitel 1. Alle drei sind weiblich.',
+    'Häng sie an dein Heft: eine فِكْرَةٌ schreibst du mit dem قَلَمٌ (Stift, madina-1 Kapitel 1) auf das وَرَقٌ (Papier, madina-1 Kapitel 3). ⚠️ Der Plural أَفْكَارٌ hat vorn ein أَ und ein langes ā vor dem letzten Buchstaben.'
+  ],
+
+  '46054': [
+    'Das Gegenteil hast du schon: مُجْتَهِدٌ (fleißig, madina-1 Kapitel 9). Der fleißige Student lernt, der كَسْلَانُ schläft — نَامَ (schlafen, bayna-yadayk-1 Kapitel 4).',
+    '⚠️ Die Endung ـَانُ bekommt kein Tanwīn: كَسْلَانُ, nicht kaslānun. Das ist die Regel der Adjektive auf -ān. Und der Plural كَسَالَى endet auf ى wie صَلَّى (beten, bayna-yadayk-1 Kapitel 2).'
+  ],
+
+  '46055': [
+    'Sure aḍ-Ḍuḥā stellt Vormittag und Nacht nebeneinander: wa-l-layli iḏā saǧā (93:2) — „und bei der Nacht, wenn sie alles umhüllt“.',
+    'Das Gegenstück hast du schon: يَوْمٌ (Tag, madina-1 Kapitel 9). Und die Nachtgebete heißen qiyām al-layl, das Stehen in der Nacht. ⚠️ Der Plural لَيَالٍ endet ohne ي und mit Tanwīn Kasra.'
+  ],
+
+  '46056': [
+    'Dasselbe Muster wie مُدَرِّسٌ (Lehrer, madina-1 Kapitel 1): der مُدَرِّسٌ ist der, der unterrichtet, der مُنَبِّهٌ das, was aufmerksam macht. Wurzel ن ب ه.',
+    'Häng ihn an die Szene aus Kapitel 4: der مُنَبِّهٌ klingelt, du wachst auf — اِسْتَيْقَظَ — und schaust auf die سَاعَةٌ (Uhr, bayna-yadayk-1 Kapitel 4).'
+  ],
+
+  '46057': [
+    'Die Reihe aus dem Buch: بَدَأَ · يَبْدَأُ · اِبْدَأْ — die Hamza am Ende hält das a in der Gegenwart, genau wie bei قَرَأَ · يَقْرَأُ · اِقْرَأْ (lesen, bayna-yadayk-1 Kapitel 1).',
+    'Das Gegenstück steht im selben Kapitel: اِنْتَهَى, fertig werden. Der دَرْسٌ (Lektion, madina-1 Kapitel 20) بَدَأَ, und der دَرْسٌ اِنْتَهَى.'
+  ],
+
+  '46058': [
+    'Dieselbe Bauform wie اِسْتَمَعَ (zuhören, bayna-yadayk-1 Kapitel 1): vorn اِ, nach dem ersten Wurzelbuchstaben ein ت. Aus ن ه ي wird اِنْتَهَى.',
+    '⚠️ Am Ende steht ى, und in der Gegenwart wird daraus ein ي: اِنْتَهَى · يَنْتَهِي. Dasselbe hast du bei صَلَّى · يُصَلِّي (beten, bayna-yadayk-1 Kapitel 2).'
+  ],
+
+  '46059': [
+    'Die Gegenwart nimmt ein u: دَرَسَ · يَدْرُسُ wie نَظَرَ · يَنْظُرُ (bayna-yadayk-1 Kapitel 1) und سَكَنَ · يَسْكُنُ (bayna-yadayk-1 Kapitel 3).',
+    'Unterscheide es vom Nachbarn im selben Kapitel: دَرَسَ ohne Schadda heißt selbst lernen, دَرَّسَ mit Schadda heißt andere lernen lassen. Der طَالِبٌ (Student, madina-1 Kapitel 1) دَرَسَ, der مُدَرِّسٌ دَرَّسَ.'
+  ],
+
+  '46060': [
+    'Die Schadda macht aus „selbst lernen“ ein „lernen lassen“. Dieselbe Bauform hast du bei رَتَّبَ · يُرَتِّبُ (ordnen, bayna-yadayk-1 Kapitel 1): دَرَّسَ · يُدَرِّسُ, in der Gegenwart vorn ein u.',
+    '⚠️ Das masdar تَدْرِيسٌ sieht fast aus wie تَدْرِيبٌ (Übung, bayna-yadayk-1 Kapitel 1) — nur der letzte Buchstabe ist anders: تَدْرِيسٌ ist das Unterrichten (د ر س), تَدْرِيبٌ das Üben (د ر ب).'
+  ],
+
+  '46061': [
+    'Sure al-Iḫlāṣ endet mit wa-lam yakun lahū kufuwan aḥad (112:4) — „und niemand ist Ihm jemals gleich“. yakun ist يَكُونُ, nur ohne Endung.',
+    'Hohl wie نَامَ (schlafen, bayna-yadayk-1 Kapitel 4): in der Vergangenheit ein langes ā, im Befehl ist es weg — نَامَ · نَمْ wie كَانَ · كُنْ.'
+  ],
+
+  '46062': [
+    'Vorn ein أَ, in der Gegenwart ein u: أَكْمَلَ · يُكْمِلُ wie أَجَابَ · يُجِيبُ (antworten, bayna-yadayk-1 Kapitel 1).',
+    'Häng es an die Übung: im تَدْرِيبٌ (Übung, bayna-yadayk-1 Kapitel 1) vervollständigst du die جُمْلَةٌ (Satz, bayna-yadayk-1 Kapitel 1) — du أَكْمَلَ sie.'
+  ],
+
+  '46063': [
+    'Dieselbe Bauform mit Schadda wie رَتَّبَ (ordnen, bayna-yadayk-1 Kapitel 1): صَحَّحَ · يُصَحِّحُ wie رَتَّبَ · يُرَتِّبُ.',
+    'Das Bild aus dem Kapitel: der مُدَرِّسٌ (Lehrer, madina-1 Kapitel 1) korrigiert den اِخْتِبَارٌ (Test) — und du siehst, welcher جَوَابٌ (Antwort, bayna-yadayk-1 Kapitel 1) richtig war.'
+  ],
+
+  '46064': [
+    'Für „Jahr“ hast du schon سَنَةٌ (madina-1 Kapitel 18). Merk die beiden als Paar: سَنَةٌ ist weiblich, عَامٌ männlich.',
+    'Zum ʿĪd wünscht man kull ʿām wa-antum bi-ḫair — „jedes Jahr mögt ihr wohlauf sein“. Darin steht كُلٌّ (jeder, madina-1 Kapitel 19) und dieses Wort.'
+  ],
+
+  '46065': [
+    'Schadda in der Mitte, ـةٌ am Ende: حِصَّةٌ wie شَقَّةٌ (Wohnung, bayna-yadayk-1 Kapitel 3) und جَدَّةٌ (Großmutter, bayna-yadayk-1 Kapitel 2).',
+    '⚠️ Der Plural حِصَصٌ löst die Schadda auf: aus dem doppelten ص werden zwei. Merk es zusammen mit سَاعَةٌ (Stunde, bayna-yadayk-1 Kapitel 4): eine حِصَّةٌ dauert etwa eine سَاعَةٌ.'
+  ],
+
+  '46066': [
+    'Die Wurzel ك ل ل steckt auch in كُلٌّ (alle / jeder, madina-1 Kapitel 19): eine Fakultät fasst alle Fächer einer Richtung zusammen.',
+    'Die Endung ـِيَّةٌ kennst du aus جِنْسِيَّةٌ (Nationalität, bayna-yadayk-1 Kapitel 1) und عَرَبِيَّةٌ (Arabisch, madina-1 Kapitel 9).'
+  ],
+
+  '46067': [
+    'Kurzer Vokal, dann Sukūn: وَقْتٌ wie بَيْتٌ (Haus, madina-1 Kapitel 1) und يَوْمٌ (Tag, madina-1 Kapitel 9).',
+    'Häng es an die سَاعَةٌ (Uhr, bayna-yadayk-1 Kapitel 4): die سَاعَةٌ zeigt den وَقْتٌ.'
+  ],
+
+  '46068': [
+    'Der Prophet ﷺ sagte zu Bilāl: arīḥnā bihā — „verschaffe uns Ruhe durch es“, durch das Gebet. Wieder die Wurzel ر و ح: Ruhe, Erholung.',
+    'Der Anfang اِسْتِـ ist das masdar der Form, die du aus اِسْتَيْقَظَ (aufwachen, bayna-yadayk-1 Kapitel 4) kennst: dort heißt es اِسْتِيقَاظٌ, das Aufwachen. اِسْتِرَاحَةٌ ist das Sich-Ausruhen.'
+  ],
+
+  '46069': [
+    'An deiner Karte سَرِيعٌ (schnell, madina-1 Kapitel 6) steht der Vers mit sarīʿu l-ḥisāb — Allah ist schnell im Abrechnen. Dasselbe ḥisāb, dieselbe Wurzel wie حَاسُوبٌ.',
+    '⚠️ Der Plural حَوَاسِيبُ bekommt kein Tanwīn: ein Plural mit langem ī vor dem letzten Buchstaben ist mamnūʿ min aṣ-ṣarf, so wie es dein Lehrer in Folge 38 erklärt hat.'
+  ],
+
+  '46071': [
+    'Für die Tafel im Klassenzimmer hast du schon سَبُّورَةٌ (madina-1 Kapitel 18). Merk sie als Paar: auf die سَبُّورَةٌ schreibt man, an die لَوْحَةٌ hängt man Zettel.',
+    'Kurzer Vokal, Sukūn, dann ـةٌ: لَوْحَةٌ wie وَحْدَةٌ (Kapitel / Einheit, bayna-yadayk-1 Kapitel 1).'
+  ],
+
+  '46072': [
+    'Häng es an das Kapitel: auf dem جَدْوَلٌ steht jede حِصَّةٌ (Stunde) und jede مَادَّةٌ (Fach) — Stundenplan, Stunde, Fach.',
+    '⚠️ Der Plural جَدَاوِلُ bekommt kein Tanwīn: alle vier Wurzelbuchstaben bleiben stehen, ein ā schiebt sich dazwischen, und diese Form ist mamnūʿ min aṣ-ṣarf (Folge 38).'
+  ],
+
+  '46073': [
+    'Langes ā und dann eine Schadda, wie bei حَارٌّ (heiß, madina-1 Kapitel 3).',
+    'Fächer, die du schon kennst: عَرَبِيَّةٌ und إِنْجِلِيزِيَّةٌ (madina-1 Kapitel 9). ⚠️ Der Plural مَوَادُّ bekommt kein Tanwīn.'
+  ],
+
+  '46074': [
+    '⚠️ Nicht verwechseln mit ثَقِيلٌ (schwer, madina-1 Kapitel 3): dort ث ق ل, hier ث ق ف — nur der letzte Buchstabe trennt sie.',
+    'Kurzes a, langes ā, dann ـةٌ: ثَقَافَةٌ wie عَلَامَةٌ (Zeichen, bayna-yadayk-1 Kapitel 1).'
+  ],
+
+  '46075': [
+    'Ein ت nach dem ersten Buchstaben wie in اِسْتِمَاعٌ, dem masdar von اِسْتَمَعَ (zuhören, bayna-yadayk-1 Kapitel 1). Aus خ ب ر wird so اِخْتِبَارٌ.',
+    'Der Ort zum Prüfen steht im selben Kapitel: مُخْتَبَرٌ, das Labor — dieselbe Wurzel, vorn مُـ.'
+  ],
+
+  '46076': [
+    'Vorn مُـ und ein ت nach dem ersten Wurzelbuchstaben, wie bei مُجْتَهِدٌ (fleißig, madina-1 Kapitel 9). ⚠️ Hier steht ein a vor dem letzten Buchstaben, nicht ein i: muḫtabar ist der Ort.',
+    'Häng es an die Schule: in der مَدْرَسَةٌ (Schule, madina-1 Kapitel 4) gibt es den فَصْلٌ (Klassenzimmer, madina-1 Kapitel 4) und den مُخْتَبَرٌ.'
+  ],
+
+  '46077': [
+    'Sure al-Mulk, die du auswendig kannst: die Vögel über ihnen, ṣāffāt — mit ausgebreiteten Flügeln (67:19). Dieselbe Wurzel ص ف ف.',
+    'Für das Klassenzimmer hast du schon فَصْلٌ (madina-1 Kapitel 4): فَصْلٌ ist der Raum, صَفٌّ die Klasse, die darin sitzt.'
+  ],
 };

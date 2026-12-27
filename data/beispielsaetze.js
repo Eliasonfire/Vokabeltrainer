@@ -2216,6 +2216,46 @@ const BEISPIELSAETZE = {
   '48614': { sentAr: 'الشَّرَابُ بَارِدٌ.', sentDe: 'Das Getränk ist kalt.' },
   '48624': { sentAr: 'وَجْبَةُ الطِّفْلِ فِي الْمَطْبَخِ.', sentDe: 'Die Mahlzeit des Kindes ist in der Küche.' },
 
+  /* bayna-yadayk-1 Kapitel 6 und 7 (Wartung So, 27.12.2026) — vorausgeschrieben:
+     seine Angabe ist Kapitel 4, das Fenster reicht bis 7. Jeder Satz nimmt
+     außer dem Kartenwort nur Wörter aus madina-1 1–20 und bayna-yadayk-1 1–4,
+     in der Schreibung, die dort steht. Die Verben stehen in ihrer
+     Perfektform aus dem Abzug (`past`).
+     ⭐ كَانَ (46061) bewusst mit einem Präpositionalausdruck als خَبَر: ein
+     Nomen als خَبَر stünde im Akkusativ, und den hat er noch nicht
+     (uebAkkusativBekannt() in js/uebung.js). اِسْتَطَاعَ (46049) nimmt das
+     masdar قِرَاءَةٌ als Objekt — ein Nebensatz mit أَنْ wäre eine Bauform,
+     die er nicht kennt. */
+  '46049': { sentAr: 'اِسْتَطَاعَ الطَّالِبُ الْقِرَاءَةَ.', sentDe: 'Der Student war zum Lesen fähig.' },
+  '46050': { sentAr: 'عَمِلَ الْفَلَّاحُ فِي الْحَقْلِ.', sentDe: 'Der Bauer arbeitete auf dem Feld.' },
+  '46051': { sentAr: 'سَافَرَ التَّاجِرُ إِلَى الْمَدِينَةِ.', sentDe: 'Der Händler reiste in die Stadt.' },
+  '46052': { sentAr: 'اِنْتَظَرَ الرَّجُلُ الْحَافِلَةَ.', sentDe: 'Der Mann wartete auf den Bus.' },
+  '46053': { sentAr: 'فِكْرَةُ الطَّالِبِ جَمِيلَةٌ.', sentDe: 'Die Idee des Studenten ist schön.' },
+  '46054': { sentAr: 'الطَّالِبُ كَسْلَانُ.', sentDe: 'Der Student ist faul.' },
+  '46055': { sentAr: 'اللَّيْلُ طَوِيلٌ.', sentDe: 'Die Nacht ist lang.' },
+  '46056': { sentAr: 'الْمُنَبِّهُ عَلَى الْمَكْتَبِ.', sentDe: 'Der Wecker ist auf dem Schreibtisch.' },
+  '46057': { sentAr: 'بَدَأَ الدَّرْسُ.', sentDe: 'Der Unterricht begann.' },
+  '46058': { sentAr: 'اِنْتَهَى الدَّرْسُ.', sentDe: 'Der Unterricht ging zu Ende.' },
+  '46059': { sentAr: 'دَرَسَ الطَّالِبُ الْعَرَبِيَّةَ.', sentDe: 'Der Student lernte Arabisch.' },
+  /* ⭐ دَرَّسَ und مُدَرِّسٌ sind dieselbe Wurzel mit derselben Schadda — der Satz zeigt es. */
+  '46060': { sentAr: 'دَرَّسَ الْمُدَرِّسُ الْعَرَبِيَّةَ.', sentDe: 'Der Lehrer unterrichtete Arabisch.' },
+  '46061': { sentAr: 'كَانَ الْمُدَرِّسُ فِي الْفَصْلِ.', sentDe: 'Der Lehrer war im Klassenzimmer.' },
+  '46062': { sentAr: 'أَكْمَلَ الطَّالِبُ الْجُمْلَةَ.', sentDe: 'Der Student vervollständigte den Satz.' },
+  '46063': { sentAr: 'صَحَّحَ الْمُدَرِّسُ الْجَوَابَ.', sentDe: 'Der Lehrer korrigierte die Antwort.' },
+  '46064': { sentAr: 'هَذَا عَامٌ جَدِيدٌ.', sentDe: 'Dies ist ein neues Jahr.' },
+  '46065': { sentAr: 'الْحِصَّةُ طَوِيلَةٌ.', sentDe: 'Die Unterrichtsstunde ist lang.' },
+  '46066': { sentAr: 'الْكُلِّيَّةُ فِي الْجَامِعَةِ.', sentDe: 'Die Fakultät ist in der Universität.' },
+  '46067': { sentAr: 'الْوَقْتُ قَصِيرٌ.', sentDe: 'Die Zeit ist kurz.' },
+  '46068': { sentAr: 'الِاسْتِرَاحَةُ قَصِيرَةٌ.', sentDe: 'Die Pause ist kurz.' },
+  '46069': { sentAr: 'الْحَاسُوبُ عَلَى الْمَكْتَبِ.', sentDe: 'Der Computer ist auf dem Schreibtisch.' },
+  '46071': { sentAr: 'اللَّوْحَةُ فِي الْفَصْلِ.', sentDe: 'Die Pinnwand ist im Klassenzimmer.' },
+  '46072': { sentAr: 'الْجَدْوَلُ عَلَى الْبَابِ.', sentDe: 'Der Stundenplan ist an der Tür.' },
+  '46073': { sentAr: 'الْمَادَّةُ سَهْلَةٌ.', sentDe: 'Das Fach ist leicht.' },
+  '46074': { sentAr: 'الثَّقَافَةُ الْعَرَبِيَّةُ جَمِيلَةٌ.', sentDe: 'Die arabische Kultur ist schön.' },
+  '46075': { sentAr: 'الِاخْتِبَارُ صَعْبٌ.', sentDe: 'Der Test ist schwierig.' },
+  '46076': { sentAr: 'الْمُخْتَبَرُ فِي الْمَدْرَسَةِ.', sentDe: 'Das Labor ist in der Schule.' },
+  '46077': { sentAr: 'الصَّفُّ كَبِيرٌ.', sentDe: 'Die Klasse ist groß.' },
+
   /* ========================================================================
      BEISPIELSÄTZE FÜR DIE FACHBEGRIFFE (22.09.2026)
      ========================================================================

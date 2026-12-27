@@ -10950,3 +10950,82 @@ Commit mit expliziten Pfaden (`data/abgelehnt.json`, `data/auswendig.json`, `dat
 - `vorrat.mjs` meldet die Wurzel von أَمَامَ (ء م م) als „geht nicht auf“ (Sitzung prüfen).
 - Für Elias: Partizip aktiv als Karte? · al-mamnūʿ min aṣ-ṣarf als Karte? · Kapitel 21–24 in seine Auswahl? · 6 Duplikat-Paare · 14× pl, 2× femSg · 57 Kalenderkarten ohne Satz · Tagesziel-Frage (59 Tage) · 5 Regelkandidaten · madina-2 1–24 nur in `FREIGESCHALTET` · Box-1-Schlange 1336.
 - Veröffentlichung in einer Sitzung: Regelkategorien-Netzfassung, Warteseite, Fragenseite, Freigabeseite (jetzt 5 statt 6).
+
+## 2026-12-27 14:10 – Wöchentliche Wartung (So/Mi-Check)
+
+**App schließen und neu öffnen** — ausgeliefert als **v858**.
+
+### Schritt 0 / 0a / 0b
+
+`git pull --ff-only`: aktuell. Marke gesetzt (`arbeit.mjs --beginne`). `pruefe-volles-programm.mjs` Exit 0 (vorher und als Abnahme).
+`pruefe-laeufe.mjs --tage 30` Exit **2**, drei Lücken, alle alt und schon gemeldet: 05.12. `eingang-einsortieren` (OAuth abgelaufen), 07.12. `routinen-befunde` gar nicht gelaufen (Rechner aus), 21.12. `routinen-befunde` ohne STATUS (80 Bytes, weiter offen). Keine neue Lücke seit dem 23.12.
+Samsung-Sicherung: „Abgeholt: 0 Notiz(en) in 2 Runde(n), 176 s — Hintergrundteil lief nicht, gestartet“; Archiv 1 neu, 2 geändert, 0 Fehler. `export-index.mjs --sicherung` Exit 0: **Samsung: nichts Neues** (alle 10 Grammatik-Notizen unverändert). `--abendlisten` Exit 0: keine neue Liste.
+
+### Schritt 1 — Aufnahmen
+
+**Neu: Folge 42 „AB K7“** (https://youtu.be/lXx9dgnZFoU, eingestellt 27.12.2026 10:48 UTC). In `transcripts/backlog.md` mit Status `offen` nachgetragen; Abruf macht `arabicroots-backfill-retry`. Kein Transkript in diesem Lauf.
+
+### Schritt 1b — Regeln
+
+`rueckstand.mjs --knapp` Exit **0**: „kein Rueckstand“ (Folge 42 hat noch kein Rohmaterial). Der Befund vom 23.12. („Zeilen 36–40 liest `rueckstand.mjs` als offen“) ist damit nachgemessen erledigt. `kandidaten-bewerten.mjs --pruefen` Exit 0: 367 Fundstellen, 0 einzubauen, 5 für Elias (1 Abweichung, 4 unbelegt). Keine neue Regel.
+**1b.8:** `pruefe-satzmodus-aktuell.mjs` Exit 2, nur die bekannte Scheinlücke „19 mehrzahl-dinge“. **Balance 6,8 %** (42 von 621; Richtwert 20 % ist **mein** Vorschlag). Übung 17: 30 Aufgaben · Übung 18: 50 Aufgaben.
+**1b.9:** keine neue Abendliste. **1b.10 `lernlast.mjs`** Exit **2**: älteste Wiederholung wartet **63 Tage** → Frage „Tagesziel erhöhen?“ gilt weiter (To-Do nachgezogen, nichts umgestellt).
+- **Schlange Box 1: 1338** (nie beantwortet 1231 · falsch 107).
+- **Trefferquote je Box seit v603:** Box 1 20 % · Box 2 55 % · Box 3 26 % · Box 4 53 % · Box 5 19 % · Box 6 und 7 noch keine Antwort.
+- **Vorgezogen:** 1 Karte markiert, 0 von 1. Keine ⏰-Zeile.
+
+### Schritt 1c — Vorrat
+
+`get_unlocked_chapters`: **bayna-yadayk-1 1–10** (vorher 1–4) · madina-1 1–24. Der Kurs ist bei AB Kapitel 7 (Folgen 40–42).
+`vorrat.mjs --stand .stand-roots.json --app auto` Exit 0: eigene Wörter 14, auswendig 19 Suren + 1 Vers, abgelehnt 87 an 38 Wörtern, Leitner-Boxen 5936. App-Auswahl (KV 27.12.2026, 04:54:07): madina-1 bis 20, bayna-yadayk-1 bis 4.
+- **`FREIGESCHALTET` nachgezogen:** bayna-yadayk-1 [1–4] → [1–10] (`js/kern.js`, ausgeliefert). ⚠️ Das ändert seinen Lernvorrat **nicht**: solange er für das Buch etwas angehakt hat, gilt seine Auswahl (1–4), `istBekannt()` in `js/kern.js:231`. Der Kommentar an der Zeile („Kapitel 5 wieder zu“, 05.10.) steht noch da und passt nicht mehr zur Zahl; vom Werkzeug so geschrieben, nicht angefasst.
+- **NICHT übernommen** (wörtlich): „bayna-yadayk-1: Angabe 4 → 10 waere +6 Kapitel auf einmal (freigeschaltet nur +6) — zu viel fuer einen Lernschritt, NICHT uebernommen“. Seine Angabe bleibt 4.
+- ⚠️ „Nicht zugemacht“: madina-2 Kapitel 1–24 bleiben in `FREIGESCHALTET`.
+`pruefe-buecher-aktuell.mjs` Exit **2**, zwei Fragen an ihn: **F1 bayna-yadayk-1 Kapitel 5–10 frei, in seiner Auswahl nicht (neu)** · F1 madina-1 Kapitel 21–24 (wie bisher). Tajweed: 0 neu (Archiv 60). `neue-kapitel.mjs`: kein Auftrag. `vorrat.mjs --lernstand <get_learning_progress, 595.802 Zeichen, als Datei weitergereicht>`: „unveraendert“.
+
+**1c.3/1c.4 — das volle Programm für bayna-yadayk-1 Kapitel 6 und 7.** Durch die Freischaltung rückten sie ins Fenster (Angabe 4 + 3 = bis Kapitel 7). `vorrat.mjs --knapp` vorher: **104 von 538** unvollständig, 84 Eselsbrücken, 86 Sätze. Bearbeitet: **28 Wörter** (K6: 8, K7: 20; شَهْرٌ war schon vollständig).
+- **Eselsbrücken: 84 von 84** (28 × 3) über `eselsbruecken-setzen.mjs .eselsbruecken-byd1-k6-7.json`, nach `data/eselsbruecken.js` (erste Stelle) und `eselsbruecken-alt.js`. Anker nur aus madina-1 1–20 und bayna-yadayk-1 1–4; Koranstellen nur aus seinem auswendigen Bereich und mit `vers.mjs` nachgelesen (97:1, 93:2, 103:3, 99:7, 112:4, 67:19). Begriffe ohne Beleg im Bestand stehen in Umschrift (z. B. al-istiṭāʿa, Sidrat al-Muntahā, Tarāwīḥ). `pruefe-eselsbruecken.js` Exit 0 (2859 Prüfungen, 2 Hinweise, keiner davon aus diesem Lauf).
+- **Beispielsätze: 28 von 28** in `data/beispielsaetze.js`, verfasst, nur mit Wörtern aus madina-1 1–20 / bayna-yadayk-1 1–4 und dem Kartenwort. كَانَ steht mit Präpositionalausdruck als خَبَر (kein sichtbarer Akkusativ, den er noch nicht hat). `pruefe-saetze.js` Exit 0 (1356 Sätze, 0 schwere Abweichungen).
+- **Markierungen: 65** an den 28 Sätzen (`markierung-setzen.mjs .markierung-byd1-k6-7.json`, nur vorhandene Regeln). `pruefe-markierungen.js` Exit 0.
+- `vorrat.mjs --knapp` nachher: **76 von 538** unvollständig — 0 Eselsbrücken, **58 Sätze** (57 Kalenderkarten + كِيلُو, bewusst ohne Satz, siehe 30.09.), 0 Markierungen, 0 Kategorien, **16× pl, 3× femSg, 1× root**. Damit fallen aus: ohne `pl` keine Pluralanzeige auf der Karte, ohne `femSg` keine Aufgabe in Übung 13, ohne `root` (كِيلُو) keine Wurzelansicht. Alles Fragen an ihn.
+**1c.5:** `pruefe-funktionen.js` 0 · `pruefe-duplikate.js` 2 (6 Befunde, unverändert, auf seiner Warteseite) · `pruefe-eigene-vorrang.mjs` 0 (538) · `validate.js` 0. **1c.5b `pruefe-plural.mjs`** Exit 0: A 0 · B 25 m., 28 w. · C 29, NEU 0 · D 3 · E 10. **1c.5c** Exit 0, 2146 gedeckt, 0 nachgetragen.
+
+**Seiten (jede unter IHRER Adresse; veröffentlichen braucht eine Sitzung):**
+- `aussenbelege.mjs`: 7 Feldbelege. `woerterbuch-belege.mjs`: 11 (vorher 11).
+- `wartungsfragen-artefakt.mjs`: **3 Fragen, 20 Wörter** (pl 16, femSg 3, root 1) → https://claude.ai/artifact/5ChpdN9n7PAiTY4B5ZHud3
+- `wartet-auf-elias.mjs` Exit **2**: **13 Entscheidungen** (4 mit Stückarbeit über 31 Einzelstücke, 9 nur ansehen). Kein Befund des Artefakt-Wächters → https://claude.ai/artifact/Hukk2F5jbFqnLsnW5H9QfN
+- `freigabe-artefakt.mjs`: 5 von 367 → https://claude.ai/artifact/2GJFK49B8LvWJaBu337qU4
+- **`regelauswahl.html` und `verschmelzung.html` GEÄNDERT** (Markierungszahlen) → neu veröffentlichen unter `da4af296-…` bzw. `LMHMc79nzyNS3BZpm76kqW`. `regelpruefung-seite.mjs`: „unverändert gegenüber dem letzten BAU“.
+
+### Schritt 1d / 1e / 1f
+
+`regeln-holen.mjs` Exit 0 („Keine Regelsammlung im abgeglichenen Stand“). `--merken`: „Nichts zu merken: .regeln-stand.neu.json fehlt“ (es gab nichts zu zeigen). `regelsammlung-wache.mjs --aufnahmen .aufnahmen.json` Exit 0 (42 Folgen, „Nichts Neues“); `.aufnahmen.json` um Folge 42 wörtlich aus dem Abruf ergänzt; `--merken` gesetzt. `pruefe-pflegeplan.mjs` 0 · `fachbegriffe-finden.mjs` 0 · `fachbegriffe-nachschlagen.mjs --zeigen`: „Nichts zu belegen“.
+`satzmodus-sichtbar.mjs` Exit 0 (App v858): **497 Sätze sichtbar**, 255 markiert, aber nicht sichtbar. `regelkategorien-seite.mjs` Exit 0: 134 Regeln in 15 Kategorien, kein „Nicht zuordbar“, „zuerst“ dieselben vier (Nominalsatz 47 · اَلْ 39 · Plural 39 · Schrift 34) → https://claude.ai/artifact/DHhYFwtTNJADVwE2tVUDz3
+
+### Schritt 2 / 2b / 3 / 5
+
+`hole-vokabeln.mjs`: 4433 Einträge, 11 eigene, `behalten: 0` überall. `baue-vokabelpaket.mjs`: **UNVERAENDERT**. `pruefe-ersatz.mjs --knapp`: „ERSATZ VOLLSTÄNDIG: 4433 von 4433“. `ersatz-wechsel.mjs --stand`: App läuft auf dem Abzug.
+Schritt 3: `vocab-data.js` und `lehrbuch-saetze.js` nicht angefasst. Schritt 5: `get_personal_vocabulary` 11, keines neu. `get_weak_vocabulary` (0,2): **9 Wörter** (vorher 20); am 26.12. auf arabicroots geübt, vor allem bayna-yadayk-2 Kapitel 11 (اِنْقَادَ, مُحَايِدٌ, تَكَفَّلَ, مَنْسَكٌ, عَمُودٌ).
+
+### Schritt 6 — Qualitätssicherung und Auslieferung
+
+Schritt-6-Liste: alle Exit 0 außer `pruefe-taschkil.js` (Exit 1, derselbe Befund in `mamnu-min-as-sarf-gruppen-01`, heute nachgemessen, weiter offen) und `pruefe-erreichbarkeit.js` vor der Auslieferung (Exit 2, nur „ausgeliefert ≠ Repo“), danach 0.
+Sammellauf `alle-pruefer.mjs`: **275 Prüfer, 14 rot, NEU ROT 4** — alle einzeln angesehen:
+- `pruefe-kreislaeufe.mjs`: `artefakte/regeln.json` älter als die neuen Sätze → `regeln-sammeln.mjs` neu gebaut, danach Exit 0.
+- `pruefe-erst-regel.mjs`, `pruefe-regelkarte-zahl.mjs`: einzeln nachgefahren **grün**.
+- `satzmodus-durchspielen.mjs --teil 1 --je 8`: einzeln **grün** (442 Antworten, 0 auffällig). Im Sammellauf „Regelkarte geht nicht zu“ an wechselnden Regeln (keine davon an den neuen Sätzen) — vermutlich Browser-Konkurrenz im Parallellauf. ⚠️ Ein Vollauf ohne Schalter brach nach 500 s mit einem Playwright-Timeout ab (`#uebEingabe` nicht sichtbar) — nicht weiter verfolgt.
+`CACHE_NAME` v857 → **v858**. `veroeffentlichen.mjs --mit-daten`: 6 Dateien hochgeladen, „Deployment complete!“, Gedächtnis-Spiegel 3 neu / 4 unverändert. Gegenprobe `.deploy/`: **134 Regeln, 1214 Markierungen** (vorher 1149), Cache v858, „deckt sich mit dem Repo“; neue Sätze, Eselsbrücken und `FREIGESCHALTET` 1–10 stehen in `.deploy/`. `notiz-umraeumen.mjs`: 0 Brüche.
+Hinweis: `pruefe-oberflaeche.js` (nur im Browser) lief zuletzt am 27.10.2026 (v728), vor 61 Tagen.
+
+### Schritt 7 / 8
+
+Commit mit expliziten Pfaden (`data/*` aus diesem Lauf, `js/kern.js`, `sw.js`, `regelauswahl.html`, `verschmelzung.html`, dieses Log). Nicht dabei: `werkzeuge/stimme/aufnehmen.mjs` (fremde, offene Änderung). `grammar-data.js` (Markierungen) steht in `.gitignore`. Vault: To-Do (🔄 Lernlast 63 Tage), Projektnotiz (Kapitel 6–7 vorausgeschrieben).
+
+### ⬜ Offen nach diesem Lauf (gemessen am 27.12.2026)
+
+- `routinen-befunde` 21.12. 15:25 ohne STATUS (80 Bytes) — Log ansehen (Sitzung).
+- `mamnu-min-as-sarf-gruppen-01`: fünf Formen in alter Lām-Alif-Schreibung (Sitzung).
+- `vorrat.mjs`: Wurzel von أَمَامَ (ء م م) „geht nicht auf“ (Sitzung prüfen).
+- Kommentar an `FREIGESCHALTET` (bayna-yadayk-1) passt nicht mehr zur Zahl (Sitzung).
+- Für Elias: **bayna-yadayk-1 Kapitel 5–10 in seine Auswahl? (neu)** · Kapitel 21–24 von madina-1 in seine Auswahl? · 16× pl, 3× femSg, 1× root · 6 Duplikat-Paare · 57 Kalenderkarten ohne Satz · Tagesziel-Frage (63 Tage) · 5 Regelkandidaten · madina-2 1–24 nur in `FREIGESCHALTET` · Box-1-Schlange 1338.
+- Veröffentlichung in einer Sitzung: Warteseite, Fragenseite (jetzt 3 Fragen), Freigabeseite, Regelkategorien-Netzfassung, **regelauswahl.html und verschmelzung.html (geändert)**.

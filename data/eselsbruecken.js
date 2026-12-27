@@ -1129,7 +1129,63 @@ const BUCH_ESELSBRUECKEN = {
 
   "50317": "Du kennst den Gruß صَبَاحُ الْخَيْرِ, guten Morgen — mit خَيْرٌ (besser; das Gute), das du schon hast.",
 
-  "50385": "⭐ جِبْرِيلُ ist der bekannteste مَلَك: er brachte den Koran zum Propheten ﷺ."
+  "50385": "⭐ جِبْرِيلُ ist der bekannteste مَلَك: er brachte den Koran zum Propheten ﷺ.",
+
+  "46049": "⭐ Beim Ḥaǧǧ lernst du die Bedingung al-istiṭāʿa: die Pilgerfahrt ist Pflicht für den, der dazu imstande ist. Genau das ist das masdar dieser Vokabel, اِسْتِطَاعَةٌ — das Können. Wurzel ط و ع.",
+
+  "46050": "⭐ Aus Sure al-ʿAṣr, die du auswendig kannst: wa-ʿamilū ṣ-ṣāliḥāt — „und die rechtschaffenen Werke tun“ (103:3). Darin steckt عَمِلَ, und das masdar عَمَلٌ ist das Werk.",
+
+  "46051": "⭐ Ein musāfir ist ein Reisender — und für ihn gibt es im Gebet eine eigene Erleichterung: er darf die Gebete verkürzen (qaṣr). Das masdar dieser Vokabel ist سَفَرٌ, die Reise: dieselbe Wurzel س ف ر.",
+
+  "46052": "⭐ Die Wurzel hast du schon im ersten Kapitel: نَظَرَ heißt anschauen (bayna-yadayk-1 Kapitel 1). Wer wartet, schaut immer wieder hin, ob etwas kommt — اِنْتَظَرَ ist dasselbe ن ظ ر mit einem eingeschobenen ت.",
+
+  "46053": "⭐ Neben dem Ḏikr steht der Tafakkur — das Nachdenken über die Schöpfung, ein Begriff aus jedem Vortrag über Gottesdienst. Darin steckt die Wurzel ف ك ر, und eine فِكْرَةٌ ist das, was dabei herauskommt: ein Gedanke, eine Idee.",
+
+  "46054": "⭐ Im Bittgebet um Schutz, das der Prophet ﷺ oft sprach, steht al-kasal — die Faulheit: allāhumma innī aʿūḏu bika mina l-ʿaǧzi wa-l-kasal. Wer kasal hat, ist كَسْلَانُ. Wurzel ك س ل.",
+
+  "46055": "⭐ Laylat al-Qadr — die Nacht der Bestimmung, aus Sure al-Qadr, die du auswendig kannst: fī laylati l-qadr (97:1). laylat ist eine Nacht, لَيْلٌ die Nacht allgemein.",
+
+  "46056": "⭐ Der مُؤَذِّنٌ (Gebetsrufer, madina-1 Kapitel 7) weckt dich zum Faǧr — und der مُنَبِّهٌ auch. Beide haben dasselbe Muster: vorn مُـ, in der Mitte eine Schadda. Der eine ruft, der andere klingelt.",
+
+  "46057": "⭐ Zwei der Namen Allahs stehen als Paar: al-Mubdiʾ und al-Muʿīd — der den Anfang macht und der zurückbringt. In al-Mubdiʾ steckt بَدَأَ, in al-Muʿīd أَعَادَ (wiederholen, bayna-yadayk-1 Kapitel 1).",
+
+  "46058": "⭐ Sidrat al-Muntahā — der Lotosbaum am äußersten Ende, den der Prophet ﷺ auf der Himmelsreise sah. muntahā ist der Punkt, an dem alles zu Ende geht: dieselbe Wurzel ن ه ي wie اِنْتَهَى.",
+
+  "46059": "⭐ Die Wurzel د ر س hast du dreimal: مَدْرَسَةٌ (Schule, madina-1 Kapitel 4) ist der Ort, an dem man lernt, مُدَرِّسٌ (Lehrer, madina-1 Kapitel 1) der, der unterrichtet, und دَرْسٌ (Lektion, madina-1 Kapitel 20) das, was man lernt.",
+
+  "46060": "⭐ Du hast das Wort schon als Beruf: der مُدَرِّسٌ (Lehrer, madina-1 Kapitel 1) ist der, der دَرَّسَ — dieselbe Schadda auf dem ر, vorn nur das مُـ.",
+
+  "46061": "⭐ kun fa-yakūn — „Sei!, und es ist“: so beschreibt der Qurʾān Allahs Befehl. كُنْ ist der Befehl dieser Vokabel, يَكُونُ ihre Gegenwart. Eine Wendung, zwei Formen.",
+
+  "46062": "⭐ Ein Wort, das du im Alltag hörst: kāmil — vollständig, vollkommen. Dieselbe Wurzel ك م ل: أَكْمَلَ heißt etwas kāmil machen, also vervollständigen.",
+
+  "46063": "⭐ Ṣaḥīḥ al-Buḫārī — die „richtige“, verlässliche Sammlung: ṣaḥīḥ heißt richtig, gesund. صَحَّحَ heißt etwas ṣaḥīḥ machen, also korrigieren. Wurzel ص ح ح.",
+
+  "46064": "⭐ ʿĀm al-Fīl — das Jahr des Elefanten, in dem der Prophet ﷺ geboren wurde. Die Geschichte dazu kannst du auswendig: Sure al-Fīl (105). ʿām ist genau dieses Wort: عَامٌ, Jahr.",
+
+  "46065": "⭐ Zwei Bedeutungen, ein Bild: eine حِصَّةٌ ist ein Anteil — und die Unterrichtsstunde ist der Anteil des Tages, der einem Fach gehört. Der Stundenplan, جَدْوَلٌ aus demselben Kapitel, teilt den Tag in solche Anteile.",
+
+  "46066": "⭐ Du hast das Wort schon in festen Verbindungen: كُلِّيَّةُ الطِّبِّ (medizinische Fakultät) und كُلِّيَّةُ الشَّرِيعَةِ (Fakultät für islamisches Recht), madina-1 Kapitel 14. Hier steht es allein: كُلِّيَّةٌ.",
+
+  "46067": "⭐ Auf jedem Gebetsplan steht es: waqt aṣ-ṣalāh, die Zeit des Gebets, und im Plural awqāt aṣ-ṣalāh, die Gebetszeiten. awqāt ist der Plural أَوْقَاتٌ dieses Worts.",
+
+  "46068": "⭐ Tarāwīḥ — die Nachtgebete im Ramaḍān — haben ihren Namen von den Pausen: nach je vier رَكْعَةٌ (Gebetseinheit, madina-1 Kapitel 18) ruhte man aus. Dieselbe Wurzel ر و ح steckt in اِسْتِرَاحَةٌ, der Pause.",
+
+  "46069": "⭐ Yawm al-Ḥisāb — der Tag der Abrechnung. ḥisāb ist das Rechnen, und ein حَاسُوبٌ ist wörtlich ein Rechner: dieselbe Wurzel ح س ب.",
+
+  "46071": "⭐ al-Lawḥ al-Maḥfūẓ — die wohlverwahrte Tafel, auf der alles geschrieben steht. lawḥ ist die Tafel, لَوْحَةٌ eine Tafel oder Pinnwand: dieselbe Wurzel ل و ح.",
+
+  "46072": "⭐ Ein جَدْوَلٌ ist ursprünglich ein kleiner Wasserlauf, ein Kanal, der durch das Feld läuft. Die Linien einer Tabelle sind solche Kanäle — und der Stundenplan ist eine Tabelle.",
+
+  "46073": "⭐ Aus dem Tajwīd kennst du den Madd — das Dehnen eines langen Vokals. Dieselbe Wurzel م د د steckt in مَادَّةٌ, und das Wort zeigt den Madd gleich selbst: ein langes ā vor einer Schadda wird lang gezogen.",
+
+  "46074": "⭐ Viele Moscheen haben ein „islamisches Kulturzentrum“ — al-markaz aṯ-ṯaqāfī al-islāmī. ṯaqāfī ist das Adjektiv zu ثَقَافَةٌ, Kultur. Wurzel ث ق ف.",
+
+  "46075": "⭐ al-Ḫabīr ist einer der Namen Allahs — der Kundige, der um alles weiß. Dieselbe Wurzel خ ب ر: ein اِخْتِبَارٌ prüft, was jemand weiß.",
+
+  "46076": "⭐ Das Labor ist der Ort des Prüfens: مُخْتَبَرٌ und اِخْتِبَارٌ (Test) aus demselben Kapitel haben dieselbe Wurzel خ ب ر. Wo man prüft, ist der مُخْتَبَرٌ.",
+
+  "46077": "⭐ Vor dem Gebet sagt der إِمَامٌ (madina-1 Kapitel 2): sawwū ṣufūfakum — „richtet eure Reihen gerade“. ṣufūf ist der Plural صُفُوفٌ, und eine Reihe von Schülern ist eine Klasse: صَفٌّ."
 };
 
 /* ---------- Korrigierte Schreibweisen ----------
